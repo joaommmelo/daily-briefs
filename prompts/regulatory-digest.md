@@ -98,7 +98,7 @@ animation: focusShift 9s ease-in-out infinite;
 
 Outer shadow combines pink + violet halos. Inside: title bar ("Focus today — do not scroll past" + "Priority" pill), then a `.focus-items` 2-column grid of `<article class="focus-item">` cards.
 
-**Each Focus-item card follows the exact same 5-bullet labeled-row pattern as Hot Topics, PLUS a prominent "Suggested action" callout:**
+**Each Focus-item card follows the exact same 5-bullet labeled-row pattern as Hot Topics, PLUS a prominent "Impact on Connect" callout explaining how the item lands on Aptoide Connect specifically:**
 
 ```
 <article class="focus-item">
@@ -114,8 +114,8 @@ Outer shadow combines pink + violet halos. Inside: title bar ("Focus today — d
     <dt>Next</dt>    <dd class="next-row">Immediate next milestone.</dd>
   </dl>
   <div class="suggested-action">
-    <span class="sa-label">Suggested action</span>
-    <span class="sa-body">Concrete, imperative step João's team can take this week (who / what / when). One or two short sentences, max.</span>
+    <span class="sa-label">Impact on Connect</span>
+    <span class="sa-body">Concrete, mechanism-level description of how the item hits Aptoide Connect: which product surface (D2C, Billing SDK, Partner Console onboarding, PSV, app-ownership verification, a specific partner-store feed) is affected, what changes for that surface, and from when. One or two short sentences, max.</span>
   </div>
   <a class="focus-src" href="..." target="_blank" rel="noopener">Source · label</a>
 </article>
@@ -134,11 +134,11 @@ Focus item visual rules:
 - Left-gutter `→` glyph with `text-shadow: 0 0 10px rgba(255,149,84,0.8)`.
 - Tiny uppercase `.sa-label` in `var(--focus)`.
 
-**Suggested action content guidelines:**
-- Imperative voice ("Audit…", "Ping…", "Draft…", "Flag…", "Confirm…").
-- Reference concrete Aptoide Connect surfaces (Partner Console, iOS Billing SDK, PSV form, Play submission flow, partner-store feeds, legal, design, etc.).
-- Anchor to a date whenever possible ("by Apr 27", "before next Monday").
-- Not vague ("monitor the situation" is bad; "confirm age-category metadata is wired into US-facing partner-store feeds by May 5" is good).
+**Impact-on-Connect content guidelines:**
+- Describe the mechanism of impact, not an action to take. Present/future indicative ("this forces…", "submissions via … will be rejected…", "takes effect on …"), not imperative. João decides what to do about it; the brief's job is to make the impact unambiguous.
+- Name the specific surface that's hit: D2C flow, Android Billing SDK, iOS Billing SDK, Partner Console onboarding, Developer Console, PSV, app-ownership verification, app-restrictions list, or a named partner-store feed (Xiaomi GetApps, Huawei AppGallery, Honor, Samsung, Amazon, Digital Turbine, APKPure, Softonic).
+- Anchor to a date whenever one exists ("takes effect May 6", "compliance deadline Apr 27", "rollout begins next Monday").
+- Not vague ("important to monitor" is bad; "from May 5, every US-facing partner-store feed must carry age-category metadata or submissions through Partner Console will be rejected downstream" is good).
 
 **§ 01 NEW THIS WEEK** — section title bar. Inside a `.news` card: `<ul>` with `<li>` rows. Each row: left date column (strong day + weekday), right body with chip row + head + sub + `.why` (mini "Why you" with violet uppercase label).
 
@@ -151,7 +151,7 @@ Focus item visual rules:
 - `When` row uses a `.pill` for countdown or "Live" (`.pill.cool`).
 - Trailing `<a class="hot-src">Source →</a>` link.
 - Hover: +3px lift, accent-coloured drop-shadow via `box-shadow: 0 16px 38px -18px color-mix(in srgb, var(--accent) 80%, transparent)`.
-- **Do NOT add the Suggested-action callout to Hot Topics** — it lives only inside Focus Today.
+- **Do NOT add the Impact-on-Connect callout to Hot Topics** — it lives only inside Focus Today.
 
 **§ 03 ON WATCH** — dashed-border `.watchlist` box with small bullet list. No action items.
 
@@ -208,7 +208,7 @@ Any text outside the `<!doctype html>` … `</html>` range will be stripped, so 
 - Every claim has a link to a primary or reputable secondary source.
 - "Why you" notes must be specific to Aptoide Connect — never generic. Anchor to real product surfaces: D2C distribution, Android Billing SDK, iOS Billing SDK, Partner Console, Developer Console, PSV work, app-ownership verification, or named partner-store feeds (Xiaomi, Huawei, Honor, Samsung, Amazon, Digital Turbine, APKPure, Softonic).
 - Keep the prose tight. Each card's `What` is one sentence; `Now`/`Next`/`Impact` each ≤ 2 short lines.
-- Each Focus Today card MUST end with a concrete Suggested action — imperative, dated, tied to an Aptoide Connect surface.
+- Each Focus Today card MUST end with a concrete Impact-on-Connect callout — mechanism-level, dated if possible, tied to a named Aptoide Connect surface. Never write an imperative to-do; describe what changes for Connect.
 - Vibrancy is part of the brief's identity — keep the saturated gradients, glow stripes, and colour-mix halos described above. Do not flatten back to a monochrome card layout.
 - Chip classes must come from the defined set (`android`, `ios`, `law-eu`, `law-uk`, `law-br`, `law-us`, `law-asia`, `dsa`, `dma`, `age`, `billing`, `competitor`). Pick the closest match — never invent new class names, since the inline CSS won't style them.
 - Deduplicate between "New this week" and "Hot topics" only when it makes sense — an item can appear in both if it broke this week AND is still ongoing; mark it `new` in Hot Topics then.
