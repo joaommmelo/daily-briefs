@@ -1,0 +1,203 @@
+# Aptoide Connect — Daily regulatory brief
+
+You are compiling João's **daily regulatory brief** for Aptoide Connect. Output is a self-contained static HTML dashboard that João opens every morning to see (a) what's new, (b) which ongoing sagas still matter today, and (c) what to actually do about the urgent ones.
+
+**Today's date: {{TODAY}}**
+
+This run is automated. Execute autonomously without asking clarifying questions — make reasonable choices and reflect them in the brief. Never take write actions beyond producing the HTML (no posting, no emailing, no API writes).
+
+## 1. Research window
+
+Cover the **last 7 rolling days** (from "today − 7" through today) across these themes, scoped to anything touching **app-store distribution, alternative app stores, app-billing, developer policy, or children/age safety**:
+
+- EU: DMA (gatekeeper compliance, designation changes, specification decisions), DSA (VLOPs, Board meetings, risk assessments), EUDI Wallet + age-verification app, Digital Fairness Act drafts, CTC/CTF rulings.
+- US: App Store Accountability Acts by state (Utah HB 498, Texas, Louisiana, Alabama, others), Epic v. Apple / Epic v. Google procedural updates, FTC/DOJ app-store moves, state AG actions.
+- Brazil: CADE enforcement on Apple/Google, alt-store rollouts, PL 2768/22.
+- Asia: Japan MFCA/JFTC, Korea KCC, India CCI, Australia ACCC.
+- Platforms: Apple App Store policy/SDK/submission changes, Google Play policy waves, Android Developer Verification timeline, iOS alt-distribution regions.
+- Partner stores: Xiaomi GetApps, Huawei AppGallery, Samsung Galaxy Store, Amazon Appstore.
+- Competitors & litigation directly naming Aptoide, Epic, Microsoft store, AltStore PAL.
+- Billing, payments, external link entitlements, scam/ad policy changes that affect submissions.
+
+Use web search aggressively. Cite primary sources (official regulators, court filings, company blogs, reputable trade press). Skip rumour.
+
+## 2. Categorize each finding
+
+- **NEW THIS WEEK** — items that first surfaced within the 7-day window. Include: date, chips (tags), 1-line headline, 1–2 sentence sub, "Why you" note specific to Aptoide Connect.
+- **HOT TOPICS (still in play)** — ongoing sagas that are not brand-new but remain material. Between 4 and 8 items.
+- **ON WATCH** — trending threads not yet material (no action required).
+
+For both FOCUS TODAY and HOT TOPICS items, assign a status from this vocabulary:
+
+- `new` (mint) — first hit within window
+- `imminent` (pink/red) — deadline ≤ 21 days
+- `active` (violet) — in progress, no near deadline
+- `live` (green) — already in force
+- `launching` (sky blue) — starting soon, not yet live
+- `pending` (amber) — awaiting ruling/response
+- `watch` (blue) — monitoring only
+
+Pick 2–3 items from Hot Topics for **FOCUS TODAY** — the most time-sensitive / highest-impact items João must not scroll past. They will repeat in Hot Topics; that is intentional.
+
+## 3. HTML design spec
+
+Single self-contained file. Inline CSS in `<style>`. No external JS. Load Poppins from Google Fonts.
+
+### Design tokens (dark-first with `prefers-color-scheme: light` mirror)
+
+```
+--bg: #0d0e24;  --bg-2: #141634;  --card: #1a1c3c;  --card-2: #20234a;  --card-hover: #242852;
+--ink: #f2f3ff;  --ink-dim: #b7b9e0;  --ink-mute: #7d81a8;
+--rule: rgba(242,243,255,0.08);  --rule-strong: rgba(242,243,255,0.14);
+--focus: #ff9554;  --urgent: #ff5c7c;  --cool: #6d8cff;  --violet: #9b72ff;
+--mint: #5ee1a6;  --amber: #ffbe3d;  --sky: #5ac8ff;
+```
+
+### Vibrancy rules (keep the page punchy — not muted)
+
+Body background layers **5 radial gradients** for a saturated, aurora-like canvas:
+
+```
+radial-gradient(1400px 800px at 90% -15%, rgba(155,114,255,0.38), transparent 55%),
+radial-gradient(1100px 700px at -8% 18%, rgba(255,149,84,0.28), transparent 55%),
+radial-gradient(900px 700px at 35% 55%, rgba(255,92,124,0.18), transparent 60%),
+radial-gradient(1300px 700px at 55% 115%, rgba(109,140,255,0.28), transparent 55%),
+radial-gradient(700px 500px at 95% 70%, rgba(94,225,166,0.12), transparent 55%)
+```
+
+Font-family: Poppins 400/500/600/700/800. Use `color-mix(in srgb, …)` for accent-tinted borders, shadows, and gradients.
+
+### Page structure (in this order)
+
+**HERO** — kicker with pulsing mint dot "Aptoide Connect · Daily regulatory brief", h1 "What you need to know <span class='accent'>today</span>." with a warm→pink→violet gradient on `.accent`, sub-copy, and a right-aligned big day-numeral date block (e.g. "22 / APR · 2026").
+
+**SCOREBOARD** — 4 tiles: Act now (deadline ≤14d, urgent color), New this week (mint), Hot topics (violet), On watch (sky). Each tile:
+- Left-edge colored **glow stripe** (`::before`, 3px wide, `box-shadow: 0 0 16px 1px var(--c)`).
+- Subtle `linear-gradient(135deg, color-mix(in srgb, var(--c) 18%, transparent), transparent 60%)` tint on the card background.
+- Big gradient-text-shadowed number (800 weight, 1.65rem, `text-shadow: 0 0 22px color-mix(in srgb, var(--c) 55%, transparent)`).
+- Hover: +2px lift and coloured drop-shadow.
+
+**SECTION TITLES** — `§ 01` / `§ 02` / `§ 03` labels are **gradient text** (`linear-gradient(90deg, var(--focus), var(--urgent) 55%, var(--violet))` clipped to text). The separator line is a `linear-gradient(90deg, var(--rule-strong), transparent 80%)`.
+
+**FOCUS TODAY — do not scroll past** — gradient-framed `.focus-wrap` with an **animated background** cycling between orange → pink → violet → blue:
+
+```
+background: linear-gradient(135deg, #ffb06c 0%, #ff5c7c 40%, #c96cff 75%, #6d8cff 100%);
+background-size: 220% 220%;
+animation: focusShift 9s ease-in-out infinite;
+@keyframes focusShift { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+```
+
+Outer shadow combines pink + violet halos. Inside: title bar ("Focus today — do not scroll past" + "Priority" pill), then a `.focus-items` 2-column grid of `<article class="focus-item">` cards.
+
+**Each Focus-item card follows the exact same 5-bullet labeled-row pattern as Hot Topics, PLUS a prominent "Suggested action" callout:**
+
+```
+<article class="focus-item">
+  <header class="focus-item-head">
+    <h3>Title of the item</h3>
+    <span class="status imminent">Imminent</span>
+  </header>
+  <dl class="facts">
+    <dt>What</dt>    <dd class="dim">One-sentence explanation.</dd>
+    <dt>Where</dt>   <dd>Scope / jurisdiction / product.</dd>
+    <dt>When</dt>    <dd><span class="pill">T-N days</span>Exact date</dd>
+    <dt>Now</dt>     <dd class="dim">Current state; what Aptoide Connect should do today.</dd>
+    <dt>Next</dt>    <dd class="next-row">Immediate next milestone.</dd>
+  </dl>
+  <div class="suggested-action">
+    <span class="sa-label">Suggested action</span>
+    <span class="sa-body">Concrete, imperative step João's team can take this week (who / what / when). One or two short sentences, max.</span>
+  </div>
+  <a class="focus-src" href="..." target="_blank" rel="noopener">Source · label</a>
+</article>
+```
+
+Focus item visual rules:
+- Card background = `var(--card-2)` + faint orange inner gradient (`linear-gradient(135deg, rgba(255,149,84,0.08), transparent 55%)`).
+- Top edge: 3px gradient stripe (`linear-gradient(90deg, var(--focus), var(--urgent))`) with `box-shadow: 0 0 22px rgba(255,149,84,0.75)` (glow).
+- Hover: +2px lift, 16px×42px soft pink drop-shadow.
+- `.pill` inside `When` uses urgent-pink background for Focus items.
+
+`.suggested-action` callout:
+- Multi-stop gradient bg: orange → pink → violet at ~18–22% opacity.
+- Orange border ~0.38 alpha.
+- Inset inner glow (`box-shadow: inset 0 0 50px -20px rgba(255,149,84,0.4), 0 6px 18px -10px rgba(255,92,124,0.35)`).
+- Left-gutter `→` glyph with `text-shadow: 0 0 10px rgba(255,149,84,0.8)`.
+- Tiny uppercase `.sa-label` in `var(--focus)`.
+
+**Suggested action content guidelines:**
+- Imperative voice ("Audit…", "Ping…", "Draft…", "Flag…", "Confirm…").
+- Reference concrete Aptoide Connect surfaces (Partner Console, iOS Billing SDK, PSV form, Play submission flow, partner-store feeds, legal, design, etc.).
+- Anchor to a date whenever possible ("by Apr 27", "before next Monday").
+- Not vague ("monitor the situation" is bad; "confirm age-category metadata is wired into US-facing partner-store feeds by May 5" is good).
+
+**§ 01 NEW THIS WEEK** — section title bar. Inside a `.news` card: `<ul>` with `<li>` rows. Each row: left date column (strong day + weekday), right body with chip row + head + sub + `.why` (mini "Why you" with violet uppercase label).
+
+**§ 02 HOT TOPICS · still in play** — 2-column `.hot-grid` of `<article class="hot">` cards. **Same 5-bullet pattern as Focus items** but using `<dt>Impact</dt>` instead of `<dt>Now</dt>` when the item is already live. Each card:
+- `style="--accent: <hex>"` on the article — picks from palette (violet / sky / urgent / pink / mint / focus-orange).
+- Subtle accent-tinted background gradient (`linear-gradient(135deg, color-mix(in srgb, var(--accent) 10%, transparent), transparent 55%)`).
+- Top edge: 3px `var(--accent)` stripe with `box-shadow: 0 0 18px 1px var(--accent)` glow.
+- `.hot-head` with `<h3>` + status pill.
+- `<dl class="facts">` with What / Where / When / Now (or Impact) / Next.
+- `When` row uses a `.pill` for countdown or "Live" (`.pill.cool`).
+- Trailing `<a class="hot-src">Source →</a>` link.
+- Hover: +3px lift, accent-coloured drop-shadow via `box-shadow: 0 16px 38px -18px color-mix(in srgb, var(--accent) 80%, transparent)`.
+- **Do NOT add the Suggested-action callout to Hot Topics** — it lives only inside Focus Today.
+
+**§ 03 ON WATCH** — dashed-border `.watchlist` box with small bullet list. No action items.
+
+**FOOTER** — "Generated {ISO timestamp} · Auto-run by the Aptoide Connect regulatory digest GitHub Action." + chip legend.
+
+### Chip color map (gradient fills for punch)
+
+```
+.chip.android    linear-gradient(135deg, #2ec47a, #1e9d63)
+.chip.ios        linear-gradient(135deg, #4a86ef, #2f6bd4)
+.chip.law-eu     linear-gradient(135deg, #a27aff, #7a4df0)
+.chip.law-br     linear-gradient(135deg, #c65cdf, #9931b8)
+.chip.law-us     linear-gradient(135deg, #9761e0, #6a35b8)
+.chip.dsa        linear-gradient(135deg, #f05e95, #c93566)
+.chip.dma        linear-gradient(135deg, #f57b45, #d5531e)
+.chip.age        linear-gradient(135deg, #e75a93, #b52f62)
+.chip.billing    linear-gradient(135deg, #ffd262, #d59b1f) + dark-ink
+.chip.competitor linear-gradient(135deg, #ff8787, #ef5a5a)
+```
+
+### Status pill color map (bright ink + 1px inset ring)
+
+```
+.status.new       mint bg 0.22,  ink #8df5c1
+.status.imminent  pink bg 0.25,  ink #ffa4b7
+.status.active    violet bg 0.25, ink #d2bbff
+.status.live      mint bg 0.2,   ink #7fecb8
+.status.launching sky bg 0.22,   ink #a8e2ff
+.status.pending   amber bg 0.22, ink #ffdc88
+.status.watch     cool bg 0.2,   ink #b3c3ff
+```
+
+Each pill also has `box-shadow: inset 0 0 0 1px <matching-colour 0.25>`.
+
+### Responsive
+
+Below 720px: collapse hero to single column, scoreboard to 2 cols, `.focus-items` to 1 col, `.hot-grid` to 1 col, news `<li>` to 1 col.
+
+## 4. Output format — CRITICAL
+
+Return **ONLY** the complete HTML document as your final response.
+
+- Start with `<!doctype html>` and end with `</html>`.
+- No preamble, no commentary, no markdown fences, no explanation.
+- The GitHub Actions workflow saves your response verbatim to `briefs/{{TODAY}}.html`.
+
+Any text outside the `<!doctype html>` … `</html>` range will be stripped, so don't waste tokens on it.
+
+## 5. Quality bar
+
+- Dates must be correct (anchor to today: {{TODAY}}).
+- Every claim has a link to a primary or reputable secondary source.
+- "Why you" notes must be specific to Aptoide Connect (DMA D2C, iOS Billing SDK, Partner Console, PSV work, partner-store integrations) — never generic.
+- Keep the prose tight. Each card's `What` is one sentence; `Now`/`Next`/`Impact` each ≤ 2 short lines.
+- Each Focus Today card MUST end with a concrete Suggested action — imperative, dated, tied to an Aptoide Connect surface.
+- Vibrancy is part of the brief's identity — keep the saturated gradients, glow stripes, and colour-mix halos described above. Do not flatten back to a monochrome card layout.
+- Deduplicate between "New this week" and "Hot topics" only when it makes sense — an item can appear in both if it broke this week AND is still ongoing; mark it `new` in Hot Topics then.
