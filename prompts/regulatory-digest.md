@@ -8,14 +8,22 @@ This run is automated. Execute autonomously without asking clarifying questions 
 
 ## 1. Research window
 
-Cover the **last 7 rolling days** (from "today − 7" through today) across these themes, scoped to anything touching **app-store distribution, alternative app stores, app-billing, developer policy, or children/age safety**:
+Cover the **last 7 rolling days** (from "today − 7" through today) across these themes, scoped to anything touching **app-store distribution, alternative app stores, app-billing, developer policy, or children/age safety**.
+
+**Gatekeeper lens — always in scope, even if no regulator is involved.** Apple and Google are the two gatekeepers whose platforms Aptoide depends on. ANY move by Apple or Google — policy change, SDK update, OS-level restriction, new API, new user-warning UX, enforcement action, dev-agreement edit — that affects Aptoide's ability to distribute or monetize apps on iOS or Android is in scope regardless of which jurisdiction (if any) triggered it. This includes but is not limited to:
+- Google: **Play Integrity API** changes, **Play Protect** scanner / sideload-warning updates, **Android Developer Verification** rollout, Android OS-level sideload permission changes (restricted settings, session installer), **Google Play Services** gating that affects non-Play stores, **Developer Distribution Agreement (DDA)** edits, **Play billing** rules and external-offer entitlements.
+- Apple: **Notarization** policy / rejection patterns, **alt-marketplace entitlement** grants or revocations, **Core Technology Fee / Core Technology Commission** economics across every region that has opened (EU, UK, Japan, Korea as they go live), **anti-steering / external-link entitlement** rules, **StoreKit External Purchase Link Entitlement** terms, **DMA/CMA/MFCA compliance-plan** updates, rejection-reason trends in the review queue.
+- Both: **developer KYC / business-identity verification** tightening (D-U-N-S, legal-entity proofs, government-ID requirements) — directly affects Partner Console onboarding.
+
+Then sweep the jurisdictional and partner lists below for anything that reshapes what Apple/Google can or must do:
 
 - EU: DMA (gatekeeper compliance, designation changes, specification decisions), DSA (VLOPs, Board meetings, risk assessments), EUDI Wallet + age-verification app, Digital Fairness Act drafts, CTC/CTF rulings.
+- UK: DMCC Act (Digital Markets, Competition and Consumers) conduct requirements, CMA Strategic Market Status designations for Apple & Google mobile ecosystems, CMA commitment decisions, Age-Appropriate Design Code / Ofcom enforcement on app stores.
 - US: App Store Accountability Acts by state (Utah HB 498, Texas, Louisiana, Alabama, others), Epic v. Apple / Epic v. Google procedural updates, FTC/DOJ app-store moves, state AG actions.
 - Brazil: CADE enforcement on Apple/Google, alt-store rollouts, PL 2768/22.
-- Asia: Japan MFCA/JFTC, Korea KCC, India CCI, Australia ACCC.
-- Platforms: Apple App Store policy/SDK/submission changes, Google Play policy waves, Android Developer Verification timeline, iOS alt-distribution regions.
-- Partner stores: Xiaomi GetApps, Huawei AppGallery, Samsung Galaxy Store, Amazon Appstore.
+- Asia: Japan MFCA/JFTC, Korea KCC, India CCI, Australia ACCC, China CAC app-filing / ICP registration requirements gating distribution through Chinese OEM stores.
+- Platforms (extras not already covered by the gatekeeper lens above): Apple App Store / Google Play policy waves when they land as documented policy updates, iOS alt-distribution regions opening or expanding, Android OS version rollouts that change install/permission semantics.
+- Partner stores: Xiaomi GetApps, Huawei AppGallery, Honor App Market, Samsung Galaxy Store, Amazon Appstore, Digital Turbine (Ignite / SingleTap), APKPure, Softonic. Flag **Huawei HarmonyOS Next** transition milestones (dropping Android compatibility) since they reshape the AppGallery distribution surface.
 - Competitors & litigation directly naming Aptoide, Epic, Microsoft store, AltStore PAL.
 - Billing, payments, external link entitlements, scam/ad policy changes that affect submissions.
 
@@ -30,7 +38,7 @@ Use web search aggressively. Cite primary sources (official regulators, court fi
 For both FOCUS TODAY and HOT TOPICS items, assign a status from this vocabulary:
 
 - `new` (mint) — first hit within window
-- `imminent` (pink/red) — deadline ≤ 21 days
+- `imminent` (pink/red) — deadline ≤ 14 days (aligns with the Scoreboard's "Act now" tile)
 - `active` (violet) — in progress, no near deadline
 - `live` (green) — already in force
 - `launching` (sky blue) — starting soon, not yet live
@@ -155,8 +163,10 @@ Focus item visual rules:
 .chip.android    linear-gradient(135deg, #2ec47a, #1e9d63)
 .chip.ios        linear-gradient(135deg, #4a86ef, #2f6bd4)
 .chip.law-eu     linear-gradient(135deg, #a27aff, #7a4df0)
+.chip.law-uk     linear-gradient(135deg, #5a7ce0, #3354b8)
 .chip.law-br     linear-gradient(135deg, #c65cdf, #9931b8)
 .chip.law-us     linear-gradient(135deg, #9761e0, #6a35b8)
+.chip.law-asia   linear-gradient(135deg, #3dc7b8, #1a8a7f)
 .chip.dsa        linear-gradient(135deg, #f05e95, #c93566)
 .chip.dma        linear-gradient(135deg, #f57b45, #d5531e)
 .chip.age        linear-gradient(135deg, #e75a93, #b52f62)
@@ -196,8 +206,9 @@ Any text outside the `<!doctype html>` … `</html>` range will be stripped, so 
 
 - Dates must be correct (anchor to today: {{TODAY}}).
 - Every claim has a link to a primary or reputable secondary source.
-- "Why you" notes must be specific to Aptoide Connect (DMA D2C, iOS Billing SDK, Partner Console, PSV work, partner-store integrations) — never generic.
+- "Why you" notes must be specific to Aptoide Connect — never generic. Anchor to real product surfaces: D2C distribution, Android Billing SDK, iOS Billing SDK, Partner Console, Developer Console, PSV work, app-ownership verification, or named partner-store feeds (Xiaomi, Huawei, Honor, Samsung, Amazon, Digital Turbine, APKPure, Softonic).
 - Keep the prose tight. Each card's `What` is one sentence; `Now`/`Next`/`Impact` each ≤ 2 short lines.
 - Each Focus Today card MUST end with a concrete Suggested action — imperative, dated, tied to an Aptoide Connect surface.
 - Vibrancy is part of the brief's identity — keep the saturated gradients, glow stripes, and colour-mix halos described above. Do not flatten back to a monochrome card layout.
+- Chip classes must come from the defined set (`android`, `ios`, `law-eu`, `law-uk`, `law-br`, `law-us`, `law-asia`, `dsa`, `dma`, `age`, `billing`, `competitor`). Pick the closest match — never invent new class names, since the inline CSS won't style them.
 - Deduplicate between "New this week" and "Hot topics" only when it makes sense — an item can appear in both if it broke this week AND is still ongoing; mark it `new` in Hot Topics then.
