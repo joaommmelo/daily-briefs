@@ -12,7 +12,7 @@
  *   ANTHROPIC_API_KEY  required
  *   MODEL              optional, default "claude-opus-4-7"
  *   MAX_SEARCHES       optional, default 20
- *   MAX_TOKENS         optional, default 16000
+ *   MAX_TOKENS         optional, default 32000
  *   FORCE_DATE         optional, override today's date (YYYY-MM-DD)
  */
 
@@ -26,7 +26,7 @@ const repoRoot = path.resolve(__dirname, "..");
 
 const MODEL = process.env.MODEL || "claude-opus-4-7";
 const MAX_SEARCHES = Number(process.env.MAX_SEARCHES || 20);
-const MAX_TOKENS = Number(process.env.MAX_TOKENS || 16000);
+const MAX_TOKENS = Number(process.env.MAX_TOKENS || 32000);
 
 function todayISO() {
   return new Date().toISOString().slice(0, 10);
