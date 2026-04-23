@@ -69,6 +69,7 @@ async function buildIndex(briefsDir, indexPath) {
   <meta charset="utf-8">
   <title>Aptoide Connect — Regulatory briefs</title>
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" type="image/png" href="favicon.png">
 ${latest ? `  <meta http-equiv="refresh" content="0; url=briefs/${latest}">\n` : ""}  <style>
     body{font-family:'Poppins',system-ui,-apple-system,sans-serif;max-width:640px;margin:64px auto;padding:0 24px;color:#202040;background:#f6f7ff}
     a{color:#7a4df0;text-decoration:none;border-bottom:1px dashed rgba(122,77,240,0.4)}

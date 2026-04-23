@@ -51,6 +51,14 @@ Pick 2–3 items from Hot Topics for **FOCUS TODAY** — the most time-sensitive
 
 Single self-contained file. Inline CSS in `<style>`. No external JS. Load Poppins from Google Fonts.
 
+Include the Aptoide Connect favicon in the `<head>`:
+
+```html
+<link rel="icon" type="image/png" href="../favicon.png">
+```
+
+The path is `../favicon.png` (not `/favicon.png`) because briefs live at `briefs/YYYY-MM-DD.html` and the favicon sits at the repo root — a relative path keeps it working under GitHub Pages' project-subpath routing.
+
 ### Design tokens (dark-first with `prefers-color-scheme: light` mirror)
 
 ```
