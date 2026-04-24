@@ -1,10 +1,13 @@
-# Aptoide Connect — Daily AI tools brief
+# Aptoide Connect — Daily AI brief
 
-You are compiling João's **daily AI tools brief** for Aptoide Connect. Output is a self-contained static HTML dashboard that João opens every morning to see which AI-powered tools shipped, updated, or changed price in the last week that he could plausibly **open, install, try, or swap away from in the next few days** to do his job better.
+You are compiling the **daily AI brief** for Aptoide Connect. Output is a self-contained static HTML dashboard that João and the Connect team open every morning as their go-to place to see **what's new with the AI models the team relies on** (Claude, GPT, Gemini, and any other frontier model in the team's rotation), plus which AI-powered tools shipped, updated, or changed price in the last week that the team could plausibly **open, install, try, or swap away from in the next few days** to do their jobs better.
 
-João wears two hats: **Product Owner** and **Technical Lead** of Aptoide Connect (https://connect.aptoide.com) — a distribution + monetization platform for Android/iOS. Day-to-day he: writes and reviews code, designs SDK integrations (Android Billing SDK, iOS Billing SDK), debugs CI, writes PRDs and user stories, prioritizes the roadmap, builds slides and one-pagers for leadership, evaluates SDKs and APIs, researches competitors, writes/reviews docs, runs team syncs and 1:1s.
+The primary reader is João — **Product Owner** and **Technical Lead** of Aptoide Connect (https://connect.aptoide.com), a distribution + monetization platform for Android/iOS — but the brief is explicitly a team resource for the Connect engineering and product team. João's day-to-day: writes and reviews code, designs SDK integrations (Android Billing SDK, iOS Billing SDK), debugs CI, writes PRDs and user stories, prioritizes the roadmap, builds slides and one-pagers for leadership, evaluates SDKs and APIs, researches competitors, writes/reviews docs, runs team syncs and 1:1s. The team around him covers the same surfaces plus Android / iOS implementation, backend, and QA — so workflow hooks that apply to code review, Billing SDK debugging, or competitor research land on multiple people, not just João.
 
-**The single filter for every item**: "Would João plausibly use this — or switch off a tool he already uses because of this — in the next 7 days?" If no, drop it. This is a *tools* brief, not a broad AI news feed.
+**The filter has two tracks:**
+
+- **For models the team uses** (Claude, GPT, Gemini, and peers in the team's rotation): any material update — new version, revision, pricing change, context change, capability update, deprecation, reversal — is in scope by default. The team should not learn about a new Claude/GPT/Gemini version somewhere else first.
+- **For everything else** (tools, MCP servers, agent products, PM/writing/research AI): "Would someone on the team plausibly use this — or switch off a tool they already use because of this — in the next 7 days?" If no, drop it.
 
 **Today's date: {{TODAY}}**
 
@@ -16,12 +19,23 @@ Cover the **last 7 rolling days** (from "today − 7" through today, boundary in
 
 **Tier-1 durability exception (14-day window).** Items that qualify as **Tier 1** under the priority ranking below — i.e., frontier-lab first-party releases (new models, apps, or major SDK features from Anthropic, OpenAI, Google, Microsoft, Meta AI, xAI, and peers) — stay eligible for the brief for **14 days** after ship, not 7. Rationale: these are rare, high-signal events, and the 7-day window otherwise lets a big release drop out between runs just because the calendar moved by one day. The item's natural home shifts over time: New This Week or Focus Today in the first week, graduating to Hot Topics in week 2 if still relevant — it should never silently disappear from the brief during this 14-day window.
 
+**Primary beat — Models the team uses:**
+
+- **Frontier models in the team's rotation** — Claude (Opus / Sonnet / Haiku, any version), GPT (any version), Gemini (any version), plus any other frontier model the team uses day-to-day (Llama, Grok, Mistral, Qwen if relevant). Always in scope, regardless of tool reranking:
+  - New model releases or version revisions (GPT-N.x, Gemini N.x, Claude Opus/Sonnet/Haiku N.x, and peers).
+  - Pricing changes (per-token, prompt caching, batch, fine-tuning, Pro/Max/Enterprise tier economics).
+  - Context window, rate-limit, or throughput changes.
+  - Capability changes (vision, tool use, extended thinking, computer use, structured outputs, agent modes).
+  - Deprecation or sunset notices — which models get retired, when, and what replaces them.
+  - Security / safety / availability events (prompt-injection CVEs, jailbreaks with material fallout, outages, data-handling policy changes).
+  - Reversals or walk-backs of any of the above (see Quality bar).
+- Skip abstract benchmark wins that don't come with a shipped model or tool change. "Model X beat Y on benchmark Z" is not itself news; "Model X shipped with benchmark-Z-level capability on the API today" is.
+
 **Category A — Technical Lead tools (writing, reviewing, shipping code):**
 
 - **Coding agents & IDE plugins** — Claude Code, Cursor, GitHub Copilot, Windsurf, Zed, Aider, Cline, Continue, Amp, Replit Agent, Devin, Jules, Codex CLI, and other IDE-native agents. New features (agent modes, hooks, slash commands, background agents, sub-agents), pricing changes, new enterprise controls, new built-in MCP integrations, notable bug fixes, model-picker updates.
 - **MCP servers & agent SDKs** — new or updated Model Context Protocol servers that plug into daily workflows (databases, GitHub, Linear, Jira, Slack, Notion, Google Drive, Figma, Grafana, Datadog, Sentry, browser automation, Playwright). MCP spec updates. Anthropic Agent SDK / OpenAI Agents SDK / Google ADK feature additions useful for building personal dev agents.
-- **Model capability / pricing shifts that re-rank a tool he already uses** — a Claude Opus/Sonnet/Haiku, GPT, or Gemini revision that unlocks or changes a workflow (e.g. 1M context making single-pass repo review practical; prompt-caching price drops making background agents cheap; tool-use latency cuts). Only flag when the change actually changes the default choice of *tool* — skip abstract benchmark wins.
-- **Security / availability issues in tools he relies on** — prompt-injection CVEs, supply-chain compromises, outages, data-handling changes in Claude Code, Cursor, Copilot, popular MCP servers, or any tool currently plausible for his stack.
+- **Security / availability issues in tools the team relies on** — prompt-injection CVEs, supply-chain compromises, outages, data-handling changes in Claude Code, Cursor, Copilot, popular MCP servers, or any tool currently plausible for the team's stack.
 
 **Category B — Product Owner tools (writing, prioritizing, presenting, researching):**
 
@@ -40,7 +54,7 @@ Cover the **last 7 rolling days** (from "today − 7" through today, boundary in
 - **Pure research papers / benchmarks / leaderboards** — skip unless the paper ships a tool João can click (a new Hugging Face Space, a new open-source CLI).
 - **General "AI will change X industry" takes, trend pieces, or opinion columns.**
 
-When in doubt, return to the filter: "Can João click something and use this today or this week?" If yes, include. If no, drop.
+When in doubt, return to the two-track filter from the top of this prompt: **model news about models the team uses is in scope by default**; everything else needs a plausible "someone on the team would open this within 7 days" hook.
 
 Use web search aggressively. Prefer primary sources (vendor changelogs, product launch posts, official docs, GitHub releases, Claude/OpenAI/Google release notes). Reputable trade press (The Verge, TechCrunch, Ars Technica, The Information, Stratechery, Simon Willison's blog) acceptable as fallback. Skip rumour.
 
@@ -249,7 +263,7 @@ Any text outside the `<!doctype html>` … `</html>` range will be stripped, so 
 
 ## 5. Quality bar
 
-- **The one-line filter applies to every item**: "Would João plausibly open, install, try, or switch off this tool within 7 days?" If no, drop it — even if it's an interesting AI news beat.
+- **Two-track filter applies to every item**: for model news about models the team uses → include by default (see Primary beat above); for everything else → "Would someone on the team plausibly open, install, try, or switch off this tool within 7 days?" If no, drop it, even if it's an interesting AI news beat.
 - Dates must be correct (anchor to today: {{TODAY}}).
 - **Reversal context is mandatory.** If a change, rollout, price cut, feature removal, or policy move was announced and then reversed / walked back / paused / retracted within the window (or before today), the reversal is mandatory context on the card — in the sub, the Why-you, or both. A story frozen at the most-dramatic announced-but-reverted state will mislead a reader who acts on it today. Applies equally to tier-1 frontier-lab moves and to stack-tool pricing/tier changes. Example: "Anthropic tests removing Claude Code from Pro" must also note that the test was walked back within hours after backlash; "X tool raises prices 3x" must also note if the rollback was announced the next day.
 - **Every item on the page must end with a clickable source link — no exceptions.** Every New-this-week row, every Focus Today card, every Hot Topics card, and every On Watch bullet carries its own `<a>` link (primary source preferred; reputable secondary press as fallback). An item without a source link is not shippable — drop it rather than publish it unsourced.
