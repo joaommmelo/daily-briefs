@@ -44,10 +44,14 @@ Use web search aggressively. Prefer primary sources (vendor changelogs, product 
 
 **Priority ranking when slots are constrained.** When multiple candidates compete for the same slot (a New This Week row, a Focus Today card, a Hot Topics cell), rank in this order before picking:
 
-1. **Anthropic Labs first-party releases** — Claude Code, Claude Design, Claude Agent SDK, new Claude apps, Claude API features João can adopt. Default to including these when they ship inside the window; they are the highest-signal items for his stack and the hardest to surface elsewhere.
+1. **Frontier-lab first-party releases** — anything shipped directly by a frontier AI lab. All frontier labs sit here as peers: **Anthropic, OpenAI, Google DeepMind / Google AI, Microsoft, Meta AI, xAI** (and any future lab of comparable scale — judge by model-training capability and developer mindshare, not by a fixed list). Covers both:
+   - **Model releases** — any new model, version, or significant revision from one of these labs (regardless of version number or naming scheme — a new Claude, a new GPT, a new Gemini, a new Copilot-underlying model, a new Llama, a new Grok all qualify).
+   - **First-party products and SDK features** — consumer or prosumer products and developer tooling shipped *by the labs themselves* (coding agents, assistant apps, browsers, canvases, design tools, agent SDKs, research modes, API features). Not limited to today's product list; any new product category a frontier lab ships counts.
 2. **Meaningful updates to tools already in João's stack** — Claude Code, Cursor, Fathom, ChatGPT, Perplexity, the coding agents and MCP servers he actively runs. A small pricing/capability shift here beats a bigger launch from a tool he doesn't use.
-3. **First-party releases from other frontier labs** — OpenAI consumer products, Google AI products, Microsoft Copilot products. Include when there's a concrete workflow hook.
-4. **Adjacent-ecosystem AI features** — Figma AI (Make / First Draft / Slides image features), Canva AI, Gamma, Tome, Beautiful.ai, and similar "design-tool adds an AI mode" items. Include *only* if the specific feature meaningfully reranks a workflow João currently runs (e.g. a feature that directly replaces a tool he uses for leadership one-pagers). A generic "X added AI" card is not enough to displace a tier-1 item.
+3. **First-party releases from other AI tooling** — Perplexity, Linear AI, Notion AI, Granola, Otter, Gamma, Tome, and other non-frontier-lab first-party products he could plausibly adopt.
+4. **Adjacent-ecosystem AI features** — Figma AI (Make / First Draft / Slides image features), Canva AI, Adobe Firefly, and similar "non-AI-native tool adds an AI mode" items. Include *only* if the specific feature meaningfully reranks a workflow João currently runs (e.g. a feature that directly replaces a tool he uses for leadership one-pagers). A generic "X added AI" card is not enough to displace anything above.
+
+**Tier-1 floor.** Every Tier-1 item that shipped inside the window earns **at least one card** on the page — New This Week as the minimum, Hot Topics if it reranks a workflow, Focus Today if it hits the promotion triggers. Tier-2 items can outrank a Tier-1 item for Focus Today placement, but Tier-1 items must not be dropped from the brief entirely. A week with both a new Claude release and a new GPT release gets cards for both, even if that expands New This Week beyond its usual size.
 
 Ties within a tier go to the item with the clearer Connect-workflow hook.
 
