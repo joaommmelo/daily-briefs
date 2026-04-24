@@ -33,7 +33,7 @@ Use web search aggressively. Cite primary sources (official regulators, court fi
 
 - **NEW THIS WEEK** — items that first surfaced within the 7-day window. Include: date, chips (tags), 1-line headline, 1–2 sentence sub, "Why you" note specific to Aptoide Connect, **and a clickable source link** (primary source preferred).
 - **HOT TOPICS (still in play)** — ongoing sagas that are not brand-new but remain material. Between 4 and 8 items. Each card ends with its source link.
-- **ON WATCH** — trending threads not yet material (no action required). Each bullet still carries its own source link so João can click through.
+- **ON WATCH** — trending threads with no near-term action *and* no clear Connect-surface mechanism yet. If you can name the Connect surface that will change and the date it changes, the item belongs in Hot Topics (or Focus Today via the promotion rule below), not here. Each bullet still carries its own source link so João can click through.
 
 For both FOCUS TODAY and HOT TOPICS items, assign a status from this vocabulary:
 
@@ -45,7 +45,16 @@ For both FOCUS TODAY and HOT TOPICS items, assign a status from this vocabulary:
 - `pending` (amber) — awaiting ruling/response
 - `watch` (blue) — monitoring only
 
-Pick 2–3 items from Hot Topics for **FOCUS TODAY** — the most time-sensitive / highest-impact items João must not scroll past. They will repeat in Hot Topics; that is intentional.
+Pick 2–3 items for **FOCUS TODAY** from across the whole brief (NEW THIS WEEK, HOT TOPICS, or ON WATCH) — the ones with the highest Connect-surface impact, regardless of deadline distance. They repeat in their home section; that is intentional.
+
+**Mandatory Focus Today promotion.** An item must be promoted to Focus Today (even if long-dated or still otherwise "monitoring") if it meets any of these Connect-impact triggers:
+
+- Reshapes Developer Console ingestion — onboarding, KYC, identity verification, submission acceptance — in any geo where Connect has material developer volume (BR, ID, TH, SG, plus EU-27, UK, US).
+- Changes Android Billing SDK or iOS Billing SDK commercial terms, entitlement mechanics, or permitted flows in any live region.
+- Forces a named Partner Console feed (Xiaomi, Huawei/AppGallery, Honor, Samsung, Amazon, Digital Turbine, APKPure, Softonic) to change what it accepts or how it routes installs.
+- Has a hard enforcement date ≤ 12 months out AND hits one of the surfaces above.
+
+Deadline distance is a tiebreaker, not a gate. A 30-Sep enforcement that blocks install of every unverified developer's apps in Brazil outranks a 14-day Play-policy clause with narrow scope.
 
 ## 3. HTML design spec
 
