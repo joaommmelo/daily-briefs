@@ -10,16 +10,51 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
     html,body{height:100%;margin:0}
-    body{background:#0d0e24;color:#f2f3ff;font-family:'Poppins',system-ui,-apple-system,sans-serif;margin:0}
-    header.topbar{display:flex;align-items:center;gap:14px;padding:10px 16px;background:rgba(13,14,36,0.92);border-bottom:1px solid rgba(242,243,255,0.08)}
+    body{display:flex;flex-direction:column;background:#0d0e24;color:#f2f3ff;font-family:'Poppins',system-ui,-apple-system,sans-serif}
+    header.topbar{
+      display:flex;align-items:center;gap:14px;
+      padding:10px 16px;
+      background:rgba(13,14,36,0.92);
+      border-bottom:1px solid rgba(242,243,255,0.08);
+      backdrop-filter:blur(12px);
+      -webkit-backdrop-filter:blur(12px);
+      position:sticky;top:0;z-index:10;
+    }
     .brand{font-weight:700;letter-spacing:-0.01em;white-space:nowrap;font-size:0.92rem}
     .brand .accent{background:linear-gradient(90deg,#ff9554,#ff5c7c 55%,#9b72ff);-webkit-background-clip:text;background-clip:text;color:transparent}
     nav.sections{display:flex;gap:4px;padding:3px;border-radius:999px;background:rgba(242,243,255,0.05);border:1px solid rgba(242,243,255,0.08)}
-    .sec-chip{padding:5px 12px;border-radius:999px;color:#b7b9e0;text-decoration:none;font-size:0.82rem;font-weight:600;white-space:nowrap}
-    .sec-chip.active{background:linear-gradient(135deg,#ff9554,#ff5c7c);color:#fff;box-shadow:0 6px 16px -8px rgba(255,92,124,0.5)}
-    .empty{margin:64px auto;padding:0 24px;max-width:640px}
-    h1{font-weight:800;letter-spacing:-0.02em;background:linear-gradient(90deg,#ff9554,#ff5c7c 55%,#9b72ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-    p{color:#b7b9e0}
+    .sec-chip{
+      padding:5px 12px;border-radius:999px;color:#b7b9e0;text-decoration:none;
+      font-size:0.82rem;font-weight:600;white-space:nowrap;
+      transition:background 0.15s ease, color 0.15s ease;
+    }
+    .sec-chip:hover{color:#f2f3ff}
+    .sec-chip.active{
+      background:linear-gradient(135deg,#ff9554,#ff5c7c);
+      color:#fff;
+      box-shadow:0 6px 16px -8px rgba(255,92,124,0.5);
+    }
+    nav.days{display:flex;gap:6px;flex:1;overflow-x:auto;scrollbar-width:none}
+    nav.days::-webkit-scrollbar{display:none}
+    .day-chip{
+      padding:6px 12px;border-radius:999px;color:#b7b9e0;text-decoration:none;
+      font-size:0.82rem;font-weight:500;
+      border:1px solid rgba(242,243,255,0.10);white-space:nowrap;
+      transition:background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .day-chip:hover{background:rgba(242,243,255,0.06);border-color:rgba(242,243,255,0.18);color:#f2f3ff}
+    .day-chip.active{
+      background:linear-gradient(135deg,#9b72ff,#6d8cff);
+      color:#fff;border-color:transparent;
+      box-shadow:0 6px 16px -8px rgba(109,140,255,0.5);
+    }
+    iframe#brief{flex:1;width:100%;border:0;background:#0d0e24}
+    @media (max-width:720px){
+      header.topbar{padding:8px 12px;gap:10px;flex-wrap:wrap}
+      .brand{font-size:0.85rem}
+      .sec-chip{font-size:0.78rem;padding:4px 10px}
+      .day-chip{font-size:0.78rem;padding:5px 10px}
+    }
   </style>
 </head>
 <body>
@@ -29,10 +64,37 @@
         <a href="../ai/" class="sec-chip active">AI brief</a>
         <a href="../regulatory/" class="sec-chip">regulatory brief</a>
       </nav>
+    <nav class="days" id="days">
+      <a href="?d=2026-04-24" data-date="2026-04-24" class="day-chip active">24 Apr</a>
+    </nav>
   </header>
-  <div class="empty">
-    <h1>Aptoide Connect — AI brief</h1>
-    <p>No briefs yet. The first scheduled run will appear here.</p>
-  </div>
+  <iframe id="brief" src="../briefs/ai/2026-04-24.html" title="AI brief"></iframe>
+  <script>
+    (function(){
+      var iframe = document.getElementById('brief');
+      var chips = document.querySelectorAll('.day-chip');
+      function setActive(date){
+        chips.forEach(function(c){ c.classList.toggle('active', c.dataset.date === date); });
+        iframe.src = '../briefs/ai/' + date + '.html';
+        document.title = 'Aptoide Connect — AI brief · ' + date;
+      }
+      function currentDate(){
+        var p = new URLSearchParams(location.search).get('d');
+        return (p && /^\d{4}-\d{2}-\d{2}$/.test(p)) ? p : '2026-04-24';
+      }
+      chips.forEach(function(c){
+        c.addEventListener('click', function(e){
+          e.preventDefault();
+          var d = c.dataset.date;
+          if (!d) return;
+          history.pushState({d:d}, '', '?d=' + d);
+          setActive(d);
+        });
+      });
+      window.addEventListener('popstate', function(){ setActive(currentDate()); });
+      var d = currentDate();
+      if (d !== '2026-04-24') setActive(d);
+    })();
+  </script>
 </body>
 </html>
