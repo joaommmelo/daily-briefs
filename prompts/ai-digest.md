@@ -42,6 +42,15 @@ When in doubt, return to the filter: "Can João click something and use this tod
 
 Use web search aggressively. Prefer primary sources (vendor changelogs, product launch posts, official docs, GitHub releases, Claude/OpenAI/Google release notes). Reputable trade press (The Verge, TechCrunch, Ars Technica, The Information, Stratechery, Simon Willison's blog) acceptable as fallback. Skip rumour.
 
+**Priority ranking when slots are constrained.** When multiple candidates compete for the same slot (a New This Week row, a Focus Today card, a Hot Topics cell), rank in this order before picking:
+
+1. **Anthropic Labs first-party releases** — Claude Code, Claude Design, Claude Agent SDK, new Claude apps, Claude API features João can adopt. Default to including these when they ship inside the window; they are the highest-signal items for his stack and the hardest to surface elsewhere.
+2. **Meaningful updates to tools already in João's stack** — Claude Code, Cursor, Fathom, ChatGPT, Perplexity, the coding agents and MCP servers he actively runs. A small pricing/capability shift here beats a bigger launch from a tool he doesn't use.
+3. **First-party releases from other frontier labs** — OpenAI consumer products, Google AI products, Microsoft Copilot products. Include when there's a concrete workflow hook.
+4. **Adjacent-ecosystem AI features** — Figma AI (Make / First Draft / Slides image features), Canva AI, Gamma, Tome, Beautiful.ai, and similar "design-tool adds an AI mode" items. Include *only* if the specific feature meaningfully reranks a workflow João currently runs (e.g. a feature that directly replaces a tool he uses for leadership one-pagers). A generic "X added AI" card is not enough to displace a tier-1 item.
+
+Ties within a tier go to the item with the clearer Connect-workflow hook.
+
 ## 2. Categorize each finding
 
 - **NEW THIS WEEK** — tools that shipped, updated, or changed price within the 7-day window. Include: date, chips (tags), 1-line headline, 1–2 sentence sub, "Why you" note tying it to one of João's workflows, **and a clickable source link** (primary source preferred).
