@@ -13,7 +13,7 @@ Cover the **last 7 rolling days** (from "today − 7" through today) across thes
 **Gatekeeper lens — always in scope, even if no regulator is involved.** Apple and Google are the two gatekeepers whose platforms Aptoide depends on. ANY move by Apple or Google — policy change, SDK update, OS-level restriction, new API, new user-warning UX, enforcement action, dev-agreement edit — that affects Aptoide's ability to distribute or monetize apps on iOS or Android is in scope regardless of which jurisdiction (if any) triggered it. This includes but is not limited to:
 - Google: **Play Integrity API** changes, **Play Protect** scanner / sideload-warning updates, **Android Developer Verification** rollout, Android OS-level sideload permission changes (restricted settings, session installer), **Google Play Services** gating that affects non-Play stores, **Developer Distribution Agreement (DDA)** edits, **Play billing** rules and external-offer entitlements.
 - Apple: **Notarization** policy / rejection patterns, **alt-marketplace entitlement** grants or revocations, **Core Technology Fee / Core Technology Commission** economics across every region that has opened (EU, UK, Japan, Korea as they go live), **anti-steering / external-link entitlement** rules, **StoreKit External Purchase Link Entitlement** terms, **DMA/CMA/MFCA compliance-plan** updates, rejection-reason trends in the review queue.
-- Both: **developer KYC / business-identity verification** tightening (D-U-N-S, legal-entity proofs, government-ID requirements) — directly affects Partner Console onboarding.
+- Both: **developer KYC / business-identity verification** tightening (D-U-N-S, legal-entity proofs, government-ID requirements) — directly affects developer onboarding and submission requirements through the Developer Console.
 
 Then sweep the jurisdictional and partner lists below for anything that reshapes what Apple/Google can or must do:
 
@@ -123,7 +123,7 @@ Outer shadow combines pink + violet halos. Inside: title bar ("Focus today — d
   </dl>
   <div class="suggested-action">
     <span class="sa-label">Impact on Connect</span>
-    <span class="sa-body">Concrete, mechanism-level description of how the item hits Aptoide Connect: which product surface (D2C, Billing SDK, Partner Console onboarding, PSV, app-ownership verification, a specific partner-store feed) is affected, what changes for that surface, and from when. One or two short sentences, max.</span>
+    <span class="sa-body">Concrete, mechanism-level description of how the item hits Aptoide Connect: which product surface (D2C, Billing SDK, Developer Console onboarding / submission, PSV, app-ownership verification, Partner Console, a specific partner-store feed) is affected, what changes for that surface, and from when. One or two short sentences, max.</span>
   </div>
   <a class="focus-src" href="..." target="_blank" rel="noopener">Source · label</a>
 </article>
@@ -144,9 +144,9 @@ Focus item visual rules:
 
 **Impact-on-Connect content guidelines:**
 - Describe the mechanism of impact, not an action to take. Present/future indicative ("this forces…", "submissions via … will be rejected…", "takes effect on …"), not imperative. João decides what to do about it; the brief's job is to make the impact unambiguous.
-- Name the specific surface that's hit: D2C flow, Android Billing SDK, iOS Billing SDK, Partner Console onboarding, Developer Console, PSV, app-ownership verification, app-restrictions list, or a named partner-store feed (Xiaomi GetApps, Huawei AppGallery, Honor, Samsung, Amazon, Digital Turbine, APKPure, Softonic).
+- Name the specific surface that's hit: D2C flow, Android Billing SDK, iOS Billing SDK, Developer Console (onboarding / submission / KYC), Partner Console, PSV, app-ownership verification, app-restrictions list, or a named partner-store feed (Xiaomi GetApps, Huawei AppGallery, Honor, Samsung, Amazon, Digital Turbine, APKPure, Softonic).
 - Anchor to a date whenever one exists ("takes effect May 6", "compliance deadline Apr 27", "rollout begins next Monday").
-- Not vague ("important to monitor" is bad; "from May 5, every US-facing partner-store feed must carry age-category metadata or submissions through Partner Console will be rejected downstream" is good).
+- Not vague ("important to monitor" is bad; "from May 5, every US-facing partner-store feed must carry age-category metadata or submissions via the Developer Console will be rejected downstream" is good).
 
 **§ 01 NEW THIS WEEK** — section title bar. Inside a `.news` card: `<ul>` with `<li>` rows. Each row: left date column (strong day + weekday), right body with chip row + head + sub + `.why` (mini "Why you" with violet uppercase label) + a trailing `<a class="news-src" href="…" target="_blank" rel="noopener">Source · label</a>` link. The source link is mandatory — every News row must carry one. Style `.news-src` as a small inline link (≈0.78rem, violet colour, dotted underline on hover) that sits under the `.why` block.
 
