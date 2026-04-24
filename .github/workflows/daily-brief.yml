@@ -2,8 +2,15 @@ name: Daily regulatory brief
 
 on:
   schedule:
-    # 07:07 UTC every day — slight offset to avoid top-of-hour cron congestion.
-    - cron: "7 7 * * *"
+    # Primary slot: 04:23 UTC (≈ 05:23 Lisbon summer / 04:23 Lisbon winter).
+    # Chosen to land in the off-peak window (late-night Europe, evening US) and
+    # on a mid-hour minute (:23) to dodge top-of-hour GitHub Actions congestion,
+    # which is the most common cause of scheduled runs being silently skipped.
+    - cron: "23 4 * * *"
+    # Fallback slot: 05:37 UTC. Only does real work if today's brief is missing
+    # (primary slot was skipped or failed to commit). Otherwise the "Skip if
+    # today's brief already exists" step short-circuits the run as a ~30s no-op.
+    - cron: "37 5 * * *"
   workflow_dispatch:
     inputs:
       force_date:
@@ -36,7 +43,20 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Skip if today's brief already exists
+        id: check
+        if: github.event_name == 'schedule'
+        run: |
+          stamp="$(date -u +%Y-%m-%d)"
+          if [ -f "briefs/${stamp}.html" ]; then
+            echo "already_have_brief=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::Brief for ${stamp} already exists — fallback slot is a no-op."
+          else
+            echo "already_have_brief=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Generate brief
+        if: github.event_name != 'schedule' || steps.check.outputs.already_have_brief != 'true'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           FORCE_DATE: ${{ github.event.inputs.force_date }}
@@ -45,6 +65,7 @@ jobs:
         run: npm run generate
 
       - name: Commit & push
+        if: github.event_name != 'schedule' || steps.check.outputs.already_have_brief != 'true'
         env:
           FORCE_DATE: ${{ github.event.inputs.force_date }}
         run: |
@@ -59,8 +80,11 @@ jobs:
           git commit -m "brief: ${stamp}"
           git push
 
+      # Only alert on failure when no fallback will follow: manual runs, or the
+      # fallback cron itself. A failed primary cron run is silent — the fallback
+      # at 05:37 UTC will either recover it or re-fail and alert then.
       - name: Open issue on failure
-        if: failure()
+        if: failure() && (github.event_name != 'schedule' || github.event.schedule == '37 5 * * *')
         uses: actions/github-script@v7
         with:
           script: |

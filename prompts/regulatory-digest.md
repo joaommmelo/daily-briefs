@@ -31,9 +31,9 @@ Use web search aggressively. Cite primary sources (official regulators, court fi
 
 ## 2. Categorize each finding
 
-- **NEW THIS WEEK** — items that first surfaced within the 7-day window. Include: date, chips (tags), 1-line headline, 1–2 sentence sub, "Why you" note specific to Aptoide Connect.
-- **HOT TOPICS (still in play)** — ongoing sagas that are not brand-new but remain material. Between 4 and 8 items.
-- **ON WATCH** — trending threads not yet material (no action required).
+- **NEW THIS WEEK** — items that first surfaced within the 7-day window. Include: date, chips (tags), 1-line headline, 1–2 sentence sub, "Why you" note specific to Aptoide Connect, **and a clickable source link** (primary source preferred).
+- **HOT TOPICS (still in play)** — ongoing sagas that are not brand-new but remain material. Between 4 and 8 items. Each card ends with its source link.
+- **ON WATCH** — trending threads not yet material (no action required). Each bullet still carries its own source link so João can click through.
 
 For both FOCUS TODAY and HOT TOPICS items, assign a status from this vocabulary:
 
@@ -148,7 +148,7 @@ Focus item visual rules:
 - Anchor to a date whenever one exists ("takes effect May 6", "compliance deadline Apr 27", "rollout begins next Monday").
 - Not vague ("important to monitor" is bad; "from May 5, every US-facing partner-store feed must carry age-category metadata or submissions through Partner Console will be rejected downstream" is good).
 
-**§ 01 NEW THIS WEEK** — section title bar. Inside a `.news` card: `<ul>` with `<li>` rows. Each row: left date column (strong day + weekday), right body with chip row + head + sub + `.why` (mini "Why you" with violet uppercase label).
+**§ 01 NEW THIS WEEK** — section title bar. Inside a `.news` card: `<ul>` with `<li>` rows. Each row: left date column (strong day + weekday), right body with chip row + head + sub + `.why` (mini "Why you" with violet uppercase label) + a trailing `<a class="news-src" href="…" target="_blank" rel="noopener">Source · label</a>` link. The source link is mandatory — every News row must carry one. Style `.news-src` as a small inline link (≈0.78rem, violet colour, dotted underline on hover) that sits under the `.why` block.
 
 **§ 02 HOT TOPICS · still in play** — 2-column `.hot-grid` of `<article class="hot">` cards. **Same 5-bullet pattern as Focus items** but using `<dt>Impact</dt>` instead of `<dt>Now</dt>` when the item is already live. Each card:
 - `style="--accent: <hex>"` on the article — picks from palette (violet / sky / urgent / pink / mint / focus-orange).
@@ -161,7 +161,7 @@ Focus item visual rules:
 - Hover: +3px lift, accent-coloured drop-shadow via `box-shadow: 0 16px 38px -18px color-mix(in srgb, var(--accent) 80%, transparent)`.
 - **Do NOT add the Impact-on-Connect callout to Hot Topics** — it lives only inside Focus Today.
 
-**§ 03 ON WATCH** — dashed-border `.watchlist` box with small bullet list. No action items.
+**§ 03 ON WATCH** — dashed-border `.watchlist` box with small bullet list. No action items, but **every bullet still ends with a clickable source link**. Structure each `<li>` as: `<strong>Topic</strong> — one-sentence framing. <a class="watch-src" href="…" target="_blank" rel="noopener">Source · label</a>`. Style `.watch-src` the same as `.news-src` (small, violet, inline).
 
 **FOOTER** — "Generated {ISO timestamp} · Auto-run by the Aptoide Connect regulatory digest GitHub Action." + chip legend.
 
@@ -213,7 +213,7 @@ Any text outside the `<!doctype html>` … `</html>` range will be stripped, so 
 ## 5. Quality bar
 
 - Dates must be correct (anchor to today: {{TODAY}}).
-- Every claim has a link to a primary or reputable secondary source.
+- **Every item on the page must end with a clickable source link — no exceptions.** That means every New-this-week row, every Focus Today card, every Hot Topics card, and every On Watch bullet carries its own `<a>` link (primary source preferred; reputable secondary press acceptable as fallback). An item without a source link is not shippable — drop the item rather than publish it unsourced.
 - "Why you" notes must be specific to Aptoide Connect — never generic. Anchor to real product surfaces: D2C distribution, Android Billing SDK, iOS Billing SDK, Partner Console, Developer Console, PSV work, app-ownership verification, or named partner-store feeds (Xiaomi, Huawei, Honor, Samsung, Amazon, Digital Turbine, APKPure, Softonic).
 - Keep the prose tight. Each card's `What` is one sentence; `Now`/`Next`/`Impact` each ≤ 2 short lines.
 - Each Focus Today card MUST end with a concrete Impact-on-Connect callout — mechanism-level, dated if possible, tied to a named Aptoide Connect surface. Never write an imperative to-do; describe what changes for Connect.

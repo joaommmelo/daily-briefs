@@ -5,7 +5,7 @@ Daily regulatory brief for **Aptoide Connect** — app-store distribution, alt-s
 ## How it works
 
 ```
- 07:07 UTC daily
+ 04:23 UTC daily
        │
        ▼
 ┌────────────────────────────┐
@@ -86,11 +86,13 @@ Cron is configured in [`.github/workflows/daily-brief.yml`](./.github/workflows/
 
 ```yaml
 schedule:
-  - cron: "7 7 * * *"   # 07:07 UTC daily
+  - cron: "23 4 * * *"   # Primary:  04:23 UTC (≈ 05:23 Lisbon summer / 04:23 winter)
+  - cron: "37 5 * * *"   # Fallback: 05:37 UTC — no-op if today's brief already exists
 ```
 
 Tweak to taste. Things to know:
-- GitHub Actions cron drifts 5–20 min during busy top-of-hour windows. The `:07` offset helps.
+- GitHub Actions cron can drift 5–20 min during busy windows, and can be silently skipped at top-of-hour / peak-load slots. Mid-hour minutes (`:23`, `:37`) and off-peak UTC hours (late-night Europe / midday-UTC) are more reliable than `:00` / `:07` near EU morning.
+- The **fallback slot** runs an hour after the primary and short-circuits to a ~30s no-op if today's brief file is already on disk. It only does real work when the primary slot was skipped or failed to commit. A failure on the primary is silent; only a failed fallback (or a failed manual dispatch) opens the auto-issue.
 - Scheduled workflows are paused after **60 days of no activity** in the repo. The daily commits keep it alive automatically.
 - The workflow can always be triggered manually via `workflow_dispatch` (Run workflow button in the Actions tab) with an optional `force_date` input to re-generate a past day.
 
