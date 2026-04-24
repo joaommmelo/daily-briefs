@@ -63,10 +63,10 @@ Single self-contained file. Inline CSS in `<style>`. No external JS. Load Poppin
 Include the Aptoide Connect favicon in the `<head>`:
 
 ```html
-<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="icon" type="image/png" href="../../favicon.png">
 ```
 
-The path is `../favicon.png` (not `/favicon.png`) because briefs live at `briefs/YYYY-MM-DD.html` and the favicon sits at the repo root — a relative path keeps it working under GitHub Pages' project-subpath routing.
+The path is `../../favicon.png` (not `/favicon.png`) because briefs live at `briefs/regulatory/YYYY-MM-DD.html` and the favicon sits at the repo root — a relative path keeps it working under GitHub Pages' project-subpath routing.
 
 ### Design tokens (dark-first with `prefers-color-scheme: light` mirror)
 
@@ -215,7 +215,7 @@ Return **ONLY** the complete HTML document as your final response.
 
 - Start with `<!doctype html>` and end with `</html>`.
 - No preamble, no commentary, no markdown fences, no explanation.
-- The GitHub Actions workflow saves your response verbatim to `briefs/{{TODAY}}.html`.
+- The GitHub Actions workflow saves your response verbatim to `briefs/regulatory/{{TODAY}}.html`.
 
 Any text outside the `<!doctype html>` … `</html>` range will be stripped, so don't waste tokens on it.
 

@@ -1,4 +1,4 @@
-name: Daily regulatory brief
+name: Daily briefs
 
 on:
   schedule:
@@ -7,9 +7,10 @@ on:
     # on a mid-hour minute (:23) to dodge top-of-hour GitHub Actions congestion,
     # which is the most common cause of scheduled runs being silently skipped.
     - cron: "23 4 * * *"
-    # Fallback slot: 05:37 UTC. Only does real work if today's brief is missing
-    # (primary slot was skipped or failed to commit). Otherwise the "Skip if
-    # today's brief already exists" step short-circuits the run as a ~30s no-op.
+    # Fallback slot: 05:37 UTC. Only does real work if today's briefs are
+    # missing (primary slot was skipped or failed to commit). Otherwise the
+    # "Skip if today's briefs already exist" step short-circuits the run as a
+    # ~30s no-op.
     - cron: "37 5 * * *"
   workflow_dispatch:
     inputs:
@@ -23,13 +24,15 @@ permissions:
   issues: write
 
 concurrency:
-  group: daily-brief
+  group: daily-briefs
   cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # Two Claude calls run in parallel inside the generator; bump the ceiling
+    # so a slow web_search round doesn't clip the run.
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -43,20 +46,21 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Skip if today's brief already exists
+      - name: Skip if today's briefs already exist
         id: check
         if: github.event_name == 'schedule'
         run: |
           stamp="$(date -u +%Y-%m-%d)"
-          if [ -f "briefs/${stamp}.html" ]; then
-            echo "already_have_brief=true" >> "$GITHUB_OUTPUT"
-            echo "::notice::Brief for ${stamp} already exists — fallback slot is a no-op."
+          if [ -f "briefs/regulatory/${stamp}.html" ] && [ -f "briefs/ai/${stamp}.html" ]; then
+            echo "already_have_briefs=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::Both briefs for ${stamp} already exist — fallback slot is a no-op."
           else
-            echo "already_have_brief=false" >> "$GITHUB_OUTPUT"
+            echo "already_have_briefs=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Generate brief
-        if: github.event_name != 'schedule' || steps.check.outputs.already_have_brief != 'true'
+      - name: Generate briefs
+        id: generate
+        if: github.event_name != 'schedule' || steps.check.outputs.already_have_briefs != 'true'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           FORCE_DATE: ${{ github.event.inputs.force_date }}
@@ -65,13 +69,13 @@ jobs:
         run: npm run generate
 
       - name: Commit & push
-        if: github.event_name != 'schedule' || steps.check.outputs.already_have_brief != 'true'
+        if: always() && (github.event_name != 'schedule' || steps.check.outputs.already_have_briefs != 'true')
         env:
           FORCE_DATE: ${{ github.event.inputs.force_date }}
         run: |
           git config user.name "aptoide-connect-brief-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add briefs/ index.html
+          git add briefs/ regulatory/ ai/ index.html
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0
@@ -86,16 +90,22 @@ jobs:
       - name: Open issue on failure
         if: failure() && (github.event_name != 'schedule' || github.event.schedule == '37 5 * * *')
         uses: actions/github-script@v7
+        env:
+          FAILED_KINDS: ${{ steps.generate.outputs.failed_kinds }}
         with:
           script: |
             const date = new Date().toISOString().slice(0, 10);
             const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const failed = (process.env.FAILED_KINDS || "").split(",").filter(Boolean);
+            const scope = failed.length ? failed.join(" + ") : "brief run";
             await github.rest.issues.create({
               owner: context.repo.owner,
               repo: context.repo.repo,
-              title: `Daily brief failed — ${date}`,
+              title: `Daily brief failed (${scope}) — ${date}`,
               body: [
                 `The scheduled brief run failed.`,
+                ``,
+                failed.length ? `Failing kinds: **${failed.join(", ")}**` : `No per-kind failure info — the job itself failed before/after generation.`,
                 ``,
                 `[View logs](${runUrl})`,
                 ``,
