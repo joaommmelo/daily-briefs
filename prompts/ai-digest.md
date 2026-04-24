@@ -12,7 +12,9 @@ This run is automated. Execute autonomously without asking clarifying questions 
 
 ## 1. Research window
 
-Cover the **last 7 rolling days** (from "today − 7" through today) across both hats. Every finding must be a tool João could *act on* — adopt, trial, switch to/from, or at least open a tab for.
+Cover the **last 7 rolling days** (from "today − 7" through today, boundary inclusive on both ends) across both hats. Every finding must be a tool João could *act on* — adopt, trial, switch to/from, or at least open a tab for.
+
+**Tier-1 durability exception (14-day window).** Items that qualify as **Tier 1** under the priority ranking below — i.e., frontier-lab first-party releases (new models, apps, or major SDK features from Anthropic, OpenAI, Google, Microsoft, Meta AI, xAI, and peers) — stay eligible for the brief for **14 days** after ship, not 7. Rationale: these are rare, high-signal events, and the 7-day window otherwise lets a big release drop out between runs just because the calendar moved by one day. The item's natural home shifts over time: New This Week or Focus Today in the first week, graduating to Hot Topics in week 2 if still relevant — it should never silently disappear from the brief during this 14-day window.
 
 **Category A — Technical Lead tools (writing, reviewing, shipping code):**
 
@@ -249,6 +251,7 @@ Any text outside the `<!doctype html>` … `</html>` range will be stripped, so 
 
 - **The one-line filter applies to every item**: "Would João plausibly open, install, try, or switch off this tool within 7 days?" If no, drop it — even if it's an interesting AI news beat.
 - Dates must be correct (anchor to today: {{TODAY}}).
+- **Reversal context is mandatory.** If a change, rollout, price cut, feature removal, or policy move was announced and then reversed / walked back / paused / retracted within the window (or before today), the reversal is mandatory context on the card — in the sub, the Why-you, or both. A story frozen at the most-dramatic announced-but-reverted state will mislead a reader who acts on it today. Applies equally to tier-1 frontier-lab moves and to stack-tool pricing/tier changes. Example: "Anthropic tests removing Claude Code from Pro" must also note that the test was walked back within hours after backlash; "X tool raises prices 3x" must also note if the rollback was announced the next day.
 - **Every item on the page must end with a clickable source link — no exceptions.** Every New-this-week row, every Focus Today card, every Hot Topics card, and every On Watch bullet carries its own `<a>` link (primary source preferred; reputable secondary press as fallback). An item without a source link is not shippable — drop it rather than publish it unsourced.
 - "Why you" notes must tie to a concrete workflow from João's list (code review, SDK debugging, PRD drafting, roadmap prioritization, competitor research, stakeholder slides, meeting notes, incident debug, dependency evaluation, etc.). "Good for productivity" is not a why-you; "drafts a Partner Console one-pager from a ticket summary in ~1 minute" is.
 - Keep the prose tight. Each card's `What` is one sentence; `Now`/`Next`/`Impact` each ≤ 2 short lines.
