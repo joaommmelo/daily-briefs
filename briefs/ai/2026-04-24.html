@@ -3,639 +3,586 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI tools brief · 24 Apr 2026 · Aptoide Connect</title>
+<title>Aptoide Connect · Daily AI tools brief · 24 Apr 2026</title>
 <link rel="icon" type="image/png" href="../../favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#0d0e24; --bg-2:#141634; --card:#1a1c3c; --card-2:#20234a; --card-hover:#242852;
-    --ink:#f2f3ff; --ink-dim:#b7b9e0; --ink-mute:#7d81a8;
-    --rule:rgba(242,243,255,0.08); --rule-strong:rgba(242,243,255,0.14);
-    --focus:#ff9554; --urgent:#ff5c7c; --cool:#6d8cff; --violet:#9b72ff;
-    --mint:#5ee1a6; --amber:#ffbe3d; --sky:#5ac8ff;
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  body{
-    font-family:'Poppins',system-ui,-apple-system,sans-serif;
-    color:var(--ink);
-    background-color:var(--bg);
-    background-image:
-      radial-gradient(1400px 800px at 90% -15%, rgba(155,114,255,0.38), transparent 55%),
-      radial-gradient(1100px 700px at -8% 18%, rgba(255,149,84,0.28), transparent 55%),
-      radial-gradient(900px 700px at 35% 55%, rgba(255,92,124,0.18), transparent 60%),
-      radial-gradient(1300px 700px at 55% 115%, rgba(109,140,255,0.28), transparent 55%),
-      radial-gradient(700px 500px at 95% 70%, rgba(94,225,166,0.12), transparent 55%);
-    background-attachment:fixed;
-    min-height:100vh;
-    font-weight:400;
-    line-height:1.5;
-  }
-  .wrap{max-width:1240px;margin:0 auto;padding:48px 32px 80px}
-  a{color:var(--cool);text-decoration:none}
-  a:hover{text-decoration:underline}
+:root{
+  --bg:#0d0e24; --bg-2:#141634; --card:#1a1c3c; --card-2:#20234a; --card-hover:#242852;
+  --ink:#f2f3ff; --ink-dim:#b7b9e0; --ink-mute:#7d81a8;
+  --rule:rgba(242,243,255,0.08); --rule-strong:rgba(242,243,255,0.14);
+  --focus:#ff9554; --urgent:#ff5c7c; --cool:#6d8cff; --violet:#9b72ff;
+  --mint:#5ee1a6; --amber:#ffbe3d; --sky:#5ac8ff;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Poppins',system-ui,-apple-system,sans-serif;
+  color:var(--ink); background-color:var(--bg);
+  background-image:
+    radial-gradient(1400px 800px at 90% -15%, rgba(155,114,255,0.38), transparent 55%),
+    radial-gradient(1100px 700px at -8% 18%, rgba(255,149,84,0.28), transparent 55%),
+    radial-gradient(900px 700px at 35% 55%, rgba(255,92,124,0.18), transparent 60%),
+    radial-gradient(1300px 700px at 55% 115%, rgba(109,140,255,0.28), transparent 55%),
+    radial-gradient(700px 500px at 95% 70%, rgba(94,225,166,0.12), transparent 55%);
+  background-attachment:fixed;
+  min-height:100vh; line-height:1.5; font-weight:400;
+}
+.wrap{max-width:1180px; margin:0 auto; padding:48px 28px 72px}
+a{color:var(--ink); text-decoration:none}
+a:hover{text-decoration:underline}
 
-  /* HERO */
-  .hero{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end;padding-bottom:28px;border-bottom:1px solid var(--rule-strong)}
-  .kicker{display:inline-flex;align-items:center;gap:10px;font-size:0.8rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-dim)}
-  .dot{width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(94,225,166,0.6);animation:pulse 2.2s infinite}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(94,225,166,0.55)}70%{box-shadow:0 0 0 12px rgba(94,225,166,0)}100%{box-shadow:0 0 0 0 rgba(94,225,166,0)}}
-  h1{font-size:3.2rem;line-height:1.05;font-weight:800;margin:16px 0 12px;letter-spacing:-0.02em}
-  .accent{background:linear-gradient(90deg,var(--focus),var(--urgent) 55%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .sub{color:var(--ink-dim);max-width:680px;font-size:1.02rem}
-  .date-block{text-align:right;font-weight:800;line-height:1;letter-spacing:-0.01em}
-  .date-block .big{font-size:3.6rem;background:linear-gradient(135deg,var(--focus),var(--urgent) 60%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .date-block .small{font-size:0.85rem;color:var(--ink-mute);letter-spacing:0.18em;margin-top:6px}
+/* HERO */
+.hero{display:grid; grid-template-columns:1.6fr 1fr; gap:32px; align-items:end; margin-bottom:48px}
+.kicker{display:inline-flex; align-items:center; gap:10px; font-size:.78rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-dim)}
+.kicker .dot{width:9px; height:9px; border-radius:50%; background:var(--mint); box-shadow:0 0 12px var(--mint); animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1; transform:scale(1)} 50%{opacity:.5; transform:scale(.85)}}
+h1{font-size:clamp(2.3rem,4.6vw,3.8rem); font-weight:800; line-height:1.05; margin:14px 0 16px; letter-spacing:-.02em}
+.accent{background:linear-gradient(90deg,var(--focus),var(--urgent) 55%,var(--violet)); -webkit-background-clip:text; background-clip:text; color:transparent}
+.sub{color:var(--ink-dim); font-size:1.05rem; max-width:640px}
+.datebox{text-align:right; font-weight:800; line-height:1}
+.datebox .day{font-size:clamp(3rem,7vw,5.4rem); background:linear-gradient(135deg,var(--focus),var(--violet)); -webkit-background-clip:text; background-clip:text; color:transparent; letter-spacing:-.03em}
+.datebox .rest{color:var(--ink-dim); font-size:.95rem; letter-spacing:.22em; margin-top:4px; font-weight:600}
 
-  /* SCOREBOARD */
-  .scoreboard{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:36px 0 48px}
-  .tile{
-    position:relative;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:18px 20px;
-    transition:transform .2s ease, box-shadow .2s ease;overflow:hidden;
-  }
-  .tile::before{
-    content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;
-    background:var(--c);box-shadow:0 0 16px 1px var(--c);
-  }
-  .tile::after{
-    content:"";position:absolute;inset:0;pointer-events:none;
-    background:linear-gradient(135deg,color-mix(in srgb,var(--c) 18%, transparent), transparent 60%);
-  }
-  .tile:hover{transform:translateY(-2px);box-shadow:0 14px 32px -16px color-mix(in srgb,var(--c) 70%, transparent)}
-  .tile .label{font-size:0.72rem;font-weight:600;letter-spacing:0.12em;color:var(--ink-dim);text-transform:uppercase;position:relative;z-index:1}
-  .tile .num{font-size:1.65rem;font-weight:800;margin-top:6px;position:relative;z-index:1;text-shadow:0 0 22px color-mix(in srgb,var(--c) 55%, transparent)}
-  .tile .desc{font-size:0.78rem;color:var(--ink-mute);margin-top:4px;position:relative;z-index:1}
-  .tile.urgent{--c:var(--urgent)}
-  .tile.mint{--c:var(--mint)}
-  .tile.violet{--c:var(--violet)}
-  .tile.sky{--c:var(--sky)}
+/* SCOREBOARD */
+.scoreboard{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:56px}
+.tile{position:relative; background:var(--card); border:1px solid var(--rule); border-radius:16px; padding:18px 20px; overflow:hidden; transition:transform .18s ease, box-shadow .18s ease}
+.tile::before{content:''; position:absolute; left:0; top:12px; bottom:12px; width:3px; background:var(--c); box-shadow:0 0 16px 1px var(--c); border-radius:3px}
+.tile::after{content:''; position:absolute; inset:0; background:linear-gradient(135deg, color-mix(in srgb,var(--c) 18%,transparent), transparent 60%); pointer-events:none}
+.tile:hover{transform:translateY(-2px); box-shadow:0 18px 40px -18px color-mix(in srgb,var(--c) 70%,transparent)}
+.tile .label{position:relative; z-index:1; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-dim); font-weight:600}
+.tile .num{position:relative; z-index:1; font-size:2.65rem; font-weight:800; line-height:1.1; margin-top:6px; text-shadow:0 0 22px color-mix(in srgb,var(--c) 55%,transparent)}
+.tile .note{position:relative; z-index:1; font-size:.82rem; color:var(--ink-mute); margin-top:4px}
+.tile.act{--c:var(--urgent)}
+.tile.new{--c:var(--mint)}
+.tile.hot{--c:var(--violet)}
+.tile.watch{--c:var(--sky)}
 
-  /* SECTION TITLES */
-  .sec{margin-top:56px}
-  .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:20px}
-  .sec-num{font-size:0.85rem;font-weight:700;letter-spacing:0.18em;background:linear-gradient(90deg,var(--focus),var(--urgent) 55%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .sec-title{font-size:1.55rem;font-weight:700;letter-spacing:-0.01em}
-  .sec-rule{flex:1;height:1px;background:linear-gradient(90deg,var(--rule-strong),transparent 80%)}
+/* SECTION TITLES */
+.sec{display:flex; align-items:center; gap:16px; margin:44px 0 22px}
+.sec h2{margin:0; font-size:1.2rem; font-weight:700; letter-spacing:.02em}
+.sec .num{font-size:.95rem; font-weight:800; letter-spacing:.12em; background:linear-gradient(90deg,var(--focus),var(--urgent) 55%,var(--violet)); -webkit-background-clip:text; background-clip:text; color:transparent}
+.sec .line{flex:1; height:1px; background:linear-gradient(90deg,var(--rule-strong),transparent 80%)}
 
-  /* FOCUS TODAY */
-  .focus-wrap{
-    position:relative;border-radius:22px;padding:3px;margin-top:40px;
-    background:linear-gradient(135deg,#ffb06c 0%,#ff5c7c 40%,#c96cff 75%,#6d8cff 100%);
-    background-size:220% 220%;animation:focusShift 9s ease-in-out infinite;
-    box-shadow:0 20px 60px -28px rgba(255,92,124,0.6), 0 10px 40px -18px rgba(155,114,255,0.5);
-  }
-  @keyframes focusShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-  .focus-inner{background:var(--bg-2);border-radius:19px;padding:26px 28px 30px}
-  .focus-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
-  .focus-title{font-size:1.25rem;font-weight:700;letter-spacing:-0.01em}
-  .priority-pill{font-size:0.68rem;font-weight:700;letter-spacing:0.14em;padding:6px 12px;border-radius:999px;background:rgba(255,92,124,0.22);color:#ffa4b7;text-transform:uppercase;box-shadow:inset 0 0 0 1px rgba(255,92,124,0.28)}
-  .focus-items{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  .focus-item{
-    position:relative;background:var(--card-2);border-radius:14px;padding:22px 22px 20px;
-    background-image:linear-gradient(135deg, rgba(255,149,84,0.08), transparent 55%);
-    transition:transform .22s ease, box-shadow .22s ease;
-  }
-  .focus-item::before{
-    content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:14px 14px 0 0;
-    background:linear-gradient(90deg,var(--focus),var(--urgent));box-shadow:0 0 22px rgba(255,149,84,0.75);
-  }
-  .focus-item:hover{transform:translateY(-2px);box-shadow:0 16px 42px -18px rgba(255,92,124,0.55)}
-  .focus-item-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
-  .focus-item-head h3{margin:0;font-size:1.08rem;font-weight:700;letter-spacing:-0.005em;line-height:1.25}
+/* FOCUS TODAY */
+.focus-wrap{
+  position:relative; padding:2px; border-radius:22px; margin-bottom:12px;
+  background:linear-gradient(135deg,#ffb06c 0%,#ff5c7c 40%,#c96cff 75%,#6d8cff 100%);
+  background-size:220% 220%;
+  animation:focusShift 9s ease-in-out infinite;
+  box-shadow:0 24px 60px -24px rgba(255,92,124,0.55), 0 18px 50px -26px rgba(155,114,255,0.55);
+}
+@keyframes focusShift{0%,100%{background-position:0% 50%} 50%{background-position:100% 50%}}
+.focus-inner{background:var(--bg-2); border-radius:20px; padding:24px 24px 26px}
+.focus-title{display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:20px; flex-wrap:wrap}
+.focus-title h3{margin:0; font-size:1.15rem; font-weight:700}
+.focus-title h3 span{color:var(--ink-dim); font-weight:500}
+.focus-title .prio{padding:4px 12px; border-radius:999px; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; font-weight:700; background:linear-gradient(135deg,var(--focus),var(--urgent)); color:#1a0a08; box-shadow:0 0 18px rgba(255,149,84,0.55)}
+.focus-items{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+.focus-item{position:relative; background:var(--card-2); background-image:linear-gradient(135deg,rgba(255,149,84,0.08),transparent 55%); border:1px solid var(--rule); border-radius:14px; padding:18px 20px 16px; overflow:hidden; transition:transform .18s ease, box-shadow .18s ease}
+.focus-item::before{content:''; position:absolute; left:0; right:0; top:0; height:3px; background:linear-gradient(90deg,var(--focus),var(--urgent)); box-shadow:0 0 22px rgba(255,149,84,0.75)}
+.focus-item:hover{transform:translateY(-2px); box-shadow:0 16px 42px -18px rgba(255,92,124,0.55)}
+.focus-item-head{display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin:4px 0 12px}
+.focus-item-head h3{margin:0; font-size:1.02rem; font-weight:700; line-height:1.3}
 
-  /* Shared facts dl */
-  .facts{display:grid;grid-template-columns:72px 1fr;gap:6px 14px;margin:10px 0 0;font-size:0.88rem}
-  .facts dt{font-size:0.7rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--ink-mute);font-weight:600;padding-top:2px}
-  .facts dd{margin:0;color:var(--ink)}
-  .facts dd.dim{color:var(--ink-dim)}
-  .facts dd .pill{display:inline-block;font-size:0.7rem;font-weight:600;padding:2px 9px;border-radius:999px;background:rgba(255,92,124,0.22);color:#ffa4b7;margin-right:8px;box-shadow:inset 0 0 0 1px rgba(255,92,124,0.28)}
-  .facts .next-row{color:var(--ink-dim)}
+/* facts dl */
+.facts{display:grid; grid-template-columns:70px 1fr; gap:6px 14px; margin:6px 0 14px; font-size:.88rem}
+.facts dt{color:var(--ink-mute); font-weight:600; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; padding-top:3px}
+.facts dd{margin:0; color:var(--ink); line-height:1.45}
+.facts dd.dim{color:var(--ink-dim)}
+.pill{display:inline-block; padding:2px 9px; border-radius:999px; font-size:.72rem; font-weight:600; margin-right:8px; background:rgba(255,92,124,0.22); color:#ffa4b7; box-shadow:inset 0 0 0 1px rgba(255,92,124,0.25)}
+.hot .pill{background:rgba(109,140,255,0.22); color:#b3c3ff; box-shadow:inset 0 0 0 1px rgba(109,140,255,0.25)}
 
-  .suggested-action{
-    margin-top:14px;position:relative;
-    background:linear-gradient(135deg, rgba(255,149,84,0.22) 0%, rgba(255,92,124,0.20) 50%, rgba(155,114,255,0.20) 100%);
-    border:1px solid rgba(255,149,84,0.38);border-radius:12px;padding:12px 14px 12px 38px;
-    box-shadow:inset 0 0 50px -20px rgba(255,149,84,0.4), 0 6px 18px -10px rgba(255,92,124,0.35);
-  }
-  .suggested-action::before{
-    content:"→";position:absolute;left:14px;top:12px;color:var(--focus);font-weight:800;font-size:1.05rem;text-shadow:0 0 10px rgba(255,149,84,0.8)
-  }
-  .sa-label{display:block;font-size:0.66rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--focus);margin-bottom:4px}
-  .sa-body{display:block;font-size:0.84rem;color:var(--ink);line-height:1.45}
-  .focus-src{display:inline-block;margin-top:12px;font-size:0.78rem;color:var(--violet);font-weight:500}
-  .focus-src:hover{text-decoration:underline}
+/* status pills */
+.status{display:inline-block; padding:3px 10px; border-radius:999px; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; font-weight:700; white-space:nowrap}
+.status.new{background:rgba(94,225,166,0.22); color:#8df5c1; box-shadow:inset 0 0 0 1px rgba(94,225,166,0.25)}
+.status.imminent{background:rgba(255,92,124,0.25); color:#ffa4b7; box-shadow:inset 0 0 0 1px rgba(255,92,124,0.25)}
+.status.active{background:rgba(155,114,255,0.25); color:#d2bbff; box-shadow:inset 0 0 0 1px rgba(155,114,255,0.25)}
+.status.live{background:rgba(94,225,166,0.2); color:#7fecb8; box-shadow:inset 0 0 0 1px rgba(94,225,166,0.25)}
+.status.launching{background:rgba(90,200,255,0.22); color:#a8e2ff; box-shadow:inset 0 0 0 1px rgba(90,200,255,0.25)}
+.status.pending{background:rgba(255,190,61,0.22); color:#ffdc88; box-shadow:inset 0 0 0 1px rgba(255,190,61,0.25)}
+.status.watch{background:rgba(109,140,255,0.2); color:#b3c3ff; box-shadow:inset 0 0 0 1px rgba(109,140,255,0.25)}
 
-  /* Status pills */
-  .status{font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px;white-space:nowrap}
-  .status.new{background:rgba(94,225,166,0.22);color:#8df5c1;box-shadow:inset 0 0 0 1px rgba(94,225,166,0.25)}
-  .status.imminent{background:rgba(255,92,124,0.25);color:#ffa4b7;box-shadow:inset 0 0 0 1px rgba(255,92,124,0.25)}
-  .status.active{background:rgba(155,114,255,0.25);color:#d2bbff;box-shadow:inset 0 0 0 1px rgba(155,114,255,0.25)}
-  .status.live{background:rgba(94,225,166,0.20);color:#7fecb8;box-shadow:inset 0 0 0 1px rgba(94,225,166,0.25)}
-  .status.launching{background:rgba(90,200,255,0.22);color:#a8e2ff;box-shadow:inset 0 0 0 1px rgba(90,200,255,0.25)}
-  .status.pending{background:rgba(255,190,61,0.22);color:#ffdc88;box-shadow:inset 0 0 0 1px rgba(255,190,61,0.25)}
-  .status.watch{background:rgba(109,140,255,0.20);color:#b3c3ff;box-shadow:inset 0 0 0 1px rgba(109,140,255,0.25)}
+/* suggested action */
+.suggested-action{position:relative; display:grid; grid-template-columns:22px 1fr; gap:12px; align-items:start; padding:13px 16px; border-radius:12px; margin:4px 0 12px;
+  background:linear-gradient(135deg, rgba(255,149,84,0.22), rgba(255,92,124,0.18) 55%, rgba(155,114,255,0.20));
+  border:1px solid rgba(255,149,84,0.38);
+  box-shadow:inset 0 0 50px -20px rgba(255,149,84,0.4), 0 6px 18px -10px rgba(255,92,124,0.35);
+}
+.suggested-action::before{content:'→'; font-weight:800; color:var(--focus); font-size:1.15rem; line-height:1.2; text-shadow:0 0 10px rgba(255,149,84,0.8)}
+.sa-label{display:block; font-size:.64rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--focus); margin-bottom:3px}
+.sa-body{font-size:.85rem; color:var(--ink); line-height:1.5}
+.focus-src, .hot-src, .news-src, .watch-src{display:inline-block; font-size:.78rem; font-weight:600; color:#d2bbff; text-decoration:none; margin-top:4px}
+.focus-src:hover, .hot-src:hover, .news-src:hover, .watch-src:hover{text-decoration:underline; color:#e5d6ff}
 
-  /* Chips */
-  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-  .chip{font-size:0.67rem;font-weight:600;letter-spacing:0.06em;padding:3px 10px;border-radius:999px;color:#fff;text-transform:uppercase}
-  .chip.coding-agent{background:linear-gradient(135deg,#2ec47a,#1e9d63)}
-  .chip.mcp{background:linear-gradient(135deg,#4a86ef,#2f6bd4)}
-  .chip.pm-tool{background:linear-gradient(135deg,#f05e95,#c93566)}
-  .chip.writing{background:linear-gradient(135deg,#3dc7b8,#1a8a7f)}
-  .chip.research-tools{background:linear-gradient(135deg,#f57b45,#d5531e)}
-  .chip.model{background:linear-gradient(135deg,#a27aff,#7a4df0)}
-  .chip.pricing{background:linear-gradient(135deg,#ffd262,#d59b1f);color:#2a1e04}
-  .chip.security{background:linear-gradient(135deg,#ff8787,#ef5a5a)}
+/* NEWS */
+.news{background:var(--card); border:1px solid var(--rule); border-radius:16px; padding:6px 0; margin-bottom:12px}
+.news ul{list-style:none; margin:0; padding:0}
+.news li{display:grid; grid-template-columns:96px 1fr; gap:22px; padding:20px 24px; border-bottom:1px solid var(--rule)}
+.news li:last-child{border-bottom:none}
+.news .date{font-weight:700}
+.news .date .d{font-size:1.9rem; line-height:1; background:linear-gradient(135deg,var(--focus),var(--violet)); -webkit-background-clip:text; background-clip:text; color:transparent}
+.news .date .wd{font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-mute); margin-top:6px; font-weight:600}
+.news .body h4{margin:6px 0 5px; font-size:1rem; font-weight:700; line-height:1.35}
+.news .body .subc{margin:0; color:var(--ink-dim); font-size:.88rem}
+.chips{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:4px}
+.chip{display:inline-block; padding:2px 10px; border-radius:999px; font-size:.66rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#fff}
+.chip.coding-agent{background:linear-gradient(135deg,#2ec47a,#1e9d63)}
+.chip.mcp{background:linear-gradient(135deg,#4a86ef,#2f6bd4)}
+.chip.pm-tool{background:linear-gradient(135deg,#f05e95,#c93566)}
+.chip.writing{background:linear-gradient(135deg,#3dc7b8,#1a8a7f)}
+.chip.research-tools{background:linear-gradient(135deg,#f57b45,#d5531e)}
+.chip.model{background:linear-gradient(135deg,#a27aff,#7a4df0)}
+.chip.pricing{background:linear-gradient(135deg,#ffd262,#d59b1f); color:#2a1e00}
+.chip.security{background:linear-gradient(135deg,#ff8787,#ef5a5a)}
+.why{margin-top:8px; font-size:.82rem; color:var(--ink-dim); line-height:1.5}
+.why b{color:var(--violet); font-size:.66rem; letter-spacing:.12em; text-transform:uppercase; font-weight:700; margin-right:6px}
 
-  /* NEWS */
-  .news{background:var(--card);border:1px solid var(--rule);border-radius:14px;overflow:hidden}
-  .news ul{list-style:none;margin:0;padding:0}
-  .news li{display:grid;grid-template-columns:110px 1fr;gap:22px;padding:22px 24px;border-bottom:1px solid var(--rule)}
-  .news li:last-child{border-bottom:none}
-  .news-date{color:var(--ink-dim)}
-  .news-date .day{font-size:1.55rem;font-weight:700;color:var(--ink);line-height:1}
-  .news-date .wkd{font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-mute);margin-top:4px}
-  .news-head{font-weight:600;font-size:1.02rem;margin:4px 0 6px;line-height:1.35}
-  .news-sub{color:var(--ink-dim);font-size:0.9rem;margin-bottom:10px}
-  .why{font-size:0.82rem;color:var(--ink-dim);border-left:2px solid var(--violet);padding:2px 0 2px 12px;margin-bottom:10px}
-  .why .why-label{display:inline-block;font-size:0.65rem;font-weight:700;letter-spacing:0.14em;color:#d2bbff;text-transform:uppercase;margin-right:8px}
-  .news-src{font-size:0.78rem;color:var(--violet);font-weight:500}
-  .news-src:hover{text-decoration:underline}
+/* HOT */
+.hot-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+.hot{position:relative; background:var(--card); background-image:linear-gradient(135deg, color-mix(in srgb, var(--accent) 10%, transparent), transparent 55%); border:1px solid var(--rule); border-radius:14px; padding:18px 20px; overflow:hidden; transition:transform .18s ease, box-shadow .18s ease}
+.hot::before{content:''; position:absolute; left:0; right:0; top:0; height:3px; background:var(--accent); box-shadow:0 0 18px 1px var(--accent)}
+.hot:hover{transform:translateY(-3px); box-shadow:0 16px 38px -18px color-mix(in srgb,var(--accent) 80%,transparent)}
+.hot-head{display:flex; justify-content:space-between; gap:12px; align-items:flex-start; margin:4px 0 12px}
+.hot-head h3{margin:0; font-size:1rem; font-weight:700; line-height:1.35}
 
-  /* HOT TOPICS */
-  .hot-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  .hot{
-    position:relative;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:22px 22px 20px;
-    background-image:linear-gradient(135deg, color-mix(in srgb,var(--accent) 10%, transparent), transparent 55%);
-    transition:transform .22s ease, box-shadow .22s ease;
-  }
-  .hot::before{
-    content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:14px 14px 0 0;
-    background:var(--accent);box-shadow:0 0 18px 1px var(--accent);
-  }
-  .hot:hover{transform:translateY(-3px);box-shadow:0 16px 38px -18px color-mix(in srgb,var(--accent) 80%, transparent)}
-  .hot-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
-  .hot-head h3{margin:0;font-size:1.04rem;font-weight:700;letter-spacing:-0.005em;line-height:1.25}
-  .hot .facts dd .pill{background:rgba(109,140,255,0.22);color:#b3c3ff;box-shadow:inset 0 0 0 1px rgba(109,140,255,0.28)}
-  .hot-src{display:inline-block;margin-top:12px;font-size:0.78rem;color:var(--violet);font-weight:500}
-  .hot-src:hover{text-decoration:underline}
+/* WATCH */
+.watchlist{border:1px dashed var(--rule-strong); border-radius:16px; padding:18px 22px; background:rgba(20,22,52,0.45)}
+.watchlist ul{list-style:none; margin:0; padding:0}
+.watchlist li{padding:10px 0; border-bottom:1px dashed var(--rule); font-size:.9rem; color:var(--ink-dim); line-height:1.5}
+.watchlist li:last-child{border:none}
+.watchlist li strong{color:var(--ink); font-weight:700}
 
-  /* ON WATCH */
-  .watchlist{
-    margin-top:24px;background:rgba(26,28,60,0.5);border:1.5px dashed rgba(109,140,255,0.35);border-radius:14px;padding:20px 24px;
-  }
-  .watchlist ul{margin:0;padding-left:22px}
-  .watchlist li{color:var(--ink-dim);font-size:0.92rem;margin-bottom:10px;line-height:1.55}
-  .watchlist li strong{color:var(--ink);font-weight:600}
-  .watch-src{font-size:0.78rem;color:var(--violet);font-weight:500;margin-left:6px}
-  .watch-src:hover{text-decoration:underline}
+/* FOOTER */
+footer{margin-top:52px; padding-top:20px; border-top:1px solid var(--rule); color:var(--ink-mute); font-size:.78rem; display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap}
+.legend{display:flex; gap:8px; flex-wrap:wrap}
+.legend .chip{font-size:.6rem}
 
-  /* FOOTER */
-  footer{margin-top:72px;padding-top:26px;border-top:1px solid var(--rule);color:var(--ink-mute);font-size:0.82rem}
-  .legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-
-  @media (max-width:720px){
-    .wrap{padding:28px 18px 60px}
-    .hero{grid-template-columns:1fr}
-    h1{font-size:2.15rem}
-    .date-block{text-align:left}
-    .date-block .big{font-size:2.6rem}
-    .scoreboard{grid-template-columns:1fr 1fr}
-    .focus-items{grid-template-columns:1fr}
-    .hot-grid{grid-template-columns:1fr}
-    .news li{grid-template-columns:1fr;gap:8px}
-    .news-date{display:flex;gap:10px;align-items:baseline}
-    .news-date .day{font-size:1.15rem}
-  }
+@media (max-width:720px){
+  .hero{grid-template-columns:1fr}
+  .datebox{text-align:left}
+  .scoreboard{grid-template-columns:1fr 1fr}
+  .focus-items{grid-template-columns:1fr}
+  .hot-grid{grid-template-columns:1fr}
+  .news li{grid-template-columns:1fr}
+  .wrap{padding:28px 18px 48px}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <!-- HERO -->
-  <header class="hero">
-    <div>
-      <span class="kicker"><span class="dot"></span>Aptoide Connect · Daily AI tools brief</span>
-      <h1>Tools worth trying <span class="accent">today</span>.</h1>
-      <p class="sub">Last 7 days across coding agents, MCP servers, PM/meeting AI, and writing/research tools — filtered to things you could actually open, install, trial, or swap off in the next few days for Connect's Billing SDK, PRD, and roadmap work.</p>
+<!-- HERO -->
+<header class="hero">
+  <div>
+    <div class="kicker"><span class="dot"></span> Aptoide Connect · Daily AI tools brief</div>
+    <h1>Tools worth trying <span class="accent">today</span>.</h1>
+    <p class="sub">Seven days of coding agents, MCP servers, PM AI, and frontier-lab launches — filtered to what you could plausibly open, install, or swap off in the next few days for Connect work.</p>
+  </div>
+  <div class="datebox">
+    <div class="day">24 / APR</div>
+    <div class="rest">2026 · FRIDAY</div>
+  </div>
+</header>
+
+<!-- SCOREBOARD -->
+<section class="scoreboard">
+  <div class="tile act">
+    <div class="label">Act now</div>
+    <div class="num">2</div>
+    <div class="note">Blocking fix landed · Copilot Opus cut</div>
+  </div>
+  <div class="tile new">
+    <div class="label">New this week</div>
+    <div class="num">7</div>
+    <div class="note">Apr 17 – 24, acted-on tools only</div>
+  </div>
+  <div class="tile hot">
+    <div class="label">Hot topics</div>
+    <div class="num">6</div>
+    <div class="note">Still default for Connect work</div>
+  </div>
+  <div class="tile watch">
+    <div class="label">On watch</div>
+    <div class="num">3</div>
+    <div class="note">Gated preview / no try-today path</div>
+  </div>
+</section>
+
+<!-- FOCUS -->
+<div class="sec">
+  <span class="num">§ 00</span>
+  <h2>Focus today</h2>
+  <span class="line"></span>
+</div>
+
+<div class="focus-wrap">
+  <div class="focus-inner">
+    <div class="focus-title">
+      <h3>Focus today — <span>do not scroll past</span></h3>
+      <span class="prio">Priority · 3 items</span>
     </div>
-    <div class="date-block">
-      <div class="big">24 / APR</div>
-      <div class="small">2026 · FRIDAY</div>
-    </div>
-  </header>
+    <div class="focus-items">
 
-  <!-- SCOREBOARD -->
-  <section class="scoreboard">
-    <div class="tile urgent">
-      <div class="label">Act now</div>
-      <div class="num">3</div>
-      <div class="desc">Copilot Pro limit cut, Claude Code post-mortem, Sonnet 4.5 1M ctx sunset</div>
-    </div>
-    <div class="tile mint">
-      <div class="label">New this week</div>
-      <div class="num">8</div>
-      <div class="desc">Shipped Apr 17–24 and actionable</div>
-    </div>
-    <div class="tile violet">
-      <div class="label">Hot topics</div>
-      <div class="num">6</div>
-      <div class="desc">Default tools still in play</div>
-    </div>
-    <div class="tile sky">
-      <div class="label">On watch</div>
-      <div class="num">4</div>
-      <div class="desc">Previews / waitlists, not clickable yet</div>
-    </div>
-  </section>
-
-  <!-- FOCUS TODAY -->
-  <section class="sec">
-    <div class="sec-head">
-      <span class="sec-num">§ 00</span>
-      <span class="sec-title">Focus today</span>
-      <span class="sec-rule"></span>
-    </div>
-
-    <div class="focus-wrap">
-      <div class="focus-inner">
-        <div class="focus-bar">
-          <div class="focus-title">Focus today — do not scroll past</div>
-          <span class="priority-pill">Priority</span>
-        </div>
-
-        <div class="focus-items">
-
-          <!-- FOCUS 1 -->
-          <article class="focus-item">
-            <header class="focus-item-head">
-              <h3>Claude Code v2.1.116 / 117 — post-mortem ships, usage limits reset</h3>
-              <span class="status imminent">Imminent</span>
-            </header>
-            <dl class="facts">
-              <dt>What</dt><dd class="dim">Anthropic published a post-mortem on ~month-long Claude Code quality regression and fixed all three root causes in v2.1.116 (April 20), then raised default effort back to high in v2.1.117.</dd>
-              <dt>Where</dt><dd>Claude Code CLI · Claude Agent SDK · Claude Cowork</dd>
-              <dt>When</dt><dd><span class="pill">Live today</span>Post-mortem Apr 23, 2026</dd>
-              <dt>Now</dt><dd class="dim">
-All three issues have now been resolved as of April 20 (v2.1.116)
-, and 
-as of April 23, Anthropic is resetting usage limits for all subscribers
-.</dd>
-              <dt>Next</dt><dd class="next-row">
-v2.1.117 (Apr 22) raised default effort back to high for Pro/Max on Opus 4.6/Sonnet 4.6 and fixed Opus 4.7 context window from 200K to 1M
- — run <code>claude update</code>.</dd>
-            </dl>
-            <div class="suggested-action">
-              <span class="sa-label">Daily-use angle</span>
-              <span class="sa-body">If you've been reviewing Billing SDK PRs in Claude Code and felt the model was "forgetful and choosing the simplest fix instead of the correct one" over the last 3–4 weeks, that was real — not you. 
-The March 26 stale-session thinking-clear bug and April 16 verbosity prompt that hurt coding quality both impacted Sonnet 4.6, Opus 4.6, and Opus 4.7
-. Update today, then re-run your chunked SDK code-review pipeline against Opus 4.7 at xhigh with the fresh 1M context — you should feel the difference in review depth before the reset credits expire. Also: your usage counter just got reset, so burn a day on heavy repo-wide reviews that you were rationing.</span>
-            </div>
-            <a class="focus-src" href="https://www.anthropic.com/engineering/april-23-postmortem" target="_blank" rel="noopener">Source · Anthropic engineering post-mortem</a>
-          </article>
-
-          <!-- FOCUS 2 -->
-          <article class="focus-item">
-            <header class="focus-item-head">
-              <h3>GitHub Copilot Pro: Opus removed, new sign-ups paused, limits tightened</h3>
-              <span class="status imminent">Imminent</span>
-            </header>
-            <dl class="facts">
-              <dt>What</dt><dd class="dim">GitHub restructured Copilot Individual plans — paused new Pro/Pro+/Student sign-ups, tightened usage limits, and pulled Claude Opus access from the Pro tier.</dd>
-              <dt>Where</dt><dd>GitHub Copilot (Pro, Pro+) · VS Code · Copilot CLI</dd>
-              <dt>When</dt><dd><span class="pill">Refund window ends May 20</span>Announced Apr 20, 2026</dd>
-              <dt>Now</dt><dd class="dim">
-Opus models are no longer available on Copilot Pro; Opus 4.7 remains on Pro+, and Opus 4.5/4.6 will also be removed from Pro+
-.</dd>
-              <dt>Next</dt><dd class="next-row">
-Cancel Pro/Pro+ for a pro-rated refund via Settings → Billing → Manage subscription → Cancel and refund; option available until May 20
-.</dd>
-            </dl>
-            <div class="suggested-action">
-              <span class="sa-label">Daily-use angle</span>
-              <span class="sa-body">If Copilot Pro was your backup for Android Billing SDK autocomplete and PR review, the tier just got materially weaker — no Opus on Pro, tighter limits visible in the VS Code statusline. For Connect's TL workflow, this is the moment to rerank: either upgrade to Pro+ (5x limits, keeps Opus 4.7), consolidate into Claude Code (which just had limits reset today), or lean harder on Cursor 3's Auto mode with Composer 2. Worth deciding this week rather than next — the refund window closes May 20 and Pro+ seats are capacity-constrained. Do not leave Pro idle; at minimum, cancel-and-refund before May 20.</span>
-            </div>
-            <a class="focus-src" href="https://github.blog/news-insights/company-news/changes-to-github-copilot-individual-plans/" target="_blank" rel="noopener">Source · GitHub blog</a>
-          </article>
-
-          <!-- FOCUS 3 -->
-          <article class="focus-item">
-            <header class="focus-item-head">
-              <h3>Fathom ships bot-less desktop capture + MCP server</h3>
-              <span class="status new">New</span>
-            </header>
-            <dl class="facts">
-              <dt>What</dt><dd class="dim">Fathom added desktop-level call transcription (no visible bot in the meeting) and released an MCP server so you can pull meeting data into Claude Code, Cursor, or ChatGPT.</dd>
-              <dt>Where</dt><dd>Fathom macOS/Windows desktop app · MCP server</dd>
-              <dt>When</dt><dd><span class="pill">Live today</span>Apr 15, 2026</dd>
-              <dt>Now</dt><dd class="dim">
-Fathom's app now transcribes all calls you attend without requiring an AI assistant to join them
-, and 
-it's releasing an MCP server so users can pull meeting data and plug it into their AI tools
-.</dd>
-              <dt>Next</dt><dd class="next-row">iOS in-person recording app planned; bot-less mode already rolled out.</dd>
-            </dl>
-            <div class="suggested-action">
-              <span class="sa-label">Daily-use angle</span>
-              <span class="sa-body">This slots straight into the 1:1 prep and stakeholder-sync workflow. Connect's team syncs and partner calls don't need a visible bot joining (especially awkward with external publishers and billing partners), and Fathom's MCP server means you can ask Claude Code "what did we promise the Huawei team about Billing SDK v4.2 last Thursday?" during a PRD draft — the transcript becomes agent context, not another tab. If you're still running Granola, note 
-Granola's "private by default" claim was exposed this month — every note is accessible via shareable link and users are opted into AI training unless they dig through settings
-. Worth trying Fathom this week as the Granola swap.</span>
-            </div>
-            <a class="focus-src" href="https://techcrunch.com/2026/04/15/fathom-adds-a-bot-less-meeting-mode-in-a-bid-to-take-on-granola/" target="_blank" rel="noopener">Source · TechCrunch</a>
-          </article>
-
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- § 01 NEW THIS WEEK -->
-  <section class="sec">
-    <div class="sec-head">
-      <span class="sec-num">§ 01</span>
-      <span class="sec-title">New this week</span>
-      <span class="sec-rule"></span>
-    </div>
-
-    <div class="news">
-      <ul>
-
-        <li>
-          <div class="news-date"><div class="day">23</div><div class="wkd">Thu · Apr</div></div>
-          <div>
-            <div class="chips"><span class="chip coding-agent">Coding agent</span><span class="chip security">Security</span><span class="chip pricing">Usage reset</span></div>
-            <div class="news-head">Anthropic ships Claude Code post-mortem — three quality regressions fixed, usage limits reset</div>
-            <div class="news-sub">
-The March 26 idle-session thinking-clear bug and April 16 system-prompt verbosity instruction hurt coding quality across Sonnet 4.6, Opus 4.6, and Opus 4.7, both now reverted
-. All three root causes resolved in v2.1.116.</div>
-            <div class="why"><span class="why-label">Why you</span>If Billing SDK PR reviews in Claude Code have felt thinner this month, it wasn't bias — back-test your chunked-review prompts against Opus 4.7 today before the reset credits get eaten.</div>
-            <a class="news-src" href="https://www.anthropic.com/engineering/april-23-postmortem" target="_blank" rel="noopener">Source · Anthropic engineering</a>
-          </div>
-        </li>
-
-        <li>
-          <div class="news-date"><div class="day">22</div><div class="wkd">Wed · Apr</div></div>
-          <div>
-            <div class="chips"><span class="chip coding-agent">Coding agent</span><span class="chip model">Model</span></div>
-            <div class="news-head">Claude Code v2.1.117 — Opus 4.6/Sonnet 4.6 default effort bumped back to high, Opus 4.7 context window fixed to 1M</div>
-            <div class="news-sub">
-v2.1.117 raised default effort to high for Pro/Max on Opus 4.6 and Sonnet 4.6, and fixed Opus 4.7 sessions that were computing against a 200K window instead of its native 1M — plus 13 fixes for OAuth drops, hangs, and false malware alerts
-.</div>
-            <div class="why"><span class="why-label">Why you</span>Single-pass review of the whole Billing SDK repo in one Opus 4.7 session is finally practical — 1M tokens actually behaves like 1M tokens now. Swap the chunked-review pipeline.</div>
-            <a class="news-src" href="https://github.com/anthropics/claude-code/releases" target="_blank" rel="noopener">Source · claude-code GitHub releases</a>
-          </div>
-        </li>
-
-        <li>
-          <div class="news-date"><div class="day">22</div><div class="wkd">Wed · Apr</div></div>
-          <div>
-            <div class="chips"><span class="chip model">Model</span><span class="chip research-tools">Research</span></div>
-            <div class="news-head">Google ships Gemini 3.1 Pro across Gemini app, NotebookLM, AI Studio, Vertex, Gemini CLI — with new Deep Research agents</div>
-            <div class="news-sub">
-Gemini 3.1 Pro is rolling out with higher limits for AI Pro and Ultra users, available on NotebookLM for Pro/Ultra, and accessible to developers via AI Studio, Antigravity, Vertex AI, Gemini Enterprise, Gemini CLI, and Android Studio
-. Deep Research and Deep Research Max now connect to internal systems via MCP.</div>
-            <div class="why"><span class="why-label">Why you</span>Competitor research and SDK-spec synthesis: 
-Deep Research can now retrieve data from both the public web and internal systems via MCP
- — point it at Connect's Notion and watch it draft the competitor one-pager.</div>
-            <a class="news-src" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/" target="_blank" rel="noopener">Source · Google blog</a>
-          </div>
-        </li>
-
-        <li>
-          <div class="news-date"><div class="day">22</div><div class="wkd">Wed · Apr</div></div>
-          <div>
-            <div class="chips"><span class="chip writing">Writing / image</span></div>
-            <div class="news-head">Figma adds ChatGPT Images 2.0 to Make Image / Edit Image across Design, Slides, Buzz, FigJam, Weave</div>
-            <div class="news-sub">
-ChatGPT Images 2.0 is now available with Make Image and Edit Image in Figma Design, Draw, Slides, Buzz, FigJam and Figma Weave — it excels at infographics, multilingual generation, better editing, and preserving faces across generations
-.</div>
-            <div class="why"><span class="why-label">Why you</span>Leadership one-pagers and Partner Console mockups: generate infographic-style visuals directly in Figma Slides without round-tripping to a separate image tool.</div>
-            <a class="news-src" href="https://www.figma.com/release-notes/" target="_blank" rel="noopener">Source · Figma release notes</a>
-          </div>
-        </li>
-
-        <li>
-          <div class="news-date"><div class="day">21</div><div class="wkd">Tue · Apr</div></div>
-          <div>
-            <div class="chips"><span class="chip mcp">MCP</span><span class="chip coding-agent">DevOps</span></div>
-            <div class="news-head">Azure DevOps MCP Server — April update ships</div>
-            <div class="news-sub">Microsoft's Azure DevOps MCP Server received a set of improvements across both local and remote servers — on top of 
-the April 10 stable Azure MCP Server 2.0 release, a milestone for secure and flexible agentic workflows on Azure
-.</div>
-            <div class="why"><span class="why-label">Why you</span>If any Connect CI/CD lives on Azure DevOps, this is the plumbing that lets Claude Code or Cursor debug a failing pipeline by reading its logs natively instead of pasting them in.</div>
-            <a class="news-src" href="https://devblogs.microsoft.com/azure-sdk/announcing-azure-mcp-server-2-0-stable-release/" target="_blank" rel="noopener">Source · Azure SDK blog</a>
-          </div>
-        </li>
-
-        <li>
-          <div class="news-date"><div class="day">20</div><div class="wkd">Mon · Apr</div></div>
-          <div>
-            <div class="chips"><span class="chip coding-agent">Coding agent</span><span class="chip pricing">Pricing</span><span class="chip security">Availability</span></div>
-            <div class="news-head">GitHub Copilot Individual plans: new sign-ups paused, Opus pulled from Pro, limits tightened</div>
-            <div class="news-sub">
-GitHub paused new sign-ups for Copilot Pro, Pro+, and Student plans, tightened usage limits (Pro+ offers more than 5x Pro), and now displays those limits in VS Code and Copilot CLI
-.</div>
-            <div class="why"><span class="why-label">Why you</span>Direct blocking-issue trigger for your TL stack. Decide this week: upgrade to Pro+, cancel and refund before May 20, or migrate the workload to Claude Code / Cursor.</div>
-            <a class="news-src" href="https://github.blog/changelog/2026-04-20-changes-to-github-copilot-plans-for-individuals/" target="_blank" rel="noopener">Source · GitHub changelog</a>
-          </div>
-        </li>
-
-        <li>
-          <div class="news-date"><div class="day">19</div><div class="wkd">Sun · Apr</div></div>
-          <div>
-            <div class="chips"><span class="chip coding-agent">Coding agent</span><span class="chip mcp">MCP</span></div>
-            <div class="news-head">Cursor rolls out self-hosted cloud agents — code stays in-network</div>
-            <div class="news-sub">
-Self-hosted cloud agents keep code, build outputs, and secrets on internal machines while the agent handles tool calls locally — same capabilities as hosted cloud agents, including isolated VMs, full dev environments, multi-model harnesses, and plugins
-. Enable via the Cursor Dashboard.</div>
-            <div class="why"><span class="why-label">Why you</span>If Connect ever blocked cloud agents on confidentiality grounds (payments code, signed SDKs), this unblocks background Billing-SDK work without sending source off-premise.</div>
-            <a class="news-src" href="https://cursor.com/changelog" target="_blank" rel="noopener">Source · Cursor changelog</a>
-          </div>
-        </li>
-
-        <li>
-          <div class="news-date"><div class="day">15</div><div class="wkd">Wed · Apr</div></div>
-          <div>
-            <div class="chips"><span class="chip pm-tool">Meeting AI</span><span class="chip mcp">MCP</span></div>
-            <div class="news-head">Fathom ships bot-less meeting capture + MCP server</div>
-            <div class="news-sub">
-Fathom's app now transcribes all calls you attend without requiring an AI assistant to join — White said Fathom has always wanted to release a bot-less client, enabled by AI improvements over the last six months
-, plus an MCP server for piping meeting data to other AI tools.</div>
-            <div class="why"><span class="why-label">Why you</span>1:1 prep and partner-call follow-ups: no more awkward "Fathom Notetaker joined the meeting" in external Billing-SDK calls, and the MCP server means Claude Code can cite past meetings when drafting release notes.</div>
-            <a class="news-src" href="https://techcrunch.com/2026/04/15/fathom-adds-a-bot-less-meeting-mode-in-a-bid-to-take-on-granola/" target="_blank" rel="noopener">Source · TechCrunch</a>
-          </div>
-        </li>
-
-      </ul>
-    </div>
-  </section>
-
-  <!-- § 02 HOT TOPICS -->
-  <section class="sec">
-    <div class="sec-head">
-      <span class="sec-num">§ 02</span>
-      <span class="sec-title">Hot topics · still in play</span>
-      <span class="sec-rule"></span>
-    </div>
-
-    <div class="hot-grid">
-
-      <!-- HOT 1: Claude Code postmortem -->
-      <article class="hot" style="--accent:#ff5c7c">
-        <header class="hot-head">
-          <h3>Claude Code v2.1.116 — quality fixes & usage reset</h3>
+      <!-- Focus 1: Claude Design -->
+      <article class="focus-item">
+        <header class="focus-item-head">
+          <h3>Claude Design — Anthropic Labs one-pager & prototype tool</h3>
           <span class="status new">New</span>
         </header>
         <dl class="facts">
-          <dt>What</dt><dd class="dim">Three root causes behind a month-long Claude Code quality regression fixed; usage limits reset across all subscribers.</dd>
-          <dt>Where</dt><dd>Claude Code CLI, Agent SDK, Cowork</dd>
-          <dt>When</dt><dd><span class="pill">Live today</span>Post-mortem Apr 23</dd>
-          <dt>Impact</dt><dd class="dim">
-The API was not impacted. All three issues have now been resolved as of April 20 (v2.1.116)
-.</dd>
-          <dt>Next</dt><dd class="next-row">v2.1.117 lifts default effort to high for Pro/Max and fixes Opus 4.7 1M context accounting.</dd>
+          <dt>What</dt>    <dd class="dim">
+A new experimental product that lets users create visuals like prototypes, slides, one-pagers, and more, intended to help people like founders and product managers without a design background share their ideas — users describe what they want, and Claude creates an initial version that can then be refined.
+</dd>
+          <dt>Where</dt>   <dd>Anthropic Labs · claude.ai/design · powered by Opus 4.7</dd>
+          <dt>When</dt>    <dd><span class="pill">Live today</span>Launched Apr 17, 2026</dd>
+          <dt>Now</dt>     <dd class="dim">
+Available in research preview for Claude Pro, Max, Team, and Enterprise subscribers.
+ 
+Output exports as PDF, URL, PPTX, or hand-off to Canva for editable collaboration.
+</dd>
+          <dt>Next</dt>    <dd class="next-row">
+Design-system support reads your codebase and design files so every generated asset reflects your team's visual style.
+</dd>
         </dl>
-        <a class="hot-src" href="https://www.anthropic.com/engineering/april-23-postmortem" target="_blank" rel="noopener">Source →</a>
+        <div class="suggested-action">
+          <div>
+            <span class="sa-label">Daily-use angle</span>
+            <span class="sa-body">This slots directly into <b>stakeholder one-pagers and leadership slide decks</b> — the weekly Partner Console / Billing SDK adoption updates where you're currently fighting Keynote or Slides. Describe the narrative, let Opus 4.7 lay it out, export PPTX for the all-hands deck, or push to Canva for the marketing team to refine. Already included in your Pro/Max seat, so <b>worth trying this week</b> on the next one-pager — swap away only if export fidelity breaks your template.</span>
+          </div>
+        </div>
+        <a class="focus-src" href="https://techcrunch.com/2026/04/17/anthropic-launches-claude-design-a-new-product-for-creating-quick-visuals/" target="_blank" rel="noopener">Source · TechCrunch launch coverage</a>
       </article>
 
-      <!-- HOT 2: Copilot changes -->
-      <article class="hot" style="--accent:#ffbe3d">
-        <header class="hot-head">
-          <h3>GitHub Copilot Individual: Opus pulled, signups paused</h3>
+      <!-- Focus 2: Claude Code quality fix + usage reset -->
+      <article class="focus-item">
+        <header class="focus-item-head">
+          <h3>Claude Code quality bugs fixed, usage limits reset</h3>
           <span class="status imminent">Imminent</span>
         </header>
         <dl class="facts">
-          <dt>What</dt><dd class="dim">Pro loses Opus; new Pro/Pro+/Student signups paused; limits tightened and displayed inline in VS Code and CLI.</dd>
-          <dt>Where</dt><dd>GitHub Copilot Individual plans</dd>
-          <dt>When</dt><dd><span class="pill">Refund by May 20</span>Announced Apr 20</dd>
-          <dt>Impact</dt><dd class="dim">
-Long-running, parallelized agentic sessions now consume far more resources than the original plan structure was built to support, so guardrails are being added
-.</dd>
-          <dt>Next</dt><dd class="next-row">Opus 4.5/4.6 also leaving Pro+. Business/Enterprise untouched.</dd>
+          <dt>What</dt>    <dd class="dim">
+An update that restores higher default reasoning effort, repairs a caching bug that dropped thinking history, and reverts a verbosity prompt change that hurt coding quality — Anthropic traced recent reports of Claude Code quality issues to three separate changes.
+</dd>
+          <dt>Where</dt>   <dd>Claude Code CLI · run <code>claude update</code></dd>
+          <dt>When</dt>    <dd><span class="pill">Fixed Apr 20</span>v2.1.116+ · limits reset Apr 23</dd>
+          <dt>Now</dt>     <dd class="dim">
+As of April 23, Anthropic is resetting usage limits for all subscribers.
+ 
+All users now default to xhigh effort for Opus 4.7, and high effort for all other models.
+</dd>
+          <dt>Next</dt>    <dd class="next-row">
+Anthropic is now landing support for additional repositories as context for code reviews to prevent recurrence.
+</dd>
         </dl>
-        <a class="hot-src" href="https://github.blog/news-insights/company-news/changes-to-github-copilot-individual-plans/" target="_blank" rel="noopener">Source →</a>
+        <div class="suggested-action">
+          <div>
+            <span class="sa-label">Daily-use angle</span>
+            <span class="sa-body">This is the "unblock" fix for <b>code review, Billing SDK debugging, and CI debugging</b> — the last month of "Claude feels dumber" was real, not vibes, and the cache/verbosity regressions specifically hit Sonnet 4.6, Opus 4.6, and Opus 4.7. Run <code>claude update</code> today so the xhigh-effort default and the thinking-history cache are in place before your next PR review pass. Usage-limit reset means <b>try it this week</b> — the subscription you were about to second-guess just got a free top-up.</span>
+          </div>
+        </div>
+        <a class="focus-src" href="https://www.anthropic.com/news" target="_blank" rel="noopener">Source · Anthropic Claude Code quality post-mortem</a>
       </article>
 
-      <!-- HOT 3: Cursor 3 / Canvases -->
-      <article class="hot" style="--accent:#9b72ff">
-        <header class="hot-head">
-          <h3>Cursor 3 + Canvases + self-hosted cloud agents</h3>
-          <span class="status active">Active</span>
+      <!-- Focus 3: Copilot Opus removal -->
+      <article class="focus-item">
+        <header class="focus-item-head">
+          <h3>GitHub Copilot drops Opus from Pro · Opus 4.7 Pro+ only</h3>
+          <span class="status imminent">Imminent</span>
         </header>
         <dl class="facts">
-          <dt>What</dt><dd class="dim">Agents Window for parallel agents across repos and environments; Canvases render dashboards and interactive review UIs; self-hosted cloud agents keep code in-network.</dd>
-          <dt>Where</dt><dd>Cursor 3.x · Cloud · Remote SSH</dd>
-          <dt>When</dt><dd><span class="pill">Live</span>Cursor 3 on Apr 2, Canvases Apr 15, self-hosted Apr 18</dd>
-          <dt>Impact</dt><dd class="dim">
-Self-hosted cloud agents offer the same capabilities as hosted — isolated VMs, full dev environments, multi-model harnesses, plugins — and you can try them by enabling them in the Cursor Dashboard
-.</dd>
-          <dt>Next</dt><dd class="next-row">Cursor 3.1 (Apr 13) added tiled layout & upgraded voice input; CLI debug mode Apr 14.</dd>
+          <dt>What</dt>    <dd class="dim">
+Opus models are no longer available on Copilot Pro. Opus 4.7 remains available on Pro+. Opus 4.5 and 4.6 will also be removed from Pro+.
+</dd>
+          <dt>Where</dt>   <dd>GitHub Copilot · individual plans</dd>
+          <dt>When</dt>    <dd><span class="pill">Refund window · closes May 20</span>Announced Apr 20</dd>
+          <dt>Now</dt>     <dd class="dim">
+If this doesn't work for you, you can cancel your Pro or Pro+ subscription and receive a refund — reach out to GitHub support between April 20 and May 20.
+</dd>
+          <dt>Next</dt>    <dd class="next-row">
+Copilot Auto model selection is now GA in Copilot CLI for all plans — routes between GPT-5.4, GPT-5.3-Codex, Sonnet 4.6, and Haiku 4.5 to mitigate rate limits.
+</dd>
         </dl>
-        <a class="hot-src" href="https://cursor.com/blog/cursor-3" target="_blank" rel="noopener">Source →</a>
-      </article>
-
-      <!-- HOT 4: Gemini 3.1 Pro -->
-      <article class="hot" style="--accent:#5ac8ff">
-        <header class="hot-head">
-          <h3>Gemini 3.1 Pro live — Deep Research agents with MCP</h3>
-          <span class="status new">New</span>
-        </header>
-        <dl class="facts">
-          <dt>What</dt><dd class="dim">Gemini 3.1 Pro in preview across Gemini app, NotebookLM, AI Studio, Vertex, Antigravity, Gemini CLI, Android Studio. Deep Research / Deep Research Max launched with MCP connectors.</dd>
-          <dt>Where</dt><dd>Google AI Pro / Ultra · Developer APIs</dd>
-          <dt>When</dt><dd><span class="pill">Preview</span>Apr 21–22, 2026</dd>
-          <dt>Impact</dt><dd class="dim">
-Gemini 3.1 Pro scored 85.9 on BrowseComp, more than 25 points higher than Gemini 3 Pro
-, making agentic web research materially more reliable for competitor briefs.</dd>
-          <dt>Next</dt><dd class="next-row">GA "soon"; higher app limits for Pro/Ultra live now.</dd>
-        </dl>
-        <a class="hot-src" href="https://siliconangle.com/2026/04/22/google-launches-ai-research-agents-powered-gemini-3-1-pro/" target="_blank" rel="noopener">Source →</a>
-      </article>
-
-      <!-- HOT 5: Notion agents / skills / MCP -->
-      <article class="hot" style="--accent:#f05e95">
-        <header class="hot-head">
-          <h3>Notion Custom Agents + Skills + n8n MCP</h3>
-          <span class="status active">Active</span>
-        </header>
-        <dl class="facts">
-          <dt>What</dt><dd class="dim">Custom Agents gain Skills (saved workflows), AI Autofill for databases, Calendar/Mail/Slack integration, n8n MCP bridge, and AI Meeting Notes exposed over API.</dd>
-          <dt>Where</dt><dd>Notion 3.4 (Apr 14 rollout)</dd>
-          <dt>When</dt><dd><span class="pill">Free until May 3</span>Rolling out Apr 14+</dd>
-          <dt>Impact</dt><dd class="dim">
-Custom Agents are still free to try until May 3, 2026
-, and 
-AI Meeting Notes are now supported over API, an n8n MCP integration lets agents coordinate work across other apps, and MCP improvements add auditing and approved-tool admin controls
-.</dd>
-          <dt>Next</dt><dd class="next-row">
-Starting May 4, Custom Agents will use Notion Credits you can purchase — for a few more weeks they're free
-.</dd>
-        </dl>
-        <a class="hot-src" href="https://www.notion.com/releases/2026-04-14" target="_blank" rel="noopener">Source →</a>
-      </article>
-
-      <!-- HOT 6: GPT-5.5 -->
-      <article class="hot" style="--accent:#2ec47a">
-        <header class="hot-head">
-          <h3>GPT-5.5 live in ChatGPT & Codex — agentic coding + computer use</h3>
-          <span class="status new">New</span>
-        </header>
-        <dl class="facts">
-          <dt>What</dt><dd class="dim">OpenAI's latest model, with stronger agentic coding, computer use, and multi-step task completion; also rolled into Codex.</dd>
-          <dt>Where</dt><dd>ChatGPT (Plus/Pro/Business/Enterprise) · Codex</dd>
-          <dt>When</dt><dd><span class="pill">Live today</span>Apr 23, 2026</dd>
-          <dt>Impact</dt><dd class="dim">
-GPT-5.5 is rolling out to Plus, Pro, Business, and Enterprise users in ChatGPT and Codex, and GPT-5.5 Pro to Pro/Business/Enterprise; API deployments require different safeguards and will follow very soon
-.</dd>
-          <dt>Next</dt><dd class="next-row">API access imminent; Super App bundling with Atlas/Codex in progress.</dd>
-        </dl>
-        <a class="hot-src" href="https://releasebot.io/updates/openai" target="_blank" rel="noopener">Source →</a>
+        <div class="suggested-action">
+          <div>
+            <span class="sa-label">Daily-use angle</span>
+            <span class="sa-body">If you've been running <b>Copilot Pro on Opus for Android/iOS Billing SDK code-gen</b>, that workflow dies this week — the model you picked it for is gone. Three paths: upgrade to Pro+ for Opus 4.7 (same $-per-task but higher floor), fall back to Copilot Auto in CLI (Sonnet 4.6 handles most SDK wiring fine), or consolidate on Claude Code (already in your stack, Opus 4.7 native). The 30-day refund window closes <b>May 20</b>, so <b>decide and migrate this week</b>, not next.</span>
+          </div>
+        </div>
+        <a class="focus-src" href="https://github.blog/changelog/2026-04-20-changes-to-github-copilot-plans-for-individuals/" target="_blank" rel="noopener">Source · GitHub Copilot changelog</a>
       </article>
 
     </div>
-  </section>
+  </div>
+</div>
 
-  <!-- § 03 ON WATCH -->
-  <section class="sec">
-    <div class="sec-head">
-      <span class="sec-num">§ 03</span>
-      <span class="sec-title">On watch</span>
-      <span class="sec-rule"></span>
-    </div>
+<!-- § 01 NEW THIS WEEK -->
+<div class="sec">
+  <span class="num">§ 01</span>
+  <h2>New this week</h2>
+  <span class="line"></span>
+</div>
 
-    <div class="watchlist">
-      <ul>
-        <li><strong>Sonnet 4.5 / Sonnet 4 — 1M context beta retirement</strong> — 
-the 1M token context window beta for Claude Sonnet 4.5 and Sonnet 4 will be retired on April 30, 2026; after that date the context-1m-2025-08-07 beta header has no effect and requests exceeding 200K will fail
-. Not actionable as a tool today, but anything you built against that header breaks in 6 days. <a class="watch-src" href="https://platform.claude.com/docs/en/release-notes/overview" target="_blank" rel="noopener">Source · Claude API docs</a></li>
-        <li><strong>Notion Workers for Agents</strong> — developer-preview code execution environment for AI agents inside Notion; 
-in developer preview as of April 2026, accessible via the Notion API but not exposed through any consumer-facing UI yet
-. Watch for GA before wiring into PRD automation. <a class="watch-src" href="https://fazm.ai/blog/notion-updates-2026-april" target="_blank" rel="noopener">Source · Notion 3.4 recap</a></li>
-        <li><strong>Jules V2 / "Jitro" goal-driven coding agent</strong> — Google is testing a successor that flips Jules from prompt-and-execute to KPI-driven autonomous maintenance; waitlist open, 
-Google I/O 2026 kicks off May 19 and this is the kind of showcase Google would unveil alongside Gemini ecosystem updates
-. Nothing to install yet. <a class="watch-src" href="https://www.testingcatalog.com/google-prepares-jules-v2-agent-capable-of-taking-bigger-tasks/" target="_blank" rel="noopener">Source · TestingCatalog</a></li>
-        <li><strong>OpenAI Super App (ChatGPT + Codex + Atlas unified)</strong> — 
-OpenAI launched ChatGPT 5.5 on April 6 with a unified desktop super app merging ChatGPT, Codex, and Atlas into one platform
-, but the fully merged desktop app is still rolling out per-user. Keep an eye on whether the unified Atlas + Codex shell replaces your current workflow before committing. <a class="watch-src" href="https://www.macrumors.com/2026/03/20/openai-super-app-in-development-chatgpt/" target="_blank" rel="noopener">Source · MacRumors</a></li>
-      </ul>
-    </div>
-  </section>
+<div class="news">
+  <ul>
 
-  <footer>
-    Generated 2026-04-24T08:00:00Z · Auto-run by the Aptoide Connect AI tools digest GitHub Action.
-    <div class="legend">
-      <span class="chip coding-agent">coding-agent</span>
-      <span class="chip mcp">mcp</span>
-      <span class="chip pm-tool">pm-tool</span>
-      <span class="chip writing">writing</span>
-      <span class="chip research-tools">research-tools</span>
-      <span class="chip model">model</span>
-      <span class="chip pricing">pricing</span>
-      <span class="chip security">security</span>
-    </div>
-  </footer>
+    <li>
+      <div class="date"><div class="d">23</div><div class="wd">Thu · Apr</div></div>
+      <div class="body">
+        <div class="chips"><span class="chip coding-agent">Coding agent</span><span class="chip mcp">MCP</span></div>
+        <h4>Claude Code v2.1.118 adds visual Vim modes, custom themes, and direct MCP tool hooks</h4>
+        <p class="subc">
+Added vim visual mode (v) and visual-line mode (V) with selection and operators; merged /cost and /stats into /usage; create and switch between named custom themes from /theme; hooks can now invoke MCP tools directly via type: "mcp_tool".
+</p>
+        <div class="why"><b>Why you</b> Hooks-calling-MCP-tools removes a glue layer between your coding-agent PreToolUse hooks and the Linear/GitHub MCP servers you'd want to wire into Connect PR reviews.</div>
+        <a class="news-src" href="https://github.com/anthropics/claude-code/releases" target="_blank" rel="noopener">Source · claude-code GitHub releases</a>
+      </div>
+    </li>
+
+    <li>
+      <div class="date"><div class="d">22</div><div class="wd">Wed · Apr</div></div>
+      <div class="body">
+        <div class="chips"><span class="chip coding-agent">Coding agent</span></div>
+        <h4>GitHub Copilot CLI adds C++ IntelliSense, named sessions, and HTTP hooks</h4>
+        <p class="subc">
+The Microsoft C++ Language Server is now available in public preview for Copilot CLI, powered by the same IntelliSense engine used in Visual Studio and VS Code, extending precise semantic C++ code intelligence beyond the IDE to the command line.
+</p>
+        <div class="why"><b>Why you</b> Less directly Connect-facing than Kotlin/Swift, but the named-sessions + HTTP-hooks plumbing is the same pattern you'd rebuild for the Aptoide CI debug loop — steal it instead.</div>
+        <a class="news-src" href="https://github.blog/changelog/2026-04-22-c-code-intelligence-for-github-copilot-cli-in-public-preview/" target="_blank" rel="noopener">Source · GitHub Copilot changelog</a>
+      </div>
+    </li>
+
+    <li>
+      <div class="date"><div class="d">21</div><div class="wd">Tue · Apr</div></div>
+      <div class="body">
+        <div class="chips"><span class="chip mcp">MCP</span></div>
+        <h4>Azure DevOps MCP Server April update — remote hosting, stronger auth</h4>
+        <p class="subc">
+Azure MCP Server 2.0 is designed for remote hosting, strengthening HTTP-based transport to support authentication scenarios and safer operational behaviors in remote mode, enabling teams to deploy Azure MCP as a centrally managed internal service.
+</p>
+        <div class="why"><b>Why you</b> If Connect's CI leans on Azure DevOps anywhere, a hardened remote MCP means your Claude Code / Copilot agent can read pipeline state safely without a bespoke wrapper.</div>
+        <a class="news-src" href="https://devblogs.microsoft.com/azure-sdk/announcing-azure-mcp-server-2-0-stable-release/" target="_blank" rel="noopener">Source · Azure SDK blog</a>
+      </div>
+    </li>
+
+    <li>
+      <div class="date"><div class="d">20</div><div class="wd">Mon · Apr</div></div>
+      <div class="body">
+        <div class="chips"><span class="chip pricing">Pricing</span><span class="chip coding-agent">Coding agent</span></div>
+        <h4>GitHub Copilot: Opus removed from Pro, refund window through May 20</h4>
+        <p class="subc">
+Opus models are no longer available on Copilot Pro. Opus 4.7 remains available on Pro+. Opus 4.5 and 4.6 will also be removed from Pro+. Reach out to GitHub support between April 20 and May 20 for a refund.
+</p>
+        <div class="why"><b>Why you</b> Direct stack impact: if any seat on the team runs Copilot Pro for SDK work, the Opus option disappears — migrate to Pro+, Auto mode, or Claude Code before month-end.</div>
+        <a class="news-src" href="https://github.blog/changelog/2026-04-20-changes-to-github-copilot-plans-for-individuals/" target="_blank" rel="noopener">Source · GitHub Copilot changelog</a>
+      </div>
+    </li>
+
+    <li>
+      <div class="date"><div class="d">20</div><div class="wd">Mon · Apr</div></div>
+      <div class="body">
+        <div class="chips"><span class="chip coding-agent">Coding agent</span><span class="chip security">Fix</span></div>
+        <h4>Claude Code v2.1.116: three quality regressions reverted, usage limits reset</h4>
+        <p class="subc">
+On March 4 Anthropic changed Claude Code's default reasoning effort from high to medium; on April 16 added a verbosity-reduction system prompt that hurt coding quality and was reverted on April 20. This impacted Sonnet 4.6, Opus 4.6, and Opus 4.7.
+</p>
+        <div class="why"><b>Why you</b> <b>Code review</b> — the bugs hit extended-thinking sessions on long-horizon tasks, i.e. exactly the repo-wide reviews you run on Billing SDK PRs. Update and re-baseline.</div>
+        <a class="news-src" href="https://www.anthropic.com/news" target="_blank" rel="noopener">Source · Anthropic post-mortem</a>
+      </div>
+    </li>
+
+    <li>
+      <div class="date"><div class="d">17</div><div class="wd">Fri · Apr</div></div>
+      <div class="body">
+        <div class="chips"><span class="chip writing">Writing / design</span><span class="chip model">Opus 4.7</span></div>
+        <h4>Anthropic Labs launches Claude Design — prompt-to-slides / prototypes / one-pagers</h4>
+        <p class="subc">
+With Opus 4.7, Anthropic also launched Claude Design, a new Anthropic Labs product that lets you collaborate with Claude to create visual outputs like designs, prototypes, slides, and one-pagers.
+</p>
+        <div class="why"><b>Why you</b> <b>Stakeholder slides / one-pagers / PRD visuals</b> — the fastest swap-in for Keynote on the weekly Partner Console update and roadmap one-pagers. Already in your Pro/Max seat.</div>
+        <a class="news-src" href="https://www.anthropic.com/news/claude-design" target="_blank" rel="noopener">Source · Anthropic announcement</a>
+      </div>
+    </li>
+
+    <li>
+      <div class="date"><div class="d">17</div><div class="wd">Fri · Apr</div></div>
+      <div class="body">
+        <div class="chips"><span class="chip coding-agent">Coding agent</span></div>
+        <h4>GitHub Copilot CLI: Auto model selection GA for all plans</h4>
+        <p class="subc">
+Copilot auto model selection is now generally available in GitHub Copilot CLI for all Copilot plans. With auto, Copilot chooses the most efficient model on your behalf, routing to models like GPT-5.4, GPT-5.3-Codex, Sonnet 4.6, and Haiku 4.5 based on your plan and policies.
+</p>
+        <div class="why"><b>Why you</b> Cheap hedge for CI debug loops where you don't care which model wrote the fix — lets you keep Copilot CLI running alongside Claude Code without manually model-picking.</div>
+        <a class="news-src" href="https://github.blog/changelog/2026-04-17-github-copilot-cli-now-supports-copilot-auto-model-selection/" target="_blank" rel="noopener">Source · GitHub Copilot changelog</a>
+      </div>
+    </li>
+
+  </ul>
+</div>
+
+<!-- § 02 HOT TOPICS -->
+<div class="sec">
+  <span class="num">§ 02</span>
+  <h2>Hot topics · still in play</h2>
+  <span class="line"></span>
+</div>
+
+<div class="hot-grid">
+
+  <article class="hot" style="--accent:#ff9554">
+    <header class="hot-head">
+      <h3>Claude Opus 4.7 — your default coding model</h3>
+      <span class="status live">Live</span>
+    </header>
+    <dl class="facts">
+      <dt>What</dt>   <dd class="dim">
+Anthropic's most capable generally available model for complex reasoning and agentic coding, at the same $5 / $25 per MTok pricing as Opus 4.6.
+</dd>
+      <dt>Where</dt>  <dd>Claude API · Claude Code · Copilot Pro+</dd>
+      <dt>When</dt>   <dd><span class="pill">Live</span>GA Apr 16, 2026</dd>
+      <dt>Impact</dt> <dd class="dim">
+Agentic coding improved significantly (SWE-bench Verified jumped from 80.8% to 87.6%), vision now handles images up to 2,576px, and a new "task budget" feature lets agents track a token target and finish cleanly.
+</dd>
+      <dt>Next</dt>   <dd>
+Opus 4.7 includes API breaking changes versus Opus 4.6; see Migrating to Claude Opus 4.7 before upgrading.
+</dd>
+    </dl>
+    <a class="hot-src" href="https://www.anthropic.com/news/claude-opus-4-7" target="_blank" rel="noopener">Source · Anthropic launch post →</a>
+  </article>
+
+  <article class="hot" style="--accent:#9b72ff">
+    <header class="hot-head">
+      <h3>Cursor 3 — Agents Window, Design Mode, /best-of-n</h3>
+      <span class="status active">Active</span>
+    </header>
+    <dl class="facts">
+      <dt>What</dt>   <dd class="dim">
+Cursor 3 launches with a new interface built around the Agents Window, letting users run many agents in parallel across local, cloud, worktree, and remote SSH environments; adds Design Mode for precise UI feedback and Agent Tabs for multitasking.
+</dd>
+      <dt>Where</dt>  <dd>Cursor IDE + Agents Window (Cmd+Shift+P)</dd>
+      <dt>When</dt>   <dd><span class="pill">Live</span>Released Apr 2, 2026</dd>
+      <dt>Impact</dt> <dd class="dim">
+New /worktree command creates a separate git worktree so changes happen in isolation; /best-of-n runs the same task in parallel across multiple models, each in its own worktree, then compares outcomes.
+</dd>
+      <dt>Next</dt>   <dd>Worth a side-by-side against Claude Code on one Billing SDK task.</dd>
+    </dl>
+    <a class="hot-src" href="https://cursor.com/changelog/3-0" target="_blank" rel="noopener">Source · Cursor 3 changelog →</a>
+  </article>
+
+  <article class="hot" style="--accent:#6d8cff">
+    <header class="hot-head">
+      <h3>Notion 3.4 part 2 — n8n MCP, AI meeting notes via API</h3>
+      <span class="status new">New</span>
+    </header>
+    <dl class="facts">
+      <dt>What</dt>   <dd class="dim">
+AI Meeting Notes supported via API so integrations can pull full transcripts and summarized notes; n8n MCP integration connects Custom Agents to existing automations; MCP improvements let AI tools do more across comments, meeting transcripts, and Notion Sites with new admin controls.
+</dd>
+      <dt>Where</dt>  <dd>Notion workspace + Developer API</dd>
+      <dt>When</dt>   <dd><span class="pill">Apr 14</span>Rolling out now</dd>
+      <dt>Impact</dt> <dd class="dim">
+Custom Agents are still free to try until May 3, 2026.
+ Good window to prototype a Connect "weekly roadmap agent" before pricing lands.</dd>
+      <dt>Next</dt>   <dd>
+Starting May 4, Custom Agents will use Notion Credits you can purchase.
+</dd>
+    </dl>
+    <a class="hot-src" href="https://www.notion.com/releases/2026-04-14" target="_blank" rel="noopener">Source · Notion release notes →</a>
+  </article>
+
+  <article class="hot" style="--accent:#5ee1a6">
+    <header class="hot-head">
+      <h3>Figma MCP — agents that write to your design files</h3>
+      <span class="status new">New</span>
+    </header>
+    <dl class="facts">
+      <dt>What</dt>   <dd class="dim">
+Through the Figma MCP server, AI agents can now write directly to your Figma files — creating and modifying real design assets using your components, variables, and tokens. Agents read your library first and build with what already exists.
+</dd>
+      <dt>Where</dt>  <dd>Figma MCP server · Claude Code / Copilot clients</dd>
+      <dt>When</dt>   <dd><span class="pill">Rolling</span>Announced Apr 22</dd>
+      <dt>Impact</dt> <dd class="dim">
+Skills give you control over how agents work in Figma — start with /figma-use, explore example skills, or write your own. A skill is a markdown file; anyone who understands Figma can author one.
+</dd>
+      <dt>Next</dt>   <dd>Pair with Claude Design for spec-to-asset handoff.</dd>
+    </dl>
+    <a class="hot-src" href="https://www.figma.com/release-notes/" target="_blank" rel="noopener">Source · Figma release notes →</a>
+  </article>
+
+  <article class="hot" style="--accent:#ff5c7c">
+    <header class="hot-head">
+      <h3>Claude Managed Agents — hosted agent harness</h3>
+      <span class="status launching">Launching</span>
+    </header>
+    <dl class="facts">
+      <dt>What</dt>   <dd class="dim">
+Claude Managed Agents launched in public beta — a fully managed agent harness for running Claude as an autonomous agent with secure sandboxing, built-in tools, and server-sent event streaming. All endpoints require the managed-agents-2026-04-01 beta header.
+</dd>
+      <dt>Where</dt>  <dd>Claude API · beta header</dd>
+      <dt>When</dt>   <dd><span class="pill">Public beta</span>Early April 2026</dd>
+      <dt>Impact</dt> <dd class="dim">Removes harness boilerplate if you want a background agent watching the Connect CI pipeline or draft-reviewing Jira tickets without self-hosting the loop.</dd>
+      <dt>Next</dt>   <dd>
+Memory for Claude Managed Agents is now in public beta under the managed-agents-2026-04-01 header.
+</dd>
+    </dl>
+    <a class="hot-src" href="https://platform.claude.com/docs/en/release-notes/overview" target="_blank" rel="noopener">Source · Claude Platform release notes →</a>
+  </article>
+
+  <article class="hot" style="--accent:#5ac8ff">
+    <header class="hot-head">
+      <h3>Perplexity Comet Browser Agent → Opus 4.7</h3>
+      <span class="status new">New</span>
+    </header>
+    <dl class="facts">
+      <dt>What</dt>   <dd class="dim">
+The Comet Browser Agent now runs on Claude Opus 4.7 by default (updated April 2026), with Sonnet 4.5 as an alternative. The Opus 4.7 upgrade meaningfully improves Comet's reasoning on complex tasks — analyzing dashboards, digging through codebases, walking through competitor onboarding flows.
+</dd>
+      <dt>Where</dt>  <dd>Perplexity Comet (Mac / Win / mobile)</dd>
+      <dt>When</dt>   <dd><span class="pill">Live</span>Rolled out Apr 2026</dd>
+      <dt>Impact</dt> <dd class="dim"><b>Competitor research</b> — "walk through competitor onboarding flows" is the exact Comet workflow you'd run against AppLovin / ironSource / Digital Turbine storefronts.</dd>
+      <dt>Next</dt>   <dd>Still included in Perplexity Pro at $20/mo.</dd>
+    </dl>
+    <a class="hot-src" href="https://www.perplexity.ai/comet" target="_blank" rel="noopener">Source · Perplexity Comet →</a>
+  </article>
+
+</div>
+
+<!-- § 03 ON WATCH -->
+<div class="sec">
+  <span class="num">§ 03</span>
+  <h2>On watch</h2>
+  <span class="line"></span>
+</div>
+
+<div class="watchlist">
+  <ul>
+    <li><strong>Claude Ultraplan (early preview)</strong> — 
+Draft a plan in the cloud from your CLI, review and comment on it in a web editor, then run it remotely or pull it back local; the first run now auto-creates a cloud environment for you.
+ Not GA for most subscribers yet — no self-serve try path this week. <a class="watch-src" href="https://code.claude.com/docs/en/whats-new" target="_blank" rel="noopener">Source · Claude Code docs</a></li>
+    <li><strong>Notion Workers for Agents</strong> — 
+Notion's new code execution environment for AI agents is in developer preview as of April 2026, accessible via the Notion API but not exposed through any consumer-facing UI yet.
+ Interesting for a "PRD computes its own JIRA state" pattern, but opt-in preview only. <a class="watch-src" href="https://fazm.ai/blog/notion-updates-2026-april" target="_blank" rel="noopener">Source · Notion April release notes</a></li>
+    <li><strong>Claude Mythos Preview</strong> — 
+Anthropic has chosen not to make Mythos Preview generally available, citing cybersecurity concerns; access is granted to a limited group of cybersecurity partners under Project Glasswing.
+ Not usable, but worth watching for the security-hardening features that eventually trickle down. <a class="watch-src" href="https://red.anthropic.com/2026/mythos-preview/" target="_blank" rel="noopener">Source · red.anthropic.com</a></li>
+  </ul>
+</div>
+
+<footer>
+  <span>Generated 2026-04-24T09:00:00Z · Auto-run by the Aptoide Connect AI tools digest GitHub Action.</span>
+  <span class="legend">
+    <span class="chip coding-agent">coding-agent</span>
+    <span class="chip mcp">mcp</span>
+    <span class="chip pm-tool">pm-tool</span>
+    <span class="chip writing">writing</span>
+    <span class="chip research-tools">research</span>
+    <span class="chip model">model</span>
+    <span class="chip pricing">pricing</span>
+    <span class="chip security">security</span>
+  </span>
+</footer>
 
 </div>
 </body>
