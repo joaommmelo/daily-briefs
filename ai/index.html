@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Aptoide Connect — AI brief</title>
+  <title>Aptoide Connect — AI tools brief</title>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <link rel="icon" type="image/png" href="../favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -59,16 +59,16 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">Aptoide Connect <span class="accent">AI brief</span></div>
+    <div class="brand">Aptoide Connect <span class="accent">AI tools brief</span></div>
       <nav class="sections">
-        <a href="../ai/" class="sec-chip active">AI brief</a>
+        <a href="../ai/" class="sec-chip active">AI tools brief</a>
         <a href="../regulatory/" class="sec-chip">regulatory brief</a>
       </nav>
     <nav class="days" id="days">
       <a href="?d=2026-04-24" data-date="2026-04-24" class="day-chip active">24 Apr</a>
     </nav>
   </header>
-  <iframe id="brief" src="../briefs/ai/2026-04-24.html" title="AI brief"></iframe>
+  <iframe id="brief" src="../briefs/ai/2026-04-24.html" title="AI tools brief"></iframe>
   <script>
     (function(){
       var iframe = document.getElementById('brief');
@@ -76,7 +76,7 @@
       function setActive(date){
         chips.forEach(function(c){ c.classList.toggle('active', c.dataset.date === date); });
         iframe.src = '../briefs/ai/' + date + '.html';
-        document.title = 'Aptoide Connect — AI brief · ' + date;
+        document.title = 'Aptoide Connect — AI tools brief · ' + date;
       }
       function currentDate(){
         var p = new URLSearchParams(location.search).get('d');

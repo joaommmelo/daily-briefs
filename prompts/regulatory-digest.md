@@ -68,7 +68,7 @@ Include the Aptoide Connect favicon in the `<head>`:
 
 The path is `../../favicon.png` (not `/favicon.png`) because briefs live at `briefs/regulatory/YYYY-MM-DD.html` and the favicon sits at the repo root — a relative path keeps it working under GitHub Pages' project-subpath routing.
 
-### Design tokens (dark-first with `prefers-color-scheme: light` mirror)
+### Design tokens (dark-only — do NOT add a `prefers-color-scheme: light` mirror; the brief renders dark regardless of OS preference)
 
 ```
 --bg: #0d0e24;  --bg-2: #141634;  --card: #1a1c3c;  --card-2: #20234a;  --card-hover: #242852;

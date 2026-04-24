@@ -9,7 +9,7 @@ on:
     - cron: "23 4 * * *"
     # Fallback slot: 05:37 UTC. Only does real work if today's briefs are
     # missing (primary slot was skipped or failed to commit). Otherwise the
-    # "Skip if today's briefs already exist" step short-circuits the run as a
+    # "Skip if briefs already exist" step short-circuits the run as a
     # ~30s no-op.
     - cron: "37 5 * * *"
   workflow_dispatch:
@@ -18,6 +18,11 @@ on:
         description: "Override date (YYYY-MM-DD). Leave blank for today (UTC)."
         required: false
         default: ""
+      force:
+        description: "Regenerate briefs even if they already exist for the target date."
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: write
@@ -46,21 +51,23 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Skip if today's briefs already exist
+      - name: Skip if briefs already exist
         id: check
-        if: github.event_name == 'schedule'
+        if: github.event.inputs.force != 'true'
+        env:
+          FORCE_DATE: ${{ github.event.inputs.force_date }}
         run: |
-          stamp="$(date -u +%Y-%m-%d)"
+          stamp="${FORCE_DATE:-$(date -u +%Y-%m-%d)}"
           if [ -f "briefs/regulatory/${stamp}.html" ] && [ -f "briefs/ai/${stamp}.html" ]; then
             echo "already_have_briefs=true" >> "$GITHUB_OUTPUT"
-            echo "::notice::Both briefs for ${stamp} already exist — fallback slot is a no-op."
+            echo "::notice::Both briefs for ${stamp} already exist — skipping. Re-run with force=true to regenerate."
           else
             echo "already_have_briefs=false" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Generate briefs
         id: generate
-        if: github.event_name != 'schedule' || steps.check.outputs.already_have_briefs != 'true'
+        if: steps.check.outputs.already_have_briefs != 'true'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           FORCE_DATE: ${{ github.event.inputs.force_date }}
@@ -69,7 +76,7 @@ jobs:
         run: npm run generate
 
       - name: Commit & push
-        if: always() && (github.event_name != 'schedule' || steps.check.outputs.already_have_briefs != 'true')
+        if: always() && steps.check.outputs.already_have_briefs != 'true'
         env:
           FORCE_DATE: ${{ github.event.inputs.force_date }}
         run: |

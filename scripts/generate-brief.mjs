@@ -38,8 +38,8 @@ const KINDS = {
   },
   ai: {
     promptFile: "ai-digest.md",
-    label: "AI brief",
-    pageTitle: "Aptoide Connect — AI brief",
+    label: "AI tools brief",
+    pageTitle: "Aptoide Connect — AI tools brief",
   },
 };
 
