@@ -65,11 +65,12 @@
         <a href="../ai/" class="sec-chip">AI tools brief</a>
       </nav>
     <nav class="days" id="days">
-      <a href="?d=2026-04-24" data-date="2026-04-24" class="day-chip active">24 Apr</a>
+      <a href="?d=2026-04-25" data-date="2026-04-25" class="day-chip active">25 Apr</a>
+      <a href="?d=2026-04-24" data-date="2026-04-24" class="day-chip">24 Apr</a>
       <a href="?d=2026-04-23" data-date="2026-04-23" class="day-chip">23 Apr</a>
     </nav>
   </header>
-  <iframe id="brief" src="../briefs/regulatory/2026-04-24.html" title="regulatory brief"></iframe>
+  <iframe id="brief" src="../briefs/regulatory/2026-04-25.html" title="regulatory brief"></iframe>
   <script>
     (function(){
       var iframe = document.getElementById('brief');
@@ -81,7 +82,7 @@
       }
       function currentDate(){
         var p = new URLSearchParams(location.search).get('d');
-        return (p && /^\d{4}-\d{2}-\d{2}$/.test(p)) ? p : '2026-04-24';
+        return (p && /^\d{4}-\d{2}-\d{2}$/.test(p)) ? p : '2026-04-25';
       }
       chips.forEach(function(c){
         c.addEventListener('click', function(e){
@@ -94,7 +95,7 @@
       });
       window.addEventListener('popstate', function(){ setActive(currentDate()); });
       var d = currentDate();
-      if (d !== '2026-04-24') setActive(d);
+      if (d !== '2026-04-25') setActive(d);
     })();
   </script>
 </body>

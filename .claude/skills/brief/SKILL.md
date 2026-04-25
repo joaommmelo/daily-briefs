@@ -1,0 +1,81 @@
+---
+name: brief
+description: Generate the Aptoide Connect daily brief(s) directly in chat — no API key, no GitHub Action. Use when João wants to produce or regenerate a brief locally and commit the result. Args: "[ai|regulatory|both] [YYYY-MM-DD]". Defaults to "ai" for today (UTC).
+---
+
+# Generate Aptoide Connect daily brief(s) in chat
+
+You are running the brief generation pipeline that normally lives in [scripts/generate-brief.mjs](scripts/generate-brief.mjs) and [.github/workflows/daily-brief.yml](.github/workflows/daily-brief.yml), but executing it inside this conversation instead of via the Anthropic API. This bypasses the API billing path entirely — the work happens here.
+
+## Parse `$ARGUMENTS`
+
+The user invokes `/brief [kind] [date]`. Both arguments are optional.
+
+- **kind** — `ai`, `regulatory`, or `both`. Default: `ai`.
+- **date** — `YYYY-MM-DD`. Default: today's date in UTC.
+
+Examples:
+- `/brief` → AI brief for today
+- `/brief ai` → AI brief for today
+- `/brief regulatory` → regulatory brief for today
+- `/brief both` → both briefs for today
+- `/brief ai 2026-04-25` → AI brief for 2026-04-25
+- `/brief both 2026-04-25` → both briefs for 2026-04-25
+
+If `$ARGUMENTS` contains anything that isn't one of the kinds or a `YYYY-MM-DD` date, ask the user to clarify rather than guessing.
+
+## Execution
+
+For each requested kind:
+
+1. **Check for an existing file** at `briefs/<kind>/<date>.html`. If it exists, ask the user before overwriting — that file may have manual edits the user wants to preserve. Skip silently only if the user declines; otherwise proceed.
+
+2. **Load the prompt template**:
+   - `ai` → [prompts/ai-digest.md](prompts/ai-digest.md)
+   - `regulatory` → [prompts/regulatory-digest.md](prompts/regulatory-digest.md)
+
+3. **Substitute** every `{{TODAY}}` in the template with the resolved date.
+
+4. **Execute the prompt as a system instruction in your own context.** That means:
+   - Run `WebSearch` (and `WebFetch` if you need to read a primary source in detail) to cover the prompt's research window. Aim for 8–15 searches per kind. The prompt's MAX_SEARCHES default is 20 — stay well under.
+   - Apply every rule the prompt states: scope, exclusions, the "would João use this in 7 days?" filter for the AI brief, the gatekeeper lens for the regulatory brief, the Focus Today promotion triggers, the chip class set, the dark-only design tokens.
+   - Produce the full self-contained HTML dashboard that follows the prompt's design spec exactly: starts with `<!doctype html>`, ends with `</html>`, inline CSS, Poppins font, all the gradient/glow/animation rules.
+
+5. **Override the "output only HTML" instruction** at the bottom of the prompt. That instruction is for the API path where the script post-processes the model output. **You are NOT doing that here** — instead, write the HTML directly to disk via the `Write` tool at `briefs/<kind>/<date>.html`. Your final assistant message should be a short summary, not the HTML.
+
+6. **Validate before writing**: confirm the HTML starts with `<!doctype html>`, ends with `</html>`, and contains no `prefers-color-scheme: light` block (the prompt requires dark-only). If any check fails, fix and regenerate the offending part inline rather than writing broken output.
+
+If `kind=both`, generate the briefs **sequentially**, not in parallel — running both in one assistant turn would burn enormous context. Do AI first (the more recently revised prompt), report progress, then do regulatory.
+
+## After all briefs are written
+
+Run this once to refresh the landing pages and root redirect:
+
+```bash
+npm --prefix /Users/joaomelo/GitHub/connect-daily-brief run build:landing
+```
+
+(This is a no-API call — it just regenerates the index files from the briefs that now exist on disk.)
+
+## Final report to the user
+
+Output a short summary covering:
+
+- Which brief(s) were written, with file paths and approximate sizes.
+- Number of `WebSearch` calls used per kind.
+- A few highlights from each brief (3–5 of the most notable items, one line each) so the user knows what's in there without opening the file.
+- The commit + push commands, but **do not run them yourself** — the user owns the publish step:
+
+  ```bash
+  git -C /Users/joaomelo/GitHub/connect-daily-brief add briefs/ regulatory/ ai/ index.html
+  git -C /Users/joaomelo/GitHub/connect-daily-brief commit -m "brief: <date>"
+  git -C /Users/joaomelo/GitHub/connect-daily-brief push
+  ```
+
+## Quality bar (in addition to whatever each prompt specifies)
+
+- **No fabricated sources.** Every link in the brief must come from a real search result you saw. If you can't find a primary source for an item, drop the item rather than invent a URL.
+- **Honest source links.** Use the URL you actually found, not a guessed canonical. If the source is paywalled trade press, use it but note it briefly.
+- **Date discipline.** Every "NEW THIS WEEK" item must have a publish date that falls within the prompt's research window relative to the resolved date — the AI brief uses 7 days (with a 14-day Tier-1 durability exception for frontier-lab releases per the current prompt revision); the regulatory brief uses 7 days (with a 14-day strategic-impact exception). If you're unsure of the publish date, search until you find it.
+- **Tight prose.** Prompts cap card text at ≤2 short lines; respect it.
+- **Accept partial success.** If one kind's research turns up nothing publishable for the window, write a brief that says so honestly in the Hero sub-copy rather than padding with low-quality items.
