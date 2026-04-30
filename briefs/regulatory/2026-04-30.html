@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Aptoide Connect · Daily regulatory brief · 30 Apr 2026</title>
+<link rel="icon" type="image/png" href="../../favicon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --bg: #0d0e24;
+  --bg-2: #141634;
+  --card: #1a1c3c;
+  --card-2: #20234a;
+  --card-hover: #242852;
+  --ink: #f2f3ff;
+  --ink-dim: #b7b9e0;
+  --ink-mute: #7d81a8;
+  --rule: rgba(242,243,255,0.08);
+  --rule-strong: rgba(242,243,255,0.14);
+  --focus: #ff9554;
+  --urgent: #ff5c7c;
+  --cool: #6d8cff;
+  --violet: #9b72ff;
+  --mint: #5ee1a6;
+  --amber: #ffbe3d;
+  --sky: #5ac8ff;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: 'Poppins', system-ui, sans-serif;
+  background:
+    radial-gradient(1400px 800px at 90% -15%, rgba(155,114,255,0.38), transparent 55%),
+    radial-gradient(1100px 700px at -8% 18%, rgba(255,149,84,0.28), transparent 55%),
+    radial-gradient(900px 700px at 35% 55%, rgba(255,92,124,0.18), transparent 60%),
+    radial-gradient(1300px 700px at 55% 115%, rgba(109,140,255,0.28), transparent 55%),
+    radial-gradient(700px 500px at 95% 70%, rgba(94,225,166,0.12), transparent 55%),
+    var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+  line-height: 1.5;
+}
+.wrap { max-width: 1240px; margin: 0 auto; padding: 48px 32px 96px; }
+a { color: var(--violet); text-decoration: none; }
+a:hover { text-decoration: underline; text-decoration-style: dotted; }
+
+/* HERO */
+.hero { display: grid; grid-template-columns: 1.4fr 0.9fr; gap: 48px; align-items: end; padding-bottom: 36px; border-bottom: 1px solid var(--rule); }
+.kicker { display: inline-flex; align-items: center; gap: 10px; font-size: 0.78rem; font-weight: 600; color: var(--ink-dim); text-transform: uppercase; letter-spacing: 0.14em; }
+.kicker .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 14px var(--mint); animation: pulse 2.4s ease-in-out infinite; }
+@keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.55; transform: scale(0.85); } }
+.hero h1 { font-size: clamp(2.2rem, 4.8vw, 3.6rem); font-weight: 800; margin: 18px 0 14px; line-height: 1.05; letter-spacing: -0.025em; }
+.hero h1 .accent {
+  background: linear-gradient(90deg, #ffb06c 0%, #ff5c7c 40%, #c96cff 75%, #6d8cff 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero p.sub { color: var(--ink-dim); max-width: 56ch; font-size: 1rem; margin: 0; }
+.date-block { text-align: right; font-weight: 800; line-height: 1; }
+.date-block .day { font-size: clamp(3.4rem, 7vw, 5.2rem); background: linear-gradient(135deg, #ffb06c, #ff5c7c 55%, #9b72ff); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -0.04em; }
+.date-block .yr { font-size: 0.82rem; color: var(--ink-mute); letter-spacing: 0.32em; margin-top: 8px; font-weight: 600; }
+
+/* SCOREBOARD */
+.scoreboard { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 36px 0 48px; }
+.score { position: relative; padding: 20px 22px; border-radius: 16px; background: var(--card); border: 1px solid var(--rule); overflow: hidden; transition: transform 0.18s ease, box-shadow 0.18s ease; }
+.score::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 3px; background: var(--c); border-radius: 2px; box-shadow: 0 0 16px 1px var(--c); }
+.score::after { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, color-mix(in srgb, var(--c) 18%, transparent), transparent 60%); pointer-events: none; }
+.score:hover { transform: translateY(-2px); box-shadow: 0 12px 30px -16px color-mix(in srgb, var(--c) 70%, transparent); }
+.score .lbl { font-size: 0.72rem; font-weight: 600; color: var(--ink-mute); text-transform: uppercase; letter-spacing: 0.15em; position: relative; z-index: 1; }
+.score .num { font-size: 1.65rem; font-weight: 800; color: var(--c); margin: 6px 0 4px; text-shadow: 0 0 22px color-mix(in srgb, var(--c) 55%, transparent); position: relative; z-index: 1; }
+.score .meta { font-size: 0.78rem; color: var(--ink-dim); position: relative; z-index: 1; }
+.score.act { --c: var(--urgent); }
+.score.new { --c: var(--mint); }
+.score.hot { --c: var(--violet); }
+.score.watch { --c: var(--sky); }
+
+/* SECTION TITLES */
+.section-title { display: flex; align-items: center; gap: 18px; margin: 56px 0 18px; }
+.section-title .num {
+  font-weight: 800; font-size: 0.88rem; letter-spacing: 0.24em;
+  background: linear-gradient(90deg, var(--focus), var(--urgent) 55%, var(--violet));
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.section-title h2 { font-size: 1.4rem; font-weight: 700; margin: 0; letter-spacing: -0.015em; }
+.section-title .rule { flex: 1; height: 1px; background: linear-gradient(90deg, var(--rule-strong), transparent 80%); }
+
+/* FOCUS TODAY */
+.focus-wrap {
+  position: relative; padding: 4px; border-radius: 22px;
+  background: linear-gradient(135deg, #ffb06c 0%, #ff5c7c 40%, #c96cff 75%, #6d8cff 100%);
+  background-size: 220% 220%;
+  animation: focusShift 9s ease-in-out infinite;
+  box-shadow: 0 24px 60px -28px rgba(255,92,124,0.6), 0 30px 80px -40px rgba(155,114,255,0.5);
+  margin-bottom: 8px;
+}
+@keyframes focusShift { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+.focus-inner { background: var(--bg-2); border-radius: 18px; padding: 24px 24px 28px; }
+.focus-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.focus-bar h3 { margin: 0; font-size: 1.05rem; font-weight: 700; letter-spacing: -0.005em; }
+.focus-bar .priority { font-size: 0.7rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: linear-gradient(135deg, var(--urgent), var(--violet)); color: #fff; letter-spacing: 0.16em; text-transform: uppercase; box-shadow: 0 0 18px -4px var(--urgent); }
+.focus-items { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.focus-item {
+  position: relative; padding: 22px 22px 18px; border-radius: 14px;
+  background: var(--card-2);
+  background-image: linear-gradient(135deg, rgba(255,149,84,0.08), transparent 55%);
+  border: 1px solid color-mix(in srgb, var(--focus) 18%, var(--rule));
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.focus-item::before { content: ""; position: absolute; top: 0; left: 12px; right: 12px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--focus), var(--urgent)); box-shadow: 0 0 22px rgba(255,149,84,0.75); }
+.focus-item:hover { transform: translateY(-2px); box-shadow: 0 16px 42px -20px rgba(255,92,124,0.55); }
+.focus-item-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 14px; }
+.focus-item-head h3 { margin: 0; font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; }
+
+/* facts dl */
+.facts { display: grid; grid-template-columns: 70px 1fr; gap: 6px 14px; margin: 0 0 14px; }
+.facts dt { font-size: 0.7rem; font-weight: 700; color: var(--ink-mute); text-transform: uppercase; letter-spacing: 0.12em; padding-top: 3px; }
+.facts dd { margin: 0; font-size: 0.9rem; color: var(--ink); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.facts dd.dim { color: var(--ink-dim); }
+.facts dd.next-row { color: var(--ink); }
+.pill { display: inline-flex; align-items: center; padding: 4px 10px; font-size: 0.74rem; font-weight: 600; border-radius: 999px; background: rgba(255,92,124,0.22); color: #ffa4b7; box-shadow: inset 0 0 0 1px rgba(255,92,124,0.28); letter-spacing: 0.04em; }
+.pill.cool { background: rgba(94,225,166,0.18); color: #7fecb8; box-shadow: inset 0 0 0 1px rgba(94,225,166,0.28); }
+.pill.amber { background: rgba(255,190,61,0.22); color: #ffdc88; box-shadow: inset 0 0 0 1px rgba(255,190,61,0.28); }
+.pill.violet { background: rgba(155,114,255,0.22); color: #d2bbff; box-shadow: inset 0 0 0 1px rgba(155,114,255,0.28); }
+
+/* status pills */
+.status { display: inline-flex; align-items: center; padding: 5px 12px; font-size: 0.72rem; font-weight: 700; border-radius: 999px; letter-spacing: 0.08em; text-transform: uppercase; flex-shrink: 0; }
+.status.new       { background: rgba(94,225,166,0.22); color: #8df5c1;  box-shadow: inset 0 0 0 1px rgba(94,225,166,0.25); }
+.status.imminent  { background: rgba(255,92,124,0.25); color: #ffa4b7;  box-shadow: inset 0 0 0 1px rgba(255,92,124,0.25); }
+.status.active    { background: rgba(155,114,255,0.25); color: #d2bbff; box-shadow: inset 0 0 0 1px rgba(155,114,255,0.25); }
+.status.live      { background: rgba(94,225,166,0.20); color: #7fecb8;  box-shadow: inset 0 0 0 1px rgba(94,225,166,0.25); }
+.status.launching { background: rgba(90,200,255,0.22); color: #a8e2ff;  box-shadow: inset 0 0 0 1px rgba(90,200,255,0.25); }
+.status.pending   { background: rgba(255,190,61,0.22); color: #ffdc88;  box-shadow: inset 0 0 0 1px rgba(255,190,61,0.25); }
+.status.watch     { background: rgba(109,140,255,0.20); color: #b3c3ff; box-shadow: inset 0 0 0 1px rgba(109,140,255,0.25); }
+
+/* suggested-action */
+.suggested-action {
+  position: relative; display: grid; grid-template-columns: 24px 1fr; gap: 10px; padding: 14px 16px 14px 14px;
+  background: linear-gradient(135deg, rgba(255,149,84,0.20), rgba(255,92,124,0.18) 55%, rgba(155,114,255,0.20));
+  border: 1px solid rgba(255,149,84,0.38); border-radius: 12px;
+  box-shadow: inset 0 0 50px -20px rgba(255,149,84,0.4), 0 6px 18px -10px rgba(255,92,124,0.35);
+  margin-top: 4px;
+}
+.suggested-action::before {
+  content: "→"; font-weight: 800; color: var(--focus); font-size: 1.05rem; line-height: 1.3;
+  text-shadow: 0 0 10px rgba(255,149,84,0.8);
+}
+.sa-label { display: block; font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.18em; color: var(--focus); margin-bottom: 2px; }
+.sa-body { font-size: 0.86rem; line-height: 1.45; color: var(--ink); }
+
+/* source links */
+.focus-src, .hot-src, .news-src, .watch-src {
+  display: inline-block; margin-top: 12px; font-size: 0.78rem; font-weight: 600;
+  color: var(--violet); letter-spacing: 0.02em;
+}
+.focus-src:hover, .hot-src:hover, .news-src:hover, .watch-src:hover { text-decoration: underline; text-decoration-style: dotted; }
+
+/* CHIPS */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+.chip { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.04em; color: #fff; }
+.chip.android    { background: linear-gradient(135deg, #2ec47a, #1e9d63); }
+.chip.ios        { background: linear-gradient(135deg, #4a86ef, #2f6bd4); }
+.chip.law-eu     { background: linear-gradient(135deg, #a27aff, #7a4df0); }
+.chip.law-uk     { background: linear-gradient(135deg, #5a7ce0, #3354b8); }
+.chip.law-br     { background: linear-gradient(135deg, #c65cdf, #9931b8); }
+.chip.law-us     { background: linear-gradient(135deg, #9761e0, #6a35b8); }
+.chip.law-asia   { background: linear-gradient(135deg, #3dc7b8, #1a8a7f); }
+.chip.dsa        { background: linear-gradient(135deg, #f05e95, #c93566); }
+.chip.dma        { background: linear-gradient(135deg, #f57b45, #d5531e); }
+.chip.age        { background: linear-gradient(135deg, #e75a93, #b52f62); }
+.chip.billing    { background: linear-gradient(135deg, #ffd262, #d59b1f); color: #2a1f00; }
+.chip.competitor { background: linear-gradient(135deg, #ff8787, #ef5a5a); }
+
+/* NEWS */
+.news { background: var(--card); border: 1px solid var(--rule); border-radius: 18px; padding: 8px 0; }
+.news ul { list-style: none; margin: 0; padding: 0; }
+.news li { display: grid; grid-template-columns: 110px 1fr; gap: 24px; padding: 22px 26px; border-bottom: 1px solid var(--rule); }
+.news li:last-child { border-bottom: none; }
+.news .date { font-weight: 700; font-size: 0.85rem; color: var(--ink-dim); }
+.news .date .d { display: block; font-size: 1.6rem; font-weight: 800; color: var(--ink); line-height: 1; letter-spacing: -0.02em; }
+.news .date .wd { display: block; font-size: 0.7rem; color: var(--ink-mute); margin-top: 4px; letter-spacing: 0.16em; text-transform: uppercase; }
+.news .body h4 { margin: 0 0 6px; font-size: 1.02rem; font-weight: 700; letter-spacing: -0.01em; }
+.news .body p { margin: 0 0 10px; font-size: 0.88rem; color: var(--ink-dim); line-height: 1.5; }
+.news .why { margin-top: 8px; font-size: 0.84rem; color: var(--ink); padding: 8px 12px; border-left: 2px solid var(--violet); background: rgba(155,114,255,0.07); border-radius: 4px; }
+.news .why .lbl { display: inline-block; font-size: 0.66rem; font-weight: 700; color: var(--violet); text-transform: uppercase; letter-spacing: 0.18em; margin-right: 8px; }
+
+/* HOT TOPICS */
+.hot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.hot {
+  position: relative; padding: 22px 22px 18px; border-radius: 14px;
+  background: var(--card);
+  background-image: linear-gradient(135deg, color-mix(in srgb, var(--accent) 10%, transparent), transparent 55%);
+  border: 1px solid var(--rule);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.hot::before { content: ""; position: absolute; top: 0; left: 12px; right: 12px; height: 3px; border-radius: 2px; background: var(--accent); box-shadow: 0 0 18px 1px var(--accent); }
+.hot:hover { transform: translateY(-3px); box-shadow: 0 16px 38px -18px color-mix(in srgb, var(--accent) 80%, transparent); }
+.hot-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 12px; }
+.hot-head h3 { margin: 0; font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; }
+
+/* WATCHLIST */
+.watchlist { border: 1.5px dashed var(--rule-strong); border-radius: 16px; padding: 22px 26px; background: rgba(20,22,52,0.5); }
+.watchlist ul { list-style: none; margin: 0; padding: 0; }
+.watchlist li { padding: 10px 0; border-bottom: 1px dashed var(--rule); font-size: 0.92rem; color: var(--ink-dim); line-height: 1.55; }
+.watchlist li:last-child { border-bottom: none; }
+.watchlist li strong { color: var(--ink); font-weight: 700; }
+
+/* FOOTER */
+.foot { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--rule); font-size: 0.78rem; color: var(--ink-mute); display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px; }
+.legend .chip { font-size: 0.66rem; padding: 3px 9px; }
+
+/* RESPONSIVE */
+@media (max-width: 720px) {
+  .wrap { padding: 32px 18px 64px; }
+  .hero { grid-template-columns: 1fr; gap: 18px; }
+  .date-block { text-align: left; }
+  .scoreboard { grid-template-columns: 1fr 1fr; }
+  .focus-items { grid-template-columns: 1fr; }
+  .hot-grid { grid-template-columns: 1fr; }
+  .news li { grid-template-columns: 1fr; gap: 8px; }
+  .news .date { font-size: 0.78rem; }
+  .news .date .d { font-size: 1.2rem; display: inline; margin-right: 8px; }
+  .news .date .wd { display: inline; }
+  .facts { grid-template-columns: 60px 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <div class="kicker"><span class="dot"></span> Aptoide Connect · Daily regulatory brief</div>
+      <h1>What you need to know <span class="accent">today</span>.</h1>
+      <p class="sub">Apple takes a double hit at the gatekeeper layer: the Ninth Circuit refuses to pause its US external-payment fee changes en route to the Supreme Court, and the iOS 26 SDK floor for App Store Connect submissions goes live Tuesday. Plus Android Developer Verifier reaches user devices ahead of September enforcement in BR, ID, SG, TH.</p>
+    </div>
+    <div class="date-block">
+      <div class="day">30 / APR</div>
+      <div class="yr">2 0 2 6</div>
+    </div>
+  </section>
+
+  <!-- SCOREBOARD -->
+  <section class="scoreboard">
+    <div class="score act">
+      <div class="lbl">Act now</div>
+      <div class="num">2</div>
+      <div class="meta">iOS 26 SDK floor live · Apple US fee ruling</div>
+    </div>
+    <div class="score new">
+      <div class="lbl">New this week</div>
+      <div class="num">5</div>
+      <div class="meta">Apple ruling · SDK floor · Utah ASAA · ITIF</div>
+    </div>
+    <div class="score hot">
+      <div class="lbl">Hot topics</div>
+      <div class="num">6</div>
+      <div class="meta">Android Verifier · Brazil CADE · UK SMS · CTC</div>
+    </div>
+    <div class="score watch">
+      <div class="lbl">On watch</div>
+      <div class="num">3</div>
+      <div class="meta">EU AV app · Texas ASAA stay · Korea</div>
+    </div>
+  </section>
+
+  <!-- FOCUS TODAY -->
+  <div class="focus-wrap">
+    <div class="focus-inner">
+      <div class="focus-bar">
+        <h3>Focus today — do not scroll past</h3>
+        <span class="priority">Priority</span>
+      </div>
+      <div class="focus-items">
+
+        <!-- FOCUS 1: Apple SDK floor -->
+        <article class="focus-item">
+          <header class="focus-item-head">
+            <h3>iOS / iPadOS 26 SDK floor live for App Store Connect submissions</h3>
+            <span class="status live">Live</span>
+          </header>
+          <dl class="facts">
+            <dt>What</dt>    <dd class="dim">From Apr 28 every new App Store Connect upload — iOS, iPadOS, tvOS, visionOS, watchOS — must be built with the OS-26 SDK or later, requiring Xcode 26.</dd>
+            <dt>Where</dt>   <dd>Worldwide, all App Store storefronts via App Store Connect.</dd>
+            <dt>When</dt>    <dd><span class="pill">Live</span>Apr 28, 2026 onward</dd>
+            <dt>Now</dt>     <dd class="dim">Hard rejection at upload for builds compiled with older SDKs. Default: iOS 26 SDK applies the Liquid Glass UI to native components unless explicitly opted out.</dd>
+            <dt>Next</dt>    <dd class="next-row">No deprecation runway — already in force; minimum-OS-version targeting is still developer's choice.</dd>
+          </dl>
+          <div class="suggested-action">
+            <span>
+              <span class="sa-label">Impact on Connect</span>
+              <span class="sa-body">From Apr 28, the iOS Billing SDK and any first-party Aptoide Connect iOS binary must be built on Xcode 26 / iOS 26 SDK before they can ship via App Store Connect — including any internal TestFlight rebuild. Older toolchains in CI will be rejected at upload, so any partner using the iOS Billing SDK who still ships from Xcode 15 needs a toolchain bump before the next release.</span>
+            </span>
+          </div>
+          <a class="focus-src" href="https://developer.apple.com/news/upcoming-requirements/?id=02032026a" target="_blank" rel="noopener">Source · Apple Developer</a>
+        </article>
+
+        <!-- FOCUS 2: Apple Epic ruling -->
+        <article class="focus-item">
+          <header class="focus-item-head">
+            <h3>Ninth Circuit refuses to pause Apple's US external-payment fee changes</h3>
+            <span class="status new">New</span>
+          </header>
+          <dl class="facts">
+            <dt>What</dt>    <dd class="dim">Apple's stay request denied; the ruling that bars commission on external payments and lifts anti-steering restrictions stays in force as Apple petitions the Supreme Court.</dd>
+            <dt>Where</dt>   <dd>US App Store; case Epic v. Apple.</dd>
+            <dt>When</dt>    <dd><span class="pill">Apr 29</span>SCOTUS petition pending</dd>
+            <dt>Now</dt>     <dd class="dim">No fee on external payment links in the US; Apple's prior 27% off-app commission ruled to "effectively defeat the purpose" of allowing them.</dd>
+            <dt>Next</dt>    <dd class="next-row">SCOTUS cert decision is the next inflection — until then, US-side D2C economics remain favourable.</dd>
+          </dl>
+          <div class="suggested-action">
+            <span>
+              <span class="sa-label">Impact on Connect</span>
+              <span class="sa-body">Direct lift for Aptoide's iOS D2C flow in the US: external-link payments stay zero-commission while the SCOTUS petition is briefed, so any Connect partner pushing US iOS users out to a web checkout keeps the entire margin. Worth pulling the US iOS-Billing-SDK external-link entitlement docs forward in the partner-onboarding deck while the regime holds.</span>
+            </span>
+          </div>
+          <a class="focus-src" href="https://techcrunch.com/2026/04/29/apple-epic-games-app-store-fees-pause-changes-supreme-court/" target="_blank" rel="noopener">Source · TechCrunch</a>
+        </article>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- § 01 NEW THIS WEEK -->
+  <div class="section-title">
+    <span class="num">§ 01</span>
+    <h2>New this week</h2>
+    <span class="rule"></span>
+  </div>
+  <div class="news">
+    <ul>
+
+      <li>
+        <div class="date"><span class="d">29</span><span class="wd">Wed</span></div>
+        <div class="body">
+          <div class="chips"><span class="chip ios">iOS</span><span class="chip law-us">US</span><span class="chip billing">Billing</span></div>
+          <h4>Apple loses bid to pause App Store fee changes; SCOTUS appeal next</h4>
+          <p>The Ninth Circuit reversed its earlier stay on the US external-payment ruling, keeping fee-free external links live while Apple petitions the Supreme Court. Epic argued, and the panel agreed, that pausing the changes would erode the remedy.</p>
+          <div class="why"><span class="lbl">Why you</span>Confirms the regime today's iOS Billing SDK partner deck assumes for US: external-link entitlement = 0% Apple fee. Reset the SCOTUS-decision watch as the next gating event for US D2C economics.</div>
+          <a class="news-src" href="https://appleinsider.com/articles/26/04/29/app-store-policy-must-change-as-epic-convinces-us-circuit-court-to-reverse-stay" target="_blank" rel="noopener">Source · AppleInsider</a>
+        </div>
+      </li>
+
+      <li>
+        <div class="date"><span class="d">28</span><span class="wd">Tue</span></div>
+        <div class="body">
+          <div class="chips"><span class="chip ios">iOS</span></div>
+          <h4>iOS / iPadOS / tvOS / visionOS / watchOS 26 SDK floor takes effect</h4>
+          <p>From today, all App Store Connect uploads must be built with the OS-26 SDK and Xcode 26. Apps still target older deployment minimums; only the build SDK is forced upward.</p>
+          <div class="why"><span class="lbl">Why you</span>Direct submission-level requirement for any first-party iOS binary plus the iOS Billing SDK reference apps. Aptoide partners who still ship iOS builds from Xcode 15 need a toolchain bump before their next release.</div>
+          <a class="news-src" href="https://developer.apple.com/news/upcoming-requirements/?id=02032026a" target="_blank" rel="noopener">Source · Apple Developer</a>
+        </div>
+      </li>
+
+      <li>
+        <div class="date"><span class="d">27</span><span class="wd">Mon</span></div>
+        <div class="body">
+          <div class="chips"><span class="chip law-us">US</span><span class="chip age">Age</span></div>
+          <h4>CCIA voluntarily drops Utah ASAA challenge after legislative climbdown</h4>
+          <p>Utah HB 498 (signed Mar 18) pushed the App Store Accountability Act effective date to May 6, 2027 and stripped AG enforcement, leaving only a private right of action for minors and parents. CCIA — representing Apple, Google, Meta — withdrew its complaint Apr 21, formal dismissal Apr 27.</p>
+          <div class="why"><span class="lbl">Why you</span>Buys the Connect Developer Console roadmap one more year before Utah-specific age-gating obligations bite at the partner-store level. The private-right-of-action carve-out makes the operational risk smaller than the original 2026-effective version implied.</div>
+          <a class="news-src" href="https://www.deseret.com/politics/2026/04/27/apple-meta-google-drop-lawsuit-against-utah-app-store-verification-act-after-winning-lawsuit-against-similar-law-in-texas/" target="_blank" rel="noopener">Source · Deseret News</a>
+        </div>
+      </li>
+
+      <li>
+        <div class="date"><span class="d">27</span><span class="wd">Mon</span></div>
+        <div class="body">
+          <div class="chips"><span class="chip law-us">US-CA</span><span class="chip competitor">Lobbying</span></div>
+          <h4>California self-preferencing bill killed after Apple / Google lobbying push</h4>
+          <p>The bill — which would have barred Apple and Google from favouring their own apps in store rankings — was defeated. Apple's reported 2025 California lobbying spend hit $10M, a 27.9% YoY increase.</p>
+          <div class="why"><span class="lbl">Why you</span>State-level interventions on store ranking remain on hold in the largest US state. App Store / Play ranking surfaces stay the gatekeeper-controlled choke point for any Aptoide partner trying to rank against first-party apps in the US.</div>
+          <a class="news-src" href="https://appleinsider.com/articles/26/04/27/apples-massive-lobbying-effort-saves-it-from-new-app-store-rules" target="_blank" rel="noopener">Source · AppleInsider</a>
+        </div>
+      </li>
+
+      <li>
+        <div class="date"><span class="d">24</span><span class="wd">Fri</span></div>
+        <div class="body">
+          <div class="chips"><span class="chip law-uk">UK</span><span class="chip dma">SMS</span></div>
+          <h4>ITIF files comments to UK CMA on the Apple / Google SMS commitments package</h4>
+          <p>Industry think-tank weighs in on the April-effective SMS commitments — feedback period for next-phase conduct requirements is the channel to influence what the CMA codifies as binding obligations once voluntary commitments lapse.</p>
+          <div class="why"><span class="lbl">Why you</span>The CMA's iOS interoperability commitments are the lever Aptoide-style alt distribution will lean on if the EU DMA path stalls. Worth tracking which interoperability requests the CMA actually escalates from "voluntary" to "required" over the next quarter.</div>
+          <a class="news-src" href="https://itif.org/publications/2026/04/24/comments-uk-cma-recent-developments-apple-google-app-store-rules/" target="_blank" rel="noopener">Source · ITIF</a>
+        </div>
+      </li>
+
+      <li>
+        <div class="date"><span class="d">23</span><span class="wd">Thu</span></div>
+        <div class="body">
+          <div class="chips"><span class="chip android">Android</span><span class="chip law-asia">BR/ID/SG/TH</span></div>
+          <h4>Android Developer Verifier reaches user devices in System Services</h4>
+          <p>The verifier system service is now visible in Google System Services settings on Android devices, ahead of mandatory user-side enforcement in Brazil, Indonesia, Singapore and Thailand starting September 2026; global rollout follows in 2027.</p>
+          <div class="why"><span class="lbl">Why you</span>Brazil and the SEA trio are exactly Aptoide Connect's emerging-market core. The Verifier is the runtime hook through which Google will block install of apps lacking developer-identity registration — every partner shipping into BR/ID/SG/TH via Aptoide must complete verification on Play Console (or new Android Developer Console) before September.</div>
+          <a class="news-src" href="https://www.androidauthority.com/android-developer-verification-rollout-sideloading-flow-3653395/" target="_blank" rel="noopener">Source · Android Authority</a>
+        </div>
+      </li>
+
+    </ul>
+  </div>
+
+  <!-- § 02 HOT TOPICS -->
+  <div class="section-title">
+    <span class="num">§ 02</span>
+    <h2>Hot topics · still in play</h2>
+    <span class="rule"></span>
+  </div>
+  <div class="hot-grid">
+
+    <article class="hot" style="--accent: #2ec47a;">
+      <header class="hot-head">
+        <h3>Android Developer Verification — Sept 2026 enforcement in BR, ID, SG, TH</h3>
+        <span class="status launching">Launching</span>
+      </header>
+      <dl class="facts">
+        <dt>What</dt>    <dd class="dim">Mandatory developer-identity registration via Play Console or the new Android Developer Console; user-side blocking via the Android Developer Verifier system service.</dd>
+        <dt>Where</dt>   <dd>Brazil, Indonesia, Singapore, Thailand first; global by 2027+.</dd>
+        <dt>When</dt>    <dd><span class="pill amber">T-~5 mo</span>User enforcement Sep 2026 in BR/ID/SG/TH</dd>
+        <dt>Impact</dt>  <dd class="dim">Unverified developers' apps will refuse to install on Android in those four markets; sideload flows fall back to advanced-flow / ADB-only paths.</dd>
+        <dt>Next</dt>    <dd class="next-row">Audit the Aptoide Connect partner roster for any developer not yet enrolled in Play Console / ADC and push verification before August.</dd>
+      </dl>
+      <a class="hot-src" href="https://support.google.com/android-developer-console/answer/16650243?hl=en" target="_blank" rel="noopener">Source →</a>
+    </article>
+
+    <article class="hot" style="--accent: #c65cdf;">
+      <header class="hot-head">
+        <h3>Apple Brazil CADE alt-store regime in implementation</h3>
+        <span class="status active">Active</span>
+      </header>
+      <dl class="facts">
+        <dt>What</dt>    <dd class="dim">Apple must allow alternative iOS app marketplaces in Brazil under the December CADE settlement; alt-payment links and third-party payment methods enabled in parallel.</dd>
+        <dt>Where</dt>   <dd>Brazil iOS storefront.</dd>
+        <dt>When</dt>    <dd><span class="pill cool">Live (rolling)</span>105-day deadline ran out early April</dd>
+        <dt>Impact</dt>  <dd class="dim">Fee structure: 0% on static-text external mentions, 15% on clickable external-link payments, 5% Core Technology Commission on third-party iOS marketplaces.</dd>
+        <dt>Next</dt>    <dd class="next-row">Watch which third-party iOS marketplaces Apple actually approves for Brazil in the next quarter — the 5% CTC sets the baseline economics for any iOS Aptoide presence.</dd>
+      </dl>
+      <a class="hot-src" href="https://9to5mac.com/2025/12/23/apple-settles-brazilian-antitrust-case-with-app-store-policy-overhaul/" target="_blank" rel="noopener">Source →</a>
+    </article>
+
+    <article class="hot" style="--accent: #5a7ce0;">
+      <header class="hot-head">
+        <h3>UK CMA SMS commitments live; conduct requirements in flight</h3>
+        <span class="status live">Live</span>
+      </header>
+      <dl class="facts">
+        <dt>What</dt>    <dd class="dim">Apple and Google SMS-status commitments effective Apr 1: app-store fairness measures plus iOS interoperability access for developers; CMA reserves formal conduct requirements if commitments fall short.</dd>
+        <dt>Where</dt>   <dd>UK; Apple iOS / iPadOS and Google Android mobile platforms.</dd>
+        <dt>When</dt>    <dd><span class="pill cool">Live</span>Apr 1, 2026</dd>
+        <dt>Impact</dt>  <dd class="dim">UK becomes the second jurisdiction (after EU) where Apple must process formal interoperability requests on a clock — a foothold for any future iOS Aptoide footprint distinct from the EU DMA route.</dd>
+        <dt>Next</dt>    <dd class="next-row">First reportable evidence of compliance / non-compliance is what triggers the CMA's switch to mandatory conduct requirements.</dd>
+      </dl>
+      <a class="hot-src" href="https://www.gov.uk/government/news/cma-secures-commitments-from-apple-and-google-to-improve-fairness-in-app-store-processes-and-enhance-iOS-interoperability" target="_blank" rel="noopener">Source →</a>
+    </article>
+
+    <article class="hot" style="--accent: #f57b45;">
+      <header class="hot-head">
+        <h3>Apple EU Core Technology Commission — single business model</h3>
+        <span class="status live">Live</span>
+      </header>
+      <dl class="facts">
+        <dt>What</dt>    <dd class="dim">Since Jan 1, EU developers face a layered fee: 2% acquisition (new users, first 6 months), 5–13% store-services tier, plus the 5% Core Technology Commission. Best case 10%, worst case 20%.</dd>
+        <dt>Where</dt>   <dd>EU-27 iOS storefront and alt marketplaces.</dd>
+        <dt>When</dt>    <dd><span class="pill cool">Live</span>Jan 1, 2026</dd>
+        <dt>Impact</dt>  <dd class="dim">Headline saving over the prior 30% only when an app stays Tier 1 with mostly existing users — the typical D2C-scaling profile inflates back toward 20%.</dd>
+        <dt>Next</dt>    <dd class="next-row">EU enforcement signals next: developer surveys (Coalition for App Fairness) say Apple is still flouting the DMA — a fresh non-compliance procedure is the watchable trigger.</dd>
+      </dl>
+      <a class="hot-src" href="https://developer.apple.com/support/dma-and-apps-in-the-eu/" target="_blank" rel="noopener">Source →</a>
+    </article>
+
+    <article class="hot" style="--accent: #3dc7b8;">
+      <header class="hot-head">
+        <h3>Japan MSCA in force — alt iOS marketplaces from iOS 26.2</h3>
+        <span class="status live">Live</span>
+      </header>
+      <dl class="facts">
+        <dt>What</dt>    <dd class="dim">Japan's Mobile Software Competition Act took effect Dec 18, 2025; Apple's compliance plan permits alt iOS marketplaces and external payments starting with iOS 26.2.</dd>
+        <dt>Where</dt>   <dd>Japan; Apple App Store and Google Play.</dd>
+        <dt>When</dt>    <dd><span class="pill cool">Live</span>iOS 26.2 is the gating release</dd>
+        <dt>Impact</dt>  <dd class="dim">Third Asian gatekeeper jurisdiction (after Korea and the December China commission cuts) with an open alt-distribution lane — potential Aptoide iOS market expansion target if the entitlement burden is workable.</dd>
+        <dt>Next</dt>    <dd class="next-row">Validate the JFTC compliance reporting cadence and Apple's specific alt-marketplace entitlement terms for Japan vs the EU template.</dd>
+      </dl>
+      <a class="hot-src" href="https://www.law.kuleuven.be/ccm/blog/posts/japan_mobile_software_competition_act" target="_blank" rel="noopener">Source →</a>
+    </article>
+
+    <article class="hot" style="--accent: #e75a93;">
+      <header class="hot-head">
+        <h3>EU age-verification "mini-wallet" — pilot in 7 Member States this summer</h3>
+        <span class="status pending">Pending</span>
+      </header>
+      <dl class="facts">
+        <dt>What</dt>    <dd class="dim">Open-source EU Age Verification Blueprint (announced Apr 15) bundling ZKP-based age proofs, to be absorbed as a credential into national EUDI Wallets — every Member State must ship a wallet by Dec 31, 2026.</dd>
+        <dt>Where</dt>   <dd>FR, DK, GR, IT, ES, CY, IE pilot first; EU-27 by January 2027.</dd>
+        <dt>When</dt>    <dd><span class="pill amber">Summer 2026 pilot</span>EU-wide Jan 2027</dd>
+        <dt>Impact</dt>  <dd class="dim">Once live, the App Store and Google Play will need to honour ZKP age-tokens issued by the wallet — and so will any alt-store age-gating flow Aptoide ships into the EU.</dd>
+        <dt>Next</dt>    <dd class="next-row">Confirm whether any Aptoide Connect EU-facing age-rating / age-gate hook is wired to accept the upcoming wallet credential format.</dd>
+      </dl>
+      <a class="hot-src" href="https://ageverification.dev/" target="_blank" rel="noopener">Source →</a>
+    </article>
+
+  </div>
+
+  <!-- § 03 ON WATCH -->
+  <div class="section-title">
+    <span class="num">§ 03</span>
+    <h2>On watch</h2>
+    <span class="rule"></span>
+  </div>
+  <div class="watchlist">
+    <ul>
+      <li><strong>EU Age Verification Blueprint code maturity</strong> — early-month report flagged the white-label app was hacked in two minutes during initial testing; pilot rollout this summer depends on ZKP cryptography and integration code stabilising. <a class="watch-src" href="https://blog.mean.ceo/the-eu-age-verification-app/" target="_blank" rel="noopener">Source · mean.ceo blog</a></li>
+      <li><strong>Texas ASAA — preliminary injunction in place</strong> — Texas's App Store Accountability Act became effective Jan 1 but enforcement is paused while a First Amendment challenge proceeds; injunction status decides whether Texas-specific age-rating obligations rejoin the Connect roadmap. <a class="watch-src" href="https://www.texastribune.org/2025/12/23/texas-app-store-child-ban-age-verification/" target="_blank" rel="noopener">Source · Texas Tribune</a></li>
+      <li><strong>Apple SCOTUS petition timing</strong> — Apple's cert filing on the external-payment fee ruling is the next decision point for US D2C economics; until SCOTUS grants or denies, the zero-commission external-link regime stays in force. <a class="watch-src" href="https://techcrunch.com/2026/04/06/apple-epic-games-lawsuit-supreme-court-appeal-app-store-commission/" target="_blank" rel="noopener">Source · TechCrunch</a></li>
+    </ul>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="foot">
+    <div>Generated 2026-04-30T12:00:00Z · Auto-run by the Aptoide Connect regulatory digest GitHub Action.</div>
+    <div class="legend">
+      <span class="chip android">android</span>
+      <span class="chip ios">ios</span>
+      <span class="chip law-eu">law-eu</span>
+      <span class="chip law-uk">law-uk</span>
+      <span class="chip law-br">law-br</span>
+      <span class="chip law-us">law-us</span>
+      <span class="chip law-asia">law-asia</span>
+      <span class="chip dsa">dsa</span>
+      <span class="chip dma">dma</span>
+      <span class="chip age">age</span>
+      <span class="chip billing">billing</span>
+      <span class="chip competitor">competitor</span>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
