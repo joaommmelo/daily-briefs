@@ -1,6 +1,6 @@
 ---
 name: brief
-description: Generate the Aptoide Connect daily brief(s) directly in chat — no API key, no GitHub Action. Use when João wants to produce or regenerate a brief locally and commit the result. Args: "[ai|regulatory|both] [YYYY-MM-DD]". Defaults to "ai" for today (UTC).
+description: Generate the Aptoide Connect daily brief(s) directly in chat — no API key, no GitHub Action. Use when João wants to produce or regenerate a brief locally and commit the result. Args: "[ai|regulatory|both] [YYYY-MM-DD]". Defaults to "both" for today (UTC).
 ---
 
 # Generate Aptoide Connect daily brief(s) in chat
@@ -11,11 +11,11 @@ You are running the brief generation pipeline that normally lives in [scripts/ge
 
 The user invokes `/brief [kind] [date]`. Both arguments are optional.
 
-- **kind** — `ai`, `regulatory`, or `both`. Default: `ai`.
+- **kind** — `ai`, `regulatory`, or `both`. Default: `both`.
 - **date** — `YYYY-MM-DD`. Default: today's date in UTC.
 
 Examples:
-- `/brief` → AI brief for today
+- `/brief` → both briefs for today
 - `/brief ai` → AI brief for today
 - `/brief regulatory` → regulatory brief for today
 - `/brief both` → both briefs for today
@@ -49,13 +49,36 @@ If `kind=both`, generate the briefs **sequentially**, not in parallel — runnin
 
 ## After all briefs are written
 
-Run this once to refresh the landing pages and root redirect:
+**Prune briefs older than 10 days** before rebuilding the landing pages, so the index reflects the cleanup. Compute the cutoff as the resolved date minus 10 days, then delete any `briefs/ai/*.html` or `briefs/regulatory/*.html` whose `YYYY-MM-DD` filename is strictly older than the cutoff. Skip files with names that aren't a valid date.
+
+```bash
+cd /Users/joaomelo/GitHub/connect-daily-brief
+today="<resolved-date>"   # the same date used for this run
+cutoff=$(python3 -c "from datetime import date,timedelta; d=date.fromisoformat('${today}')-timedelta(days=10); print(d.isoformat())")
+echo "Pruning briefs dated before ${cutoff}"
+for dir in briefs/ai briefs/regulatory; do
+  [ -d "$dir" ] || continue
+  for f in "$dir"/*.html; do
+    [ -f "$f" ] || continue
+    base=$(basename "$f" .html)
+    [[ "$base" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || continue
+    if [[ "$base" < "$cutoff" ]]; then
+      echo "  delete $f"
+      rm "$f"
+    fi
+  done
+done
+```
+
+(Python is used for the date math because macOS BSD `date` doesn't support `-d`.)
+
+Then refresh the landing pages and root redirect:
 
 ```bash
 npm --prefix /Users/joaomelo/GitHub/connect-daily-brief run build:landing
 ```
 
-(This is a no-API call — it just regenerates the index files from the briefs that now exist on disk.)
+(No-API call — regenerates the index files from the briefs that now exist on disk, after the prune.)
 
 ## Final report to the user
 
