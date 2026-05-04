@@ -8,6 +8,15 @@ name: Daily briefs
 on:
   workflow_dispatch:
     inputs:
+      kind:
+        description: "Which brief(s) to generate."
+        type: choice
+        required: false
+        default: both
+        options:
+          - both
+          - ai
+          - regulatory
       force_date:
         description: "Override date (YYYY-MM-DD). Leave blank for today (UTC)."
         required: false
@@ -70,11 +79,22 @@ jobs:
         if: github.event.inputs.force != 'true'
         env:
           FORCE_DATE: ${{ github.event.inputs.force_date }}
+          KIND: ${{ github.event.inputs.kind }}
         run: |
           stamp="${FORCE_DATE:-$(date -u +%Y-%m-%d)}"
-          if [ -f "briefs/regulatory/${stamp}.html" ] && [ -f "briefs/ai/${stamp}.html" ]; then
+          kind="${KIND:-both}"
+          case "$kind" in
+            ai)         needed=("briefs/ai/${stamp}.html") ;;
+            regulatory) needed=("briefs/regulatory/${stamp}.html") ;;
+            both|"")    needed=("briefs/ai/${stamp}.html" "briefs/regulatory/${stamp}.html") ;;
+          esac
+          missing=0
+          for f in "${needed[@]}"; do
+            [ -f "$f" ] || missing=1
+          done
+          if [ "$missing" -eq 0 ]; then
             echo "already_have_briefs=true" >> "$GITHUB_OUTPUT"
-            echo "::notice::Both briefs for ${stamp} already exist — skipping. Re-run with force=true to regenerate."
+            echo "::notice::Briefs for ${stamp} (${kind}) already exist — skipping. Re-run with force=true to regenerate."
           else
             echo "already_have_briefs=false" >> "$GITHUB_OUTPUT"
           fi
@@ -85,6 +105,7 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           FORCE_DATE: ${{ github.event.inputs.force_date }}
+          KIND: ${{ github.event.inputs.kind }}
           MODEL: ${{ vars.MODEL }}
           MAX_SEARCHES: ${{ vars.MAX_SEARCHES }}
         run: npm run generate

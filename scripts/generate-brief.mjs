@@ -334,7 +334,17 @@ async function main() {
     throw new Error(`Invalid date "${today}" — expected YYYY-MM-DD`);
   }
 
-  const kinds = Object.keys(KINDS);
+  const kindArg = (process.env.KIND || "both").trim().toLowerCase();
+  const allKinds = Object.keys(KINDS);
+  let kinds;
+  if (kindArg === "both" || kindArg === "") {
+    kinds = allKinds;
+  } else if (allKinds.includes(kindArg)) {
+    kinds = [kindArg];
+  } else {
+    throw new Error(`Invalid KIND "${kindArg}" — expected one of: ${allKinds.join(", ")}, both`);
+  }
+  console.log(`generating: ${kinds.join(" + ")} for ${today}`);
   const results = await Promise.allSettled(
     kinds.map((k) => generateBrief(k, today)),
   );
@@ -350,9 +360,9 @@ async function main() {
     }
   });
 
-  // Always rebuild landing pages + root redirect for whatever was written
-  // (including pre-existing briefs from prior runs).
-  for (const k of kinds) {
+  // Always rebuild landing pages + root redirect for whatever is on disk
+  // (including briefs from prior runs and from kinds skipped this run).
+  for (const k of allKinds) {
     try {
       await buildLandingPage(k);
     } catch (err) {
