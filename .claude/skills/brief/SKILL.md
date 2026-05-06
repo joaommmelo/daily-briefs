@@ -80,6 +80,27 @@ npm --prefix /Users/joaomelo/GitHub/connect-daily-brief run build:landing
 
 (No-API call — regenerates the index files from the briefs that now exist on disk, after the prune.)
 
+## Publish — commit + push
+
+Once the briefs are written, the prune is done, and the landing pages are rebuilt, **commit and push automatically**. João has authorised this step durably via this skill — do not stop to ask.
+
+Stage only the directories this skill owns (briefs, the rebuilt landing pages, the root redirect), commit with the standard message, and push. Run the three commands in sequence, not in parallel, so a failure at any step is visible.
+
+```bash
+git -C /Users/joaomelo/GitHub/connect-daily-brief add briefs/ regulatory/ ai/ index.html
+git -C /Users/joaomelo/GitHub/connect-daily-brief commit -m "brief: <resolved-date>"
+git -C /Users/joaomelo/GitHub/connect-daily-brief push
+```
+
+Notes:
+
+- **Don't `git add -A` or `git add .`** — only the four paths above. Anything else in the worktree (a half-edited prompt, an experimental script) is the user's in-progress work and must not get swept into the brief commit.
+- **Don't add a Co-Authored-By trailer** unless João tells you to in a given run. The repo's commit history (`brief: YYYY-MM-DD`) is the convention; match it.
+- **Don't `--amend`** previous commits. Always create a new commit.
+- **Don't `--no-verify`** to skip hooks. If a pre-commit hook fails, surface the failure in the final report and let João decide whether to retry — don't bypass.
+- **If the commit step says "nothing to commit"** (e.g. all files were already committed in an earlier run), skip the push and note this in the final report.
+- **If the push fails** (network, auth, non-fast-forward), stop there, do not retry destructively, and surface the exact error in the final report.
+
 ## Final report to the user
 
 Output a short summary covering:
@@ -87,13 +108,7 @@ Output a short summary covering:
 - Which brief(s) were written, with file paths and approximate sizes.
 - Number of `WebSearch` calls used per kind.
 - A few highlights from each brief (3–5 of the most notable items, one line each) so the user knows what's in there without opening the file.
-- The commit + push commands, but **do not run them yourself** — the user owns the publish step:
-
-  ```bash
-  git -C /Users/joaomelo/GitHub/connect-daily-brief add briefs/ regulatory/ ai/ index.html
-  git -C /Users/joaomelo/GitHub/connect-daily-brief commit -m "brief: <date>"
-  git -C /Users/joaomelo/GitHub/connect-daily-brief push
-  ```
+- **Publish status**: commit hash + short message, and whether `git push` succeeded. If anything in the publish step failed, say so plainly and quote the error.
 
 ## Quality bar (in addition to whatever each prompt specifies)
 
