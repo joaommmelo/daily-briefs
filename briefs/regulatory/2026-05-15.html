@@ -37,30 +37,15 @@ a{color:var(--ink);text-decoration:none}
 .kicker{display:inline-flex;align-items:center;gap:10px;color:var(--ink-dim);font-weight:500;letter-spacing:.18em;text-transform:uppercase;font-size:.74rem}
 .kicker .dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px 1px var(--mint);animation:pulse 2.2s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1.15)}}
-h1{font-size:clamp(2rem,4.2vw,3rem);font-weight:800;line-height:1.05;margin:14px 0 10px;letter-spacing:-.015em}
+h1{font-size:clamp(2rem,4.2vw,3rem);font-weight:800;line-height:1.05;margin:14px 0 0;letter-spacing:-.015em}
 h1 .accent{background:linear-gradient(90deg,#ffb06c,#ff5c7c 45%,#9b72ff 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:var(--ink-dim);max-width:62ch;font-size:1.02rem;margin:0}
 .daynum{text-align:right;font-weight:800;letter-spacing:-.02em;line-height:.95}
 .daynum .d{font-size:4.4rem;background:linear-gradient(135deg,#ffb06c,#ff5c7c 50%,#9b72ff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 30px rgba(255,149,84,0.35)}
 .daynum .m{display:block;color:var(--ink-dim);font-weight:600;letter-spacing:.22em;font-size:.78rem;margin-top:6px}
 
-/* SCOREBOARD */
-.scoreboard{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:42px}
-.tile{position:relative;padding:18px 18px 16px 22px;background:var(--card);border:1px solid var(--rule-strong);border-radius:16px;transition:transform .18s ease,box-shadow .18s ease;overflow:hidden}
-.tile::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;background:var(--c);box-shadow:0 0 16px 1px var(--c)}
-.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 18%,transparent),transparent 60%);pointer-events:none}
-.tile > *{position:relative}
-.tile:hover{transform:translateY(-2px);box-shadow:0 12px 28px -16px color-mix(in srgb,var(--c) 60%,transparent)}
-.tile .label{color:var(--ink-dim);text-transform:uppercase;letter-spacing:.16em;font-size:.7rem;font-weight:600}
-.tile .num{font-weight:800;font-size:1.65rem;margin-top:6px;text-shadow:0 0 22px color-mix(in srgb,var(--c) 55%,transparent)}
-.tile .desc{color:var(--ink-mute);font-size:.82rem;margin-top:2px}
-.tile.urgent{--c:var(--urgent)}
-.tile.new{--c:var(--mint)}
-.tile.hot{--c:var(--violet)}
-.tile.watch{--c:var(--sky)}
-
 /* SECTION */
-.section{margin-top:54px}
+.section{margin-top:44px}
+.section:first-of-type{margin-top:8px}
 .section-title{display:flex;align-items:center;gap:14px;margin-bottom:18px}
 .section-title .num{font-weight:700;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;background:linear-gradient(90deg,var(--focus),var(--urgent) 55%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
 .section-title h2{font-size:1.4rem;font-weight:700;margin:0;letter-spacing:-.01em}
@@ -168,7 +153,6 @@ h1 .accent{background:linear-gradient(90deg,#ffb06c,#ff5c7c 45%,#9b72ff 95%);-we
 @media (max-width:980px){
   .focus-items{grid-template-columns:1fr}
   .hot-grid{grid-template-columns:1fr}
-  .scoreboard{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:720px){
   .wrap{padding:28px 18px 60px}
@@ -189,37 +173,12 @@ h1 .accent{background:linear-gradient(90deg,#ffb06c,#ff5c7c 45%,#9b72ff 95%);-we
   <div>
     <span class="kicker"><span class="dot"></span>Aptoide Connect · Daily regulatory brief</span>
     <h1>What you need to know <span class="accent">today</span>.</h1>
-    <p class="sub">EU's interoperability consultation on Google Android closed Wed for stakeholder comments — the proposed measures would force Google to open Android to third-party AI agents and competing app interactions. Apple's iOS 26.5 shipped DMA wearable interop ahead of the 1 June deadline, and Brazil's App Store now enforces a betting-license requirement with Superbet first through the door. Sept-30 Android Developer Verification deadline is now T-138 days.</p>
   </div>
   <div class="daynum">
     <span class="d">15</span>
     <span class="m">MAY · 2026</span>
   </div>
 </header>
-
-<!-- SCOREBOARD -->
-<section class="scoreboard">
-  <div class="tile urgent">
-    <div class="label">Act now</div>
-    <div class="num">2</div>
-    <div class="desc">EU Android interop &amp; Apple DMA 1 Jun</div>
-  </div>
-  <div class="tile new">
-    <div class="label">New this week</div>
-    <div class="num">7</div>
-    <div class="desc">Items shipped 8–14 May</div>
-  </div>
-  <div class="tile hot">
-    <div class="label">Hot topics</div>
-    <div class="num">6</div>
-    <div class="desc">Ongoing sagas still material</div>
-  </div>
-  <div class="tile watch">
-    <div class="label">On watch</div>
-    <div class="num">4</div>
-    <div class="desc">US state ASA + DSA + HarmonyOS</div>
-  </div>
-</section>
 
 <!-- FOCUS -->
 <section class="section">
@@ -238,7 +197,7 @@ h1 .accent{background:linear-gradient(90deg,#ffb06c,#ff5c7c 45%,#9b72ff 95%);-we
         </header>
         <dl class="facts">
           <dt>What</dt><dd class="dim">From 30 Sep 2026, apps must be registered by a verified developer to install or update on certified Android devices in Brazil, Indonesia, Singapore, and Thailand. Unverified installs require ADB or an "advanced flow". Global rollout in 2027.</dd>
-          <dt>Where</dt><dd>Brazil, Indonesia, Singapore, Thailand · all sideload + alternative-store paths on certified Android.</dd>
+          <dt>Where</dt><dd>BR, ID, SG, TH · all sideload + alternative-store install paths on certified Android.</dd>
           <dt>When</dt><dd><span class="pill">T-138 days</span>30 September 2026</dd>
           <dt>Now</dt><dd class="dim">Verification is open in Play Console and the new Android Developer Console; tools have rolled out to all developers since March. Early access for limited distribution starts June.</dd>
           <dt>Next</dt><dd class="next-row">"Android Developer Verifier" app rolls onto user phones ahead of Sept enforcement to enforce the install-time check.</dd>
@@ -246,7 +205,7 @@ h1 .accent{background:linear-gradient(90deg,#ffb06c,#ff5c7c 45%,#9b72ff 95%);-we
         <div class="suggested-action">
           <div class="sa-content">
             <span class="sa-label">Impact on Connect</span>
-            <span class="sa-body">From 30 Sep 2026, every developer submitting to Aptoide for BR / ID / SG / TH distribution must be Google-verified or their app will not install on certified devices — the Developer Console must surface a verification-status check at submission and the Partner Console feeds for these four geos need a routing rule that gates unverified developers. BR + ID alone are top-volume Connect markets.</span>
+            <span class="sa-body">From 30 Sep 2026, every developer submitting to Aptoide for BR / ID / SG / TH distribution must be Google-verified or their app will refuse to install on certified devices. The Developer Console submission flow needs a verification-status check at intake, and the Partner Console feeds for these four geos need a routing rule that gates unverified developers. BR + ID alone are top-volume Connect markets.</span>
           </div>
         </div>
         <a class="focus-src" href="https://developer.android.com/blog/posts/android-developer-verification-rolling-out-to-all-developers-on-play-console-and-android-developer-console" target="_blank" rel="noopener">Source · Android Developers Blog</a>
@@ -267,7 +226,7 @@ h1 .accent{background:linear-gradient(90deg,#ffb06c,#ff5c7c 45%,#9b72ff 95%);-we
         <div class="suggested-action">
           <div class="sa-content">
             <span class="sa-label">Impact on Connect</span>
-            <span class="sa-body">A specification decision that forces Google to expose app-interaction APIs to third-party agents could open a parallel path for Aptoide's D2C and Partner Console flows — letting third-party AI assistants invoke install / update / discover on Android without going through Play Services. Worth watching the precise scope of the wake-word and "interact with user apps" obligations once the Commission moves to a decision.</span>
+            <span class="sa-body">A specification decision that forces Google to expose app-interaction APIs to third-party agents could open a parallel route for Aptoide's D2C and Partner Console install / update / discover flows on EU-27 Android — without Play Services gating. Worth watching the precise scope of the wake-word and "interact with user apps" obligations once the Commission moves to a decision.</span>
           </div>
         </div>
         <a class="focus-src" href="https://digital-strategy.ec.europa.eu/en/news/commission-seeks-feedback-measures-ensure-interoperability-googles-android-under-digital-markets" target="_blank" rel="noopener">Source · European Commission</a>
@@ -275,20 +234,20 @@ h1 .accent{background:linear-gradient(90deg,#ffb06c,#ff5c7c 45%,#9b72ff 95%);-we
 
       <article class="focus-item">
         <header class="focus-item-head">
-          <h3>Apple Brazil — betting-license now mandatory; Superbet first app live</h3>
+          <h3>Apple Brazil — betting license now mandatory; Superbet first app live</h3>
           <span class="status live">Live</span>
         </header>
         <dl class="facts">
-          <dt>What</dt><dd class="dim">Apple now requires a valid fixed-odds betting license from Brazil's Secretariat of Prizes and Bets (SPA) for any gambling-feature app in the BR App Store. Submissions began processing 8 May; Superbet became the first licensed betting app live on 13 May.</dd>
+          <dt>What</dt><dd class="dim">Apple now requires a valid fixed-odds betting license from Brazil's Secretariat of Prizes and Bets (SPA) for any gambling-feature app in the BR App Store. Submissions began processing 8 May; Superbet became the first licensed app live on 13 May.</dd>
           <dt>Where</dt><dd>Apple App Store · Brazil only · iOS submissions via App Store Connect.</dd>
           <dt>When</dt><dd><span class="pill mint">Live</span>11–13 May 2026</dd>
-          <dt>Now</dt><dd class="dim">Developers must answer "Yes" to the App Store Connect gambling question, attach the SPA license, and resubmit a new app version to initiate verification. BR age rating jumps to A18.</dd>
+          <dt>Now</dt><dd class="dim">Developers answer "Yes" to the App Store Connect gambling question, attach the SPA license, and resubmit a new app version to initiate verification. BR age rating jumps to A18.</dd>
           <dt>Next</dt><dd class="next-row">Ends the era where licensed BR operators distributed via PWAs to avoid the App Store gap; alt-store paths under the CADE settlement remain.</dd>
         </dl>
         <div class="suggested-action">
           <div class="sa-content">
             <span class="sa-label">Impact on Connect</span>
-            <span class="sa-body">Aptoide's BR Partner Console feed should mirror Apple's licensed-betting filter so that gambling apps without an SPA license don't slip through D2C discovery — and BR-age-rating handling needs to track the A18 forcing. Tier-2 opportunity: the post-CADE alt-store path is now the easier route into BR for licensed operators that don't want to wait in Apple's verification queue.</span>
+            <span class="sa-body">Aptoide's BR Partner Console feed should mirror Apple's licensed-betting filter so unlicensed gambling apps don't slip through D2C discovery — and BR age-rating handling needs to track the A18 forcing. Tier-2 opportunity: the post-CADE alt-store path is now the easier route into BR for licensed operators that don't want to wait in Apple's verification queue.</span>
           </div>
         </div>
         <a class="focus-src" href="https://developer.apple.com/news/?id=x4eyetnp" target="_blank" rel="noopener">Source · Apple Developer News</a>
@@ -309,7 +268,7 @@ h1 .accent{background:linear-gradient(90deg,#ffb06c,#ff5c7c 45%,#9b72ff 95%);-we
         <div class="chips"><span class="chip law-eu">Law · EU</span><span class="chip dma">DMA</span><span class="chip android">Android</span></div>
         <h4>ITIF and stakeholders file comments on EU's Google Android interoperability draft</h4>
         <p>Final stakeholder submissions land on the Commission's Art. 6(7) DMA preliminary findings (comments officially closed 13 May). Proposed measures would let third-party AI services launch on a custom wake word and interact with users' apps to send email, order food, share photos.</p>
-        <div class="why"><span class="lbl">Why you</span>If Google has to open Android app-interaction surfaces to third-party agents, that opens a parallel route for Aptoide's install/update/discover flows on EU-27 devices without depending on Play Services gating.</div>
+        <div class="why"><span class="lbl">Why you</span>If Google has to open Android app-interaction surfaces to third-party agents, that opens a parallel route for Aptoide's install / update / discover flows on EU-27 devices without depending on Play Services gating.</div>
         <a class="news-src" href="https://itif.org/publications/2026/05/14/comments-european-commission-proposed-measures-interoperability-google-android/" target="_blank" rel="noopener">Source · ITIF</a>
       </div>
     </li>
@@ -331,7 +290,7 @@ h1 .accent{background:linear-gradient(90deg,#ffb06c,#ff5c7c 45%,#9b72ff 95%);-we
         <div class="chips"><span class="chip law-eu">Law · EU</span><span class="chip dma">DMA</span><span class="chip android">Android</span></div>
         <h4>EU's Art. 6(7) DMA comment window on Google Android measures closes</h4>
         <p>Closing day for stakeholder submissions on the Commission's preliminary findings, which would require Google to give third-party AI services free, documented API access to wake-word activation, app-interaction APIs, and hardware/software resources across all OEM devices.</p>
-        <div class="why"><span class="lbl">Why you</span>The DMA Art. 6(7) lever has now produced the most aggressive interoperability draft to date; a specification decision in the coming months would directly shape what install/update paths Aptoide can build on EU Android without Play Services gating.</div>
+        <div class="why"><span class="lbl">Why you</span>The DMA Art. 6(7) lever has now produced the most aggressive interoperability draft to date; a specification decision in the coming months would directly shape what install / update paths Connect can build on EU Android without Play Services gating.</div>
         <a class="news-src" href="https://digital-markets-act.ec.europa.eu/dma100220-consultation-proposed-measures-interoperability-google-android-article-67-dma_en" target="_blank" rel="noopener">Source · DMA portal</a>
       </div>
     </li>
@@ -342,7 +301,7 @@ h1 .accent{background:linear-gradient(90deg,#ffb06c,#ff5c7c 45%,#9b72ff 95%);-we
         <div class="chips"><span class="chip law-eu">Law · EU</span><span class="chip dma">DMA</span><span class="chip ios">iOS</span></div>
         <h4>Apple ships iOS 26.5 DMA features — third-party wearable notifications, proximity pairing, Live Activities</h4>
         <p>Third-party earbuds get AirPods-style one-tap proximity pairing; third-party watches and TVs can receive interactive notifications and Live Activities from iPhone. Lands ahead of the 1 June DMA interop deadline for connected devices.</p>
-        <div class="why"><span class="lbl">Why you</span>Not a direct Connect surface, but the pattern is the test case for what "good-faith DMA interop" looks like from Apple — useful baseline for how Apple will frame compliance on app-distribution-side obligations later.</div>
+        <div class="why"><span class="lbl">Why you</span>Not a direct Connect surface, but the test case for what "good-faith DMA interop" looks like from Apple — useful baseline for how Apple will frame compliance on app-distribution-side obligations later.</div>
         <a class="news-src" href="https://daringfireball.net/linked/2026/05/12/new-dma-compliance-features-for-eu-users-in-ios-265" target="_blank" rel="noopener">Source · Daring Fireball</a>
       </div>
     </li>
@@ -363,7 +322,7 @@ h1 .accent{background:linear-gradient(90deg,#ffb06c,#ff5c7c 45%,#9b72ff 95%);-we
       <div class="body">
         <div class="chips"><span class="chip law-eu">Law · EU</span><span class="chip dma">DMA</span></div>
         <h4>European Commission publishes DMA smartphones interoperability factsheet</h4>
-        <p>Factsheet documents Apple's Bluetooth-accessory and notification-extension work in iOS 26, plus the upcoming 1 Jun 2026 batch (notifications, proximity pairing, audio switching) and the second batch on 1 Jun 2027 (third-party devices as audio routes). Mentions a cross-OS Apple/Google data-transfer solution for switchers.</p>
+        <p>Factsheet documents Apple's Bluetooth-accessory and notification-extension work in iOS 26, the upcoming 1 Jun 2026 batch (notifications, proximity pairing, audio switching) and the second batch on 1 Jun 2027 (third-party devices as audio routes). Mentions a cross-OS Apple/Google data-transfer solution for switchers.</p>
         <div class="why"><span class="lbl">Why you</span>The Commission's framing — that the 1 June DMA deadline is a fixed delivery slot for several Apple obligations at once — sets expectations for the same enforcement rhythm on app-distribution-side DMA obligations.</div>
         <a class="news-src" href="https://digital-markets-act.ec.europa.eu/factsheet-how-dma-making-smartphones-better-interoperability-and-data-portability-case-studies-2026-05-11_en" target="_blank" rel="noopener">Source · DMA portal</a>
       </div>
@@ -375,7 +334,7 @@ h1 .accent{background:linear-gradient(90deg,#ffb06c,#ff5c7c 45%,#9b72ff 95%);-we
         <div class="chips"><span class="chip law-eu">Law · EU</span><span class="chip dma">DMA</span><span class="chip competitor">Competitor</span></div>
         <h4>Mozilla: 6M+ EU users have used the DMA browser-choice screen</h4>
         <p>Mozilla's policy team reports 6 million+ DMA browser-choice selections in 18 months — a quiet demonstration that the choice-screen remedy is moving real share. Used by both sides in the wider DMA debate.</p>
-        <div class="why"><span class="lbl">Why you</span>If the choice-screen pattern proves out for browsers, the Commission will lean on the same playbook for the "app distribution choice" obligations that Aptoide has long argued for — supports the alt-store positioning in EU.</div>
+        <div class="why"><span class="lbl">Why you</span>If the choice-screen pattern proves out for browsers, the Commission will lean on the same playbook for the "app distribution choice" obligations that Connect has long argued for — supports the alt-store positioning in EU.</div>
         <a class="news-src" href="https://blog.mozilla.org/netpolicy/2026/05/11/six-million-selections-later-how-the-dma-is-giving-people-browser-choice/" target="_blank" rel="noopener">Source · Mozilla blog</a>
       </div>
     </li>
@@ -397,7 +356,7 @@ h1 .accent{background:linear-gradient(90deg,#ffb06c,#ff5c7c 45%,#9b72ff 95%);-we
         <dt>What</dt><dd class="dim">From 30 Sep 2026, certified Android devices in BR/ID/SG/TH refuse to install or update apps from unverified developers. Verification is identity-only (D-U-N-S, government ID, legal entity), not content review.</dd>
         <dt>Where</dt><dd>BR, ID, SG, TH · certified Android devices · all install paths including alt-stores.</dd>
         <dt>When</dt><dd><span class="pill">T-138 days</span>30 September 2026</dd>
-        <dt>Impact</dt><dd class="dim">Developer Console ingestion in four high-volume Connect markets — submissions without a verified developer record cannot route into Aptoide feeds without breaking install on certified devices.</dd>
+        <dt>Impact</dt><dd class="dim">Developer Console ingestion in four high-volume Connect markets — submissions without a verified-developer record cannot route into Aptoide feeds without breaking install on certified devices.</dd>
         <dt>Next</dt><dd class="next-row">Early-access limited distribution opens June; user-facing Developer Verifier app rolls out ahead of Sept.</dd>
       </dl>
       <a class="hot-src" href="https://support.google.com/android-developer-console/answer/16650243?hl=en" target="_blank" rel="noopener">Source · Android Dev Console Help →</a>
@@ -412,7 +371,7 @@ h1 .accent{background:linear-gradient(90deg,#ffb06c,#ff5c7c 45%,#9b72ff 95%);-we
         <dt>What</dt><dd class="dim">Several Apple interop obligations (notifications to third-party devices, proximity pairing, audio switching) consolidate into a 1 Jun 2026 delivery; broader audio-route obligations follow on 1 Jun 2027.</dd>
         <dt>Where</dt><dd>EU-27 · iOS 26.5+ · third-party accessory makers.</dd>
         <dt>When</dt><dd><span class="pill">T-17 days</span>1 June 2026</dd>
-        <dt>Impact</dt><dd class="dim">Not a Connect-distribution-surface change directly, but the test case for Commission-enforced fixed-date DMA delivery — sets expectations for app-distribution-side obligations under the same Art. 6(7) process used against Google Android.</dd>
+        <dt>Impact</dt><dd class="dim">Not a Connect distribution-surface change directly, but the test case for Commission-enforced fixed-date DMA delivery — sets expectations for app-distribution-side obligations under the same Art. 6(7) process used against Google Android.</dd>
         <dt>Next</dt><dd class="next-row">Apple shipped the iOS 26.5 features on 12 May ahead of the 1 Jun deadline; Commission will judge sufficiency.</dd>
       </dl>
       <a class="hot-src" href="https://digital-markets-act.ec.europa.eu/factsheet-how-dma-making-smartphones-better-interoperability-and-data-portability-case-studies-2026-05-11_en" target="_blank" rel="noopener">Source · DMA portal →</a>
@@ -442,7 +401,7 @@ h1 .accent{background:linear-gradient(90deg,#ffb06c,#ff5c7c 45%,#9b72ff 95%);-we
         <dt>What</dt><dd class="dim">Post-April 2026 deadline: alternative app stores and third-party payment processors are live on iOS BR. Apple's fee tiers: 5% on alt-store purchases, 15% on external-link redirects, 25% on third-party IAP. Non-compliance fines up to R$150M (~$27M USD).</dd>
         <dt>Where</dt><dd>iOS · Brazil only · all categories.</dd>
         <dt>When</dt><dd><span class="pill cool">Live</span>April 2026</dd>
-        <dt>Impact</dt><dd class="dim">Aptoide iOS distribution path in BR is now legally cleared — but Apple's 5% alt-store commission cuts into the same revenue line that the new SPA betting-license requirement nudges into alt-store distribution.</dd>
+        <dt>Impact</dt><dd class="dim">Connect's BR iOS distribution path is now legally cleared — but Apple's 5% alt-store commission cuts into the same revenue line that the new SPA betting-license requirement nudges into alt-store distribution.</dd>
         <dt>Next</dt><dd class="next-row">First alt-store launches expected through 2026 as commercial models settle around the 5% tier.</dd>
       </dl>
       <a class="hot-src" href="https://9to5mac.com/2025/12/23/apple-settles-brazilian-antitrust-case-with-app-store-policy-overhaul/" target="_blank" rel="noopener">Source · 9to5Mac →</a>
@@ -457,7 +416,7 @@ h1 .accent{background:linear-gradient(90deg,#ffb06c,#ff5c7c 45%,#9b72ff 95%);-we
         <dt>What</dt><dd class="dim">Three new Play policies announced 15 Apr: Contacts Permissions (forces the Android Contact Picker unless broad access is justified), Account Transfer (mandates the official Play Console workflow), Location Permissions (location button as recommended minimum scope).</dd>
         <dt>Where</dt><dd>Google Play · all developers.</dd>
         <dt>When</dt><dd><span class="pill">30-day grace</span>~15 May 2026</dd>
-        <dt>Impact</dt><dd class="dim">Submissions to Aptoide that mirror a Play binary need to reflect the same permission-and-flow patterns or Play will reject the parallel update — the Developer Console policy-mirror needs Contacts/Location/Account-Transfer rules synced.</dd>
+        <dt>Impact</dt><dd class="dim">Submissions to Aptoide that mirror a Play binary need to reflect the same permission-and-flow patterns or Play will reject the parallel update — the Developer Console policy-mirror needs Contacts / Location / Account-Transfer rules synced.</dd>
         <dt>Next</dt><dd class="next-row">News and magazine apps must complete the self-declaration by 27 May or be removed.</dd>
       </dl>
       <a class="hot-src" href="https://support.google.com/googleplay/android-developer/answer/16926792?hl=en" target="_blank" rel="noopener">Source · Play Console Help →</a>
@@ -472,7 +431,7 @@ h1 .accent{background:linear-gradient(90deg,#ffb06c,#ff5c7c 45%,#9b72ff 95%);-we
         <dt>What</dt><dd class="dim">Both Apple and Google are designated with Strategic Market Status (SMS) under DMCC for 5 years (Oct 2025). CMA accepted voluntary commitments in Feb 2026 covering app-store fairness and iOS interoperability after a consultation round.</dd>
         <dt>Where</dt><dd>UK · iOS + Android mobile platforms.</dd>
         <dt>When</dt><dd><span class="pill cool">Live</span>Feb 2026</dd>
-        <dt>Impact</dt><dd class="dim">UK is the first non-EU jurisdiction with a DMA-style remedy bench; the conduct requirements being shaped now will reset what alt-store and external-payment paths look like on iOS/Android in the UK — material for Aptoide's UK D2C strategy.</dd>
+        <dt>Impact</dt><dd class="dim">UK is the first non-EU jurisdiction with a DMA-style remedy bench; the conduct requirements being shaped now will reset what alt-store and external-payment paths look like on iOS / Android in the UK — material for Connect's UK D2C strategy.</dd>
         <dt>Next</dt><dd class="next-row">First conduct requirements for Google already in effect; further specification expected through 2026.</dd>
       </dl>
       <a class="hot-src" href="https://www.gov.uk/government/news/cma-confirms-apple-and-google-have-strategic-market-status-in-mobile-platforms" target="_blank" rel="noopener">Source · GOV.UK →</a>
@@ -486,9 +445,9 @@ h1 .accent{background:linear-gradient(90deg,#ffb06c,#ff5c7c 45%,#9b72ff 95%);-we
   <div class="section-title"><span class="num">§ 03</span><h2>On watch</h2><span class="rule"></span></div>
   <div class="watchlist">
     <ul>
-      <li><strong>Meta DSA preliminary finding — age enforcement on IG / FB.</strong> Commission's 29 Apr preliminary finding says Meta insufficiently enforces its 13-year minimum age on Instagram and Facebook. Binding deadlines arise only after the hearing process (est. 6–18 months) — no Aptoide surface impact yet, but the precedent shapes what "sufficient enforcement" of age claims looks like under DSA. <a class="watch-src" href="https://digital-strategy.ec.europa.eu/en/policies/dsa-vlops" target="_blank" rel="noopener">Source · EC</a></li>
+      <li><strong>Meta DSA preliminary finding — age enforcement on IG / FB.</strong> Commission's 29 Apr preliminary finding says Meta insufficiently enforces its 13-year minimum age on Instagram and Facebook. Binding deadlines arise only after the hearing process (est. 6–18 months) — no Connect surface impact yet, but the precedent shapes what "sufficient enforcement" of age claims looks like under DSA. <a class="watch-src" href="https://digital-strategy.ec.europa.eu/en/policies/dsa-vlops" target="_blank" rel="noopener">Source · EC</a></li>
       <li><strong>Louisiana ASA Act — effective 1 July 2026, enforcement 31 Dec 2026.</strong> US state app-store accountability law tied to age-verification and parental-consent obligations; Texas's parallel law remains under federal injunction since Dec 2025. Connect impact only if a state-by-state submission rule emerges, which is still speculative. <a class="watch-src" href="https://www.privacyanddatasecurityinsight.com/2025/12/new-app-store-accountability-laws-in-2026-if-your-business-has-an-app-read-on/" target="_blank" rel="noopener">Source · Taft Privacy</a></li>
-      <li><strong>HarmonyOS NEXT AppGallery — 350K+ apps as of March 2026.</strong> Huawei's Android-free HarmonyOS NEXT ecosystem keeps growing; native apps and Atomic Services run via Ark Compiler, not Android APIs. Partner Console implications if Honor/Huawei AppGallery feeds start demanding HarmonyOS-native packages instead of APKs. <a class="watch-src" href="https://www.harmony-developers.com/p/harmonyos-next-applications-has-reached" target="_blank" rel="noopener">Source · Harmony Developers</a></li>
+      <li><strong>HarmonyOS NEXT AppGallery — 350K+ apps as of March 2026.</strong> Huawei's Android-free HarmonyOS NEXT ecosystem keeps growing; native apps and Atomic Services run via Ark Compiler, not Android APIs. Partner Console implications if Honor / Huawei AppGallery feeds start demanding HarmonyOS-native packages instead of APKs. <a class="watch-src" href="https://www.harmony-developers.com/p/harmonyos-next-applications-has-reached" target="_blank" rel="noopener">Source · Harmony Developers</a></li>
       <li><strong>Play Console — news/magazine apps must self-declare by 27 May.</strong> In-scope news and magazine apps without a self-declaration in Play Console get removed from Play after 27 May. Aptoide's Developer Console policy-mirror should flag any news app whose Play binary is at risk of removal in case it changes their alt-store posture. <a class="watch-src" href="https://support.google.com/googleplay/android-developer/announcements/13412212?hl=en" target="_blank" rel="noopener">Source · Play Console announcements</a></li>
     </ul>
   </div>
