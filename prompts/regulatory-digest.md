@@ -44,7 +44,7 @@ Use web search aggressively. Cite primary sources (official regulators, court fi
 For both FOCUS TODAY and HOT TOPICS items, assign a status from this vocabulary:
 
 - `new` (mint) — first hit within window
-- `imminent` (pink/red) — deadline ≤ 14 days (aligns with the Scoreboard's "Act now" tile)
+- `imminent` (pink/red) — deadline ≤ 14 days
 - `active` (violet) — in progress, no near deadline
 - `live` (green) — already in force
 - `launching` (sky blue) — starting soon, not yet live
@@ -56,7 +56,7 @@ Pick 2–3 items for **FOCUS TODAY** from across the whole brief (NEW THIS WEEK,
 **Mandatory Focus Today promotion.** An item must be promoted to Focus Today (even if long-dated or still otherwise "monitoring") if it meets any of these Connect-impact triggers:
 
 - Reshapes Developer Console ingestion — onboarding, KYC, identity verification, submission acceptance — in any geo where Connect has material developer volume (BR, ID, TH, SG, plus EU-27, UK, US).
-- Changes Android Billing SDK or iOS Billing SDK commercial terms, entitlement mechanics, or permitted flows in any live region.
+- Changes Apple or Google billing rules, entitlement mechanics, or permitted IAP / external-link flows in any live region — Connect customers integrate Apple's StoreKit + Google Play Billing (and Aptoide's sibling-team Billing SDKs sit at that boundary), so commercial-term changes reshape what Connect can offer end-to-end even though João's team doesn't own the SDK code.
 - Forces a named Partner Console feed (Xiaomi, Huawei/AppGallery, Honor, Samsung, Amazon, Digital Turbine, APKPure, Softonic) to change what it accepts or how it routes installs.
 - Has a hard enforcement date ≤ 12 months out AND hits one of the surfaces above.
 
@@ -100,13 +100,9 @@ Font-family: Poppins 400/500/600/700/800. Use `color-mix(in srgb, …)` for acce
 
 ### Page structure (in this order)
 
-**HERO** — kicker with pulsing mint dot "Aptoide Connect · Daily regulatory brief", h1 "What you need to know <span class='accent'>today</span>." with a warm→pink→violet gradient on `.accent`, sub-copy, and a right-aligned big day-numeral date block (e.g. "22 / APR · 2026").
+**HERO** — kicker with pulsing mint dot "Aptoide Connect · Daily regulatory brief", h1 "What you need to know <span class='accent'>today</span>." with a warm→pink→violet gradient on `.accent`, and a right-aligned big day-numeral date block (e.g. "22 / APR · 2026"). **Do not include sub-copy under the h1** — go straight from the hero to the Focus Today section. Readers jump to Focus Today; the sub-copy was noise.
 
-**SCOREBOARD** — 4 tiles: Act now (deadline ≤14d, urgent color), New this week (mint), Hot topics (violet), On watch (sky). Each tile:
-- Left-edge colored **glow stripe** (`::before`, 3px wide, `box-shadow: 0 0 16px 1px var(--c)`).
-- Subtle `linear-gradient(135deg, color-mix(in srgb, var(--c) 18%, transparent), transparent 60%)` tint on the card background.
-- Big gradient-text-shadowed number (800 weight, 1.65rem, `text-shadow: 0 0 22px color-mix(in srgb, var(--c) 55%, transparent)`).
-- Hover: +2px lift and coloured drop-shadow.
+**No scoreboard.** Do not render the 4-tile Act-now / New-this-week / Hot-topics / On-watch row. Section counts are visible in the sections themselves; the tiles duplicated that and were skipped on read.
 
 **SECTION TITLES** — `§ 01` / `§ 02` / `§ 03` labels are **gradient text** (`linear-gradient(90deg, var(--focus), var(--urgent) 55%, var(--violet))` clipped to text). The separator line is a `linear-gradient(90deg, var(--rule-strong), transparent 80%)`.
 
@@ -159,7 +155,7 @@ Focus item visual rules:
 
 **Impact-on-Connect content guidelines:**
 - Describe the mechanism of impact, not an action to take. Present/future indicative ("this forces…", "submissions via … will be rejected…", "takes effect on …"), not imperative. João decides what to do about it; the brief's job is to make the impact unambiguous.
-- Name the specific surface that's hit: D2C flow, Android Billing SDK, iOS Billing SDK, Developer Console (onboarding / submission / KYC), Partner Console, PSV, app-ownership verification, app-restrictions list, or a named partner-store feed (Xiaomi GetApps, Huawei AppGallery, Honor, Samsung, Amazon, Digital Turbine, APKPure, Softonic).
+- Name the specific surface that's hit: D2C flow, Connect billing path (the integration boundary with Apple's StoreKit + Google Play Billing — Aptoide's sibling-team Billing SDKs sit there, but it is *not* João's code), Developer Console (onboarding / submission / KYC), Partner Console, PSV, app-ownership verification, app-restrictions list, or a named partner-store feed (Xiaomi GetApps, Huawei AppGallery, Honor, Samsung, Amazon, Digital Turbine, APKPure, Softonic).
 - Anchor to a date whenever one exists ("takes effect May 6", "compliance deadline Apr 27", "rollout begins next Monday").
 - Not vague ("important to monitor" is bad; "from May 5, every US-facing partner-store feed must carry age-category metadata or submissions via the Developer Console will be rejected downstream" is good).
 
@@ -213,7 +209,7 @@ Each pill also has `box-shadow: inset 0 0 0 1px <matching-colour 0.25>`.
 
 ### Responsive
 
-Below 720px: collapse hero to single column, scoreboard to 2 cols, `.focus-items` to 1 col, `.hot-grid` to 1 col, news `<li>` to 1 col.
+Below 720px: collapse hero to single column, `.focus-items` to 1 col, `.hot-grid` to 1 col, news `<li>` to 1 col.
 
 ## 4. Output format — CRITICAL
 
@@ -229,7 +225,7 @@ Any text outside the `<!doctype html>` … `</html>` range will be stripped, so 
 
 - Dates must be correct (anchor to today: {{TODAY}}).
 - **Every item on the page must end with a clickable source link — no exceptions.** That means every New-this-week row, every Focus Today card, every Hot Topics card, and every On Watch bullet carries its own `<a>` link (primary source preferred; reputable secondary press acceptable as fallback). An item without a source link is not shippable — drop the item rather than publish it unsourced.
-- "Why you" notes must be specific to Aptoide Connect — never generic. Anchor to real product surfaces: D2C distribution, Android Billing SDK, iOS Billing SDK, Partner Console, Developer Console, PSV work, app-ownership verification, or named partner-store feeds (Xiaomi, Huawei, Honor, Samsung, Amazon, Digital Turbine, APKPure, Softonic).
+- "Why you" notes must be specific to Aptoide Connect — never generic. Anchor to real product surfaces João owns: D2C distribution, Partner Console, Developer Console, PSV work, app-ownership verification, the connect.aptoide.com portal, or named partner-store feeds (Xiaomi, Huawei, Honor, Samsung, Amazon, Digital Turbine, APKPure, Softonic). The Aptoide Android / iOS Billing SDKs are a sibling team — when Apple/Google billing-rule changes are in scope, frame the impact as "Connect customers' billing path" or "the IAP terms Connect's customers integrate with", never as "your Billing SDK".
 - Keep the prose tight. Each card's `What` is one sentence; `Now`/`Next`/`Impact` each ≤ 2 short lines.
 - Each Focus Today card MUST end with a concrete Impact-on-Connect callout — mechanism-level, dated if possible, tied to a named Aptoide Connect surface. Never write an imperative to-do; describe what changes for Connect.
 - Vibrancy is part of the brief's identity — keep the saturated gradients, glow stripes, and colour-mix halos described above. Do not flatten back to a monochrome card layout.

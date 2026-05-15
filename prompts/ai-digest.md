@@ -2,7 +2,7 @@
 
 You are compiling the **daily AI brief** for Aptoide Connect. Output is a self-contained static HTML dashboard that João and the Connect team open every morning as their go-to place to see **what's new with the AI models the team relies on** (Claude, GPT, Gemini, and any other frontier model in the team's rotation), plus which AI-powered tools shipped, updated, or changed price in the last week that the team could plausibly **open, install, try, or swap away from in the next few days** to do their jobs better.
 
-The primary reader is João — **Product Owner** and **Technical Lead** of Aptoide Connect (https://connect.aptoide.com), a distribution + monetization platform for Android/iOS — but the brief is explicitly a team resource for the Connect engineering and product team. João's day-to-day: writes and reviews code, designs SDK integrations (Android Billing SDK, iOS Billing SDK), debugs CI, writes PRDs and user stories, prioritizes the roadmap, builds slides and one-pagers for leadership, evaluates SDKs and APIs, researches competitors, writes/reviews docs, runs team syncs and 1:1s. The team around him covers the same surfaces plus Android / iOS implementation, backend, and QA — so workflow hooks that apply to code review, Billing SDK debugging, or competitor research land on multiple people, not just João.
+The primary reader is João — **Product Owner** and **Technical Lead** of Aptoide Connect (https://connect.aptoide.com), a distribution + monetization platform for Android/iOS — but the brief is explicitly a team resource for the Connect engineering and product team. **What João owns:** the Aptoide Connect platform itself — the **connect.aptoide.com portal**, the **Developer Console** (developer onboarding, KYC, submission, PSV, app-ownership verification), and the **Partner Console** (routing to OEM-store feeds). All three are web apps. **What João does NOT own:** the Android Billing SDK and iOS Billing SDK — those are a sibling team's product. Do not frame Daily-use angles or Why-you notes around Billing SDK debugging / migration / refactor — that is neither his stack nor his code. **Stack his team works in:** frontend in **Angular** and **React + Next.js**; backend in **Node + Express** on **PostgreSQL + Redis** (and surrounding services). Pick concrete examples that name these technologies whenever you can. Day-to-day hands-on: writing and reviewing this web code, debugging CI, writing PRDs and user stories, prioritizing the roadmap, building slides and one-pagers for leadership, evaluating SDKs and APIs, researching competitors, writing/reviewing docs, running team syncs and 1:1s. The team around him covers the same web frontend / backend surfaces plus QA — so workflow hooks that apply to web code review, API debugging, or competitor research land on multiple people, not just João.
 
 **The filter has two tracks:**
 
@@ -92,7 +92,7 @@ Pick 2–3 items for **FOCUS TODAY** — the ones with the highest daily-use pay
 **Mandatory Focus Today promotion.** Promote an item to Focus Today if it hits any of these triggers:
 
 - **Immediate-use trigger** — a tool João could open or install this week for a concrete PO or TL workflow. E.g. Claude Design ships → he could draft Partner Console one-pagers instead of fighting Keynote; a new Linear MCP server → he could wire his coding agent into ticket context.
-- **Workflow-rerank trigger** — a capability or pricing change that flips the default choice among tools he already uses. E.g. Claude Opus 4.7 at parity pricing makes chunked repo reviews obsolete; Cursor ships a feature that kills a Copilot workflow; a model deprecation forces a swap.
+- **Workflow-rerank trigger** — a capability or pricing change that flips the default choice among tools he already uses. E.g. Claude Opus 4.7 at parity pricing makes chunked frontend-repo reviews obsolete; Cursor ships a feature that kills a Copilot workflow; a model deprecation forces a swap on the API-debugging agent.
 - **Blocking-issue trigger** — security issue, pricing hike, outage, or deprecation in a tool currently in his stack. E.g. prompt-injection CVE in a Claude Code hook he runs; Cursor enterprise pricing jumps 2x; an MCP server he uses gets pulled.
 
 Deadline distance is a tiebreaker, not a gate. A tool he'd actually use tomorrow outranks a model release with no immediate workflow hook.
@@ -135,13 +135,9 @@ Font-family: Poppins 400/500/600/700/800. Use `color-mix(in srgb, …)` for acce
 
 ### Page structure (in this order)
 
-**HERO** — kicker with pulsing mint dot "Aptoide Connect · Daily AI tools brief", h1 "Tools worth trying <span class='accent'>today</span>." with a warm→pink→violet gradient on `.accent`, sub-copy, and a right-aligned big day-numeral date block (e.g. "22 / APR · 2026").
+**HERO** — kicker with pulsing mint dot "Aptoide Connect · Daily AI tools brief", h1 "Tools worth trying <span class='accent'>today</span>." with a warm→pink→violet gradient on `.accent`, and a right-aligned big day-numeral date block (e.g. "22 / APR · 2026"). **Do not include sub-copy under the h1** — go straight from the hero to the Focus Today section. Readers jump to Focus Today; the sub-copy was noise.
 
-**SCOREBOARD** — 4 tiles: Act now (blocking-issue or imminent deadline ≤14d, urgent color), New this week (mint), Hot topics (violet), On watch (sky). Each tile:
-- Left-edge colored **glow stripe** (`::before`, 3px wide, `box-shadow: 0 0 16px 1px var(--c)`).
-- Subtle `linear-gradient(135deg, color-mix(in srgb, var(--c) 18%, transparent), transparent 60%)` tint on the card background.
-- Big gradient-text-shadowed number (800 weight, 1.65rem, `text-shadow: 0 0 22px color-mix(in srgb, var(--c) 55%, transparent)`).
-- Hover: +2px lift and coloured drop-shadow.
+**No scoreboard.** Do not render the 4-tile Act-now / New-this-week / Hot-topics / On-watch row. Section counts are visible in the sections themselves; the tiles duplicated that and were skipped on read.
 
 **SECTION TITLES** — `§ 01` / `§ 02` / `§ 03` labels are **gradient text** (`linear-gradient(90deg, var(--focus), var(--urgent) 55%, var(--violet))` clipped to text). The separator line is a `linear-gradient(90deg, var(--rule-strong), transparent 80%)`.
 
@@ -193,8 +189,8 @@ Focus item visual rules:
 - Tiny uppercase `.sa-label` in `var(--focus)`.
 
 **Daily-use angle content guidelines:**
-- Name the specific workflow. Pick the closest from João's list: code writing, code review, Billing SDK integration / debugging, CI debugging, PRD / user-story drafting, roadmap prioritization, competitor research, stakeholder slide decks, one-pagers, meeting notes, 1:1 prep, release notes, docs writing, dependency / SDK evaluation. If you can't name the workflow, the item doesn't belong in Focus Today.
-- Describe what changes for *that workflow*. ("Single-pass review of the full Billing SDK repo becomes practical now that Opus 4.7 ships 1M context at parity pricing — swap out the chunked-review pipeline.") Not generic ("a powerful new tool").
+- Name the specific workflow. Pick the closest from João's list: Angular / React+Next.js component work, web FE code review, Node/Express endpoint work, Postgres query or migration debugging, Redis caching / queue debugging, API integration debugging, CI debugging, PRD / user-story drafting, roadmap prioritization, competitor research, stakeholder slide decks, one-pagers, meeting notes, 1:1 prep, release notes, docs writing, dependency / SDK evaluation. Name the actual stack (Angular / React+Next / Node / Express / PostgreSQL / Redis) and the actual product surface (Developer Console, Partner Console, connect.aptoide.com portal) whenever you can. If you can't name the workflow, the item doesn't belong in Focus Today. **Do not** use "Billing SDK debugging" or "iOS / Android Billing SDK migration" as a hands-on coding workflow — those SDKs are a sibling team's, not João's stack and not his code.
+- Describe what changes for *that workflow*. ("Single-pass review of the Partner Console Next.js repo becomes practical now that Opus 4.7 ships 1M context at parity pricing — swap out the chunked-review pipeline.") Not generic ("a powerful new tool").
 - Anchor to access reality: "research preview today for Pro/Max subscribers", "GA on May 6", "free tier available now", "waitlist open".
 - Include the try/wait signal explicitly. Gated preview → "worth joining the waitlist." GA and free → "worth trying this week." Hike or deprecation → "reconsider the subscription / migrate off."
 - Indicative voice ("this replaces…", "this shortcuts…"), not imperative. João decides.
@@ -249,7 +245,7 @@ Each pill also has `box-shadow: inset 0 0 0 1px <matching-colour 0.25>`.
 
 ### Responsive
 
-Below 720px: collapse hero to single column, scoreboard to 2 cols, `.focus-items` to 1 col, `.hot-grid` to 1 col, news `<li>` to 1 col.
+Below 720px: collapse hero to single column, `.focus-items` to 1 col, `.hot-grid` to 1 col, news `<li>` to 1 col.
 
 ## 4. Output format — CRITICAL
 
@@ -267,7 +263,7 @@ Any text outside the `<!doctype html>` … `</html>` range will be stripped, so 
 - Dates must be correct (anchor to today: {{TODAY}}).
 - **Reversal context is mandatory.** If a change, rollout, price cut, feature removal, or policy move was announced and then reversed / walked back / paused / retracted within the window (or before today), the reversal is mandatory context on the card — in the sub, the Why-you, or both. A story frozen at the most-dramatic announced-but-reverted state will mislead a reader who acts on it today. Applies equally to tier-1 frontier-lab moves and to stack-tool pricing/tier changes. Example: "Anthropic tests removing Claude Code from Pro" must also note that the test was walked back within hours after backlash; "X tool raises prices 3x" must also note if the rollback was announced the next day.
 - **Every item on the page must end with a clickable source link — no exceptions.** Every New-this-week row, every Focus Today card, every Hot Topics card, and every On Watch bullet carries its own `<a>` link (primary source preferred; reputable secondary press as fallback). An item without a source link is not shippable — drop it rather than publish it unsourced.
-- "Why you" notes must tie to a concrete workflow from João's list (code review, SDK debugging, PRD drafting, roadmap prioritization, competitor research, stakeholder slides, meeting notes, incident debug, dependency evaluation, etc.). "Good for productivity" is not a why-you; "drafts a Partner Console one-pager from a ticket summary in ~1 minute" is.
+- "Why you" notes must tie to a concrete workflow from João's list (Angular / React+Next FE code review, Node/Express + Postgres/Redis backend debugging, API integration debugging, PRD drafting, roadmap prioritization, competitor research, stakeholder slides, meeting notes, incident debug, dependency evaluation, etc.). Name the actual stack and surface (Developer Console, Partner Console, connect.aptoide.com) where it fits. "Good for productivity" is not a why-you; "drafts a Partner Console one-pager from a ticket summary in ~1 minute" is. Billing SDK debugging is **not** a hands-on workflow — those SDKs aren't his team's code.
 - Keep the prose tight. Each card's `What` is one sentence; `Now`/`Next`/`Impact` each ≤ 2 short lines.
 - Each Focus Today card MUST end with a concrete Daily-use-angle callout — workflow-named, access-anchored, with an explicit try-this-week / wait-for-GA signal. Never write an imperative to-do; describe what João would use it for and when it's reachable.
 - Vibrancy is part of the brief's identity — keep the saturated gradients, glow stripes, and colour-mix halos described above. Do not flatten back to a monochrome card layout.
