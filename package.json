@@ -10,7 +10,7 @@
   "scripts": {
     "generate": "node scripts/generate-brief.mjs",
     "generate:today": "node scripts/generate-brief.mjs",
-    "build:landing": "node -e \"import('./scripts/generate-brief.mjs').then(async m => { await m.buildLandingPage('regulatory'); await m.buildLandingPage('ai'); await m.buildRootRedirect(); })\""
+    "build:landing": "node -e \"import('./scripts/generate-brief.mjs').then(async m => { await m.buildLandingPage('regulatory'); await m.buildLandingPage('ai'); await m.buildLandingPage('mobile-distribution'); await m.buildRootRedirect(); })\""
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.30.0"

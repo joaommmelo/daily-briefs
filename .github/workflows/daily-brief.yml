@@ -12,11 +12,13 @@ on:
         description: "Which brief(s) to generate."
         type: choice
         required: false
-        default: both
+        default: all
         options:
+          - all
           - both
           - ai
           - regulatory
+          - mobile-distribution
       force_date:
         description: "Override date (YYYY-MM-DD). Leave blank for today (UTC)."
         required: false
@@ -62,11 +64,13 @@ jobs:
           KIND: ${{ github.event.inputs.kind }}
         run: |
           stamp="${FORCE_DATE:-$(date -u +%Y-%m-%d)}"
-          kind="${KIND:-both}"
+          kind="${KIND:-all}"
           case "$kind" in
-            ai)         needed=("briefs/ai/${stamp}.html") ;;
-            regulatory) needed=("briefs/regulatory/${stamp}.html") ;;
-            both|"")    needed=("briefs/ai/${stamp}.html" "briefs/regulatory/${stamp}.html") ;;
+            ai)                  needed=("briefs/ai/${stamp}.html") ;;
+            regulatory)          needed=("briefs/regulatory/${stamp}.html") ;;
+            mobile-distribution) needed=("briefs/mobile-distribution/${stamp}.html") ;;
+            both)                needed=("briefs/ai/${stamp}.html" "briefs/regulatory/${stamp}.html") ;;
+            all|"")              needed=("briefs/ai/${stamp}.html" "briefs/regulatory/${stamp}.html" "briefs/mobile-distribution/${stamp}.html") ;;
           esac
           missing=0
           for f in "${needed[@]}"; do
@@ -97,7 +101,7 @@ jobs:
         run: |
           git config user.name "aptoide-connect-brief-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add briefs/ regulatory/ ai/ index.html
+          git add briefs/ regulatory/ ai/ mobile-distribution/ index.html
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0

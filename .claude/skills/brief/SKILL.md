@@ -1,6 +1,6 @@
 ---
 name: brief
-description: Generate the Aptoide Connect daily brief(s) directly in chat — no API key, no GitHub Action. Use when João wants to produce or regenerate a brief locally and commit the result. Args: "[ai|regulatory|both] [YYYY-MM-DD]". Defaults to "both" for today (UTC).
+description: Generate the Aptoide Connect daily brief(s) directly in chat — no API key, no GitHub Action. Use when João wants to produce or regenerate a brief locally and commit the result. Args: "[ai|regulatory|mobile-distribution|all] [YYYY-MM-DD]". Defaults to "all" for today (UTC).
 ---
 
 # Generate Aptoide Connect daily brief(s) in chat
@@ -11,16 +11,18 @@ You are running the brief generation pipeline that normally lives in [scripts/ge
 
 The user invokes `/brief [kind] [date]`. Both arguments are optional.
 
-- **kind** — `ai`, `regulatory`, or `both`. Default: `both`.
+- **kind** — `ai`, `regulatory`, `mobile-distribution`, or `all`. Default: `all`. `both` is accepted as a legacy alias for `ai + regulatory` (the two original briefs) — keep it working but don't suggest it in new examples.
 - **date** — `YYYY-MM-DD`. Default: today's date in UTC.
 
 Examples:
-- `/brief` → both briefs for today
+- `/brief` → all three briefs for today
 - `/brief ai` → AI brief for today
 - `/brief regulatory` → regulatory brief for today
-- `/brief both` → both briefs for today
+- `/brief mobile-distribution` → mobile gaming distribution brief for today
+- `/brief all` → all three briefs for today
+- `/brief both` → AI + regulatory (legacy two-brief mode)
 - `/brief ai 2026-04-25` → AI brief for 2026-04-25
-- `/brief both 2026-04-25` → both briefs for 2026-04-25
+- `/brief all 2026-04-25` → all three briefs for 2026-04-25
 
 If `$ARGUMENTS` contains anything that isn't one of the kinds or a `YYYY-MM-DD` date, ask the user to clarify rather than guessing.
 
@@ -33,30 +35,31 @@ For each requested kind:
 2. **Load the prompt template**:
    - `ai` → [prompts/ai-digest.md](prompts/ai-digest.md)
    - `regulatory` → [prompts/regulatory-digest.md](prompts/regulatory-digest.md)
+   - `mobile-distribution` → [prompts/mobile-distribution-digest.md](prompts/mobile-distribution-digest.md)
 
 3. **Substitute** every `{{TODAY}}` in the template with the resolved date.
 
 4. **Execute the prompt as a system instruction in your own context.** That means:
    - Run `WebSearch` (and `WebFetch` if you need to read a primary source in detail) to cover the prompt's research window. Aim for 8–15 searches per kind. The prompt's MAX_SEARCHES default is 20 — stay well under.
-   - Apply every rule the prompt states: scope, exclusions, the "would João use this in 7 days?" filter for the AI brief, the gatekeeper lens for the regulatory brief, the Focus Today promotion triggers, the chip class set, the dark-only design tokens.
+   - Apply every rule the prompt states: scope, exclusions, the "would João use this in 7 days?" filter for the AI brief, the gatekeeper lens for the regulatory brief, the gaming-only filter for the mobile-distribution brief, the Focus Today promotion triggers, the chip class set, the dark-only design tokens.
    - Produce the full self-contained HTML dashboard that follows the prompt's design spec exactly: starts with `<!doctype html>`, ends with `</html>`, inline CSS, Poppins font, all the gradient/glow/animation rules.
 
 5. **Override the "output only HTML" instruction** at the bottom of the prompt. That instruction is for the API path where the script post-processes the model output. **You are NOT doing that here** — instead, write the HTML directly to disk via the `Write` tool at `briefs/<kind>/<date>.html`. Your final assistant message should be a short summary, not the HTML.
 
 6. **Validate before writing**: confirm the HTML starts with `<!doctype html>`, ends with `</html>`, and contains no `prefers-color-scheme: light` block (the prompt requires dark-only). If any check fails, fix and regenerate the offending part inline rather than writing broken output.
 
-If `kind=both`, generate the briefs **sequentially**, not in parallel — running both in one assistant turn would burn enormous context. Do AI first (the more recently revised prompt), report progress, then do regulatory.
+When generating multiple kinds in one run (`all`, `both`, or two kinds explicitly), do them **sequentially**, not in parallel — running multiple in one assistant turn would burn enormous context. Recommended order: **AI → regulatory → mobile-distribution**. Report progress after each before starting the next.
 
 ## After all briefs are written
 
-**Prune briefs older than 10 days** before rebuilding the landing pages, so the index reflects the cleanup. Compute the cutoff as the resolved date minus 10 days, then delete any `briefs/ai/*.html` or `briefs/regulatory/*.html` whose `YYYY-MM-DD` filename is strictly older than the cutoff. Skip files with names that aren't a valid date.
+**Prune briefs older than 10 days** before rebuilding the landing pages, so the index reflects the cleanup. Compute the cutoff as the resolved date minus 10 days, then delete any `briefs/<kind>/*.html` whose `YYYY-MM-DD` filename is strictly older than the cutoff. Skip files with names that aren't a valid date.
 
 ```bash
 cd /Users/joaomelo/GitHub/connect-daily-brief
 today="<resolved-date>"   # the same date used for this run
 cutoff=$(python3 -c "from datetime import date,timedelta; d=date.fromisoformat('${today}')-timedelta(days=10); print(d.isoformat())")
 echo "Pruning briefs dated before ${cutoff}"
-for dir in briefs/ai briefs/regulatory; do
+for dir in briefs/ai briefs/regulatory briefs/mobile-distribution; do
   [ -d "$dir" ] || continue
   for f in "$dir"/*.html; do
     [ -f "$f" ] || continue
@@ -87,14 +90,14 @@ Once the briefs are written, the prune is done, and the landing pages are rebuil
 Stage only the directories this skill owns (briefs, the rebuilt landing pages, the root redirect), commit with the standard message, and push. Run the three commands in sequence, not in parallel, so a failure at any step is visible.
 
 ```bash
-git -C /Users/joaomelo/GitHub/connect-daily-brief add briefs/ regulatory/ ai/ index.html
+git -C /Users/joaomelo/GitHub/connect-daily-brief add briefs/ regulatory/ ai/ mobile-distribution/ index.html
 git -C /Users/joaomelo/GitHub/connect-daily-brief commit -m "brief: <resolved-date>"
 git -C /Users/joaomelo/GitHub/connect-daily-brief push
 ```
 
 Notes:
 
-- **Don't `git add -A` or `git add .`** — only the four paths above. Anything else in the worktree (a half-edited prompt, an experimental script) is the user's in-progress work and must not get swept into the brief commit.
+- **Don't `git add -A` or `git add .`** — only the five paths above. Anything else in the worktree (a half-edited prompt, an experimental script) is the user's in-progress work and must not get swept into the brief commit.
 - **Don't add a Co-Authored-By trailer** unless João tells you to in a given run. The repo's commit history (`brief: YYYY-MM-DD`) is the convention; match it.
 - **Don't `--amend`** previous commits. Always create a new commit.
 - **Don't `--no-verify`** to skip hooks. If a pre-commit hook fails, surface the failure in the final report and let João decide whether to retry — don't bypass.
@@ -114,6 +117,6 @@ Output a short summary covering:
 
 - **No fabricated sources.** Every link in the brief must come from a real search result you saw. If you can't find a primary source for an item, drop the item rather than invent a URL.
 - **Honest source links.** Use the URL you actually found, not a guessed canonical. If the source is paywalled trade press, use it but note it briefly.
-- **Date discipline.** Every "NEW THIS WEEK" item must have a publish date that falls within the prompt's research window relative to the resolved date — the AI brief uses 7 days (with a 14-day Tier-1 durability exception for frontier-lab releases per the current prompt revision); the regulatory brief uses 7 days (with a 14-day strategic-impact exception). If you're unsure of the publish date, search until you find it.
+- **Date discipline.** Every "NEW THIS WEEK" item must have a publish date that falls within the prompt's research window relative to the resolved date — the AI brief uses 7 days (with a 14-day Tier-1 durability exception for frontier-lab releases per the current prompt revision); the regulatory brief uses 7 days (with a 14-day strategic-impact exception); the mobile-distribution brief uses 7 days (with a 14-day strategic-impact exception for partnerships / M&A / iOS-alt-marketplace launches). If you're unsure of the publish date, search until you find it.
 - **Tight prose.** Prompts cap card text at ≤2 short lines; respect it.
 - **Accept partial success.** If one kind's research turns up nothing publishable for the window, write a brief that says so honestly in the Hero sub-copy rather than padding with low-quality items.

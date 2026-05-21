@@ -41,6 +41,11 @@ const KINDS = {
     label: "AI tools brief",
     pageTitle: "Aptoide Connect — AI tools brief",
   },
+  "mobile-distribution": {
+    promptFile: "mobile-distribution-digest.md",
+    label: "mobile distribution brief",
+    pageTitle: "Aptoide Connect — Mobile gaming distribution brief",
+  },
 };
 
 function todayISO() {
@@ -125,14 +130,17 @@ async function generateBrief(kind, today) {
 
 function renderLandingPage(kind, recent) {
   const cfg = KINDS[kind];
-  const otherKind = kind === "regulatory" ? "ai" : "regulatory";
-  const otherCfg = KINDS[otherKind];
   const latest = recent[0];
 
+  const switcherChips = Object.keys(KINDS)
+    .map((k) => {
+      const activeClass = k === kind ? " active" : "";
+      return `        <a href="../${k}/" class="sec-chip${activeClass}">${KINDS[k].label}</a>`;
+    })
+    .join("\n");
   const switcher = `
       <nav class="sections">
-        <a href="../${kind}/" class="sec-chip active">${cfg.label}</a>
-        <a href="../${otherKind}/" class="sec-chip">${otherCfg.label}</a>
+${switcherChips}
       </nav>`;
 
   if (!latest) {
