@@ -75,7 +75,7 @@ done
 
 (Python is used for the date math because macOS BSD `date` doesn't support `-d`.)
 
-Then refresh the landing pages and root redirect:
+Then refresh the per-kind landing pages and the root homepage (which aggregates the Focus-today cards from the latest brief of each kind):
 
 ```bash
 npm --prefix /Users/joaomelo/GitHub/connect-daily-brief run build:landing
@@ -87,7 +87,7 @@ npm --prefix /Users/joaomelo/GitHub/connect-daily-brief run build:landing
 
 Once the briefs are written, the prune is done, and the landing pages are rebuilt, **commit and push automatically**. João has authorised this step durably via this skill — do not stop to ask.
 
-Stage only the directories this skill owns (briefs, the rebuilt landing pages, the root redirect), commit with the standard message, and push. Run the three commands in sequence, not in parallel, so a failure at any step is visible.
+Stage only the directories this skill owns (briefs, the rebuilt per-kind landing pages, the root homepage), commit with the standard message, and push. Run the three commands in sequence, not in parallel, so a failure at any step is visible.
 
 ```bash
 git -C /Users/joaomelo/GitHub/connect-daily-brief add briefs/ regulatory/ ai/ mobile-distribution/ index.html

@@ -1,17 +1,358 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <title>Aptoide Connect — Daily briefs</title>
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta http-equiv="refresh" content="0;url=./regulatory/">
-  <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="canonical" href="./regulatory/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aptoide Connect · Focus today · 2026-05-21</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0e24; --bg-2:#141634; --card:#1a1c3c; --card-2:#20234a; --card-hover:#242852;
+  --ink:#f2f3ff; --ink-dim:#b7b9e0; --ink-mute:#7d81a8;
+  --rule:rgba(242,243,255,0.08); --rule-strong:rgba(242,243,255,0.14);
+  --focus:#ff9554; --urgent:#ff5c7c; --cool:#6d8cff; --violet:#9b72ff;
+  --mint:#5ee1a6; --amber:#ffbe3d; --sky:#5ac8ff;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Poppins',system-ui,-apple-system,Segoe UI,sans-serif;
+  background:
+    radial-gradient(1400px 800px at 90% -15%, rgba(155,114,255,0.38), transparent 55%),
+    radial-gradient(1100px 700px at -8% 18%, rgba(255,149,84,0.28), transparent 55%),
+    radial-gradient(900px 700px at 35% 55%, rgba(255,92,124,0.18), transparent 60%),
+    radial-gradient(1300px 700px at 55% 115%, rgba(109,140,255,0.28), transparent 55%),
+    radial-gradient(700px 500px at 95% 70%, rgba(94,225,166,0.12), transparent 55%),
+    var(--bg);
+  background-attachment:fixed;
+  color:var(--ink); line-height:1.55; min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1200px; margin:0 auto; padding:48px 32px 80px}
+a{color:var(--cool); text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* HERO */
+.hero{display:grid; grid-template-columns:1.4fr .8fr; gap:32px; align-items:end; padding-bottom:36px; border-bottom:1px solid var(--rule)}
+.kicker{display:inline-flex; align-items:center; gap:10px; font-size:0.78rem; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:var(--ink-dim); margin-bottom:18px}
+.kicker .dot{width:9px; height:9px; border-radius:50%; background:var(--mint); box-shadow:0 0 14px var(--mint); animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1; transform:scale(1)}50%{opacity:0.5; transform:scale(0.8)}}
+.hero h1{font-size:clamp(2.4rem,4.6vw,3.6rem); font-weight:800; line-height:1.05; margin:0; letter-spacing:-0.02em}
+.hero h1 .accent{background:linear-gradient(90deg, var(--focus), var(--urgent) 55%, var(--violet)); -webkit-background-clip:text; background-clip:text; color:transparent}
+.hero-date{text-align:right; font-weight:700}
+.hero-date .day{display:block; font-size:clamp(3.2rem,7vw,5.2rem); line-height:0.95; background:linear-gradient(135deg, var(--focus), var(--urgent) 60%, var(--violet)); -webkit-background-clip:text; background-clip:text; color:transparent; letter-spacing:-0.04em}
+.hero-date .meta{display:block; margin-top:6px; font-size:0.86rem; color:var(--ink-dim); letter-spacing:0.18em; text-transform:uppercase}
+
+/* SECTION HEAD */
+.home-section{margin-top:48px}
+.home-head{display:flex; align-items:baseline; gap:14px; margin-bottom:18px; flex-wrap:wrap}
+.section-num{font-size:0.95rem; font-weight:800; letter-spacing:0.14em; background:linear-gradient(90deg, var(--focus), var(--urgent) 55%, var(--violet)); -webkit-background-clip:text; background-clip:text; color:transparent}
+.section-title{font-size:1.4rem; font-weight:700; margin:0; color:var(--ink)}
+.stale-badge{font-size:0.7rem; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink-mute); padding:3px 9px; border-radius:999px; background:rgba(242,243,255,0.06); border:1px solid var(--rule-strong)}
+.section-rule{flex:1; height:1px; background:linear-gradient(90deg, var(--rule-strong), transparent 80%); min-width:24px}
+.see-full{font-size:0.82rem; font-weight:600; color:var(--violet); border-bottom:1px dotted rgba(155,114,255,0.4); white-space:nowrap}
+.see-full:hover{text-decoration:none; border-bottom-color:var(--violet)}
+
+/* FOCUS WRAP — copied from brief design tokens so the homepage matches */
+.focus-wrap{
+  position:relative; padding:2px; border-radius:22px;
+  background:linear-gradient(135deg, #ffb06c 0%, #ff5c7c 40%, #c96cff 75%, #6d8cff 100%);
+  background-size:220% 220%; animation:focusShift 9s ease-in-out infinite;
+  box-shadow:0 0 60px -20px rgba(255,92,124,0.55), 0 0 120px -30px rgba(155,114,255,0.4);
+}
+@keyframes focusShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.focus-inner{background:var(--bg-2); border-radius:20px; padding:22px 22px 22px}
+.focus-items{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+.focus-item{
+  position:relative; background:var(--card-2);
+  background-image:linear-gradient(135deg, rgba(255,149,84,0.08), transparent 55%);
+  border-radius:14px; padding:22px 22px 20px; transition:transform .2s ease, box-shadow .2s ease;
+  border:1px solid rgba(255,149,84,0.18);
+}
+.focus-item::before{
+  content:""; position:absolute; top:0; left:14px; right:14px; height:3px; border-radius:0 0 3px 3px;
+  background:linear-gradient(90deg, var(--focus), var(--urgent));
+  box-shadow:0 0 22px rgba(255,149,84,0.75);
+}
+.focus-item:hover{transform:translateY(-2px); box-shadow:0 16px 42px -16px rgba(255,92,124,0.5)}
+.focus-item-head{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:14px}
+.focus-item-head h3{margin:0; font-size:1.04rem; font-weight:700; line-height:1.3}
+
+/* facts dl */
+.facts{display:grid; grid-template-columns:78px 1fr; gap:6px 14px; margin:0 0 14px}
+.facts dt{font-size:0.7rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--ink-mute); font-weight:600; padding-top:3px}
+.facts dd{margin:0; font-size:0.92rem; color:var(--ink)}
+.facts dd.dim{color:var(--ink-dim)}
+.facts .pill{display:inline-block; font-size:0.7rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; padding:3px 9px; border-radius:999px; margin-right:8px}
+.focus-item .facts .pill{background:rgba(255,92,124,0.25); color:#ffa4b7; box-shadow:inset 0 0 0 1px rgba(255,92,124,0.35)}
+.next-row{color:var(--ink-dim)}
+
+/* suggested action */
+.suggested-action{
+  position:relative; margin-top:6px; padding:14px 16px 14px 38px;
+  background:
+    linear-gradient(135deg, rgba(255,149,84,0.22), rgba(255,92,124,0.18) 50%, rgba(155,114,255,0.20) 100%);
+  border:1px solid rgba(255,149,84,0.38); border-radius:12px;
+  box-shadow:inset 0 0 50px -20px rgba(255,149,84,0.4), 0 6px 18px -10px rgba(255,92,124,0.35);
+}
+.suggested-action::before{
+  content:"→"; position:absolute; left:14px; top:12px; font-weight:800; color:var(--focus);
+  text-shadow:0 0 10px rgba(255,149,84,0.8); font-size:1.05rem;
+}
+.sa-label{display:block; font-size:0.66rem; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--focus); margin-bottom:4px}
+.sa-body{font-size:0.9rem; color:var(--ink); line-height:1.45}
+
+.focus-src{display:inline-block; margin-top:12px; font-size:0.78rem; color:var(--violet); border-bottom:1px dotted rgba(155,114,255,0.4)}
+.focus-src:hover{text-decoration:none; border-bottom-color:var(--violet)}
+
+/* STATUS pills */
+.status{font-size:0.66rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; padding:5px 10px; border-radius:999px; white-space:nowrap}
+.status.new{background:rgba(94,225,166,0.22); color:#8df5c1; box-shadow:inset 0 0 0 1px rgba(94,225,166,0.25)}
+.status.imminent{background:rgba(255,92,124,0.25); color:#ffa4b7; box-shadow:inset 0 0 0 1px rgba(255,92,124,0.25)}
+.status.active{background:rgba(155,114,255,0.25); color:#d2bbff; box-shadow:inset 0 0 0 1px rgba(155,114,255,0.25)}
+.status.live{background:rgba(94,225,166,0.2); color:#7fecb8; box-shadow:inset 0 0 0 1px rgba(94,225,166,0.25)}
+.status.launching{background:rgba(90,200,255,0.22); color:#a8e2ff; box-shadow:inset 0 0 0 1px rgba(90,200,255,0.25)}
+.status.pending{background:rgba(255,190,61,0.22); color:#ffdc88; box-shadow:inset 0 0 0 1px rgba(255,190,61,0.25)}
+.status.watch{background:rgba(109,140,255,0.2); color:#b3c3ff; box-shadow:inset 0 0 0 1px rgba(109,140,255,0.25)}
+
+.empty-section{padding:24px; border:1px dashed var(--rule-strong); border-radius:14px; color:var(--ink-mute); text-align:center}
+
+/* FOOTER */
+.foot{margin-top:64px; padding-top:24px; border-top:1px solid var(--rule); color:var(--ink-mute); font-size:0.8rem; display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; align-items:baseline}
+.foot a{color:var(--violet); border-bottom:1px dotted rgba(155,114,255,0.4)}
+.foot a:hover{text-decoration:none; border-bottom-color:var(--violet)}
+
+/* RESPONSIVE */
+@media (max-width:720px){
+  .hero{grid-template-columns:1fr; align-items:start}
+  .hero-date{text-align:left}
+  .focus-items{grid-template-columns:1fr}
+  .home-head{gap:10px}
+  .section-rule{display:none}
+  .wrap{padding:32px 18px 60px}
+}
+</style>
 </head>
 <body>
-  <script>location.replace('./regulatory/');</script>
-  <p style="font-family:system-ui,sans-serif;color:#b7b9e0;background:#0d0e24;padding:24px;margin:0">
-    Redirecting to <a href="./regulatory/" style="color:#ff9554">./regulatory/</a>…
-  </p>
+<main class="wrap">
+
+<header class="hero">
+  <div>
+    <span class="kicker"><span class="dot"></span>Aptoide Connect · Daily briefs</span>
+    <h1>Focus <span class="accent">today</span>.</h1>
+  </div>
+  <div class="hero-date">
+    <span class="day">21 / MAY</span>
+    <span class="meta">Thu · 2026</span>
+  </div>
+</header>
+
+      <section class="home-section">
+        <div class="home-head">
+          <span class="section-num">§ 01</span>
+          <h2 class="section-title">Regulatory — Focus today</h2>
+          
+          <span class="section-rule"></span>
+          <a class="see-full" href="./regulatory/">see full brief →</a>
+        </div>
+<div class="focus-wrap"><div class="focus-inner"><div class="focus-items"><article class="focus-item">
+          <header class="focus-item-head">
+            <h3>iOS 26.5 ships in Brazil with the "App Installation" setting live</h3>
+            <span class="status launching">Launching</span>
+          </header>
+          <dl class="facts">
+            <dt>What</dt><dd class="dim">Apple's iOS 26.5 release rolled out the new App Installation pane under Settings → Apps for Brazilian users, listing the App Store today and exposing the surface where alternative marketplaces will be selectable per the CADE settlement.</dd>
+            <dt>Where</dt><dd>Brazil — iOS 26.5 RC distributed May 4, GA rolling through May 18–20.</dd>
+            <dt>When</dt><dd><span class="pill">Live in OS</span>Reported May 18–20, 2026</dd>
+            <dt>Now</dt><dd class="dim">Only Apple's App Store appears as an option today; the entitlement plumbing for third-party marketplaces is in place but no alternative store is yet listed. 5% commission on alt-marketplace purchases, 15% on external links, 25% on third-party IAP in App Store apps.</dd>
+            <dt>Next</dt><dd class="next-row">Apple has yet to publicly date when the first BR alt-marketplace becomes selectable.</dd>
+          </dl>
+          <div class="suggested-action">
+            <span class="sa-label">Impact on Connect</span>
+            <span class="sa-body">This is the iOS Brazil opening Aptoide has been positioned for since the CADE deal closed. The Developer Console's iOS submission + PSV flow needs to be ready to accept Brazilian iOS developers the moment Apple flips the entitlement; until then, Connect customers can prep their BR iOS distribution package against Apple's notarization requirements but cannot yet route installs through a non-App Store marketplace.</span>
+          </div>
+          <a class="focus-src" href="https://9to5mac.com/2026/05/18/ios-26-5-adds-new-setting-for-alternative-app-marketplaces-in-brazil/" target="_blank" rel="noopener">Source · 9to5Mac</a>
+        </article>
+
+        <article class="focus-item">
+          <header class="focus-item-head">
+            <h3>Play Billing Library 9.0 + "Protected with Play" land at I/O</h3>
+            <span class="status new">New</span>
+          </header>
+          <dl class="facts">
+            <dt>What</dt><dd class="dim">Play Billing Library 9.0 ships in-app messaging for opt-in price increases, returns BILLING_UNAVAILABLE when Play Store is blocked, makes getLinkUri @Nullable, and targets SDK 35. "Protected with Play" consolidates Play Integrity, distribution defense and monetization-fraud controls into one Play Console dashboard.</dd>
+            <dt>Where</dt><dd>Android, Play Billing Library 9.0 + new Play Console surface.</dd>
+            <dt>When</dt><dd><span class="pill">Live</span>Released May 19, 2026</dd>
+            <dt>Now</dt><dd class="dim">Delayed-charging for failed renewals (Google's risk model decides) is also rolling out — grants continued access while Google retries the charge in the background.</dd>
+            <dt>Next</dt><dd class="next-row">Older Billing Library versions hit hard deprecation deadlines on their existing schedule.</dd>
+          </dl>
+          <div class="suggested-action">
+            <span class="sa-label">Impact on Connect</span>
+            <span class="sa-body">Connect customers integrating Google Play Billing through Aptoide's sibling-team Billing SDK now have a target-SDK-35 floor and a new BILLING_UNAVAILABLE branch they must handle when Play Store is blocked — both directly affect Developer Console's submission-acceptance checks for Play-billing-aware apps. "Protected with Play" centralizing integrity config matters because every Connect-routed Android install that passes through Play Integrity now consults a single dashboard's rules instead of three.</span>
+          </div>
+          <a class="focus-src" href="https://www.revenuecat.com/blog/engineering/play-billing-v9/" target="_blank" rel="noopener">Source · RevenueCat I/O recap</a>
+        </article>
+
+        <article class="focus-item">
+          <header class="focus-item-head">
+            <h3>Google's sideload "advanced flow" + Sept 30 verification deadline in BR/ID/SG/TH</h3>
+            <span class="status imminent">Imminent</span>
+          </header>
+          <dl class="facts">
+            <dt>What</dt><dd class="dim">Google confirmed the new four-step "advanced flow" for sideloading from unverified developers — 24-hour delay, restart + reauth, then a 7-day or indefinite grant. Activates from August. Separately, Android Developer Verification enforcement begins Sept 30 in BR, ID, SG, TH.</dd>
+            <dt>Where</dt><dd>Android certified devices, BR / ID / SG / TH first; global 2027+.</dd>
+            <dt>When</dt><dd><span class="pill">T-132 days</span>Sept 30, 2026 enforcement</dd>
+            <dt>Now</dt><dd class="dim">June 2026 opens limited-distribution-account early access for students and hobbyists. Verifier app is already visible in Google Systems settings since April.</dd>
+            <dt>Next</dt><dd class="next-row">August: advanced-flow sideload UX flips on. Sept 30: unverified-developer apps blocked from install/update in the four pilot countries.</dd>
+          </dl>
+          <div class="suggested-action">
+            <span class="sa-label">Impact on Connect</span>
+            <span class="sa-body">From August, every Aptoide-distributed install in Brazil, Indonesia, Singapore or Thailand routes through Google's slow-by-design four-step flow before the user gets the APK — install conversion will compress unless Connect's onboarding guides hand-hold users through it. From Sept 30, any developer in those four geos who has not completed verification through the Android Developer Console has their apps blocked in Aptoide too — Developer Console KYC must surface verification status, not just our own KYC state.</span>
+          </div>
+          <a class="focus-src" href="https://thehackernews.com/2026/03/android-developer-verification-rollout.html" target="_blank" rel="noopener">Source · The Hacker News</a>
+        </article></div></div></div>
+      </section>
+
+      <section class="home-section">
+        <div class="home-head">
+          <span class="section-num">§ 02</span>
+          <h2 class="section-title">AI tools — Focus today</h2>
+          
+          <span class="section-rule"></span>
+          <a class="see-full" href="./ai/">see full brief →</a>
+        </div>
+<div class="focus-wrap"><div class="focus-inner"><div class="focus-items"><article class="focus-item">
+          <header class="focus-item-head">
+            <h3>Anthropic splits Claude billing — Agent SDK credit pool from June 15</h3>
+            <span class="status imminent">Imminent</span>
+          </header>
+          <dl class="facts">
+            <dt>What</dt><dd class="dim">Anthropic moves the Agent SDK, `claude -p` headless mode, Claude Code GitHub Actions, and all third-party Agent apps out of the regular subscription pool into a new monthly credit billed at full API rates.</dd>
+            <dt>Where</dt><dd>Pro / Max 5x / Max 20x — Pro gets $20, Max 5x $100, Max 20x $200 per month, no rollover.</dd>
+            <dt>When</dt><dd><span class="pill">T-25 days</span>Effective June 15, 2026</dd>
+            <dt>Now</dt><dd class="dim">Interactive Claude Code in the terminal + chat on web/desktop/mobile stay in the existing pool. Credits must be claimed before June 15 via account email.</dd>
+            <dt>Next</dt><dd class="next-row">Once credits exhaust, programmatic usage falls back to API pay-as-you-go.</dd>
+          </dl>
+          <div class="suggested-action">
+            <span class="sa-label">Daily-use angle</span>
+            <span class="sa-body">For every Connect repo with a Claude Code GitHub Action wired to PR review, lint-fix, or CI auto-fix on Developer Console / Partner Console / portal — those runs now bill against a separate $20/$100/$200 monthly bucket starting June 15. Audit which workflows actually need the SDK vs the interactive terminal this week; budget the Max 20x's $200 across the team or expect production agents to fall back to per-token rates mid-month.</span>
+          </div>
+          <a class="focus-src" href="https://thenewstack.io/anthropic-agent-sdk-credits/" target="_blank" rel="noopener">Source · The New Stack</a>
+        </article>
+
+        <article class="focus-item">
+          <header class="focus-item-head">
+            <h3>Codex lands in the ChatGPT mobile app — review & approve from your phone</h3>
+            <span class="status new">New</span>
+          </header>
+          <dl class="facts">
+            <dt>What</dt><dd class="dim">OpenAI's Codex coding agent now runs inside the ChatGPT mobile app: monitor sessions on your laptop / devbox / remote env from iOS or Android, review diffs, approve commands, swap models, kick off new tasks.</dd>
+            <dt>Where</dt><dd>ChatGPT mobile app (iOS + Android), all plans including Free and Go.</dd>
+            <dt>When</dt><dd><span class="pill">Live today</span>Preview rollout May 14, 2026</dd>
+            <dt>Now</dt><dd class="dim">In preview across all supported regions; phone-to-Windows-Codex coming "soon". 4M+ weekly Codex users.</dd>
+            <dt>Next</dt><dd class="next-row">Joins Claude Code Remote Agents + GitHub Copilot Mobile streaming as the third mobile-control surface in two weeks.</dd>
+          </dl>
+          <div class="suggested-action">
+            <span class="sa-label">Daily-use angle</span>
+            <span class="sa-body">For the "agent runs on laptop, I'm in a 1:1 / commute / leadership review" workflow: keep a long-running Codex session refactoring an Express endpoint or paging through a PostgreSQL migration plan, then approve the touchy steps from a phone. Free tier means it's worth a 20-minute trial this week side-by-side with Claude Code's `/teleport` and Copilot's mobile streaming before the team standardises on one.</span>
+          </div>
+          <a class="focus-src" href="https://openai.com/index/work-with-codex-from-anywhere/" target="_blank" rel="noopener">Source · OpenAI</a>
+        </article>
+
+        <article class="focus-item">
+          <header class="focus-item-head">
+            <h3>Claude Code 2.1.145 — `claude agents --json` for scripting live sessions</h3>
+            <span class="status new">New</span>
+          </header>
+          <dl class="facts">
+            <dt>What</dt><dd class="dim">New `claude agents --json` lists every live Claude session as JSON (session picker, tmux-resurrect, status bars); OTEL spans gain agent_id / parent_agent_id with corrected parenting for background subagents.</dd>
+            <dt>Where</dt><dd>Claude Code 2.1.145 — Pro / Max / Team / Enterprise.</dd>
+            <dt>When</dt><dd><span class="pill">Live today</span>Shipped May 19, 2026</dd>
+            <dt>Now</dt><dd class="dim">/plugin Discover and Browse screens now preview a plugin's commands, agents, skills, hooks, MCP/LSP servers before install. Status line JSON exposes GitHub repo + PR info.</dd>
+            <dt>Next</dt><dd class="next-row">Fixes the macOS Full-Disk-Access regression that broke background sessions in 2.1.143.</dd>
+          </dl>
+          <div class="suggested-action">
+            <span class="sa-label">Daily-use angle</span>
+            <span class="sa-body">For the team's Claude-Code-heavy workflow (long Node/Express + Postgres refactors, parallel Developer Console / Partner Console / portal sessions): wire a tmux status line or Raycast extension off `claude agents --json` so the "which session is blocked, which is done" question stops needing Agent View in a browser tab. Worth installing this week — already on the Pro/Max plans the team uses.</span>
+          </div>
+          <a class="focus-src" href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Source · Claude Code changelog</a>
+        </article></div></div></div>
+      </section>
+
+      <section class="home-section">
+        <div class="home-head">
+          <span class="section-num">§ 03</span>
+          <h2 class="section-title">Mobile distribution — Focus today</h2>
+          
+          <span class="section-rule"></span>
+          <a class="see-full" href="./mobile-distribution/">see full brief →</a>
+        </div>
+<div class="focus-wrap"><div class="focus-inner"><div class="focus-items"><article class="focus-item">
+          <header class="focus-item-head">
+            <h3>Xsolla × Skich — MoR plumbing for an alt-marketplace</h3>
+            <span class="status new">New</span>
+          </header>
+          <dl class="facts">
+            <dt>What</dt><dd class="dim">Strategic partnership making Xsolla the Merchant of Record for all in-app purchases and premium game sales distributed through the Skich Store — payment processing, tax, refunds, regulatory compliance all on Xsolla.</dd>
+            <dt>Where</dt><dd>Skich (iOS-EU via DMA, Android global). Developers get Xsolla's Mobile SDK + Publisher Account.</dd>
+            <dt>When</dt><dd><span class="pill">Live</span>Announced May 14, 2026</dd>
+            <dt>Now</dt><dd class="dim">Skich's existing 15% commission stack now gets Xsolla's 700+ payment methods and ~5% Web Shop fee underneath. Skich pitch to studios just shortened.</dd>
+            <dt>Next</dt><dd class="next-row">Watch for parallel MoR deals at AltStore PAL, Onside, and Aptoide iOS itself.</dd>
+          </dl>
+          <div class="suggested-action">
+            <span class="sa-label">Impact on Connect</span>
+            <span class="sa-body">Skich now offers studios the same "marketplace + payments-included" pitch Aptoide makes on iOS-EU and (positioning toward) iOS-BR. From May 14, a developer evaluating where to publish their game outside the App Store can pick Skich and get Xsolla's MoR rails turnkey — narrowing Aptoide's MoR-integrated differentiator in the geos where Skich already operates (EU iOS, Android global).</span>
+          </div>
+          <a class="focus-src" href="https://www.pocketgamer.biz/xsolla-partners-with-skich-to-support-alternative-mobile-game-distribution/" target="_blank" rel="noopener">Source · PocketGamer.biz</a>
+        </article>
+
+        <article class="focus-item">
+          <header class="focus-item-head">
+            <h3>InMobi acquires MobileAction — iOS UA tooling consolidates</h3>
+            <span class="status new">New</span>
+          </header>
+          <dl class="facts">
+            <dt>What</dt><dd class="dim">InMobi bought San-Francisco-based MobileAction (Apple Ads + ASO AI tooling, used by Google / Meta / DoorDash / Block / Zalando / Playtika). Terms undisclosed.</dd>
+            <dt>Where</dt><dd>Acquisition closes into InMobi's mobile advertising platform.</dd>
+            <dt>When</dt><dd><span class="pill">Live</span>Announced May 7, 2026</dd>
+            <dt>Now</dt><dd class="dim">InMobi now has end-to-end iOS UA + ASO + measurement under one roof — direct competitor stack to AppLovin's iOS-39%-share machine.</dd>
+            <dt>Next</dt><dd class="next-row">Watch for product bundling (InMobi mediation + MobileAction's ASO) over the next quarter.</dd>
+          </dl>
+          <div class="suggested-action">
+            <span class="sa-label">Impact on Connect</span>
+            <span class="sa-body">Studios that publish through Aptoide and use MobileAction for ASO / Apple-Ads optimization will see vendor consolidation under InMobi — could mean SLA / pricing / integration shifts within 90 days. For Connect's outreach to mid-market game studios, MobileAction is no longer an independent recommendation; the InMobi bundle is the new pitch they'll hear from their UA team.</span>
+          </div>
+          <a class="focus-src" href="https://advertising.inmobi.com/company/press/inmobi-acquires-mobileaction-a-leading-ai-platform-for-ios-growth" target="_blank" rel="noopener">Source · InMobi press</a>
+        </article>
+
+        <article class="focus-item">
+          <header class="focus-item-head">
+            <h3>Epic Games Store BR positioning — Apple plumbing just shipped</h3>
+            <span class="status launching">Launching</span>
+          </header>
+          <dl class="facts">
+            <dt>What</dt><dd class="dim">iOS 26.5 rolled out the "App Installation" pane in Brazil this week (CADE settlement plumbing). Epic publicly states Brazil is its next iOS marketplace after Japan launched May 1.</dd>
+            <dt>Where</dt><dd>Brazil iOS — Apple plumbing live, Epic's marketplace not yet selectable.</dd>
+            <dt>When</dt><dd><span class="pill">T-weeks</span>Epic targeting "later 2026" for BR</dd>
+            <dt>Now</dt><dd class="dim">Skich already operates Android-globally and could enter BR iOS via the same pane. AltStore PAL also a candidate.</dd>
+            <dt>Next</dt><dd class="next-row">When Apple flips the marketplace-selectable switch in BR, expect Epic + Skich + AltStore PAL to launch within days.</dd>
+          </dl>
+          <div class="suggested-action">
+            <span class="sa-label">Impact on Connect</span>
+            <span class="sa-body">Brazil is one of Aptoide's strongest developer-volume geos on Android — having Epic Games Store, Skich, and AltStore PAL all land on BR iOS in the same window puts three commercial competitors on the same surface Aptoide iOS BR would launch into. Developer Console's iOS BR submission pitch needs to be ready before that window opens, not after.</span>
+          </div>
+          <a class="focus-src" href="https://mobilegamer.biz/epics-ios-games-store-is-coming-to-brazil/" target="_blank" rel="noopener">Source · MobileGamer.biz</a>
+        </article></div></div></div>
+      </section>
+
+<footer class="foot">
+  <span>Generated 2026-05-21T00:00:00Z · Aptoide Connect daily briefs.</span>
+  <span><a href="./regulatory/">regulatory</a> · <a href="./ai/">AI tools</a> · <a href="./mobile-distribution/">mobile distribution</a></span>
+</footer>
+
+</main>
 </body>
 </html>
