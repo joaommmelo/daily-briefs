@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Aptoide Connect — Daily mobile gaming distribution brief · 22 May 2026</title>
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0e24;
+    --bg-2: #141634;
+    --card: #1a1c3c;
+    --card-2: #20234a;
+    --card-hover: #242852;
+    --ink: #f2f3ff;
+    --ink-dim: #b7b9e0;
+    --ink-mute: #7d81a8;
+    --rule: rgba(242,243,255,0.08);
+    --rule-strong: rgba(242,243,255,0.14);
+    --focus: #ff9554;
+    --urgent: #ff5c7c;
+    --cool: #6d8cff;
+    --violet: #9b72ff;
+    --mint: #5ee1a6;
+    --amber: #ffbe3d;
+    --sky: #5ac8ff;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+    color: var(--ink);
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(1400px 800px at 90% -15%, rgba(155,114,255,0.38), transparent 55%),
+      radial-gradient(1100px 700px at -8% 18%, rgba(255,149,84,0.28), transparent 55%),
+      radial-gradient(900px 700px at 35% 55%, rgba(255,92,124,0.18), transparent 60%),
+      radial-gradient(1300px 700px at 55% 115%, rgba(109,140,255,0.28), transparent 55%),
+      radial-gradient(700px 500px at 95% 70%, rgba(94,225,166,0.12), transparent 55%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    line-height: 1.45;
+    font-weight: 400;
+  }
+
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 56px 36px 80px; }
+
+  .hero { display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: end; padding-bottom: 28px; border-bottom: 1px solid var(--rule); }
+  .kicker { display: inline-flex; align-items: center; gap: 10px; font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-dim); font-weight: 600; margin-bottom: 18px; }
+  .kicker .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 12px var(--mint); animation: pulse 1.8s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1);} 50% { opacity: 0.55; transform: scale(0.78);} }
+  h1.title { font-size: clamp(2.4rem, 5.4vw, 3.8rem); line-height: 1.04; font-weight: 800; margin: 0; letter-spacing: -0.02em; }
+  h1.title .accent { background: linear-gradient(90deg, var(--focus), var(--urgent) 45%, var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .date-block { text-align: right; font-weight: 700; line-height: 1; }
+  .date-block .day { font-size: clamp(2.8rem, 5vw, 4rem); background: linear-gradient(135deg, var(--focus), var(--urgent), var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .date-block .month { font-size: 1rem; letter-spacing: 0.24em; color: var(--ink-dim); margin-top: 4px; }
+
+  .section-title { display: flex; align-items: baseline; gap: 18px; margin: 56px 0 22px; }
+  .section-title .num { font-size: 0.95rem; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 700; background: linear-gradient(90deg, var(--focus), var(--urgent) 55%, var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .section-title h2 { font-size: 1.5rem; font-weight: 700; margin: 0; letter-spacing: -0.01em; }
+  .section-title .rule { flex: 1; height: 1px; background: linear-gradient(90deg, var(--rule-strong), transparent 80%); }
+
+  .focus-wrap {
+    margin-top: 38px;
+    padding: 3px;
+    border-radius: 26px;
+    background: linear-gradient(135deg, #ffb06c 0%, #ff5c7c 40%, #c96cff 75%, #6d8cff 100%);
+    background-size: 220% 220%;
+    animation: focusShift 9s ease-in-out infinite;
+    box-shadow: 0 30px 70px -28px rgba(255,92,124,0.55), 0 18px 60px -22px rgba(155,114,255,0.55);
+  }
+  @keyframes focusShift { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+  .focus-inner { background: var(--bg-2); border-radius: 23px; padding: 26px 28px 30px; }
+  .focus-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+  .focus-head h2 { font-size: 1.05rem; font-weight: 700; margin: 0; color: var(--ink); letter-spacing: 0.04em; text-transform: uppercase; }
+  .priority-pill { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; background: rgba(255,92,124,0.25); color: #ffa4b7; box-shadow: inset 0 0 0 1px rgba(255,92,124,0.35); }
+  .focus-items { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+
+  .focus-item {
+    position: relative;
+    background: var(--card-2);
+    background-image: linear-gradient(135deg, rgba(255,149,84,0.08), transparent 55%);
+    border-radius: 18px;
+    padding: 22px 22px 18px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.32);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .focus-item::before {
+    content: ""; position: absolute; top: 0; left: 16px; right: 16px; height: 3px;
+    background: linear-gradient(90deg, var(--focus), var(--urgent));
+    border-radius: 0 0 4px 4px;
+    box-shadow: 0 0 22px rgba(255,149,84,0.75);
+  }
+  .focus-item:hover { transform: translateY(-2px); box-shadow: 0 16px 42px -10px rgba(255,92,124,0.45); }
+  .focus-item-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 14px; }
+  .focus-item h3 { font-size: 1.08rem; font-weight: 700; margin: 0; line-height: 1.25; letter-spacing: -0.005em; }
+
+  .facts { display: grid; grid-template-columns: 68px 1fr; column-gap: 14px; row-gap: 8px; margin: 0 0 14px; font-size: 0.92rem; }
+  .facts dt { color: var(--ink-mute); font-weight: 600; font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; padding-top: 3px; }
+  .facts dd { margin: 0; color: var(--ink); line-height: 1.45; }
+  .facts dd.dim { color: var(--ink-dim); }
+  .facts dd.next-row { color: var(--ink-dim); }
+  .pill { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; margin-right: 8px; background: rgba(255,92,124,0.22); color: #ffa4b7; box-shadow: inset 0 0 0 1px rgba(255,92,124,0.3); }
+  .pill.cool { background: rgba(109,140,255,0.22); color: #b3c3ff; box-shadow: inset 0 0 0 1px rgba(109,140,255,0.3); }
+
+  .suggested-action {
+    position: relative;
+    display: grid;
+    grid-template-columns: 22px 1fr;
+    gap: 10px;
+    align-items: start;
+    padding: 12px 14px 12px 14px;
+    margin-top: 4px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(255,149,84,0.22), rgba(255,92,124,0.20) 45%, rgba(155,114,255,0.18));
+    border: 1px solid rgba(255,149,84,0.38);
+    box-shadow: inset 0 0 50px -20px rgba(255,149,84,0.4), 0 6px 18px -10px rgba(255,92,124,0.35);
+  }
+  .suggested-action::before {
+    content: "→";
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--focus);
+    text-shadow: 0 0 10px rgba(255,149,84,0.8);
+    line-height: 1.45;
+  }
+  .sa-content { display: flex; flex-direction: column; gap: 3px; }
+  .sa-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--focus); }
+  .sa-body { font-size: 0.88rem; color: var(--ink); line-height: 1.45; }
+
+  .focus-src { display: inline-block; margin-top: 12px; font-size: 0.78rem; color: #d6c1ff; text-decoration: none; border-bottom: 1px dotted rgba(214,193,255,0.4); }
+  .focus-src:hover { color: #fff; border-bottom-style: solid; }
+
+  .status { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; white-space: nowrap; flex-shrink: 0; }
+  .status.new { background: rgba(94,225,166,0.22); color: #8df5c1; box-shadow: inset 0 0 0 1px rgba(94,225,166,0.32); }
+  .status.imminent { background: rgba(255,92,124,0.25); color: #ffa4b7; box-shadow: inset 0 0 0 1px rgba(255,92,124,0.32); }
+  .status.active { background: rgba(155,114,255,0.25); color: #d2bbff; box-shadow: inset 0 0 0 1px rgba(155,114,255,0.32); }
+  .status.live { background: rgba(94,225,166,0.2); color: #7fecb8; box-shadow: inset 0 0 0 1px rgba(94,225,166,0.32); }
+  .status.launching { background: rgba(90,200,255,0.22); color: #a8e2ff; box-shadow: inset 0 0 0 1px rgba(90,200,255,0.32); }
+  .status.pending { background: rgba(255,190,61,0.22); color: #ffdc88; box-shadow: inset 0 0 0 1px rgba(255,190,61,0.32); }
+  .status.watch { background: rgba(109,140,255,0.2); color: #b3c3ff; box-shadow: inset 0 0 0 1px rgba(109,140,255,0.32); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+  .chip { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; color: #fff; }
+  .chip.ios-store { background: linear-gradient(135deg, #4a86ef, #2f6bd4); }
+  .chip.android-store { background: linear-gradient(135deg, #2ec47a, #1e9d63); }
+  .chip.d2c { background: linear-gradient(135deg, #f57b45, #d5531e); }
+  .chip.mor { background: linear-gradient(135deg, #ffd262, #d59b1f); color: #2a1a02; }
+  .chip.ad-network { background: linear-gradient(135deg, #a27aff, #7a4df0); }
+  .chip.mmp { background: linear-gradient(135deg, #3dc7b8, #1a8a7f); }
+  .chip.subscription { background: linear-gradient(135deg, #f05e95, #c93566); }
+  .chip.financing { background: linear-gradient(135deg, #5a7ce0, #3354b8); }
+  .chip.m-and-a { background: linear-gradient(135deg, #ff8787, #ef5a5a); }
+  .chip.partnership { background: linear-gradient(135deg, #c65cdf, #9931b8); }
+
+  .news { background: var(--card); border-radius: 20px; padding: 12px 22px; box-shadow: 0 14px 38px rgba(0,0,0,0.32); border: 1px solid var(--rule); }
+  .news ul { list-style: none; padding: 0; margin: 0; }
+  .news li { display: grid; grid-template-columns: 84px 1fr; gap: 18px; padding: 18px 0; border-bottom: 1px solid var(--rule); }
+  .news li:last-child { border-bottom: none; }
+  .news .date { font-weight: 700; }
+  .news .date .day-n { font-size: 1.7rem; line-height: 1; background: linear-gradient(135deg, var(--focus), var(--urgent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .news .date .wk { display: block; margin-top: 4px; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-mute); }
+  .news .body h3 { font-size: 1rem; margin: 6px 0 4px; font-weight: 600; line-height: 1.3; }
+  .news .body p { margin: 0 0 8px; color: var(--ink-dim); font-size: 0.9rem; line-height: 1.45; }
+  .news .why { font-size: 0.82rem; color: var(--ink-dim); padding: 6px 0 0; border-top: 1px dashed var(--rule); margin-top: 6px; }
+  .news .why .label { color: var(--violet); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; margin-right: 8px; }
+  .news-src { display: inline-block; margin-top: 6px; font-size: 0.78rem; color: #c9b9ff; text-decoration: none; border-bottom: 1px dotted rgba(201,185,255,0.4); }
+  .news-src:hover { color: #fff; border-bottom-style: solid; }
+
+  .hot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .hot {
+    position: relative;
+    background: var(--card);
+    background-image: linear-gradient(135deg, color-mix(in srgb, var(--accent) 10%, transparent), transparent 55%);
+    border-radius: 18px;
+    padding: 22px 22px 18px;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.32);
+    border: 1px solid var(--rule);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .hot::before {
+    content: ""; position: absolute; top: 0; left: 16px; right: 16px; height: 3px;
+    background: var(--accent);
+    border-radius: 0 0 4px 4px;
+    box-shadow: 0 0 18px 1px var(--accent);
+  }
+  .hot:hover { transform: translateY(-3px); box-shadow: 0 16px 38px -18px color-mix(in srgb, var(--accent) 80%, transparent); }
+  .hot-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 14px; }
+  .hot-head h3 { font-size: 1.04rem; font-weight: 700; margin: 0; line-height: 1.25; letter-spacing: -0.005em; }
+  .hot-src { display: inline-block; margin-top: 8px; font-size: 0.78rem; color: #c9b9ff; text-decoration: none; border-bottom: 1px dotted rgba(201,185,255,0.4); }
+  .hot-src:hover { color: #fff; border-bottom-style: solid; }
+
+  .watchlist { border: 1px dashed var(--rule-strong); border-radius: 16px; padding: 18px 24px; background: rgba(20,22,52,0.4); }
+  .watchlist ul { margin: 0; padding-left: 18px; color: var(--ink-dim); }
+  .watchlist li { margin: 9px 0; font-size: 0.92rem; line-height: 1.45; }
+  .watchlist li strong { color: var(--ink); font-weight: 600; }
+  .watch-src { font-size: 0.78rem; color: #c9b9ff; text-decoration: none; border-bottom: 1px dotted rgba(201,185,255,0.4); margin-left: 4px; }
+  .watch-src:hover { color: #fff; border-bottom-style: solid; }
+
+  footer { margin-top: 72px; padding-top: 22px; border-top: 1px solid var(--rule); color: var(--ink-mute); font-size: 0.82rem; }
+  footer .legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+
+  @media (max-width: 720px) {
+    .wrap { padding: 36px 18px 60px; }
+    .hero { grid-template-columns: 1fr; }
+    .date-block { text-align: left; }
+    .focus-items { grid-template-columns: 1fr; }
+    .hot-grid { grid-template-columns: 1fr; }
+    .news li { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div>
+      <div class="kicker"><span class="dot"></span> Aptoide Connect · Daily mobile gaming distribution brief</div>
+      <h1 class="title">Who's moving <span class="accent">today</span>.</h1>
+    </div>
+    <div class="date-block">
+      <div class="day">22 / MAY</div>
+      <div class="month">2026</div>
+    </div>
+  </header>
+
+  <div class="focus-wrap">
+    <div class="focus-inner">
+      <div class="focus-head">
+        <h2>Focus today — do not scroll past</h2>
+        <span class="priority-pill">Priority</span>
+      </div>
+      <div class="focus-items">
+
+        <article class="focus-item">
+          <header class="focus-item-head">
+            <h3>Xsolla becomes Skich's Merchant of Record across iOS-EU + Android-global</h3>
+            <span class="status new">New</span>
+          </header>
+          <dl class="facts">
+            <dt>What</dt><dd class="dim">Xsolla will handle payment processing, tax, refunds, and regulatory compliance for all in-app purchases and paid games sold through the Skich Store — the Tinder-style iOS alt-marketplace running in the EU under DMA and globally on Android.</dd>
+            <dt>Where</dt><dd>Skich Store · iOS-EU (DMA) + Android global.</dd>
+            <dt>When</dt><dd><span class="pill">Live</span>14 May 2026</dd>
+            <dt>Now</dt><dd class="dim">Skich gets a fully compliant payment + commerce layer without building MoR in-house. Xsolla extends MoR reach into a second iOS alt-marketplace (after its existing publisher web-shop business).</dd>
+            <dt>Next</dt><dd class="next-row">Xsolla also names Japan MSCA + impending US Android open-up as next jurisdictions for this template.</dd>
+          </dl>
+          <div class="suggested-action">
+            <div class="sa-content">
+              <span class="sa-label">Impact on Connect</span>
+              <span class="sa-body">Direct competitor compresses the Aptoide iOS marketplace's MoR-included pitch in EU: Skich + Xsolla now offer the same end-to-end "marketplace + MoR + compliance" bundle Aptoide pitches to game studios. The differentiator narrows to catalog depth, discovery UX (Aptoide's editorial vs Skich's swipe-to-match), and geo coverage as more regions open.</span>
+            </div>
+          </div>
+          <a class="focus-src" href="https://www.businesswire.com/news/home/20260514867730/en/Xsolla-and-Skich-Announce-Strategic-Partnership-to-Bring-Merchant-of-Record-Payments-to-an-Alternative-Mobile-Game-Marketplace" target="_blank" rel="noopener">Source · BusinessWire</a>
+        </article>
+
+        <article class="focus-item">
+          <header class="focus-item-head">
+            <h3>iOS 26.5 ships Brazil "App Installation" setting — alt-marketplace race opens</h3>
+            <span class="status new">New</span>
+          </header>
+          <dl class="facts">
+            <dt>What</dt><dd class="dim">Brazilian iPhones running iOS 26.5 now expose Settings → Apps → App Installation, the same default-marketplace picker EU users see. Currently only the App Store is listed; marketplace entitlements are the gate.</dd>
+            <dt>Where</dt><dd>Brazil · iOS 26.5+.</dd>
+            <dt>When</dt><dd><span class="pill">Live</span>18–20 May 2026</dd>
+            <dt>Now</dt><dd class="dim">Fee floor set by CADE: 25% standard App Store / 10% small-developer / 5% Core Technology Commission on alt-marketplaces. Apple has not yet approved a third-party marketplace for Brazil.</dd>
+            <dt>Next</dt><dd class="next-row">First entitlement approvals expected over coming weeks; AltStore PAL has publicly named BR on its expansion list.</dd>
+          </dl>
+          <div class="suggested-action">
+            <div class="sa-content">
+              <span class="sa-label">Impact on Connect</span>
+              <span class="sa-body">Direct opening for the Aptoide iOS marketplace to extend from EU into Brazil — and direct competitive pressure from AltStore PAL, Epic Games Store, and Skich, all of which have named BR on their roadmaps. The 5% CTC vs. 25% App Store delta is the commercial lever for the BR pitch to game studios on connect.aptoide.com.</span>
+            </div>
+          </div>
+          <a class="focus-src" href="https://9to5mac.com/2026/05/18/ios-26-5-adds-new-setting-for-alternative-app-marketplaces-in-brazil/" target="_blank" rel="noopener">Source · 9to5Mac</a>
+        </article>
+
+        <article class="focus-item">
+          <header class="focus-item-head">
+            <h3>Xsolla launches Xsolla Ads — opt-in rewarded UA built on first-party data</h3>
+            <span class="status new">New</span>
+          </header>
+          <dl class="facts">
+            <dt>What</dt><dd class="dim">Xsolla Ads turns the existing Offerwall product into a player-powered growth engine: opt-in rewarded ads tied to first-party transaction data from the Xsolla web-shop / MoR stack. Pitched at MAU Las Vegas (19–21 May) as a UA channel that bypasses post-IDFA targeting loss.</dd>
+            <dt>Where</dt><dd>Xsolla — global, integrated with the Xsolla commerce stack.</dd>
+            <dt>When</dt><dd><span class="pill">Launch</span>13 May 2026</dd>
+            <dt>Now</dt><dd class="dim">Closes the loop from Xsolla web shop → Xsolla MoR → Xsolla Ads. Adds direct rivalry with AppLovin MAX / Unity LevelPlay on the rewarded-ads slice.</dd>
+            <dt>Next</dt><dd class="next-row">Likely follow-on integrations with the Skich MoR deal — opt-in ads tied to Skich-purchased players.</dd>
+          </dl>
+          <div class="suggested-action">
+            <div class="sa-content">
+              <span class="sa-label">Impact on Connect</span>
+              <span class="sa-body">Reshapes the monetization stack Connect's game-studio customers can plug into: a developer running on Xsolla's web shop for Connect-distributed Android titles now also gets a UA channel built on the same identity graph — without re-instrumenting attribution. Differentiator for game studios choosing between Xsolla and Aptoide D2C tooling shifts further toward Xsolla.</span>
+            </div>
+          </div>
+          <a class="focus-src" href="https://www.businesswire.com/news/home/20260513079338/en/Xsolla-Announces-Xsolla-Ads-a-Player-Powered-Growth-Platform-Bringing-it-to-Mobiles-Premier-Growth-Community-at-MAU-Las-Vegas-2026" target="_blank" rel="noopener">Source · BusinessWire</a>
+        </article>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <span class="num">§ 01</span>
+    <h2>New this week</h2>
+    <span class="rule"></span>
+  </div>
+
+  <div class="news">
+    <ul>
+
+      <li>
+        <div class="date"><span class="day-n">21</span><span class="wk">Thu · May</span></div>
+        <div class="body">
+          <div class="chips"><span class="chip partnership">Partnership</span><span class="chip d2c">D2C</span></div>
+          <h3>Xsolla × Dubai Films & Games Commission — multi-year strategic partnership</h3>
+          <p>Announced at GamesBeat Summit LA: Xsolla pairs its commerce infrastructure (D2C storefronts, 1,000+ payment methods across 200+ geos, player engagement tools) with the Dubai Games Commissioner's mandate to establish Dubai as a hub. Joint studio accelerator + market-intelligence co-publishing on the table.</p>
+          <div class="why"><span class="label">Why you</span>MENA developer pipeline is Connect-relevant: the Partner Console game-feed has limited MENA-originating titles today, and Dubai-backed studios funnelling through Xsolla land in the D2C-first lane Aptoide doesn't yet own outside EU+BR.</div>
+          <a class="news-src" href="https://xsolla.prezly.com/xsolla-and-the-dubai-films-and-games-commission-create-a-strategic-partnership-to-connect-dubai-based-developers-to-global-markets" target="_blank" rel="noopener">Source · Xsolla press</a>
+        </div>
+      </li>
+
+      <li>
+        <div class="date"><span class="day-n">21</span><span class="wk">Thu · May</span></div>
+        <div class="body">
+          <div class="chips"><span class="chip ios-store">iOS store</span><span class="chip android-store">Android store</span><span class="chip partnership">Partnership</span></div>
+          <h3>Monument Valley 3 lands on the Epic Games Store on Android (US)</h3>
+          <p>ustwo's Monument Valley 3 ships on the mobile Epic Games Store for Android in the US — a third-party title (not an Epic-published one) joining the EGS catalog as Epic ramps toward its August 2026 self-publishing opening.</p>
+          <div class="why"><span class="label">Why you</span>Signal that EGS Android is converting from a Fortnite-only shop into a multi-publisher Connect competitor. Watch for which other indie / mid-market studios follow before Aug self-publishing — those are the studios most likely to skip an Aptoide Partner Console feed.</div>
+          <a class="news-src" href="https://www.yardbarker.com/entertainment/articles/the_epic_games_store_new_freebies_include_a_mac_surprise_a_lara_croft_glowup_and_a_fresh_mobile_launch_may_21_2026/s1_17456_43869519" target="_blank" rel="noopener">Source · Yardbarker</a>
+        </div>
+      </li>
+
+      <li>
+        <div class="date"><span class="day-n">20</span><span class="wk">Wed · May</span></div>
+        <div class="body">
+          <div class="chips"><span class="chip ios-store">iOS store</span></div>
+          <h3>iOS 26.5 surfaces "App Installation" default-marketplace setting in Brazil</h3>
+          <p>Brazilian iPhones now show the same default-marketplace picker EU users have. Apple's text confirms it will be used for recommendations across Spotlight, Siri, and Safari. Only the App Store currently listed; marketplace approvals pending.</p>
+          <div class="why"><span class="label">Why you</span>OS-level plumbing for an Aptoide iOS marketplace expansion into BR is in place. The race to be in the dropdown when Apple opens approvals is on; AltStore PAL, EGS, and Skich have all named BR.</div>
+          <a class="news-src" href="https://macdailynews.com/2026/05/20/apples-ios-26-5-brings-new-app-installation-setting-to-brazil-paving-the-way-for-third-party-app-stores/" target="_blank" rel="noopener">Source · MacDailyNews</a>
+        </div>
+      </li>
+
+      <li>
+        <div class="date"><span class="day-n">19</span><span class="wk">Tue · May</span></div>
+        <div class="body">
+          <div class="chips"><span class="chip android-store">Android store</span></div>
+          <h3>Samsung Gaming Hub beta — cross-store recommendations from Galaxy Store + Google Play + cloud</h3>
+          <p>Samsung opens beta testing of a refreshed Gaming Hub on Galaxy phones. Pulls a player's gaming history from Galaxy Store, Google Play, and cloud services (GeForce Now, Xbox) to drive personalised recommendations, walkthroughs, pre-order alerts, and promotions. Beta runs through 10 July; phased updates 19 May / 2 Jun / 16 Jun.</p>
+          <div class="why"><span class="label">Why you</span>Galaxy Store is one of Connect's Partner Console feeds. A discovery surface that surfaces Galaxy-Store titles alongside Play and cloud is good news for any indie / mid-market title routed through Connect → Galaxy Store, but only if the metadata Connect submits supports the personalisation signals.</div>
+          <a class="news-src" href="https://www.sammobile.com/news/samsung-gaming-hub-beta-testing-starts-today/" target="_blank" rel="noopener">Source · SamMobile</a>
+        </div>
+      </li>
+
+      <li>
+        <div class="date"><span class="day-n">18</span><span class="wk">Mon · May</span></div>
+        <div class="body">
+          <div class="chips"><span class="chip d2c">D2C</span><span class="chip partnership">Community</span></div>
+          <h3>Xsolla launches Xsolla Club — global developer community initiative</h3>
+          <p>Membership programme bundling support, tooling discounts, and community events. Announced alongside Xsolla Ads (13 May) and the Skich MoR partnership (14 May) — part of a coordinated week of Xsolla move-making.</p>
+          <div class="why"><span class="label">Why you</span>Lock-in mechanism for studios already on Xsolla's web shop / MoR stack. Worth a one-paragraph competitive note in the Connect-customer pitch to flag what Connect offers community-wise vs. what Xsolla now bundles.</div>
+          <a class="news-src" href="https://www.businesswire.com/news/home/20260518603744/en/Xsolla-Launches-Xsolla-Club-a-Global-Initiative-Designed-to-Empower-the-Game-Development-Community" target="_blank" rel="noopener">Source · BusinessWire</a>
+        </div>
+      </li>
+
+      <li>
+        <div class="date"><span class="day-n">15</span><span class="wk">Fri · May</span></div>
+        <div class="body">
+          <div class="chips"><span class="chip d2c">D2C</span><span class="chip mmp">MMP</span><span class="chip partnership">Partnership</span></div>
+          <h3>Xsolla × Tenjin — web-shop revenue closes the loop to mobile UA attribution</h3>
+          <p>Tenjin (gaming-focused MMP) integrates with Xsolla web shops so advertisers can attribute UA-driven installs back to web-shop purchases — the long-standing blind spot for studios running paid UA into iOS / Android then converting on web.</p>
+          <div class="why"><span class="label">Why you</span>Validates the web-shop monetization pitch with a measurement layer. Aptoide's D2C pitch to Connect customers needs an attribution story that doesn't require a Tenjin-Xsolla coupling — or it picks up that exact integration from a partner.</div>
+          <a class="news-src" href="https://www.businesswire.com/news/home/20260515386697/en/Xsolla-Partners-With-Tenjin-to-Connect-Web-Shop-Revenue-With-Mobile-Marketing-Performance" target="_blank" rel="noopener">Source · BusinessWire</a>
+        </div>
+      </li>
+
+      <li>
+        <div class="date"><span class="day-n">14</span><span class="wk">Thu · May</span></div>
+        <div class="body">
+          <div class="chips"><span class="chip ios-store">iOS store</span><span class="chip mor">MoR</span><span class="chip partnership">Partnership</span></div>
+          <h3>Xsolla becomes Merchant of Record for Skich Store (iOS-EU + Android global)</h3>
+          <p>14-day strategic-impact carry. Xsolla handles all payment processing, tax, refunds, and compliance for IAPs and paid games on Skich — the Tinder-style alt-marketplace running iOS-EU (DMA) and Android-global. Skich gets a turnkey compliant payment layer; Xsolla gets a second iOS-alt-marketplace deployment.</p>
+          <div class="why"><span class="label">Why you</span>Direct compression of the Aptoide iOS marketplace MoR-included pitch in EU: a competitor now has the same bundle. The Connect differentiator narrows to catalog, UX, and geo coverage — and the BR / JP / UK expansion timing matters more.</div>
+          <a class="news-src" href="https://xsolla.prezly.com/xsolla-and-skich-announce-strategic-partnership-to-bring-merchant-of-record-payments-to-an-alternative-mobile-game-marketplace" target="_blank" rel="noopener">Source · Xsolla press</a>
+        </div>
+      </li>
+
+      <li>
+        <div class="date"><span class="day-n">13</span><span class="wk">Wed · May</span></div>
+        <div class="body">
+          <div class="chips"><span class="chip ad-network">Ad network</span><span class="chip d2c">D2C</span></div>
+          <h3>Xsolla Ads launches at MAU Las Vegas — Offerwall evolves into a player-powered UA engine</h3>
+          <p>14-day strategic-impact carry. Opt-in rewarded ads tied to first-party transaction data from the Xsolla commerce stack. Pitched as a post-IDFA UA channel that converts the 90% of players who never IAP into a revenue stream.</p>
+          <div class="why"><span class="label">Why you</span>Closes Xsolla's stack to web-shop + MoR + UA in one loop. Direct cross-pressure on AppLovin MAX / Unity LevelPlay and on the Aptoide D2C pitch — Xsolla now answers UA and monetization in one bundle.</div>
+          <a class="news-src" href="https://www.businesswire.com/news/home/20260513079338/en/Xsolla-Announces-Xsolla-Ads-a-Player-Powered-Growth-Platform-Bringing-it-to-Mobiles-Premier-Growth-Community-at-MAU-Las-Vegas-2026" target="_blank" rel="noopener">Source · BusinessWire</a>
+        </div>
+      </li>
+
+    </ul>
+  </div>
+
+  <div class="section-title">
+    <span class="num">§ 02</span>
+    <h2>Hot topics · still in play</h2>
+    <span class="rule"></span>
+  </div>
+
+  <div class="hot-grid">
+
+    <article class="hot" style="--accent: #4a86ef;">
+      <header class="hot-head">
+        <h3>Aptoide iOS marketplace · EU live, BR/JP/UK named as next</h3>
+        <span class="status live">Live</span>
+      </header>
+      <dl class="facts">
+        <dt>What</dt><dd class="dim">Aptoide's iOS marketplace went GA across the EU after invite-only beta. Catalog focuses on freemium games with IAP; titles include indie names like A Cat's Tale, Squadblast, Trivial Drive.</dd>
+        <dt>Where</dt><dd>EU live · BR plumbing now in iOS 26.5 · JP open via MSCA · UK awaits CMA conduct requirements.</dd>
+        <dt>When</dt><dd><span class="pill cool">Live</span>EU GA in 2025</dd>
+        <dt>Impact</dt><dd class="dim">The iOS-side lane Connect competes in. BR opening this week is the most material near-term geo expansion target.</dd>
+        <dt>Next</dt><dd class="next-row">BR / JP marketplace entitlement applications; UK awaits CMA SMS conduct requirements.</dd>
+      </dl>
+      <a class="hot-src" href="https://connect.aptoide.com/blog/aptoide-ios" target="_blank" rel="noopener">Source · Aptoide Connect blog →</a>
+    </article>
+
+    <article class="hot" style="--accent: #ff5c7c;">
+      <header class="hot-head">
+        <h3>Epic Games Store mobile · third-party self-publishing opens August 2026</h3>
+        <span class="status launching">Launching</span>
+      </header>
+      <dl class="facts">
+        <dt>What</dt><dd class="dim">Epic Games Store will open mobile self-publishing for iOS and Android in August 2026 — currently the store carries Epic titles plus a handful of curated third-party launches like Monument Valley 3 (May 21). Partnerships with AltStore PAL and Aptoide on iOS-EU and ONE Store on Android.</dd>
+        <dt>Where</dt><dd>iOS-EU (DMA) + iOS Japan (MSCA) + Android global.</dd>
+        <dt>When</dt><dd><span class="pill cool">T-~70 days</span>Self-publishing opens Aug 2026</dd>
+        <dt>Impact</dt><dd class="dim">Once self-publishing opens, EGS becomes a multi-publisher mobile competitor to Aptoide's iOS marketplace and Partner Console game feed routing.</dd>
+        <dt>Next</dt><dd class="next-row">Watch the EGS revenue-share / webshop changes Epic teased earlier this month.</dd>
+      </dl>
+      <a class="hot-src" href="https://venturebeat.com/business/epic-games-store-will-finally-launch-third-party-mobile-games" target="_blank" rel="noopener">Source · VentureBeat →</a>
+    </article>
+
+    <article class="hot" style="--accent: #9b72ff;">
+      <header class="hot-head">
+        <h3>Onside iOS · live in EU + Japan since Feb 2026</h3>
+        <span class="status live">Live</span>
+      </header>
+      <dl class="facts">
+        <dt>What</dt><dd class="dim">Onside is an iOS alt-marketplace pitching lower fees with App-Store-familiar UX. Available in EU since DMA opened iOS; added Japan on 17 Feb 2026.</dd>
+        <dt>Where</dt><dd>iOS-EU + iOS Japan.</dd>
+        <dt>When</dt><dd><span class="pill cool">Live</span>17 Feb 2026 (Japan)</dd>
+        <dt>Impact</dt><dd class="dim">Second iOS-JP alt-marketplace beside AltStore PAL — competitor to any Aptoide-iOS expansion into JP. Watch geo-feature parity vs. Aptoide on EU.</dd>
+        <dt>Next</dt><dd class="next-row">BR plumbing now opens the same expansion question for Onside.</dd>
+      </dl>
+      <a class="hot-src" href="https://techcrunch.com/2026/02/22/move-over-apple-meet-the-alternative-app-stores-available-in-the-eu-and-elsewhere/" target="_blank" rel="noopener">Source · TechCrunch →</a>
+    </article>
+
+    <article class="hot" style="--accent: #2ec47a;">
+      <header class="hot-head">
+        <h3>AltStore PAL · Japan live since Dec 2025, BR/AU on the roadmap</h3>
+        <span class="status live">Live</span>
+      </header>
+      <dl class="facts">
+        <dt>What</dt><dd class="dim">AltStore PAL launched in Japan the day MSCA opened iOS (18 Dec 2025). Raised $6M to expand globally, with Japan as the proving ground for Brazil and Australia.</dd>
+        <dt>Where</dt><dd>iOS-EU + iOS Japan; BR + AU on the named expansion list.</dd>
+        <dt>When</dt><dd><span class="pill cool">Live</span>18 Dec 2025 (JP)</dd>
+        <dt>Impact</dt><dd class="dim">Most likely first competitor to push into BR once Apple opens marketplace entitlements. Direct rival to Aptoide-iOS-BR positioning.</dd>
+        <dt>Next</dt><dd class="next-row">BR marketplace approval timing.</dd>
+      </dl>
+      <a class="hot-src" href="https://9to5mac.com/2025/12/18/following-sweeping-app-store-changes-altstore-pal-launches-in-japan/" target="_blank" rel="noopener">Source · 9to5Mac →</a>
+    </article>
+
+    <article class="hot" style="--accent: #ffd262;">
+      <header class="hot-head">
+        <h3>Aptoide × Google US antitrust lawsuit still in play</h3>
+        <span class="status active">Active</span>
+      </header>
+      <dl class="facts">
+        <dt>What</dt><dd class="dim">Aptoide filed an antitrust complaint in US federal court in April 2026 alleging Google's chokehold on Android distribution and Play Billing — anchored on the company's framing as "the world's third-largest Android app store" with 200M+ annual users.</dd>
+        <dt>Where</dt><dd>US federal court · alongside ongoing CADE BR settlement enforcement & Epic v. Google injunction work.</dd>
+        <dt>When</dt><dd><span class="pill cool">Filed</span>Apr 2026</dd>
+        <dt>Impact</dt><dd class="dim">Sets the legal lever for Connect to use in pricing / policy disputes with Play, in parallel with the Epic v. Google ruling tightening Google's hand.</dd>
+        <dt>Next</dt><dd class="next-row">Procedural milestones; Google response.</dd>
+      </dl>
+      <a class="hot-src" href="https://finance.yahoo.com/economy/policy/articles/google-sued-rival-app-store-212144568.html" target="_blank" rel="noopener">Source · Yahoo Finance →</a>
+    </article>
+
+    <article class="hot" style="--accent: #a27aff;">
+      <header class="hot-head">
+        <h3>AppLovin AXON 2.0 global rollout in June, ad-network bidding-only push</h3>
+        <span class="status launching">Launching</span>
+      </header>
+      <dl class="facts">
+        <dt>What</dt><dd class="dim">AppLovin Q1 2026 hit 85% adjusted EBITDA margin; analysts at Phillip Securities upgrade to buy with $635 target citing AXON 2.0 global rollout in June. Bidding-only push: from 16 July, networks with an official SDK bidder lose waterfall instances.</dd>
+        <dt>Where</dt><dd>AppLovin MAX mediation · gaming + e-commerce verticals.</dd>
+        <dt>When</dt><dd><span class="pill cool">T-25 days</span>AXON 2.0 GA · 16 Jul bidding-only cutoff</dd>
+        <dt>Impact</dt><dd class="dim">Resets the mediation economics every Connect-distributed game with an ad-funded model integrates against. Studios on a Connect Partner Console feed who use AppLovin MAX need waterfall → bidder migration before 16 July.</dd>
+        <dt>Next</dt><dd class="next-row">Unity LevelPlay's counter-positioning; whether Moloco / Mintegral / Liftoff respond with their own bidder-only forcing functions.</dd>
+      </dl>
+      <a class="hot-src" href="https://www.ad-hoc-news.de/boerse/news/ueberblick/applovin-corp-stock-us03782l1017-up-4-51-percent-on-strong-q1-results/69337024" target="_blank" rel="noopener">Source · Ad-hoc News →</a>
+    </article>
+
+    <article class="hot" style="--accent: #5ee1a6;">
+      <header class="hot-head">
+        <h3>Aghanim Game Hub D2C platform — 200% net-revenue claims</h3>
+        <span class="status live">Live</span>
+      </header>
+      <dl class="facts">
+        <dt>What</dt><dd class="dim">Aghanim opens its Game Hub D2C platform: no-code web-shop builder, payments, monetization. Claims 200% net-revenue increases for studios shipping IAP through the web shop instead of IAP-only.</dd>
+        <dt>Where</dt><dd>Aghanim · publisher-side, integrates with iOS + Android game clients.</dd>
+        <dt>When</dt><dd><span class="pill cool">Live</span>Recent</dd>
+        <dt>Impact</dt><dd class="dim">Another D2C tool sitting in the same slot Connect would pitch to game studios — adds to the AppCharge / Stash / Xsolla / Coda crowded competitive set the Aptoide D2C pitch faces.</dd>
+        <dt>Next</dt><dd class="next-row">Watch which mid-market publishers adopt Aghanim's Game Hub vs. Xsolla's web shop.</dd>
+      </dl>
+      <a class="hot-src" href="https://www.pocketgamer.biz/aghanim-opens-game-hub-dtc-platform-boasting-200-increases-in-net-revenue/" target="_blank" rel="noopener">Source · PocketGamer.biz →</a>
+    </article>
+
+    <article class="hot" style="--accent: #ff9554;">
+      <header class="hot-head">
+        <h3>Huawei AppGallery / HarmonyOS Next — Android-APK route closes on HarmonyOS 5+</h3>
+        <span class="status active">Active</span>
+      </header>
+      <dl class="facts">
+        <dt>What</dt><dd class="dim">HarmonyOS 5 and 6 drop Android APK compatibility; AppGallery serves only HarmonyOS-native apps. 350k+ HarmonyOS-native apps as of Mar 2026; Huawei targets 100M+ HarmonyOS devices by year-end.</dd>
+        <dt>Where</dt><dd>Huawei devices · China-first, international expansion stated for 2026.</dd>
+        <dt>When</dt><dd><span class="pill cool">Active</span>Rolling now</dd>
+        <dt>Impact</dt><dd class="dim">Connect → Huawei AppGallery Partner Console feed must filter Android-only games out of HarmonyOS-targeted submissions. The "ship one APK, route everywhere" pitch breaks at the HarmonyOS boundary.</dd>
+        <dt>Next</dt><dd class="next-row">International HarmonyOS device shipments redefine the AppGallery surface Connect routes into.</dd>
+      </dl>
+      <a class="hot-src" href="https://www.androidheadlines.com/2026/03/huawei-claims-harmonyos-apps-will-soon-be-equivalent-to-android-ios.html" target="_blank" rel="noopener">Source · Android Headlines →</a>
+    </article>
+
+  </div>
+
+  <div class="section-title">
+    <span class="num">§ 03</span>
+    <h2>On watch</h2>
+    <span class="rule"></span>
+  </div>
+
+  <div class="watchlist">
+    <ul>
+      <li><strong>Epic Games Store mobile self-publishing · August 2026</strong> — When EGS opens self-publishing on iOS + Android, the catalog gap that distinguishes it from Aptoide / AltStore / Skich closes overnight. Worth pre-emptively shoring up the Aptoide-iOS catalog pitch before then. <a class="watch-src" href="https://respawn.outlookindia.com/gaming/gaming-news/epic-games-store-expands-to-mobile-self-publishing" target="_blank" rel="noopener">Source · Outlook Respawn</a></li>
+      <li><strong>BR alt-marketplace entitlement decisions</strong> — Apple has surfaced the App Installation setting in iOS 26.5 but not yet approved a third-party marketplace for Brazil. The order and timing of approvals determines who is in the dropdown when BR users first look. <a class="watch-src" href="https://apple.gadgethacks.com/news/ios-265-alternative-app-marketplaces-in-brazil-whats-live-now/" target="_blank" rel="noopener">Source · Gadget Hacks</a></li>
+      <li><strong>AppLovin bidding-only deadline 16 July</strong> — Networks with an official SDK bidder lose all waterfall instances. Reshapes the mediation stack every Connect-distributed ad-funded game runs on. Worth a one-time scan of the Partner Console game feed for studios on a non-bidder waterfall. <a class="watch-src" href="https://support.axon.ai/en/max/mediated-network-guides/sdk-bidder-network-guides" target="_blank" rel="noopener">Source · Axon support</a></li>
+      <li><strong>US Android open-up · mid-2026</strong> — Google must open Play to alt-stores in the US following Epic v. Google. Xsolla's Skich announcement explicitly names this as a follow-on jurisdiction. Once it opens, the US becomes contested terrain on Android, not just iOS. <a class="watch-src" href="https://www.businesswire.com/news/home/20260514867730/en/Xsolla-and-Skich-Announce-Strategic-Partnership-to-Bring-Merchant-of-Record-Payments-to-an-Alternative-Mobile-Game-Marketplace" target="_blank" rel="noopener">Source · BusinessWire</a></li>
+      <li><strong>Samsung Gaming Hub beta · personalisation metadata</strong> — Whatever metadata Galaxy Store accepts for "next-up" personalisation becomes the metadata the Partner Console feed needs to carry for Connect-routed titles to surface there. <a class="watch-src" href="https://www.androidheadlines.com/2026/05/samsung-gaming-hub-beta-testing-controls-recommendations.html" target="_blank" rel="noopener">Source · Android Headlines</a></li>
+    </ul>
+  </div>
+
+  <footer>
+    Generated 2026-05-22T09:00:00Z · Auto-run by the Aptoide Connect mobile gaming distribution digest GitHub Action.
+    <div class="legend">
+      <span class="chip ios-store">iOS store</span>
+      <span class="chip android-store">Android store</span>
+      <span class="chip d2c">D2C</span>
+      <span class="chip mor">MoR</span>
+      <span class="chip ad-network">Ad network</span>
+      <span class="chip mmp">MMP</span>
+      <span class="chip subscription">Subscription</span>
+      <span class="chip financing">Financing</span>
+      <span class="chip m-and-a">M&amp;A</span>
+      <span class="chip partnership">Partnership</span>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

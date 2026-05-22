@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aptoide Connect · Focus today · 2026-05-21</title>
+<title>Aptoide Connect · Focus today · 2026-05-22</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -145,8 +145,8 @@ a:hover{text-decoration:underline}
     <h1>Focus <span class="accent">today</span>.</h1>
   </div>
   <div class="hero-date">
-    <span class="day">21 / MAY</span>
-    <span class="meta">Thu · 2026</span>
+    <span class="day">22 / MAY</span>
+    <span class="meta">Fri · 2026</span>
   </div>
 </header>
 
@@ -160,59 +160,65 @@ a:hover{text-decoration:underline}
         </div>
 <div class="focus-wrap"><div class="focus-inner"><div class="focus-items"><article class="focus-item">
           <header class="focus-item-head">
-            <h3>iOS 26.5 ships in Brazil with the "App Installation" setting live</h3>
-            <span class="status launching">Launching</span>
+            <h3>iOS 26.5 ships Brazil "App Installation" setting — alt-marketplace plumbing now live</h3>
+            <span class="status new">New</span>
           </header>
           <dl class="facts">
-            <dt>What</dt><dd class="dim">Apple's iOS 26.5 release rolled out the new App Installation pane under Settings → Apps for Brazilian users, listing the App Store today and exposing the surface where alternative marketplaces will be selectable per the CADE settlement.</dd>
-            <dt>Where</dt><dd>Brazil — iOS 26.5 RC distributed May 4, GA rolling through May 18–20.</dd>
-            <dt>When</dt><dd><span class="pill">Live in OS</span>Reported May 18–20, 2026</dd>
-            <dt>Now</dt><dd class="dim">Only Apple's App Store appears as an option today; the entitlement plumbing for third-party marketplaces is in place but no alternative store is yet listed. 5% commission on alt-marketplace purchases, 15% on external links, 25% on third-party IAP in App Store apps.</dd>
-            <dt>Next</dt><dd class="next-row">Apple has yet to publicly date when the first BR alt-marketplace becomes selectable.</dd>
+            <dt>What</dt><dd class="dim">iOS 26.5 (released 12 May) now exposes Settings → Apps → App Installation in Brazil, letting users pick a default marketplace other than the App Store. The list currently shows only Apple's store — alt-marketplace approvals come next.</dd>
+            <dt>Where</dt><dd>Brazil iOS only · iOS 26.5+ devices.</dd>
+            <dt>When</dt><dd><span class="pill">Live now</span>Setting surfaced 18–20 May 2026</dd>
+            <dt>Now</dt><dd class="dim">Compliance with the CADE settlement signed Dec 2025. Apple charges 5% Core Technology Commission on alt-marketplace digital-goods purchases; 25% standard / 10% small-developer on App Store.</dd>
+            <dt>Next</dt><dd class="next-row">Marketplace entitlement approvals expected to open the dropdown beyond Apple over coming weeks.</dd>
           </dl>
           <div class="suggested-action">
-            <span class="sa-label">Impact on Connect</span>
-            <span class="sa-body">This is the iOS Brazil opening Aptoide has been positioned for since the CADE deal closed. The Developer Console's iOS submission + PSV flow needs to be ready to accept Brazilian iOS developers the moment Apple flips the entitlement; until then, Connect customers can prep their BR iOS distribution package against Apple's notarization requirements but cannot yet route installs through a non-App Store marketplace.</span>
+            <div class="sa-content">
+              <span class="sa-label">Impact on Connect</span>
+              <span class="sa-body">Direct opening for the Aptoide iOS marketplace to extend from EU into Brazil — the iOS-side setting that users must pick is now visible in the same place EU users see it. Developer Console onboarding for game studios targeting BR can start collecting the marketplace-distribution paperwork now, ahead of Apple's marketplace entitlement decision on the Aptoide app.</span>
+            </div>
           </div>
           <a class="focus-src" href="https://9to5mac.com/2026/05/18/ios-26-5-adds-new-setting-for-alternative-app-marketplaces-in-brazil/" target="_blank" rel="noopener">Source · 9to5Mac</a>
         </article>
 
         <article class="focus-item">
           <header class="focus-item-head">
-            <h3>Play Billing Library 9.0 + "Protected with Play" land at I/O</h3>
-            <span class="status new">New</span>
+            <h3>Apple petitions US Supreme Court on Epic injunction & contempt finding</h3>
+            <span class="status active">Active</span>
           </header>
           <dl class="facts">
-            <dt>What</dt><dd class="dim">Play Billing Library 9.0 ships in-app messaging for opt-in price increases, returns BILLING_UNAVAILABLE when Play Store is blocked, makes getLinkUri @Nullable, and targets SDK 35. "Protected with Play" consolidates Play Integrity, distribution defense and monetization-fraud controls into one Play Console dashboard.</dd>
-            <dt>Where</dt><dd>Android, Play Billing Library 9.0 + new Play Console surface.</dd>
-            <dt>When</dt><dd><span class="pill">Live</span>Released May 19, 2026</dd>
-            <dt>Now</dt><dd class="dim">Delayed-charging for failed renewals (Google's risk model decides) is also rolling out — grants continued access while Google retries the charge in the background.</dd>
-            <dt>Next</dt><dd class="next-row">Older Billing Library versions hit hard deprecation deadlines on their existing schedule.</dd>
+            <dt>What</dt><dd class="dim">Apple filed for Supreme Court review of the Northern District contempt order and the scope of the 2021 anti-steering injunction. Earlier in May, Justice Kagan denied Apple's stay request on the negotiation mandate.</dd>
+            <dt>Where</dt><dd>US App Store · external-link entitlement & link-out commissions (12–27%).</dd>
+            <dt>When</dt><dd><span class="pill">T-months</span>Filed 21 May 2026 · review decision later this year</dd>
+            <dt>Now</dt><dd class="dim">12–27% link-out fee structure stays in force while petition is pending. Negotiation with Epic on commission rate continues under court mandate.</dd>
+            <dt>Next</dt><dd class="next-row">Cert decision; concurrent Epic v. Google ruling in Ninth Circuit feeds back into US fee mechanics.</dd>
           </dl>
           <div class="suggested-action">
-            <span class="sa-label">Impact on Connect</span>
-            <span class="sa-body">Connect customers integrating Google Play Billing through Aptoide's sibling-team Billing SDK now have a target-SDK-35 floor and a new BILLING_UNAVAILABLE branch they must handle when Play Store is blocked — both directly affect Developer Console's submission-acceptance checks for Play-billing-aware apps. "Protected with Play" centralizing integrity config matters because every Connect-routed Android install that passes through Play Integrity now consults a single dashboard's rules instead of three.</span>
+            <div class="sa-content">
+              <span class="sa-label">Impact on Connect</span>
+              <span class="sa-body">Sustained uncertainty on the US external-link fee that Connect customers' billing path inherits from Apple's StoreKit External Purchase Link entitlement. If SCOTUS narrows the injunction, Apple's 12–27% commission floor on external link-outs stays. If they don't, the next district-court round could push it lower. Either way, the IAP terms Connect customers integrate against in the US are mid-flux for the rest of 2026.</span>
+            </div>
           </div>
-          <a class="focus-src" href="https://www.revenuecat.com/blog/engineering/play-billing-v9/" target="_blank" rel="noopener">Source · RevenueCat I/O recap</a>
+          <a class="focus-src" href="https://9to5mac.com/2026/05/21/apple-seeks-supreme-court-review-of-contempt-finding-and-injunction-scope-in-epic-games-case/" target="_blank" rel="noopener">Source · 9to5Mac</a>
         </article>
 
         <article class="focus-item">
           <header class="focus-item-head">
-            <h3>Google's sideload "advanced flow" + Sept 30 verification deadline in BR/ID/SG/TH</h3>
-            <span class="status imminent">Imminent</span>
+            <h3>Android Developer Verification rollout proceeds toward 30 Sep BR/ID/TH/SG cutover</h3>
+            <span class="status launching">Launching</span>
           </header>
           <dl class="facts">
-            <dt>What</dt><dd class="dim">Google confirmed the new four-step "advanced flow" for sideloading from unverified developers — 24-hour delay, restart + reauth, then a 7-day or indefinite grant. Activates from August. Separately, Android Developer Verification enforcement begins Sept 30 in BR, ID, SG, TH.</dd>
-            <dt>Where</dt><dd>Android certified devices, BR / ID / SG / TH first; global 2027+.</dd>
-            <dt>When</dt><dd><span class="pill">T-132 days</span>Sept 30, 2026 enforcement</dd>
-            <dt>Now</dt><dd class="dim">June 2026 opens limited-distribution-account early access for students and hobbyists. Verifier app is already visible in Google Systems settings since April.</dd>
-            <dt>Next</dt><dd class="next-row">August: advanced-flow sideload UX flips on. Sept 30: unverified-developer apps blocked from install/update in the four pilot countries.</dd>
+            <dt>What</dt><dd class="dim">Google's verification rollout to all developers via the Android Developer Console + Play Console is live; the Android Developer Verifier system service is shipping inside Android. Enforcement: from 30 Sep 2026, only registered, verified-developer apps install/update on certified devices in Brazil, Indonesia, Singapore, Thailand.</dd>
+            <dt>Where</dt><dd>Android (Brazil, Indonesia, Singapore, Thailand at first; global 2027).</dd>
+            <dt>When</dt><dd><span class="pill">T-131 days</span>30 September 2026 enforcement</dd>
+            <dt>Now</dt><dd class="dim">Registration open in both consoles. Unverified APK installs still possible via ADB / advanced sideload, but trigger stronger Play Protect warnings.</dd>
+            <dt>Next</dt><dd class="next-row">June 2026: limited-distribution accounts open for students/hobbyists. 2027+: global enforcement.</dd>
           </dl>
           <div class="suggested-action">
-            <span class="sa-label">Impact on Connect</span>
-            <span class="sa-body">From August, every Aptoide-distributed install in Brazil, Indonesia, Singapore or Thailand routes through Google's slow-by-design four-step flow before the user gets the APK — install conversion will compress unless Connect's onboarding guides hand-hold users through it. From Sept 30, any developer in those four geos who has not completed verification through the Android Developer Console has their apps blocked in Aptoide too — Developer Console KYC must surface verification status, not just our own KYC state.</span>
+            <div class="sa-content">
+              <span class="sa-label">Impact on Connect</span>
+              <span class="sa-body">Direct reshaping of Developer Console ingestion in four of Connect's biggest developer-volume geos. Every developer submitting through connect.aptoide.com must carry an Android-side verified-developer identity by 30 Sep 2026 — onboarding, KYC, and app-ownership verification flows must collect and reconcile the Android Developer Verifier identifier before that date or downstream submissions to partner-store feeds in BR/ID/TH/SG break.</span>
+            </div>
           </div>
-          <a class="focus-src" href="https://thehackernews.com/2026/03/android-developer-verification-rollout.html" target="_blank" rel="noopener">Source · The Hacker News</a>
+          <a class="focus-src" href="https://android-developers.googleblog.com/2026/03/android-developer-verification-rolling-out-to-all-developers.html" target="_blank" rel="noopener">Source · Android Developers Blog</a>
         </article></div></div></div>
       </section>
 
@@ -226,59 +232,65 @@ a:hover{text-decoration:underline}
         </div>
 <div class="focus-wrap"><div class="focus-inner"><div class="focus-items"><article class="focus-item">
           <header class="focus-item-head">
-            <h3>Anthropic splits Claude billing — Agent SDK credit pool from June 15</h3>
+            <h3>Gemini 3.5 Flash GA + Antigravity 2.0 IDE land at I/O</h3>
+            <span class="status new">New</span>
+          </header>
+          <dl class="facts">
+            <dt>What</dt><dd class="dim">Google ships Gemini 3.5 Flash GA (1M context, $1.50/$9 per 1M tokens, beats Gemini 3.1 Pro on coding/agentic) and Antigravity 2.0, a free agent-first IDE built on top of it.</dd>
+            <dt>Where</dt><dd>Gemini API, AI Studio, Antigravity desktop app (macOS / Windows / Linux).</dd>
+            <dt>When</dt><dd><span class="pill">Live</span>19 May 2026</dd>
+            <dt>Now</dt><dd class="dim">Free public preview for individuals; $100/mo AI Ultra plan adds 5× usage in Antigravity.</dd>
+            <dt>Next</dt><dd class="next-row">Gemini 3.5 Pro testing now, GA "next month".</dd>
+          </dl>
+          <div class="suggested-action">
+            <div class="sa-content">
+              <span class="sa-label">Daily-use angle</span>
+              <span class="sa-body">A second free agentic IDE built on a frontier model that beats Gemini 3.1 Pro on coding lands the day Cursor 3.5 ships — worth a side-by-side trial on a Developer Console Angular component or a Partner Console Next.js page this week, especially against Claude Code on Opus 4.7. The 1M-token context lets you point it at the full Connect frontend repo without chunking. Free, so the only cost is an evening.</span>
+            </div>
+          </div>
+          <a class="focus-src" href="https://developers.googleblog.com/build-with-google-antigravity-our-new-agentic-development-platform/" target="_blank" rel="noopener">Source · Google Developers Blog</a>
+        </article>
+
+        <article class="focus-item">
+          <header class="focus-item-head">
+            <h3>Cursor Composer 2.5 lands at $0.50/$2.50 per 1M tokens</h3>
+            <span class="status new">New</span>
+          </header>
+          <dl class="facts">
+            <dt>What</dt><dd class="dim">Cursor's third-gen proprietary coding agent — ranked 3rd on the Coding Agent Index behind only high-effort Opus 4.7 and GPT-5.5, at ~10–60× lower cost per task.</dd>
+            <dt>Where</dt><dd>Cursor IDE 3.x; standard model selector.</dd>
+            <dt>When</dt><dd><span class="pill">Live</span>18 May 2026</dd>
+            <dt>Now</dt><dd class="dim">$0.50/$2.50 standard, $3/$15 Fast variant. Trained on Moonshot Kimi K2.5 checkpoint with more RL compute.</dd>
+            <dt>Next</dt><dd class="next-row">Cursor + SpaceXAI co-training a 10× larger model from scratch.</dd>
+          </dl>
+          <div class="suggested-action">
+            <div class="sa-content">
+              <span class="sa-label">Daily-use angle</span>
+              <span class="sa-body">Genuine alternative to running Opus 4.7 on every Connect frontend ticket — for routine Angular / React + Next.js edits and Node/Express endpoint scaffolding, Composer 2.5 lands close enough at a fraction of the token spend. Worth flipping the default model in Cursor for a week on Developer Console refactors, falling back to Opus 4.7 only when a task chews through the cheaper model. Live today; no waitlist.</span>
+            </div>
+          </div>
+          <a class="focus-src" href="https://cursor.com/blog/composer-2-5" target="_blank" rel="noopener">Source · Cursor blog</a>
+        </article>
+
+        <article class="focus-item">
+          <header class="focus-item-head">
+            <h3>Anthropic acquires Stainless — hosted SDK generator winds down</h3>
             <span class="status imminent">Imminent</span>
           </header>
           <dl class="facts">
-            <dt>What</dt><dd class="dim">Anthropic moves the Agent SDK, `claude -p` headless mode, Claude Code GitHub Actions, and all third-party Agent apps out of the regular subscription pool into a new monthly credit billed at full API rates.</dd>
-            <dt>Where</dt><dd>Pro / Max 5x / Max 20x — Pro gets $20, Max 5x $100, Max 20x $200 per month, no rollover.</dd>
-            <dt>When</dt><dd><span class="pill">T-25 days</span>Effective June 15, 2026</dd>
-            <dt>Now</dt><dd class="dim">Interactive Claude Code in the terminal + chat on web/desktop/mobile stay in the existing pool. Credits must be claimed before June 15 via account email.</dd>
-            <dt>Next</dt><dd class="next-row">Once credits exhaust, programmatic usage falls back to API pay-as-you-go.</dd>
+            <dt>What</dt><dd class="dim">Anthropic buys the dev-tools startup that powers every official Claude (and OpenAI, Google, Cloudflare) SDK. The Information pegs the deal at $300M+.</dd>
+            <dt>Where</dt><dd>Stainless hosted SDK generator + MCP server tooling.</dd>
+            <dt>When</dt><dd><span class="pill">Live</span>18 May 2026</dd>
+            <dt>Now</dt><dd class="dim">Anthropic will wind down all hosted Stainless products including the SDK generator. Customers keep generated SDKs and full modification rights.</dd>
+            <dt>Next</dt><dd class="next-row">Migration timelines not yet announced — OpenAI, Google, Cloudflare must rebuild or migrate.</dd>
           </dl>
           <div class="suggested-action">
-            <span class="sa-label">Daily-use angle</span>
-            <span class="sa-body">For every Connect repo with a Claude Code GitHub Action wired to PR review, lint-fix, or CI auto-fix on Developer Console / Partner Console / portal — those runs now bill against a separate $20/$100/$200 monthly bucket starting June 15. Audit which workflows actually need the SDK vs the interactive terminal this week; budget the Max 20x's $200 across the team or expect production agents to fall back to per-token rates mid-month.</span>
+            <div class="sa-content">
+              <span class="sa-label">Daily-use angle</span>
+              <span class="sa-body">If anything inside Connect's Node/Express services generates an Anthropic, OpenAI, or Cloudflare SDK through Stainless's hosted pipeline (or imports MCP servers from it), the supplier just changed hands and the hosted product is going away. Worth a 30-minute audit of which SDKs in the team's repos are Stainless-generated before migration timelines firm up. No immediate breakage, but the clock has started.</span>
+            </div>
           </div>
-          <a class="focus-src" href="https://thenewstack.io/anthropic-agent-sdk-credits/" target="_blank" rel="noopener">Source · The New Stack</a>
-        </article>
-
-        <article class="focus-item">
-          <header class="focus-item-head">
-            <h3>Codex lands in the ChatGPT mobile app — review & approve from your phone</h3>
-            <span class="status new">New</span>
-          </header>
-          <dl class="facts">
-            <dt>What</dt><dd class="dim">OpenAI's Codex coding agent now runs inside the ChatGPT mobile app: monitor sessions on your laptop / devbox / remote env from iOS or Android, review diffs, approve commands, swap models, kick off new tasks.</dd>
-            <dt>Where</dt><dd>ChatGPT mobile app (iOS + Android), all plans including Free and Go.</dd>
-            <dt>When</dt><dd><span class="pill">Live today</span>Preview rollout May 14, 2026</dd>
-            <dt>Now</dt><dd class="dim">In preview across all supported regions; phone-to-Windows-Codex coming "soon". 4M+ weekly Codex users.</dd>
-            <dt>Next</dt><dd class="next-row">Joins Claude Code Remote Agents + GitHub Copilot Mobile streaming as the third mobile-control surface in two weeks.</dd>
-          </dl>
-          <div class="suggested-action">
-            <span class="sa-label">Daily-use angle</span>
-            <span class="sa-body">For the "agent runs on laptop, I'm in a 1:1 / commute / leadership review" workflow: keep a long-running Codex session refactoring an Express endpoint or paging through a PostgreSQL migration plan, then approve the touchy steps from a phone. Free tier means it's worth a 20-minute trial this week side-by-side with Claude Code's `/teleport` and Copilot's mobile streaming before the team standardises on one.</span>
-          </div>
-          <a class="focus-src" href="https://openai.com/index/work-with-codex-from-anywhere/" target="_blank" rel="noopener">Source · OpenAI</a>
-        </article>
-
-        <article class="focus-item">
-          <header class="focus-item-head">
-            <h3>Claude Code 2.1.145 — `claude agents --json` for scripting live sessions</h3>
-            <span class="status new">New</span>
-          </header>
-          <dl class="facts">
-            <dt>What</dt><dd class="dim">New `claude agents --json` lists every live Claude session as JSON (session picker, tmux-resurrect, status bars); OTEL spans gain agent_id / parent_agent_id with corrected parenting for background subagents.</dd>
-            <dt>Where</dt><dd>Claude Code 2.1.145 — Pro / Max / Team / Enterprise.</dd>
-            <dt>When</dt><dd><span class="pill">Live today</span>Shipped May 19, 2026</dd>
-            <dt>Now</dt><dd class="dim">/plugin Discover and Browse screens now preview a plugin's commands, agents, skills, hooks, MCP/LSP servers before install. Status line JSON exposes GitHub repo + PR info.</dd>
-            <dt>Next</dt><dd class="next-row">Fixes the macOS Full-Disk-Access regression that broke background sessions in 2.1.143.</dd>
-          </dl>
-          <div class="suggested-action">
-            <span class="sa-label">Daily-use angle</span>
-            <span class="sa-body">For the team's Claude-Code-heavy workflow (long Node/Express + Postgres refactors, parallel Developer Console / Partner Console / portal sessions): wire a tmux status line or Raycast extension off `claude agents --json` so the "which session is blocked, which is done" question stops needing Agent View in a browser tab. Worth installing this week — already on the Pro/Max plans the team uses.</span>
-          </div>
-          <a class="focus-src" href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Source · Claude Code changelog</a>
+          <a class="focus-src" href="https://www.anthropic.com/news/anthropic-acquires-stainless" target="_blank" rel="noopener">Source · Anthropic news</a>
         </article></div></div></div>
       </section>
 
@@ -292,64 +304,70 @@ a:hover{text-decoration:underline}
         </div>
 <div class="focus-wrap"><div class="focus-inner"><div class="focus-items"><article class="focus-item">
           <header class="focus-item-head">
-            <h3>Xsolla × Skich — MoR plumbing for an alt-marketplace</h3>
+            <h3>Xsolla becomes Skich's Merchant of Record across iOS-EU + Android-global</h3>
             <span class="status new">New</span>
           </header>
           <dl class="facts">
-            <dt>What</dt><dd class="dim">Strategic partnership making Xsolla the Merchant of Record for all in-app purchases and premium game sales distributed through the Skich Store — payment processing, tax, refunds, regulatory compliance all on Xsolla.</dd>
-            <dt>Where</dt><dd>Skich (iOS-EU via DMA, Android global). Developers get Xsolla's Mobile SDK + Publisher Account.</dd>
-            <dt>When</dt><dd><span class="pill">Live</span>Announced May 14, 2026</dd>
-            <dt>Now</dt><dd class="dim">Skich's existing 15% commission stack now gets Xsolla's 700+ payment methods and ~5% Web Shop fee underneath. Skich pitch to studios just shortened.</dd>
-            <dt>Next</dt><dd class="next-row">Watch for parallel MoR deals at AltStore PAL, Onside, and Aptoide iOS itself.</dd>
+            <dt>What</dt><dd class="dim">Xsolla will handle payment processing, tax, refunds, and regulatory compliance for all in-app purchases and paid games sold through the Skich Store — the Tinder-style iOS alt-marketplace running in the EU under DMA and globally on Android.</dd>
+            <dt>Where</dt><dd>Skich Store · iOS-EU (DMA) + Android global.</dd>
+            <dt>When</dt><dd><span class="pill">Live</span>14 May 2026</dd>
+            <dt>Now</dt><dd class="dim">Skich gets a fully compliant payment + commerce layer without building MoR in-house. Xsolla extends MoR reach into a second iOS alt-marketplace (after its existing publisher web-shop business).</dd>
+            <dt>Next</dt><dd class="next-row">Xsolla also names Japan MSCA + impending US Android open-up as next jurisdictions for this template.</dd>
           </dl>
           <div class="suggested-action">
-            <span class="sa-label">Impact on Connect</span>
-            <span class="sa-body">Skich now offers studios the same "marketplace + payments-included" pitch Aptoide makes on iOS-EU and (positioning toward) iOS-BR. From May 14, a developer evaluating where to publish their game outside the App Store can pick Skich and get Xsolla's MoR rails turnkey — narrowing Aptoide's MoR-integrated differentiator in the geos where Skich already operates (EU iOS, Android global).</span>
+            <div class="sa-content">
+              <span class="sa-label">Impact on Connect</span>
+              <span class="sa-body">Direct competitor compresses the Aptoide iOS marketplace's MoR-included pitch in EU: Skich + Xsolla now offer the same end-to-end "marketplace + MoR + compliance" bundle Aptoide pitches to game studios. The differentiator narrows to catalog depth, discovery UX (Aptoide's editorial vs Skich's swipe-to-match), and geo coverage as more regions open.</span>
+            </div>
           </div>
-          <a class="focus-src" href="https://www.pocketgamer.biz/xsolla-partners-with-skich-to-support-alternative-mobile-game-distribution/" target="_blank" rel="noopener">Source · PocketGamer.biz</a>
+          <a class="focus-src" href="https://www.businesswire.com/news/home/20260514867730/en/Xsolla-and-Skich-Announce-Strategic-Partnership-to-Bring-Merchant-of-Record-Payments-to-an-Alternative-Mobile-Game-Marketplace" target="_blank" rel="noopener">Source · BusinessWire</a>
         </article>
 
         <article class="focus-item">
           <header class="focus-item-head">
-            <h3>InMobi acquires MobileAction — iOS UA tooling consolidates</h3>
+            <h3>iOS 26.5 ships Brazil "App Installation" setting — alt-marketplace race opens</h3>
             <span class="status new">New</span>
           </header>
           <dl class="facts">
-            <dt>What</dt><dd class="dim">InMobi bought San-Francisco-based MobileAction (Apple Ads + ASO AI tooling, used by Google / Meta / DoorDash / Block / Zalando / Playtika). Terms undisclosed.</dd>
-            <dt>Where</dt><dd>Acquisition closes into InMobi's mobile advertising platform.</dd>
-            <dt>When</dt><dd><span class="pill">Live</span>Announced May 7, 2026</dd>
-            <dt>Now</dt><dd class="dim">InMobi now has end-to-end iOS UA + ASO + measurement under one roof — direct competitor stack to AppLovin's iOS-39%-share machine.</dd>
-            <dt>Next</dt><dd class="next-row">Watch for product bundling (InMobi mediation + MobileAction's ASO) over the next quarter.</dd>
+            <dt>What</dt><dd class="dim">Brazilian iPhones running iOS 26.5 now expose Settings → Apps → App Installation, the same default-marketplace picker EU users see. Currently only the App Store is listed; marketplace entitlements are the gate.</dd>
+            <dt>Where</dt><dd>Brazil · iOS 26.5+.</dd>
+            <dt>When</dt><dd><span class="pill">Live</span>18–20 May 2026</dd>
+            <dt>Now</dt><dd class="dim">Fee floor set by CADE: 25% standard App Store / 10% small-developer / 5% Core Technology Commission on alt-marketplaces. Apple has not yet approved a third-party marketplace for Brazil.</dd>
+            <dt>Next</dt><dd class="next-row">First entitlement approvals expected over coming weeks; AltStore PAL has publicly named BR on its expansion list.</dd>
           </dl>
           <div class="suggested-action">
-            <span class="sa-label">Impact on Connect</span>
-            <span class="sa-body">Studios that publish through Aptoide and use MobileAction for ASO / Apple-Ads optimization will see vendor consolidation under InMobi — could mean SLA / pricing / integration shifts within 90 days. For Connect's outreach to mid-market game studios, MobileAction is no longer an independent recommendation; the InMobi bundle is the new pitch they'll hear from their UA team.</span>
+            <div class="sa-content">
+              <span class="sa-label">Impact on Connect</span>
+              <span class="sa-body">Direct opening for the Aptoide iOS marketplace to extend from EU into Brazil — and direct competitive pressure from AltStore PAL, Epic Games Store, and Skich, all of which have named BR on their roadmaps. The 5% CTC vs. 25% App Store delta is the commercial lever for the BR pitch to game studios on connect.aptoide.com.</span>
+            </div>
           </div>
-          <a class="focus-src" href="https://advertising.inmobi.com/company/press/inmobi-acquires-mobileaction-a-leading-ai-platform-for-ios-growth" target="_blank" rel="noopener">Source · InMobi press</a>
+          <a class="focus-src" href="https://9to5mac.com/2026/05/18/ios-26-5-adds-new-setting-for-alternative-app-marketplaces-in-brazil/" target="_blank" rel="noopener">Source · 9to5Mac</a>
         </article>
 
         <article class="focus-item">
           <header class="focus-item-head">
-            <h3>Epic Games Store BR positioning — Apple plumbing just shipped</h3>
-            <span class="status launching">Launching</span>
+            <h3>Xsolla launches Xsolla Ads — opt-in rewarded UA built on first-party data</h3>
+            <span class="status new">New</span>
           </header>
           <dl class="facts">
-            <dt>What</dt><dd class="dim">iOS 26.5 rolled out the "App Installation" pane in Brazil this week (CADE settlement plumbing). Epic publicly states Brazil is its next iOS marketplace after Japan launched May 1.</dd>
-            <dt>Where</dt><dd>Brazil iOS — Apple plumbing live, Epic's marketplace not yet selectable.</dd>
-            <dt>When</dt><dd><span class="pill">T-weeks</span>Epic targeting "later 2026" for BR</dd>
-            <dt>Now</dt><dd class="dim">Skich already operates Android-globally and could enter BR iOS via the same pane. AltStore PAL also a candidate.</dd>
-            <dt>Next</dt><dd class="next-row">When Apple flips the marketplace-selectable switch in BR, expect Epic + Skich + AltStore PAL to launch within days.</dd>
+            <dt>What</dt><dd class="dim">Xsolla Ads turns the existing Offerwall product into a player-powered growth engine: opt-in rewarded ads tied to first-party transaction data from the Xsolla web-shop / MoR stack. Pitched at MAU Las Vegas (19–21 May) as a UA channel that bypasses post-IDFA targeting loss.</dd>
+            <dt>Where</dt><dd>Xsolla — global, integrated with the Xsolla commerce stack.</dd>
+            <dt>When</dt><dd><span class="pill">Launch</span>13 May 2026</dd>
+            <dt>Now</dt><dd class="dim">Closes the loop from Xsolla web shop → Xsolla MoR → Xsolla Ads. Adds direct rivalry with AppLovin MAX / Unity LevelPlay on the rewarded-ads slice.</dd>
+            <dt>Next</dt><dd class="next-row">Likely follow-on integrations with the Skich MoR deal — opt-in ads tied to Skich-purchased players.</dd>
           </dl>
           <div class="suggested-action">
-            <span class="sa-label">Impact on Connect</span>
-            <span class="sa-body">Brazil is one of Aptoide's strongest developer-volume geos on Android — having Epic Games Store, Skich, and AltStore PAL all land on BR iOS in the same window puts three commercial competitors on the same surface Aptoide iOS BR would launch into. Developer Console's iOS BR submission pitch needs to be ready before that window opens, not after.</span>
+            <div class="sa-content">
+              <span class="sa-label">Impact on Connect</span>
+              <span class="sa-body">Reshapes the monetization stack Connect's game-studio customers can plug into: a developer running on Xsolla's web shop for Connect-distributed Android titles now also gets a UA channel built on the same identity graph — without re-instrumenting attribution. Differentiator for game studios choosing between Xsolla and Aptoide D2C tooling shifts further toward Xsolla.</span>
+            </div>
           </div>
-          <a class="focus-src" href="https://mobilegamer.biz/epics-ios-games-store-is-coming-to-brazil/" target="_blank" rel="noopener">Source · MobileGamer.biz</a>
+          <a class="focus-src" href="https://www.businesswire.com/news/home/20260513079338/en/Xsolla-Announces-Xsolla-Ads-a-Player-Powered-Growth-Platform-Bringing-it-to-Mobiles-Premier-Growth-Community-at-MAU-Las-Vegas-2026" target="_blank" rel="noopener">Source · BusinessWire</a>
         </article></div></div></div>
       </section>
 
 <footer class="foot">
-  <span>Generated 2026-05-21T00:00:00Z · Aptoide Connect daily briefs.</span>
+  <span>Generated 2026-05-22T00:00:00Z · Aptoide Connect daily briefs.</span>
   <span><a href="./regulatory/">regulatory</a> · <a href="./ai/">AI tools</a> · <a href="./mobile-distribution/">mobile distribution</a></span>
 </footer>
 
