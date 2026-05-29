@@ -78,7 +78,7 @@ The path is `../../favicon.png` (not `/favicon.png`) because briefs live at `bri
 
 ```
 --bg: #0d0e24;  --bg-2: #141634;  --card: #1a1c3c;  --card-2: #20234a;  --card-hover: #242852;
---ink: #f2f3ff;  --ink-dim: #b7b9e0;  --ink-mute: #7d81a8;
+--ink: #f2f3ff;  --ink-dim: #c8cbee;  --ink-mute: #9398c2;
 --rule: rgba(242,243,255,0.08);  --rule-strong: rgba(242,243,255,0.14);
 --focus: #ff9554;  --urgent: #ff5c7c;  --cool: #6d8cff;  --violet: #9b72ff;
 --mint: #5ee1a6;  --amber: #ffbe3d;  --sky: #5ac8ff;
@@ -97,6 +97,16 @@ radial-gradient(700px 500px at 95% 70%, rgba(94,225,166,0.12), transparent 55%)
 ```
 
 Font-family: Poppins 400/500/600/700/800. Use `color-mix(in srgb, …)` for accent-tinted borders, shadows, and gradients.
+
+### Readability (text comfort — layered on top of the vibrancy rules, never replacing them)
+
+Keep every decoration above — the 5 radial gradients, the animated Focus frame, glow stripes, and `color-mix` halos — exactly as specified. These rules only tune **type and spacing** so the brief is easier to read; they do not flatten the look.
+
+- **Roomier line-height.** `body` line-height **1.6** (up from 1.5). Card prose — `.sub`, `.facts dd`, `.sa-body`, `.why`, watchlist `li` — at line-height **≥ 1.55**.
+- **Bigger body copy.** Sentence-length text reads at **0.95rem minimum**: `.facts dd`, `.sub`, `.sa-body`, `.why`, and watchlist `li` all ≥ 0.95rem. Keep small only the true eyebrow labels (uppercase `dt`, `.sa-label`, `.sec-num`, `.chip`, `.status`, the news date `.dow`).
+- **Comfortable measure.** `.wrap` max-width **1080px** (down from ~1180) so prose lines don't run too wide.
+- **More breathing room.** Add ~10–15% vertical rhythm: `.focus-items` / `.hot-grid` gap **≥ 22px**, `.news li` vertical padding **≥ 20px**, and a touch more space between each section head and its content.
+- **Contrast floor.** Never set sentence-length prose in `--ink-mute` — that token is for eyebrow labels only. Body copy uses `--ink` or `--ink-dim` so it stays legible on the dark canvas.
 
 ### Page structure (in this order)
 

@@ -32,27 +32,33 @@ For each requested kind:
 
 1. **Check for an existing file** at `briefs/<kind>/<date>.html`. If it exists, ask the user before overwriting — that file may have manual edits the user wants to preserve. Skip silently only if the user declines; otherwise proceed.
 
-2. **Load the prompt template**:
+2. **Read the most recent previous brief for this kind, for continuity.** Find the newest dated file in `briefs/<kind>/` *strictly before* the resolved date (e.g. `ls briefs/<kind>/*.html | sort` and take the last entry older than today) and read it. Use it two ways:
+   - **Catch what was missed.** Before searching afresh, note the threads that brief was tracking — its Focus Today items, its On-watch bullets, any "Next" milestones it flagged with a date. Make sure today's research checks each of those for movement (a milestone that has now landed, a deadline that passed, a preview that went GA, a reversal). The point is that a thread the last brief was watching never silently drops out just because the calendar moved.
+   - **Don't repeat stale items verbatim.** An item already covered last time should only reappear if it is *still materially in play* — and when it does, advance it (new status, new "Next", what changed since) rather than restating the old card. Genuinely new developments are the priority; treat the previous brief as the baseline to build on, not content to echo.
+   - If there is no previous brief (first run for this kind, or all prior files were pruned), skip this step and generate from scratch.
+
+3. **Load the prompt template**:
    - `ai` → [prompts/ai-digest.md](prompts/ai-digest.md)
    - `regulatory` → [prompts/regulatory-digest.md](prompts/regulatory-digest.md)
    - `mobile-distribution` → [prompts/mobile-distribution-digest.md](prompts/mobile-distribution-digest.md)
 
-3. **Substitute** every `{{TODAY}}` in the template with the resolved date.
+4. **Substitute** every `{{TODAY}}` in the template with the resolved date.
 
-4. **Execute the prompt as a system instruction in your own context.** That means:
+5. **Execute the prompt as a system instruction in your own context.** That means:
    - Run `WebSearch` (and `WebFetch` if you need to read a primary source in detail) to cover the prompt's research window. Aim for 8–15 searches per kind. The prompt's MAX_SEARCHES default is 20 — stay well under.
    - Apply every rule the prompt states: scope, exclusions, the "would João use this in 7 days?" filter for the AI brief, the gatekeeper lens for the regulatory brief, the gaming-only filter for the mobile-distribution brief, the Focus Today promotion triggers, the chip class set, the dark-only design tokens.
+   - Fold in the continuity read from step 2: chase down the previous brief's open threads, and prefer genuinely new developments over re-runs of items it already covered.
    - Produce the full self-contained HTML dashboard that follows the prompt's design spec exactly: starts with `<!doctype html>`, ends with `</html>`, inline CSS, Poppins font, all the gradient/glow/animation rules.
 
-5. **Override the "output only HTML" instruction** at the bottom of the prompt. That instruction is for the API path where the script post-processes the model output. **You are NOT doing that here** — instead, write the HTML directly to disk via the `Write` tool at `briefs/<kind>/<date>.html`. Your final assistant message should be a short summary, not the HTML.
+6. **Override the "output only HTML" instruction** at the bottom of the prompt. That instruction is for the API path where the script post-processes the model output. **You are NOT doing that here** — instead, write the HTML directly to disk via the `Write` tool at `briefs/<kind>/<date>.html`. Your final assistant message should be a short summary, not the HTML.
 
-6. **Validate before writing**: confirm the HTML starts with `<!doctype html>`, ends with `</html>`, and contains no `prefers-color-scheme: light` block (the prompt requires dark-only). If any check fails, fix and regenerate the offending part inline rather than writing broken output.
+7. **Validate before writing**: confirm the HTML starts with `<!doctype html>`, ends with `</html>`, and contains no `prefers-color-scheme: light` block (the prompt requires dark-only). If any check fails, fix and regenerate the offending part inline rather than writing broken output.
 
 When generating multiple kinds in one run (`all`, `both`, or two kinds explicitly), do them **sequentially**, not in parallel — running multiple in one assistant turn would burn enormous context. Recommended order: **AI → regulatory → mobile-distribution**. Report progress after each before starting the next.
 
 ## After all briefs are written
 
-**Prune briefs older than 10 days** before rebuilding the landing pages, so the index reflects the cleanup. Compute the cutoff as the resolved date minus 10 days, then delete any `briefs/<kind>/*.html` whose `YYYY-MM-DD` filename is strictly older than the cutoff. Skip files with names that aren't a valid date.
+**Prune briefs older than 10 days** before rebuilding the per-kind landing pages, so the day-chip navigation reflects the cleanup. Compute the cutoff as the resolved date minus 10 days, then delete any `briefs/<kind>/*.html` whose `YYYY-MM-DD` filename is strictly older than the cutoff. Skip files with names that aren't a valid date.
 
 ```bash
 cd /Users/joaomelo/GitHub/connect-daily-brief
@@ -75,29 +81,29 @@ done
 
 (Python is used for the date math because macOS BSD `date` doesn't support `-d`.)
 
-Then refresh the per-kind landing pages and the root homepage (which aggregates the Focus-today cards from the latest brief of each kind):
+Then refresh the per-kind landing pages (the `<kind>/index.html` files that wrap each kind's latest brief with day-chip navigation):
 
 ```bash
 npm --prefix /Users/joaomelo/GitHub/connect-daily-brief run build:landing
 ```
 
-(No-API call — regenerates the index files from the briefs that now exist on disk, after the prune.)
+(No-API call — regenerates the per-kind `index.html` files from the briefs that now exist on disk, after the prune. The repo-root `index.html` is a static redirect to the AI brief — there is no aggregated homepage to rebuild.)
 
 ## Publish — commit + push
 
 Once the briefs are written, the prune is done, and the landing pages are rebuilt, **commit and push automatically**. João has authorised this step durably via this skill — do not stop to ask.
 
-Stage only the directories this skill owns (briefs, the rebuilt per-kind landing pages, the root homepage), commit with the standard message, and push. Run the three commands in sequence, not in parallel, so a failure at any step is visible.
+Stage only the paths this skill owns (briefs and the rebuilt per-kind landing pages), commit with the standard message, and push. The repo-root `index.html` is a static redirect that this skill no longer regenerates, so leave it out unless you deliberately edited it. Run the three commands in sequence, not in parallel, so a failure at any step is visible.
 
 ```bash
-git -C /Users/joaomelo/GitHub/connect-daily-brief add briefs/ regulatory/ ai/ mobile-distribution/ index.html
+git -C /Users/joaomelo/GitHub/connect-daily-brief add briefs/ regulatory/ ai/ mobile-distribution/
 git -C /Users/joaomelo/GitHub/connect-daily-brief commit -m "brief: <resolved-date>"
 git -C /Users/joaomelo/GitHub/connect-daily-brief push
 ```
 
 Notes:
 
-- **Don't `git add -A` or `git add .`** — only the five paths above. Anything else in the worktree (a half-edited prompt, an experimental script) is the user's in-progress work and must not get swept into the brief commit.
+- **Don't `git add -A` or `git add .`** — only the four paths above. Anything else in the worktree (a half-edited prompt, an experimental script) is the user's in-progress work and must not get swept into the brief commit.
 - **Don't add a Co-Authored-By trailer** unless João tells you to in a given run. The repo's commit history (`brief: YYYY-MM-DD`) is the convention; match it.
 - **Don't `--amend`** previous commits. Always create a new commit.
 - **Don't `--no-verify`** to skip hooks. If a pre-commit hook fails, surface the failure in the final report and let João decide whether to retry — don't bypass.

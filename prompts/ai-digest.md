@@ -113,7 +113,7 @@ The path is `../../favicon.png` (not `/favicon.png`) because briefs live at `bri
 
 ```
 --bg: #0d0e24;  --bg-2: #141634;  --card: #1a1c3c;  --card-2: #20234a;  --card-hover: #242852;
---ink: #f2f3ff;  --ink-dim: #b7b9e0;  --ink-mute: #7d81a8;
+--ink: #f2f3ff;  --ink-dim: #c8cbee;  --ink-mute: #9398c2;
 --rule: rgba(242,243,255,0.08);  --rule-strong: rgba(242,243,255,0.14);
 --focus: #ff9554;  --urgent: #ff5c7c;  --cool: #6d8cff;  --violet: #9b72ff;
 --mint: #5ee1a6;  --amber: #ffbe3d;  --sky: #5ac8ff;
@@ -132,6 +132,16 @@ radial-gradient(700px 500px at 95% 70%, rgba(94,225,166,0.12), transparent 55%)
 ```
 
 Font-family: Poppins 400/500/600/700/800. Use `color-mix(in srgb, …)` for accent-tinted borders, shadows, and gradients.
+
+### Readability (text comfort — layered on top of the vibrancy rules, never replacing them)
+
+Keep every decoration above — the 5 radial gradients, the animated Focus frame, glow stripes, and `color-mix` halos — exactly as specified. These rules only tune **type and spacing** so the brief is easier to read; they do not flatten the look.
+
+- **Roomier line-height.** `body` line-height **1.6** (up from 1.5). Card prose — `.sub`, `.facts dd`, `.sa-body`, `.why`, watchlist `li` — at line-height **≥ 1.55**.
+- **Bigger body copy.** Sentence-length text reads at **0.95rem minimum**: `.facts dd`, `.sub`, `.sa-body`, `.why`, and watchlist `li` all ≥ 0.95rem. Keep small only the true eyebrow labels (uppercase `dt`, `.sa-label`, `.sec-num`, `.chip`, `.status`, the news date `.dow`).
+- **Comfortable measure.** `.wrap` max-width **1080px** (down from ~1180) so prose lines don't run too wide.
+- **More breathing room.** Add ~10–15% vertical rhythm: `.focus-items` / `.hot-grid` gap **≥ 22px**, `.news li` vertical padding **≥ 20px**, and a touch more space between each section head and its content.
+- **Contrast floor.** Never set sentence-length prose in `--ink-mute` — that token is for eyebrow labels only. Body copy uses `--ink` or `--ink-dim` so it stays legible on the dark canvas.
 
 ### Page structure (in this order)
 
@@ -169,7 +179,7 @@ Outer shadow combines pink + violet halos. Inside: title bar ("Focus today — d
   </dl>
   <div class="suggested-action">
     <span class="sa-label">Daily-use angle</span>
-    <span class="sa-body">Concrete description of how João would use this in PO/TL work: which workflow it slots into (code review, Billing SDK debugging, PRD drafting, roadmap one-pagers, competitor research, meeting notes, stakeholder slides, incident debug), what it replaces or augments, and whether it's worth trying this week or waiting for GA.</span>
+    <span class="sa-body">One or two short sentences: the everyday task this tool helps with (coding, code review, writing, research, meetings/notes, slides, prototyping…), what it replaces or augments, and whether it's worth trying this week or waiting for GA.</span>
   </div>
   <a class="focus-src" href="..." target="_blank" rel="noopener">Source · label</a>
 </article>
@@ -188,12 +198,12 @@ Focus item visual rules:
 - Left-gutter `→` glyph with `text-shadow: 0 0 10px rgba(255,149,84,0.8)`.
 - Tiny uppercase `.sa-label` in `var(--focus)`.
 
-**Daily-use angle content guidelines:**
-- Name the specific workflow. Pick the closest from João's list: Angular / React+Next.js component work, web FE code review, Node/Express endpoint work, Postgres query or migration debugging, Redis caching / queue debugging, API integration debugging, CI debugging, PRD / user-story drafting, roadmap prioritization, competitor research, stakeholder slide decks, one-pagers, meeting notes, 1:1 prep, release notes, docs writing, dependency / SDK evaluation. Name the actual stack (Angular / React+Next / Node / Express / PostgreSQL / Redis) and the actual product surface (Developer Console, Partner Console, connect.aptoide.com portal) whenever you can. If you can't name the workflow, the item doesn't belong in Focus Today. **Do not** use "Billing SDK debugging" or "iOS / Android Billing SDK migration" as a hands-on coding workflow — those SDKs are a sibling team's, not João's stack and not his code.
-- Describe what changes for *that workflow*. ("Single-pass review of the Partner Console Next.js repo becomes practical now that Opus 4.7 ships 1M context at parity pricing — swap out the chunked-review pipeline.") Not generic ("a powerful new tool").
-- Anchor to access reality: "research preview today for Pro/Max subscribers", "GA on May 6", "free tier available now", "waitlist open".
-- Include the try/wait signal explicitly. Gated preview → "worth joining the waitlist." GA and free → "worth trying this week." Hike or deprecation → "reconsider the subscription / migrate off."
-- Indicative voice ("this replaces…", "this shortcuts…"), not imperative. João decides.
+**Daily-use angle content guidelines** (keep it short — one or two sentences, not a paragraph):
+- Lead with the **everyday task** the tool helps with, in plain terms — coding, code review, debugging, writing, research, meeting notes, slides/one-pagers, prototyping, ticket/PRD drafting, and the like. Keep it general: describe the tool's day-to-day use, **not** how it slots into Aptoide Connect. Do **not** name the Connect stack (Angular / React+Next / Node / Postgres / Redis) or product surfaces (Developer Console, Partner Console, connect.aptoide.com) here — that project-specific framing belongs in the "Why you" notes, not the Daily-use angle.
+- Say what it **replaces or augments**, concretely but briefly ("single-pass repo review instead of chunking", "drafts slides from a prompt instead of fighting Keynote"). Not generic ("a powerful new tool").
+- Anchor to access reality: "research preview for Pro/Max today", "GA on May 6", "free tier now", "waitlist open".
+- End with the **try/wait signal**: gated preview → "worth the waitlist"; GA/free → "worth trying this week"; price hike or deprecation → "reconsider the subscription / migrate off".
+- Indicative voice ("this replaces…", "this shortcuts…"), not imperative. The reader decides.
 
 **§ 01 NEW THIS WEEK** — section title bar. Inside a `.news` card: `<ul>` with `<li>` rows. Each row: left date column (strong day + weekday), right body with chip row + head + sub + `.why` (mini "Why you" with violet uppercase label tying it to one of João's workflows) + a trailing `<a class="news-src" href="…" target="_blank" rel="noopener">Source · label</a>` link. The source link is mandatory — every row must carry one.
 
@@ -265,7 +275,7 @@ Any text outside the `<!doctype html>` … `</html>` range will be stripped, so 
 - **Every item on the page must end with a clickable source link — no exceptions.** Every New-this-week row, every Focus Today card, every Hot Topics card, and every On Watch bullet carries its own `<a>` link (primary source preferred; reputable secondary press as fallback). An item without a source link is not shippable — drop it rather than publish it unsourced.
 - "Why you" notes must tie to a concrete workflow from João's list (Angular / React+Next FE code review, Node/Express + Postgres/Redis backend debugging, API integration debugging, PRD drafting, roadmap prioritization, competitor research, stakeholder slides, meeting notes, incident debug, dependency evaluation, etc.). Name the actual stack and surface (Developer Console, Partner Console, connect.aptoide.com) where it fits. "Good for productivity" is not a why-you; "drafts a Partner Console one-pager from a ticket summary in ~1 minute" is. Billing SDK debugging is **not** a hands-on workflow — those SDKs aren't his team's code.
 - Keep the prose tight. Each card's `What` is one sentence; `Now`/`Next`/`Impact` each ≤ 2 short lines.
-- Each Focus Today card MUST end with a concrete Daily-use-angle callout — workflow-named, access-anchored, with an explicit try-this-week / wait-for-GA signal. Never write an imperative to-do; describe what João would use it for and when it's reachable.
+- Each Focus Today card MUST end with a short Daily-use-angle callout — one or two sentences, naming the everyday task and the access reality, with an explicit try-this-week / wait-for-GA signal. Keep it general and tool-focused, **not** tied to the Connect stack or product surfaces (that lives in "Why you"). Never write an imperative to-do; describe what the tool is used for and when it's reachable.
 - Vibrancy is part of the brief's identity — keep the saturated gradients, glow stripes, and colour-mix halos described above. Do not flatten back to a monochrome card layout.
 - Chip classes must come from the defined set (`coding-agent`, `mcp`, `pm-tool`, `writing`, `research-tools`, `model`, `pricing`, `security`). Pick the closest match — never invent new class names.
 - Skip vendor marketing with no shipped product / API / price change. If there's no URL where João can click to use it, it's not a tool yet.

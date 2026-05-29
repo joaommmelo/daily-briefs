@@ -23,14 +23,16 @@ Daily regulatory brief for **Aptoide Connect** — app-store distribution, alt-s
 │   - extracts HTML          │
 │   - writes briefs/YYYY-    │
 │     MM-DD.html             │
-│   - rebuilds index.html    │
+│   - rebuilds <kind>/        │
+│     index.html pages         │
 └────────────────────────────┘
        │ git add + commit + push
        ▼
 ┌────────────────────────────┐
 │ main branch                │
 │   └── briefs/*.html        │
-│   └── index.html → latest  │
+│   └── <kind>/index.html    │
+│       → latest brief        │
 └────────────────────────────┘
 ```
 
@@ -42,7 +44,7 @@ Daily regulatory brief for **Aptoide Connect** — app-store distribution, alt-s
 ├── scripts/generate-brief.mjs           # Node runner
 ├── prompts/regulatory-digest.md         # the entire brief spec (edit this to tune output)
 ├── briefs/YYYY-MM-DD.html                # one file per day (gitignored until first run)
-├── index.html                           # auto-generated landing page + archive list
+├── index.html                           # static redirect → ./ai/ (per-kind pages live at <kind>/index.html)
 ├── package.json
 ├── .nvmrc                               # Node 20
 └── README.md

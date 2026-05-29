@@ -5,8 +5,9 @@
  * Generates two briefs in parallel — a regulatory brief and an AI brief —
  * by calling the Anthropic Messages API with Claude + the hosted web_search
  * tool, extracting the HTML dashboard each prompt produces, and writing them
- * to briefs/<kind>/YYYY-MM-DD.html. Also regenerates per-kind landing pages
- * at <kind>/index.html and a root redirect at index.html.
+ * to briefs/<kind>/YYYY-MM-DD.html. Also regenerates the per-kind landing
+ * pages at <kind>/index.html. The repo-root index.html is a static redirect to
+ * the AI brief (./ai/) and is not regenerated here.
  *
  * Env:
  *   ANTHROPIC_API_KEY  required
@@ -309,271 +310,6 @@ async function buildLandingPage(kind) {
   console.log(`[${kind}] updated ${kind}/index.html`);
 }
 
-// Extract the inner HTML of <div class="focus-items">…</div> from a brief.
-// Walks div nesting to find the matching close because focus-items contains
-// nested <div class="suggested-action"> children.
-function extractFocusItemsMarkup(html) {
-  const startMatch = html.match(/<div class="focus-items">/);
-  if (!startMatch) return null;
-  const innerStart = startMatch.index + startMatch[0].length;
-  let depth = 1;
-  let i = innerStart;
-  while (i < html.length && depth > 0) {
-    const nextOpen = html.indexOf("<div", i);
-    const nextClose = html.indexOf("</div>", i);
-    if (nextClose === -1) return null;
-    if (nextOpen !== -1 && nextOpen < nextClose) {
-      depth++;
-      i = nextOpen + 4;
-    } else {
-      depth--;
-      if (depth === 0) return html.slice(innerStart, nextClose).trim();
-      i = nextClose + 6;
-    }
-  }
-  return null;
-}
-
-async function loadLatestFocusItems(kind) {
-  const briefsDir = path.join(repoRoot, "briefs", kind);
-  let files = [];
-  try {
-    files = (await fs.readdir(briefsDir))
-      .filter((f) => /^\d{4}-\d{2}-\d{2}\.html$/.test(f))
-      .sort()
-      .reverse();
-  } catch (err) {
-    if (err.code !== "ENOENT") throw err;
-  }
-  if (files.length === 0) return { date: null, markup: null };
-  const latest = files[0].replace(/\.html$/, "");
-  try {
-    const html = await fs.readFile(path.join(briefsDir, files[0]), "utf8");
-    const markup = extractFocusItemsMarkup(html);
-    return { date: latest, markup };
-  } catch (err) {
-    console.warn(`[home] failed to read ${files[0]} for ${kind}: ${err.message}`);
-    return { date: latest, markup: null };
-  }
-}
-
-function homepageDateBadge(briefDate, todayISO) {
-  if (!briefDate || briefDate === todayISO) return "";
-  const d = new Date(`${briefDate}T00:00:00Z`);
-  const day = d.getUTCDate();
-  const mon = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getUTCMonth()];
-  return `<span class="stale-badge" title="${briefDate}">from ${day} ${mon}</span>`;
-}
-
-async function buildHomepage() {
-  const kinds = Object.keys(KINDS);
-  const today = todayISO();
-
-  const sections = await Promise.all(
-    kinds.map(async (kind, idx) => {
-      const cfg = KINDS[kind];
-      const shortLabel = cfg.label
-        .replace(/ brief$/i, "")
-        .replace(/^./, (c) => c.toUpperCase());
-      const { date, markup } = await loadLatestFocusItems(kind);
-      const num = String(idx + 1).padStart(2, "0");
-      const badge = homepageDateBadge(date, today);
-      const seeFull = date
-        ? `<a class="see-full" href="./${kind}/${date === today ? "" : `?d=${date}`}">see full brief →</a>`
-        : `<a class="see-full" href="./${kind}/">see full brief →</a>`;
-
-      const body = markup
-        ? `<div class="focus-wrap"><div class="focus-inner"><div class="focus-items">${markup}</div></div></div>`
-        : `<div class="empty-section">No ${cfg.label} yet. The first run will appear here.</div>`;
-
-      return `      <section class="home-section">
-        <div class="home-head">
-          <span class="section-num">§ ${num}</span>
-          <h2 class="section-title">${shortLabel} — Focus today</h2>
-          ${badge}
-          <span class="section-rule"></span>
-          ${seeFull}
-        </div>
-${body}
-      </section>`;
-    }),
-  );
-
-  const heroDate = (() => {
-    const d = new Date(`${today}T00:00:00Z`);
-    const day = d.getUTCDate();
-    const mon = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"][d.getUTCMonth()];
-    const wd = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getUTCDay()];
-    return { day, mon, wd, year: d.getUTCFullYear() };
-  })();
-
-  const html = `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aptoide Connect · Focus today · ${today}</title>
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#0d0e24; --bg-2:#141634; --card:#1a1c3c; --card-2:#20234a; --card-hover:#242852;
-  --ink:#f2f3ff; --ink-dim:#b7b9e0; --ink-mute:#7d81a8;
-  --rule:rgba(242,243,255,0.08); --rule-strong:rgba(242,243,255,0.14);
-  --focus:#ff9554; --urgent:#ff5c7c; --cool:#6d8cff; --violet:#9b72ff;
-  --mint:#5ee1a6; --amber:#ffbe3d; --sky:#5ac8ff;
-}
-*{box-sizing:border-box}
-html,body{margin:0;padding:0}
-body{
-  font-family:'Poppins',system-ui,-apple-system,Segoe UI,sans-serif;
-  background:
-    radial-gradient(1400px 800px at 90% -15%, rgba(155,114,255,0.38), transparent 55%),
-    radial-gradient(1100px 700px at -8% 18%, rgba(255,149,84,0.28), transparent 55%),
-    radial-gradient(900px 700px at 35% 55%, rgba(255,92,124,0.18), transparent 60%),
-    radial-gradient(1300px 700px at 55% 115%, rgba(109,140,255,0.28), transparent 55%),
-    radial-gradient(700px 500px at 95% 70%, rgba(94,225,166,0.12), transparent 55%),
-    var(--bg);
-  background-attachment:fixed;
-  color:var(--ink); line-height:1.55; min-height:100vh;
-  -webkit-font-smoothing:antialiased;
-}
-.wrap{max-width:1200px; margin:0 auto; padding:48px 32px 80px}
-a{color:var(--cool); text-decoration:none}
-a:hover{text-decoration:underline}
-
-/* HERO */
-.hero{display:grid; grid-template-columns:1.4fr .8fr; gap:32px; align-items:end; padding-bottom:36px; border-bottom:1px solid var(--rule)}
-.kicker{display:inline-flex; align-items:center; gap:10px; font-size:0.78rem; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:var(--ink-dim); margin-bottom:18px}
-.kicker .dot{width:9px; height:9px; border-radius:50%; background:var(--mint); box-shadow:0 0 14px var(--mint); animation:pulse 1.8s ease-in-out infinite}
-@keyframes pulse{0%,100%{opacity:1; transform:scale(1)}50%{opacity:0.5; transform:scale(0.8)}}
-.hero h1{font-size:clamp(2.4rem,4.6vw,3.6rem); font-weight:800; line-height:1.05; margin:0; letter-spacing:-0.02em}
-.hero h1 .accent{background:linear-gradient(90deg, var(--focus), var(--urgent) 55%, var(--violet)); -webkit-background-clip:text; background-clip:text; color:transparent}
-.hero-date{text-align:right; font-weight:700}
-.hero-date .day{display:block; font-size:clamp(3.2rem,7vw,5.2rem); line-height:0.95; background:linear-gradient(135deg, var(--focus), var(--urgent) 60%, var(--violet)); -webkit-background-clip:text; background-clip:text; color:transparent; letter-spacing:-0.04em}
-.hero-date .meta{display:block; margin-top:6px; font-size:0.86rem; color:var(--ink-dim); letter-spacing:0.18em; text-transform:uppercase}
-
-/* SECTION HEAD */
-.home-section{margin-top:48px}
-.home-head{display:flex; align-items:baseline; gap:14px; margin-bottom:18px; flex-wrap:wrap}
-.section-num{font-size:0.95rem; font-weight:800; letter-spacing:0.14em; background:linear-gradient(90deg, var(--focus), var(--urgent) 55%, var(--violet)); -webkit-background-clip:text; background-clip:text; color:transparent}
-.section-title{font-size:1.4rem; font-weight:700; margin:0; color:var(--ink)}
-.stale-badge{font-size:0.7rem; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink-mute); padding:3px 9px; border-radius:999px; background:rgba(242,243,255,0.06); border:1px solid var(--rule-strong)}
-.section-rule{flex:1; height:1px; background:linear-gradient(90deg, var(--rule-strong), transparent 80%); min-width:24px}
-.see-full{font-size:0.82rem; font-weight:600; color:var(--violet); border-bottom:1px dotted rgba(155,114,255,0.4); white-space:nowrap}
-.see-full:hover{text-decoration:none; border-bottom-color:var(--violet)}
-
-/* FOCUS WRAP — copied from brief design tokens so the homepage matches */
-.focus-wrap{
-  position:relative; padding:2px; border-radius:22px;
-  background:linear-gradient(135deg, #ffb06c 0%, #ff5c7c 40%, #c96cff 75%, #6d8cff 100%);
-  background-size:220% 220%; animation:focusShift 9s ease-in-out infinite;
-  box-shadow:0 0 60px -20px rgba(255,92,124,0.55), 0 0 120px -30px rgba(155,114,255,0.4);
-}
-@keyframes focusShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-.focus-inner{background:var(--bg-2); border-radius:20px; padding:22px 22px 22px}
-.focus-items{display:grid; grid-template-columns:1fr 1fr; gap:18px}
-.focus-item{
-  position:relative; background:var(--card-2);
-  background-image:linear-gradient(135deg, rgba(255,149,84,0.08), transparent 55%);
-  border-radius:14px; padding:22px 22px 20px; transition:transform .2s ease, box-shadow .2s ease;
-  border:1px solid rgba(255,149,84,0.18);
-}
-.focus-item::before{
-  content:""; position:absolute; top:0; left:14px; right:14px; height:3px; border-radius:0 0 3px 3px;
-  background:linear-gradient(90deg, var(--focus), var(--urgent));
-  box-shadow:0 0 22px rgba(255,149,84,0.75);
-}
-.focus-item:hover{transform:translateY(-2px); box-shadow:0 16px 42px -16px rgba(255,92,124,0.5)}
-.focus-item-head{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:14px}
-.focus-item-head h3{margin:0; font-size:1.04rem; font-weight:700; line-height:1.3}
-
-/* facts dl */
-.facts{display:grid; grid-template-columns:78px 1fr; gap:6px 14px; margin:0 0 14px}
-.facts dt{font-size:0.7rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--ink-mute); font-weight:600; padding-top:3px}
-.facts dd{margin:0; font-size:0.92rem; color:var(--ink)}
-.facts dd.dim{color:var(--ink-dim)}
-.facts .pill{display:inline-block; font-size:0.7rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; padding:3px 9px; border-radius:999px; margin-right:8px}
-.focus-item .facts .pill{background:rgba(255,92,124,0.25); color:#ffa4b7; box-shadow:inset 0 0 0 1px rgba(255,92,124,0.35)}
-.next-row{color:var(--ink-dim)}
-
-/* suggested action */
-.suggested-action{
-  position:relative; margin-top:6px; padding:14px 16px 14px 38px;
-  background:
-    linear-gradient(135deg, rgba(255,149,84,0.22), rgba(255,92,124,0.18) 50%, rgba(155,114,255,0.20) 100%);
-  border:1px solid rgba(255,149,84,0.38); border-radius:12px;
-  box-shadow:inset 0 0 50px -20px rgba(255,149,84,0.4), 0 6px 18px -10px rgba(255,92,124,0.35);
-}
-.suggested-action::before{
-  content:"→"; position:absolute; left:14px; top:12px; font-weight:800; color:var(--focus);
-  text-shadow:0 0 10px rgba(255,149,84,0.8); font-size:1.05rem;
-}
-.sa-label{display:block; font-size:0.66rem; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--focus); margin-bottom:4px}
-.sa-body{font-size:0.9rem; color:var(--ink); line-height:1.45}
-
-.focus-src{display:inline-block; margin-top:12px; font-size:0.78rem; color:var(--violet); border-bottom:1px dotted rgba(155,114,255,0.4)}
-.focus-src:hover{text-decoration:none; border-bottom-color:var(--violet)}
-
-/* STATUS pills */
-.status{font-size:0.66rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; padding:5px 10px; border-radius:999px; white-space:nowrap}
-.status.new{background:rgba(94,225,166,0.22); color:#8df5c1; box-shadow:inset 0 0 0 1px rgba(94,225,166,0.25)}
-.status.imminent{background:rgba(255,92,124,0.25); color:#ffa4b7; box-shadow:inset 0 0 0 1px rgba(255,92,124,0.25)}
-.status.active{background:rgba(155,114,255,0.25); color:#d2bbff; box-shadow:inset 0 0 0 1px rgba(155,114,255,0.25)}
-.status.live{background:rgba(94,225,166,0.2); color:#7fecb8; box-shadow:inset 0 0 0 1px rgba(94,225,166,0.25)}
-.status.launching{background:rgba(90,200,255,0.22); color:#a8e2ff; box-shadow:inset 0 0 0 1px rgba(90,200,255,0.25)}
-.status.pending{background:rgba(255,190,61,0.22); color:#ffdc88; box-shadow:inset 0 0 0 1px rgba(255,190,61,0.25)}
-.status.watch{background:rgba(109,140,255,0.2); color:#b3c3ff; box-shadow:inset 0 0 0 1px rgba(109,140,255,0.25)}
-
-.empty-section{padding:24px; border:1px dashed var(--rule-strong); border-radius:14px; color:var(--ink-mute); text-align:center}
-
-/* FOOTER */
-.foot{margin-top:64px; padding-top:24px; border-top:1px solid var(--rule); color:var(--ink-mute); font-size:0.8rem; display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; align-items:baseline}
-.foot a{color:var(--violet); border-bottom:1px dotted rgba(155,114,255,0.4)}
-.foot a:hover{text-decoration:none; border-bottom-color:var(--violet)}
-
-/* RESPONSIVE */
-@media (max-width:720px){
-  .hero{grid-template-columns:1fr; align-items:start}
-  .hero-date{text-align:left}
-  .focus-items{grid-template-columns:1fr}
-  .home-head{gap:10px}
-  .section-rule{display:none}
-  .wrap{padding:32px 18px 60px}
-}
-</style>
-</head>
-<body>
-<main class="wrap">
-
-<header class="hero">
-  <div>
-    <span class="kicker"><span class="dot"></span>Aptoide Connect · Daily briefs</span>
-    <h1>Focus <span class="accent">today</span>.</h1>
-  </div>
-  <div class="hero-date">
-    <span class="day">${heroDate.day} / ${heroDate.mon}</span>
-    <span class="meta">${heroDate.wd} · ${heroDate.year}</span>
-  </div>
-</header>
-
-${sections.join("\n\n")}
-
-<footer class="foot">
-  <span>Generated ${today}T00:00:00Z · Aptoide Connect daily briefs.</span>
-  <span><a href="./regulatory/">regulatory</a> · <a href="./ai/">AI tools</a> · <a href="./mobile-distribution/">mobile distribution</a></span>
-</footer>
-
-</main>
-</body>
-</html>
-`;
-  await fs.writeFile(path.join(repoRoot, "index.html"), html);
-  console.log(`[home] updated index.html (Focus-today landing for ${kinds.length} kinds)`);
-}
-
 async function main() {
   if (!process.env.ANTHROPIC_API_KEY) {
     throw new Error("ANTHROPIC_API_KEY is not set");
@@ -610,8 +346,9 @@ async function main() {
     }
   });
 
-  // Always rebuild landing pages + root redirect for whatever is on disk
+  // Always rebuild the per-kind landing pages for whatever is on disk
   // (including briefs from prior runs and from kinds skipped this run).
+  // The repo-root index.html is a static redirect to ./ai/ — not regenerated.
   for (const k of allKinds) {
     try {
       await buildLandingPage(k);
@@ -620,7 +357,6 @@ async function main() {
       if (!failed.includes(k)) failed.push(k);
     }
   }
-  await buildHomepage();
 
   if (process.env.GITHUB_OUTPUT) {
     await fs.appendFile(
@@ -634,7 +370,7 @@ async function main() {
   }
 }
 
-export { buildLandingPage, buildHomepage, generateBrief };
+export { buildLandingPage, generateBrief };
 
 const isMain = import.meta.url === `file://${process.argv[1]}`;
 if (isMain) main().catch((err) => {
