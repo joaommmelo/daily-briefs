@@ -66,16 +66,16 @@
         <a href="../mobile-distribution/" class="sec-chip active">mobile distribution brief</a>
       </nav>
     <nav class="days" id="days">
-      <a href="?d=2026-05-28" data-date="2026-05-28" class="day-chip active">28 May</a>
+      <a href="?d=2026-05-29" data-date="2026-05-29" class="day-chip active">29 May</a>
+      <a href="?d=2026-05-28" data-date="2026-05-28" class="day-chip">28 May</a>
       <a href="?d=2026-05-27" data-date="2026-05-27" class="day-chip">27 May</a>
       <a href="?d=2026-05-26" data-date="2026-05-26" class="day-chip">26 May</a>
       <a href="?d=2026-05-25" data-date="2026-05-25" class="day-chip">25 May</a>
       <a href="?d=2026-05-23" data-date="2026-05-23" class="day-chip">23 May</a>
       <a href="?d=2026-05-22" data-date="2026-05-22" class="day-chip">22 May</a>
-      <a href="?d=2026-05-21" data-date="2026-05-21" class="day-chip">21 May</a>
     </nav>
   </header>
-  <iframe id="brief" src="../briefs/mobile-distribution/2026-05-28.html" title="mobile distribution brief"></iframe>
+  <iframe id="brief" src="../briefs/mobile-distribution/2026-05-29.html" title="mobile distribution brief"></iframe>
   <script>
     (function(){
       var iframe = document.getElementById('brief');
@@ -87,7 +87,7 @@
       }
       function currentDate(){
         var p = new URLSearchParams(location.search).get('d');
-        return (p && /^\d{4}-\d{2}-\d{2}$/.test(p)) ? p : '2026-05-28';
+        return (p && /^\d{4}-\d{2}-\d{2}$/.test(p)) ? p : '2026-05-29';
       }
       chips.forEach(function(c){
         c.addEventListener('click', function(e){
@@ -100,7 +100,7 @@
       });
       window.addEventListener('popstate', function(){ setActive(currentDate()); });
       var d = currentDate();
-      if (d !== '2026-05-28') setActive(d);
+      if (d !== '2026-05-29') setActive(d);
     })();
   </script>
 </body>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aptoide Connect · Focus today · 2026-05-28</title>
+<title>Aptoide Connect · Focus today · 2026-05-29</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -145,8 +145,8 @@ a:hover{text-decoration:underline}
     <h1>Focus <span class="accent">today</span>.</h1>
   </div>
   <div class="hero-date">
-    <span class="day">28 / MAY</span>
-    <span class="meta">Thu · 2026</span>
+    <span class="day">29 / MAY</span>
+    <span class="meta">Fri · 2026</span>
   </div>
 </header>
 
@@ -160,21 +160,40 @@ a:hover{text-decoration:underline}
         </div>
 <div class="focus-wrap"><div class="focus-inner"><div class="focus-items"><article class="focus-item">
           <header class="focus-item-head">
-            <h3>Google Play Epic-settlement billing rollout — US / UK / EEA on 30 June</h3>
+            <h3>Apple DMA interoperability — notifications + proximity pairing live 1 June (EU)</h3>
             <span class="status imminent">Imminent</span>
           </header>
           <dl class="facts">
-            <dt>What</dt><dd class="dim">From 30 June, Play stops requiring Google Play Billing and stops blocking developers from telling users about other payment methods. Service fee drops to 20% on new installs (15% for Apps Experience participants, 10% on recurring subs); billing-system fee 5% per market in EEA, UK, US; out-of-app purchases via in-app link still count if completed within 24h.</dd>
-            <dt>Where</dt><dd>Google Play — EEA + UK + US first; Australia Sep; Japan + Korea Dec; rest of world through 2027.</dd>
-            <dt>When</dt><dd><span class="pill">T-33 days</span>Live 30 June 2026</dd>
-            <dt>Now</dt><dd class="dim">Announced 4 Mar 2026 as part of the global Epic settlement. Service-fee changes are voluntary today; mandatory at country-level rollout.</dd>
-            <dt>Next</dt><dd class="next-row">Rollout begins in three of Connect's top regions on the same day — partner-store comp tables get rewritten over the weekend after.</dd>
+            <dt>What</dt><dd class="dim">By 1 June Apple must ship interoperability solutions for notifications (third-party wearables can receive/reply to iPhone alerts), proximity-triggered pairing (AirPods-like flow for non-Apple headsets), and parts of audio-switching. EU iPhones get this from iOS 26.5; testing began in iOS 26.3 in December. Background-execution parity scheduled by end-2026; full audio-routing parity by 1 June 2027.</dd>
+            <dt>Where</dt><dd>iOS 26.5 · EU-only · Article 6(7) DMA.</dd>
+            <dt>When</dt><dd><span class="pill">T-3 days</span>Compliance deadline 1 June 2026</dd>
+            <dt>Now</dt><dd class="dim">Accessory Notifications framework + new pairing flow already in 26.5 RC; EU developer access to companion-app entitlements opening alongside.</dd>
+            <dt>Next</dt><dd class="next-row">Audio-routing parity (non-connected device routes) due 1 June 2027 — second compliance wave.</dd>
           </dl>
           <div class="suggested-action">
             <span class="sa-label">Impact on Connect</span>
-            <span class="sa-body">From 30 June the IAP economics on Play in US / UK / EEA stop being a flat 30% — Connect's D2C pitch against Play and the Partner Console feeds (Xiaomi, Honor, Samsung) all re-rank against a 20% Play floor with legal external-payment paths. The Connect customer-facing billing path stops being a steering-restricted boundary; expect a wave of customer questions about how Connect's external-payment terms compare from week one.</span>
+            <span class="sa-body">From 1 June, EU-region wearable and audio-accessory companion apps can legitimately use the same OS hooks Apple Watch / AirPods use — Connect's Partner Console age-and-region metadata for EU companion-app submissions needs DMA-region branch handling, and competitor pitches will start citing "iOS-26.5-EU-only" as a differentiator. The submission classification for EU-only companion features is the surface that changes.</span>
           </div>
-          <a class="focus-src" href="https://support.google.com/googleplay/android-developer/answer/15582165?hl=en" target="_blank" rel="noopener">Source · Play Console help</a>
+          <a class="focus-src" href="https://digital-markets-act.ec.europa.eu/factsheet-how-dma-making-smartphones-better-interoperability-and-data-portability-case-studies-2026-05-11_en" target="_blank" rel="noopener">Source · EU Commission factsheet</a>
+        </article>
+
+        <article class="focus-item">
+          <header class="focus-item-head">
+            <h3>iOS 26.5 Brazil — App Installation setting now visible to BR iPhone users</h3>
+            <span class="status active">Active</span>
+          </header>
+          <dl class="facts">
+            <dt>What</dt><dd class="dim">iOS 26.5 (GA mid-May) added a new "App Installation" entry under Settings &gt; Apps &gt; Default Apps for Brazilian iPhone users. Currently lists only the App Store; Apple's own copy says "Your default marketplace is at the top … If you've added multiple marketplaces, you can change your default marketplace." Alternative marketplace entitlement is the next step — CADE settlement requires it, no third-party store has launched yet.</dd>
+            <dt>Where</dt><dd>iOS 26.5 · Brazil · CADE settlement compliance.</dd>
+            <dt>When</dt><dd><span class="pill cool">Live</span>iOS 26.5 GA mid-May 2026</dd>
+            <dt>Now</dt><dd class="dim">Infrastructure live, marketplaces empty. Apple charges 5% Core Technology Commission on alt-marketplace digital-goods revenue in BR (mirrors EU CTC). External-link fee capped at 15% under CADE settlement.</dd>
+            <dt>Next</dt><dd class="next-row">First Brazilian alt-marketplace entitlement grant has not been announced; Aptoide has named BR as a target market.</dd>
+          </dl>
+          <div class="suggested-action">
+            <span class="sa-label">Impact on Connect</span>
+            <span class="sa-body">The iOS slot Aptoide's Brazil expansion would plug into is now physically present in every Brazilian iPhone running 26.5 — the OS-level marketplace picker exists and is empty. That makes the entitlement grant the single gating step between Connect's BR developer base and a live Aptoide iOS marketplace position in Brazil. Worth confirming the entitlement-application timeline against the OS rollout curve so the marketplace doesn't launch into a sub-50% 26.5-installed base.</span>
+          </div>
+          <a class="focus-src" href="https://9to5mac.com/2026/05/18/ios-26-5-adds-new-setting-for-alternative-app-marketplaces-in-brazil/" target="_blank" rel="noopener">Source · 9to5Mac</a>
         </article>
 
         <article class="focus-item">
@@ -183,36 +202,17 @@ a:hover{text-decoration:underline}
             <span class="status active">Active</span>
           </header>
           <dl class="facts">
-            <dt>What</dt><dd class="dim">From 30 Sep apps installed or updated on certified Android devices in Brazil, Indonesia, Singapore, and Thailand must be registered by a verified developer. Unregistered apps still installable via ADB or the "advanced" power-user flow. Limited-distribution accounts for students/hobbyists land June.</dd>
+            <dt>What</dt><dd class="dim">From 30 Sep apps installed or updated on certified Android devices in Brazil, Indonesia, Singapore, and Thailand must be registered by a verified developer. Unregistered apps still installable via ADB or the "advanced" power-user flow. Limited-distribution accounts for students/hobbyists open in June.</dd>
             <dt>Where</dt><dd>Android Developer Console + Play Console — BR / ID / SG / TH first, global from 2027.</dd>
-            <dt>When</dt><dd><span class="pill">T-125 days</span>Enforcement begins 30 Sep 2026</dd>
-            <dt>Now</dt><dd class="dim">Developer Verifier system service now appears in Google Settings on rolled-out devices. Verification open in both Android Developer Console and Play Console.</dd>
-            <dt>Next</dt><dd class="next-row">Early-access limited-distribution accounts in June; global rollout phased 2027.</dd>
+            <dt>When</dt><dd><span class="pill">T-124 days</span>Enforcement begins 30 Sep 2026</dd>
+            <dt>Now</dt><dd class="dim">Android Developer Verifier system service now appears in Google Settings on rolled-out devices. Verification open in both Android Developer Console and Play Console. Rollout proceeding through May to all developers.</dd>
+            <dt>Next</dt><dd class="next-row">Early-access limited-distribution accounts in June; global rollout phased through 2027.</dd>
           </dl>
           <div class="suggested-action">
             <span class="sa-label">Impact on Connect</span>
             <span class="sa-body">Two of Aptoide's heaviest developer-volume markets (Brazil + Indonesia) flip from "any signed APK installs" to "registered-developer apps only" on 30 Sep. From that date Connect's Developer Console onboarding must drive every BR / ID / SG / TH submitter through verified-developer registration before the app can install on a certified device — submission acceptance without that registration produces apps that simply won't install in those geos.</span>
           </div>
           <a class="focus-src" href="https://support.google.com/android-developer-console/answer/16650243?hl=en" target="_blank" rel="noopener">Source · Android Developer Console help</a>
-        </article>
-
-        <article class="focus-item">
-          <header class="focus-item-head">
-            <h3>EU finalises record DMA fine against Google for Search self-preferencing</h3>
-            <span class="status new">New</span>
-          </header>
-          <dl class="facts">
-            <dt>What</dt><dd class="dim">Commission has wrapped internal proceedings on the Article 6(5) self-preferencing case (Shopping / Flights / Hotels boxes outranking rival comparison platforms). Penalty reported as "high triple-digit million euros" — set to be the largest DMA fine to date; announcement held back to avoid worsening US-EU trade friction.</dd>
-            <dt>Where</dt><dd>EU · DMA Article 6(5) · all 27 member states.</dd>
-            <dt>When</dt><dd><span class="pill cool">Pending</span>Reported 26–27 May · official announcement before EU summer recess (late July)</dd>
-            <dt>Now</dt><dd class="dim">Commission still weighing AI Overviews / Gemini placement as a parallel self-preferencing concern — that strand is not in this ruling.</dd>
-            <dt>Next</dt><dd class="next-row">A second DMA process aims for a binding decision by 27 July on rival AI-assistant access to Android on the same terms as Gemini.</dd>
-          </dl>
-          <div class="suggested-action">
-            <span class="sa-label">Impact on Connect</span>
-            <span class="sa-body">No direct Connect-surface change today — Search self-preferencing is upstream of distribution. The signal that matters is the parallel DMA proceeding on Android AI-assistant interoperability with a 27 July binding deadline: if Google must open Gemini's Android hooks on FRAND terms, the Play Services gating questions that affect non-Play stores get a fresh enforcement lever in EU-27. Worth tracking from a Partner Console / D2C-on-EU positioning angle.</span>
-          </div>
-          <a class="focus-src" href="https://winbuzzer.com/2026/05/26/eu-nears-major-dma-fine-against-google-in-search-case-xcxwbn/" target="_blank" rel="noopener">Source · WinBuzzer</a>
         </article></div></div></div>
       </section>
 
@@ -226,59 +226,59 @@ a:hover{text-decoration:underline}
         </div>
 <div class="focus-wrap"><div class="focus-inner"><div class="focus-items"><article class="focus-item">
           <header class="focus-item-head">
-            <h3>Claude Code v2.1.152 — /code-review --fix applies the review straight to the working tree</h3>
+            <h3>Claude Opus 4.8 + Dynamic Workflows — same price, faster fast-mode, 1,000-subagent orchestration</h3>
             <span class="status new">New</span>
           </header>
           <dl class="facts">
-            <dt>What</dt><dd class="dim">/code-review now takes a --fix flag that runs the review and then applies the suggested fixes directly to your working tree, plus new skill management (/reload-skills, disallowed-tools) and 16 bug fixes. 33 changes total, no breaking changes.</dd>
-            <dt>Where</dt><dd>Claude Code · desktop + CLI · all tiers.</dd>
-            <dt>When</dt><dd><span class="pill mint">Live today</span>26 May 2026 · v2.1.152</dd>
-            <dt>Now</dt><dd class="dim">Auto-update or run `claude --upgrade`. /code-review still works without --fix if you just want the read-only pass.</dd>
-            <dt>Next</dt><dd class="next-row">Pairs with the 15 June programmatic-credit split — scripted /code-review runs in CI will start drawing from that pool.</dd>
+            <dt>What</dt><dd class="dim">Opus 4.8 ships at $5 / $25 per 1M tokens — identical to 4.7 — with agentic-coding score up from 64.3% → 69.2%, multidisciplinary-reasoning-with-tools 54.7% → 57.9%, and fast mode ~2.5× quicker. Dynamic Workflows (research preview) let Claude Code write JS scripts that fan a task across up to 1,000 subagents (16 concurrent), with cached resume on interruption.</dd>
+            <dt>Where</dt><dd>Anthropic API · Claude Code v2.1.154+ · AWS Bedrock · Vertex AI · CLI + Desktop + VS Code extension.</dd>
+            <dt>When</dt><dd><span class="pill mint">Live today</span>28 May 2026</dd>
+            <dt>Now</dt><dd class="dim">Standard pricing unchanged. Dynamic Workflows on by default for Max + Team plans; available on Enterprise. Jarred Sumner rewrote Bun via Dynamic Workflows: ~750k LOC in 11 days, 99.8% test pass.</dd>
+            <dt>Next</dt><dd class="next-row">Anthropic teased "Mythos-class models in the coming weeks" alongside the launch — Opus 4.8 is the bridge until then.</dd>
           </dl>
           <div class="suggested-action">
             <span class="sa-label">Daily-use angle</span>
-            <span class="sa-body">Drop the chunked-then-paste pattern when reviewing an Angular Developer Console or Next.js Partner Console diff: /code-review --fix produces the review and writes the cleanup in one shot, then you review the resulting git diff instead of the prose. The hand-off saves the most time on small-but-many style nits in a large component PR. Already in the install — just upgrade and try one PR with it this week before the 15 June credit split changes how scripted runs are billed.</span>
+            <span class="sa-body">Drop-in upgrade for the existing Claude Code stack — Opus 4.8 is the same wire format and price as 4.7, so the chunked Partner Console / Developer Console reviews keep working but get sharper agentic execution. The real day-one move is Dynamic Workflows: spin one for a full sweep of the Angular Developer Console for unused imports / dead routes, or a Postgres-schema audit across the Connect backend, instead of writing the orchestration by hand. Already in the stack — upgrade Claude Code today and try a workflow this week before Mythos-class models redefine the ceiling.</span>
           </div>
-          <a class="focus-src" href="https://github.com/anthropics/claude-code/releases" target="_blank" rel="noopener">Source · Claude Code releases</a>
+          <a class="focus-src" href="https://www.anthropic.com/news/claude-opus-4-8" target="_blank" rel="noopener">Source · Anthropic</a>
         </article>
 
         <article class="focus-item">
           <header class="focus-item-head">
-            <h3>ChatGPT Enterprise — Skills admin page, upload scanning, Compliance Logs for skills</h3>
-            <span class="status new">New</span>
+            <h3>GitHub Copilot — monthly plans flip to AI Credits on 1 June</h3>
+            <span class="status imminent">Imminent</span>
           </header>
           <dl class="facts">
-            <dt>What</dt><dd class="dim">A dedicated admin page lets workspace owners review, transfer, or delete skills; new Permissions & roles control who can use / upload / publish / install skills; uploads are scanned with risk review and blocking; Compliance Logs Platform now exports immutable JSONL audit trails for skills alongside Audit / Auth / Codex.</dd>
-            <dt>Where</dt><dd>ChatGPT Enterprise + Edu · admin console.</dd>
-            <dt>When</dt><dd><span class="pill mint">Live today</span>27 May 2026</dd>
-            <dt>Now</dt><dd class="dim">Skills are still early access and off by default at the workspace level — admins have to opt in. Compliance Logs is generally available.</dd>
-            <dt>Next</dt><dd class="next-row">Watch for marketplace skills (Plugin sharing for Business shipped earlier this week) to land under the same governance umbrella.</dd>
+            <dt>What</dt><dd class="dim">From 1 June every Copilot monthly plan moves off premium-request counting onto monthly GitHub AI Credits (1 credit = $0.01). Chat, CLI, the cloud agent and third-party agents all draw from the allowance; completions stay unlimited. Opus + Gemini already pulled from the Pro model menu (20 May); Pro+ keeps Opus 4.7.</dd>
+            <dt>Where</dt><dd>GitHub Copilot · VS Code · JetBrains · Copilot CLI · copilot.com.</dd>
+            <dt>When</dt><dd><span class="pill">T-3 days</span>Billing flip 1 June 2026</dd>
+            <dt>Now</dt><dd class="dim">Pro sign-ups paused since late April. Annual Pro / Pro+ stay on premium-request pricing until renewal. Copilot CLI 1.0.53 (24 May) fixes multiline prompts and Bash shell session issues.</dd>
+            <dt>Next</dt><dd class="next-row">Watch the new Copilot Max tier for sustained heavy reviewers; Copilot App desktop preview shipped 14 May.</dd>
           </dl>
           <div class="suggested-action">
             <span class="sa-label">Daily-use angle</span>
-            <span class="sa-body">If any Connect team uses ChatGPT Enterprise for PRD drafting, competitor research, or stakeholder one-pagers, the new admin page is what you check before flipping skills on — without it you couldn't see who installed what or block a risky upload. Indicative move this week: ask your workspace admin to wire Compliance Logs into the existing audit pipeline before turning Skills on, so you keep a defensible trail for anything drafted with company context inside ChatGPT.</span>
+            <span class="sa-body">Direct cost rerank if anyone on the Connect team still uses Copilot for completions in VS Code on the Angular / Next.js side — completions stay free, but chat and the cloud agent come out of the credit pool now, and Opus is gone from Pro entirely. Worth a 5-minute audit this week: decide between Pro+ for the heavy reviewer who still wants Opus 4.7, or shifting that seat to Claude Code / Cursor before the flip. Annual seats have until renewal — only monthly seats hit on 1 June.</span>
           </div>
-          <a class="focus-src" href="https://help.openai.com/en/articles/10128477-chatgpt-enterprise-edu-release-notes" target="_blank" rel="noopener">Source · ChatGPT Enterprise release notes</a>
+          <a class="focus-src" href="https://github.blog/news-insights/company-news/changes-to-github-copilot-individual-plans/" target="_blank" rel="noopener">Source · GitHub blog</a>
         </article>
 
         <article class="focus-item">
           <header class="focus-item-head">
-            <h3>Anthropic self-hosted sandboxes + MCP tunnels — Claude agents inside your perimeter</h3>
+            <h3>Anthropic self-hosted sandboxes + MCP tunnels — still the cleanest private-MCP path</h3>
             <span class="status active">Active</span>
           </header>
           <dl class="facts">
-            <dt>What</dt><dd class="dim">Managed Agents can now run their tool-execution layer on your own infra (or Cloudflare / Daytona / Modal / Vercel) while the agent loop stays on Anthropic's servers. MCP tunnels (research preview) let the agent reach internal MCP servers over an outbound-only encrypted channel — no public exposure.</dd>
+            <dt>What</dt><dd class="dim">Managed Agents can run their tool-execution layer on your own infra (or Cloudflare / Daytona / Modal / Vercel) while the agent loop stays on Anthropic's servers. MCP tunnels (research preview) let the agent reach internal MCP servers over an outbound-only encrypted channel — no public exposure, no inbound firewall rules.</dd>
             <dt>Where</dt><dd>Claude Developer Platform · public beta (sandboxes) + research preview (tunnels).</dd>
             <dt>When</dt><dd><span class="pill cool">Beta</span>Announced 19 May 2026 · still rolling out</dd>
-            <dt>Now</dt><dd class="dim">Beta header `anthropic-beta: managed-agents-2026-04-01` required. Not yet on Claude Platform on AWS; cross-session memory not yet supported in the self-hosted config.</dd>
+            <dt>Now</dt><dd class="dim">Beta header `anthropic-beta: managed-agents-2026-04-01` required. Not yet on Claude Platform on AWS; cross-session memory not yet supported in the self-hosted config. Pairs naturally with Opus 4.8 + Dynamic Workflows.</dd>
             <dt>Next</dt><dd class="next-row">AWS support and memory parity are open work items. Read-only MCP tunnels first, write tools after.</dd>
           </dl>
           <div class="suggested-action">
             <span class="sa-label">Daily-use angle</span>
-            <span class="sa-body">If Connect ever wants an agent to read Developer Console submission state or query the Partner Console Postgres without exposing either to the public internet, this is the path: stand up an internal MCP server behind the tunnel, point a Managed Agent at it for KYC triage or submission status questions. Worth a one-day spike now — public beta means you can experiment without an enterprise contract, and the limits (no AWS, no memory) tell you whether to wait or commit.</span>
+            <span class="sa-body">If Connect wants an agent to read Developer Console submission state, query the Partner Console Postgres, or pull KYC records without exposing any of that to the public internet, this is the path: stand up an internal MCP server behind the tunnel and point a Managed Agent at it for submission-status questions or KYC triage. With Opus 4.8 + Dynamic Workflows landing this week, the combination is now production-shaped — public beta still means you can spike without an enterprise contract.</span>
           </div>
-          <a class="focus-src" href="https://thenewstack.io/anthropic-mcp-tunnels-sandboxes/" target="_blank" rel="noopener">Source · The New Stack</a>
+          <a class="focus-src" href="https://www.infoq.com/news/2026/05/claude-mcp-tunnels/" target="_blank" rel="noopener">Source · InfoQ</a>
         </article></div></div></div>
       </section>
 
@@ -292,40 +292,40 @@ a:hover{text-decoration:underline}
         </div>
 <div class="focus-wrap"><div class="focus-inner"><div class="focus-items"><article class="focus-item">
           <header class="focus-item-head">
-            <h3>Xsolla becomes Merchant of Record for the Skich mobile marketplace</h3>
-            <span class="status active">Active</span>
+            <h3>Brazil iOS 26.5 — App Installation toggle live; Epic Games Store BR slips to "later in 2026"</h3>
+            <span class="status live">Live</span>
           </header>
           <dl class="facts">
-            <dt>What</dt><dd class="dim">Xsolla takes on payment processing, tax collection, refunds, and regulatory compliance for in-app purchases and paid game sales distributed through the Skich Store on iOS (EU under the DMA) and Android globally.</dd>
-            <dt>Where</dt><dd>Skich Store · iOS in EU-27 + Android globally.</dd>
-            <dt>When</dt><dd><span class="pill">Announced 14 May</span>Live now</dd>
-            <dt>Now</dt><dd class="dim">Skich's 15% commission position is now fronted by Xsolla's MoR — full tax + refund + regulatory cover for any studio that joins the Skich catalogue.</dd>
-            <dt>Next</dt><dd class="next-row">Watch for catalogue-share wins: the MoR pitch is the conversion lever that's been missing from Skich's developer outreach.</dd>
+            <dt>What</dt><dd class="dim">iOS 26.5 (GA mid-May) shows the new "App Installation" entry under Settings &gt; Apps &gt; Default Apps for every Brazilian iPhone — Apple's marketplace-picker UI now exists in-OS, but lists only the App Store today. Apple has not granted a Brazilian alt-marketplace entitlement yet. Epic restates the Epic Games Store + Fortnite Brazil rollout as "later in 2026" — pushed back from the originally announced July window — pending Apple's BR entitlement approvals.</dd>
+            <dt>Where</dt><dd>iOS · Brazil · CADE settlement.</dd>
+            <dt>When</dt><dd><span class="pill cool">Live</span>iOS 26.5 toggle live since GA mid-May 2026</dd>
+            <dt>Now</dt><dd class="dim">Aptoide, Epic Games Store BR, AltStore PAL BR, and Onside all positioning. 5% Core Technology Commission applies in BR; external-link fee capped at 15% under the CADE deal.</dd>
+            <dt>Next</dt><dd class="next-row">First Brazilian alt-marketplace entitlement grant is the single gating event between the OS UI and a live competitor shelf.</dd>
           </dl>
           <div class="suggested-action">
             <span class="sa-label">Impact on Connect</span>
-            <span class="sa-body">Direct competitor to the Aptoide iOS marketplace gains the exact MoR-included pitch Aptoide makes — Connect's "single integration, we handle everything" line on EU iOS distribution stops being a differentiator the day Skich starts citing Xsolla on the developer landing page. Game-studio onboarding in the Developer Console for EU-27 needs a sharper response than commission-only positioning.</span>
+            <span class="sa-body">The Aptoide iOS marketplace's Brazil slot is physically present in every BR iPhone running 26.5 and empty. Epic's slip from July to "later in 2026" lengthens Aptoide's runway to be the first marketplace listed in that toggle — every week Apple's entitlement approvals stall is also a week of catalogue-share opportunity over Epic + AltStore PAL. The race is about being first in the picker, not about the underlying OS support, which is already done.</span>
           </div>
-          <a class="focus-src" href="https://www.businesswire.com/news/home/20260514867730/en/Xsolla-and-Skich-Announce-Strategic-Partnership-to-Bring-Merchant-of-Record-Payments-to-an-Alternative-Mobile-Game-Marketplace" target="_blank" rel="noopener">Source · BusinessWire</a>
+          <a class="focus-src" href="https://9to5mac.com/2026/05/18/ios-26-5-adds-new-setting-for-alternative-app-marketplaces-in-brazil/" target="_blank" rel="noopener">Source · 9to5Mac</a>
         </article>
 
         <article class="focus-item">
           <header class="focus-item-head">
-            <h3>Sensor Tower buys AppMagic — gaming-data stack consolidates further</h3>
-            <span class="status new">New</span>
+            <h3>Xsolla × Skich — MoR partnership keeps eroding Aptoide's iOS-EU pitch</h3>
+            <span class="status active">Active</span>
           </header>
           <dl class="facts">
-            <dt>What</dt><dd class="dim">Sensor Tower (which already owns data.ai) acquires AppMagic, the SMB-tier mobile-app market intelligence vendor known for its mobile gaming benchmarks. AppMagic becomes Sensor Tower's dedicated SMB offering.</dd>
-            <dt>Where</dt><dd>Mobile-gaming intelligence stack · global.</dd>
-            <dt>When</dt><dd><span class="pill">Announced 12 May</span>Deal closed</dd>
-            <dt>Now</dt><dd class="dim">Three of the four go-to gaming-data products (Sensor Tower, data.ai, AppMagic) now share an owner; Appfigures is the lone independent SMB option.</dd>
-            <dt>Next</dt><dd class="next-row">Pricing realignment likely as Sensor Tower segments the combined product set into Enterprise + SMB tiers over H2 2026.</dd>
+            <dt>What</dt><dd class="dim">Xsolla handles payment processing, tax collection, refunds, and regulatory compliance for in-app purchases and paid game sales distributed through Skich on iOS (EU, DMA) and Android globally. Skich's 15% commission is now fronted by Xsolla's MoR cover — the same shape of pitch Aptoide makes.</dd>
+            <dt>Where</dt><dd>Skich Store · iOS EU-27 + Android global.</dd>
+            <dt>When</dt><dd><span class="pill cool">Announced 14 May</span>Live</dd>
+            <dt>Now</dt><dd class="dim">Still inside the 14-day strategic-impact window. Skich's developer landing page now leads on "Xsolla handles compliance" — direct competitive copy with Aptoide's iOS-EU positioning.</dd>
+            <dt>Next</dt><dd class="next-row">First catalogue-share data over the next 60 days will indicate whether MoR-cover is enough to swing studios away from Aptoide iOS-EU.</dd>
           </dl>
           <div class="suggested-action">
             <span class="sa-label">Impact on Connect</span>
-            <span class="sa-body">Most Aptoide / Connect competitor-research, partner-store benchmark, and Partner Console feed-performance dashboards built off these three sources will see the integration footprint, contract terms, and per-seat pricing change once Sensor Tower folds AppMagic into the same billing structure. Worth re-checking the Connect competitive-intelligence stack before H2 contracts renew.</span>
+            <span class="sa-body">Aptoide's "single integration, we handle everything" line on EU iOS distribution stops being a unique differentiator the moment Skich cites Xsolla on its developer landing page. The Connect Developer Console onboarding flow for EU-27 game studios needs a sharper response than commission-only positioning — likely the catalogue depth, BR / JP geography (where Skich isn't live), or per-studio attention that Xsolla's volume play can't replicate.</span>
           </div>
-          <a class="focus-src" href="https://www.prnewswire.com/news-releases/sensor-tower-acquires-appmagic-adding-dedicated-smb-solution-to-comprehensive-suite-of-digital-intelligence-302768743.html" target="_blank" rel="noopener">Source · PR Newswire</a>
+          <a class="focus-src" href="https://www.businesswire.com/news/home/20260514867730/en/Xsolla-and-Skich-Announce-Strategic-Partnership-to-Bring-Merchant-of-Record-Payments-to-an-Alternative-Mobile-Game-Marketplace" target="_blank" rel="noopener">Source · BusinessWire</a>
         </article>
 
         <article class="focus-item">
@@ -334,22 +334,22 @@ a:hover{text-decoration:underline}
             <span class="status new">New</span>
           </header>
           <dl class="facts">
-            <dt>What</dt><dd class="dim">Tencent Games' annual showcase landed 27 May with 45 updates spanning Development, Publishing, and Investments. Headline distribution items: Chaos Zero Nightmare China launch (28 May), Just Dance: Party JP+CN release (2 Jul), Persona 5 Royal × CoD Mobile crossover (Jul), and a slate of MyApp + cross-platform routings.</dd>
+            <dt>What</dt><dd class="dim">Tencent Games' annual showcase landed 27 May with 45 updates across Development, Publishing, and Investments. Headline distribution items: Chaos Zero Nightmare China launch (28 May), Just Dance: Party JP+CN release (2 Jul), Persona 5 Royal × CoD Mobile crossover (Jul), Rust Mobile Android regional open-beta 9 Jul.</dd>
             <dt>Where</dt><dd>Tencent · China-first publishing with global cross-overs.</dd>
-            <dt>When</dt><dd><span class="pill">Live</span>SPARK 2026 · 27 May</dd>
-            <dt>Now</dt><dd class="dim">No fee or program-level Tencent Distribution program announcement — the news is the volume + the China-publishing pipeline, not a structural change to MyApp's terms.</dd>
-            <dt>Next</dt><dd class="next-row">Chaos Zero Nightmare ships 28 May (today); Just Dance: Party CN launch 2 Jul as the next testable distribution milestone.</dd>
+            <dt>When</dt><dd><span class="pill cool">Live</span>SPARK 2026 · 27 May</dd>
+            <dt>Now</dt><dd class="dim">No fee or program-level Tencent Distribution announcement — the news is the volume + the China-publishing pipeline, not a structural change to MyApp's terms.</dd>
+            <dt>Next</dt><dd class="next-row">Chaos Zero Nightmare ships 28 May; Just Dance: Party CN 2 Jul as the next testable distribution milestone.</dd>
           </dl>
           <div class="suggested-action">
             <span class="sa-label">Impact on Connect</span>
-            <span class="sa-body">Doesn't reshape Aptoide's primary distribution surfaces directly — Tencent MyApp isn't a Connect Partner Console target — but the SPARK cadence keeps the China-publishing benchmark moving and feeds the Partner Console comp table for any partner-store outreach into APAC. Worth a one-line note on the next stakeholder slide that touches the China gaming distribution story.</span>
+            <span class="sa-body">Tencent MyApp isn't a Connect Partner Console target today, but the SPARK cadence is the China-publishing benchmark moves Connect's Partner Console pitch into APAC against — useful supporting data for any stakeholder slide that touches the China gaming distribution story, and a quiet signal that Tencent's IP licensing flows (Persona 5 Royal, Rust Mobile) keep clustering inside its own publishing rail.</span>
           </div>
           <a class="focus-src" href="https://www.prnewswire.com/apac/news-releases/tencent-games-spotlights-future-player-experiences-with-45-major-updates-at-spark-2026-302783069.html" target="_blank" rel="noopener">Source · PR Newswire</a>
         </article></div></div></div>
       </section>
 
 <footer class="foot">
-  <span>Generated 2026-05-28T00:00:00Z · Aptoide Connect daily briefs.</span>
+  <span>Generated 2026-05-29T00:00:00Z · Aptoide Connect daily briefs.</span>
   <span><a href="./regulatory/">regulatory</a> · <a href="./ai/">AI tools</a> · <a href="./mobile-distribution/">mobile distribution</a></span>
 </footer>
 
