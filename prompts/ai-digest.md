@@ -48,7 +48,7 @@ Cover the **last 7 rolling days** (from "today − 7" through today, boundary in
 
 - **On-device & mobile AI** (Apple Intelligence, Gemini Nano, AICore, Samsung Galaxy AI, Xiaomi HyperOS AI, Honor MagicOS, Huawei Pangu, Qualcomm AI Hub). These are *platform capabilities* for apps Connect distributes — not daily tools João uses. Covered by the regulatory brief at [regulatory-digest.md](regulatory-digest.md) when relevant.
 - **Apple / Google AI app-store policy** (AI-generated-content rules, AI-assisted submission review, AI-drafted rejection reasons) — regulatory brief.
-- **AI features inside competing app stores / ad networks** (Google Play AI, App Store AI, Samsung Galaxy Store, AppLovin, ironSource, Liftoff, Digital Turbine AI) — regulatory brief's competitive angle.
+- **AI features inside competing app stores / ad networks** (Google Play AI like Ask Play / Play Shorts, App Store AI discovery, Samsung Galaxy Store, AppLovin, ironSource, Liftoff, Digital Turbine AI) — these are **not** the AI-tools beat. When the feature reshapes how games are discovered or distributed, it belongs to the [mobile gaming distribution brief](mobile-distribution-digest.md); the regulatory brief covers any policy/fee angle.
 - **AI regulation** (EU AI Act, state AI laws, GPAI obligations, AI Office updates) — regulatory brief.
 - **Company / market news without a shipped tool** — no "Anthropic raised $X", no "CEO said Y", no "stock dropped Z%" as a standalone headline. (Fine as a supporting fact on a tool card — "Figma stock fell 7% on launch" — but never the item itself.)
 - **Pure research papers / benchmarks / leaderboards** — skip unless the paper ships a tool João can click (a new Hugging Face Space, a new open-source CLI).
