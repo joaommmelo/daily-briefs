@@ -97,6 +97,8 @@ Pick 2–3 items for **FOCUS TODAY** — the ones with the highest daily-use pay
 
 Deadline distance is a tiebreaker, not a gate. A tool he'd actually use tomorrow outranks a model release with no immediate workflow hook.
 
+**Freshness gate (Focus Today only).** Focus Today is for items that *moved within the 7-day window* — a release, GA, pricing/capability change, deprecation, or a fresh milestone on an ongoing thread. An item that had **no new development this week** belongs in Hot Topics (or On Watch), even if a frontier-lab release is still inside its 14-day Tier-1 durability window. The Tier-1 floor guarantees such an item *a card on the page*, not a Focus slot: in week 1 it can be Focus while still shipping/changing; once it stops moving it graduates to Hot Topics. Advance the thread there rather than re-running the same Focus card. Prefer two genuinely-moving Focus items over padding to three with a stale re-run.
+
 ## 3. HTML design spec
 
 Single self-contained file. Inline CSS in `<style>`. No external JS. Load Poppins from Google Fonts.

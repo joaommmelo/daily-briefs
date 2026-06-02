@@ -113,6 +113,8 @@ Pick 2–3 items for **FOCUS TODAY** — the ones with the highest Connect-surfa
 
 Deadline distance is a tiebreaker, not a gate. A 30-day-out partnership announcement that reshapes the Aptoide iOS marketplace's position outranks a 14-day-out OEM-store fee tweak.
 
+**Freshness gate (Focus Today only).** Focus Today is for items that *moved within the 7-day window* — a launch, GA, exit, fee change, M&A close, IPO debut, or a fresh milestone on an ongoing thread. An ongoing item that had **no new development this week** belongs in Hot Topics (or On Watch), even if it is still inside its 14-day strategic-impact window. Advance it there as the standing competitive dynamic — framed generically (e.g. "incumbent stores are rebuilding game discovery around AI/video"), not re-headlined by its specific feature names as if it just broke. Prefer two genuinely-moving Focus items over padding to three with a stale re-run. The 14-day window keeps an item *eligible for the page*; it does not entitle it to a Focus slot.
+
 ## 5. Categorize each finding
 
 - **NEW THIS WEEK** — items that first surfaced within the 7-day window. Include: date, chips (tags), 1-line headline, 1–2 sentence sub, "Why you" note specific to Aptoide Connect, **and a clickable source link** (primary source preferred).

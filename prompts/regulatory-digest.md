@@ -62,6 +62,8 @@ Pick 2–3 items for **FOCUS TODAY** from across the whole brief (NEW THIS WEEK,
 
 Deadline distance is a tiebreaker, not a gate. A 30-Sep enforcement that blocks install of every unverified developer's apps in Brazil outranks a 14-day Play-policy clause with narrow scope.
 
+**Freshness gate (Focus Today only).** Focus Today is for items that *moved within the 7-day window* — a ruling, enforcement date set, policy/fee change, entitlement grant, or a fresh milestone on an ongoing saga. An ongoing saga that had **no new development this week** belongs in Hot Topics (or On Watch), even if it is still inside its 14-day strategic-impact window. Advance it there with its current status rather than re-running the same card as Focus. Prefer two genuinely-moving Focus items over padding to three with a stale re-run. The 14-day window keeps an item *eligible for the page*; it does not entitle it to a Focus slot — a hard deadline still months out, with nothing new this week, is a Hot Topics countdown, not a Focus card.
+
 ## 3. HTML design spec
 
 Single self-contained file. Inline CSS in `<style>`. No external JS. Load Poppins from Google Fonts.
