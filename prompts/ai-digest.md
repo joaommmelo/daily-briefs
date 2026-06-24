@@ -222,7 +222,7 @@ Focus item visual rules:
 
 **§ 03 ON WATCH** — dashed-border `.watchlist` box with small bullet list. No try-today action, but **every bullet still ends with a clickable source link**. Structure each `<li>` as: `<strong>Tool</strong> — one-sentence framing (why it's on the radar but not yet usable). <a class="watch-src" href="…" target="_blank" rel="noopener">Source · label</a>`. Style `.watch-src` the same as `.news-src` (small, violet, inline).
 
-**FOOTER** — "Generated {ISO timestamp} · Auto-run by the Aptoide Connect AI tools digest GitHub Action." + chip legend.
+**FOOTER** — "Generated {ISO timestamp}" + chip legend.
 
 ### Chip color map (gradient fills for punch)
 

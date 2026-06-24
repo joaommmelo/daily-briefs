@@ -9,63 +9,65 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
+    :root{--bg:#0d0e24;--ink:#f2f3ff;--ink-dim:#b7b9e0;--rule:rgba(242,243,255,0.08);--rule-strong:rgba(242,243,255,0.14)}
+    *{box-sizing:border-box}
     html,body{height:100%;margin:0}
-    body{display:flex;flex-direction:column;background:#0d0e24;color:#f2f3ff;font-family:'Poppins',system-ui,-apple-system,sans-serif}
+    body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:'Poppins',system-ui,-apple-system,sans-serif}
     header.topbar{
-      display:flex;align-items:center;gap:14px;
-      padding:10px 16px;
-      background:rgba(13,14,36,0.92);
-      border-bottom:1px solid rgba(242,243,255,0.08);
-      backdrop-filter:blur(12px);
-      -webkit-backdrop-filter:blur(12px);
       position:sticky;top:0;z-index:10;
+      background:
+        radial-gradient(120% 200% at 100% -60%, rgba(155,114,255,0.20), transparent 60%),
+        radial-gradient(120% 200% at 0% -60%, rgba(255,149,84,0.16), transparent 60%),
+        rgba(13,14,36,0.86);
+      border-bottom:1px solid var(--rule);
+      backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
     }
-    .brand{font-weight:700;letter-spacing:-0.01em;white-space:nowrap;font-size:0.92rem}
+    header.topbar::before{
+      content:"";position:absolute;left:0;right:0;top:0;height:3px;
+      background:linear-gradient(90deg,#ff9554,#ff5c7c 35%,#9b72ff 70%,#6d8cff);
+      box-shadow:0 0 18px rgba(255,92,124,0.55);
+    }
+    .bar{display:flex;align-items:center;gap:14px;padding:11px 18px}
+    .bar-top{justify-content:space-between}
+    .bar-bottom{border-top:1px solid var(--rule);padding-top:9px;padding-bottom:10px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-0.01em;white-space:nowrap;font-size:0.95rem}
+    .brand-mark{width:16px;height:16px;border-radius:5px;flex:none;background:linear-gradient(135deg,#ff9554,#ff5c7c 50%,#9b72ff);box-shadow:0 0 14px rgba(255,92,124,0.6)}
     .brand .accent{background:linear-gradient(90deg,#ff9554,#ff5c7c 55%,#9b72ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-    nav.sections{display:flex;gap:4px;padding:3px;border-radius:999px;background:rgba(242,243,255,0.05);border:1px solid rgba(242,243,255,0.08)}
-    .sec-chip{
-      padding:5px 12px;border-radius:999px;color:#b7b9e0;text-decoration:none;
-      font-size:0.82rem;font-weight:600;white-space:nowrap;
-      transition:background 0.15s ease, color 0.15s ease;
-    }
-    .sec-chip:hover{color:#f2f3ff}
-    .sec-chip.active{
-      background:linear-gradient(135deg,#ff9554,#ff5c7c);
-      color:#fff;
-      box-shadow:0 6px 16px -8px rgba(255,92,124,0.5);
-    }
+    nav.sections{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(242,243,255,0.05);border:1px solid var(--rule)}
+    .sec-chip{padding:6px 14px;border-radius:999px;color:var(--ink-dim);text-decoration:none;font-size:0.82rem;font-weight:600;white-space:nowrap;transition:color .15s ease,background .15s ease}
+    .sec-chip:hover{color:var(--ink)}
+    .sec-chip.active{background:linear-gradient(135deg,#ff9554,#ff5c7c);color:#1a0e1a;box-shadow:0 6px 18px -8px rgba(255,92,124,0.6)}
+    .days-kicker{display:inline-flex;align-items:center;gap:8px;flex:none;font-size:0.68rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-dim)}
+    .days-kicker .dot{width:8px;height:8px;border-radius:50%;background:#5ee1a6;box-shadow:0 0 10px #5ee1a6;animation:pulse 2.4s ease-in-out infinite}
+    @keyframes pulse{0%,100%{opacity:.6;transform:scale(.85)}50%{opacity:1;transform:scale(1.1)}}
     nav.days{display:flex;gap:6px;flex:1;overflow-x:auto;scrollbar-width:none}
     nav.days::-webkit-scrollbar{display:none}
-    .day-chip{
-      padding:6px 12px;border-radius:999px;color:#b7b9e0;text-decoration:none;
-      font-size:0.82rem;font-weight:500;
-      border:1px solid rgba(242,243,255,0.10);white-space:nowrap;
-      transition:background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-    }
-    .day-chip:hover{background:rgba(242,243,255,0.06);border-color:rgba(242,243,255,0.18);color:#f2f3ff}
-    .day-chip.active{
-      background:linear-gradient(135deg,#9b72ff,#6d8cff);
-      color:#fff;border-color:transparent;
-      box-shadow:0 6px 16px -8px rgba(109,140,255,0.5);
-    }
-    iframe#brief{flex:1;width:100%;border:0;background:#0d0e24}
+    .day-chip{padding:6px 13px;border-radius:999px;color:var(--ink-dim);text-decoration:none;font-size:0.82rem;font-weight:500;border:1px solid var(--rule-strong);white-space:nowrap;transition:background .15s ease,border-color .15s ease,color .15s ease}
+    .day-chip:hover{background:rgba(242,243,255,0.06);border-color:rgba(242,243,255,0.22);color:var(--ink)}
+    .day-chip.active{background:linear-gradient(135deg,#9b72ff,#6d8cff);color:#fff;border-color:transparent;box-shadow:0 6px 18px -8px rgba(109,140,255,0.6)}
+    iframe#brief{flex:1;width:100%;border:0;background:var(--bg)}
     @media (max-width:720px){
-      header.topbar{padding:8px 12px;gap:10px;flex-wrap:wrap}
-      .brand{font-size:0.85rem}
-      .sec-chip{font-size:0.78rem;padding:4px 10px}
-      .day-chip{font-size:0.78rem;padding:5px 10px}
+      .bar{padding:9px 12px;gap:10px}
+      .bar-top{flex-wrap:wrap}
+      .brand{font-size:0.88rem}
+      .sec-chip{font-size:0.78rem;padding:5px 11px}
+      .day-chip{font-size:0.78rem;padding:5px 11px}
     }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">Aptoide Connect <span class="accent">regulatory brief</span></div>
+    <div class="bar bar-top">
+      <div class="brand"><span class="brand-mark"></span><span>Aptoide Connect <span class="accent">Daily Briefs</span></span></div>
       <nav class="sections">
-        <a href="../regulatory/" class="sec-chip active">regulatory brief</a>
-        <a href="../ai/" class="sec-chip">AI tools brief</a>
-        <a href="../mobile-distribution/" class="sec-chip">mobile distribution brief</a>
+        <a href="../regulatory/" class="sec-chip active">Regulatory</a>
+        <a href="../ai/" class="sec-chip">AI tools</a>
+        <a href="../mobile-distribution/" class="sec-chip">Mobile gaming</a>
       </nav>
-    <nav class="days" id="days">
+    </div>
+    <div class="bar bar-bottom">
+      <span class="days-kicker"><span class="dot"></span>Recent</span>
+      <nav class="days" id="days">
       <a href="?d=2026-06-24" data-date="2026-06-24" class="day-chip active">24 Jun</a>
       <a href="?d=2026-06-23" data-date="2026-06-23" class="day-chip">23 Jun</a>
       <a href="?d=2026-06-22" data-date="2026-06-22" class="day-chip">22 Jun</a>
@@ -73,7 +75,8 @@
       <a href="?d=2026-06-18" data-date="2026-06-18" class="day-chip">18 Jun</a>
       <a href="?d=2026-06-17" data-date="2026-06-17" class="day-chip">17 Jun</a>
       <a href="?d=2026-06-16" data-date="2026-06-16" class="day-chip">16 Jun</a>
-    </nav>
+      </nav>
+    </div>
   </header>
   <iframe id="brief" src="../briefs/regulatory/2026-06-24.html" title="regulatory brief"></iframe>
   <script>
