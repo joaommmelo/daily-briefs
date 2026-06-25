@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Aptoide Connect · Daily AI tools brief · 14 Jun 2026</title>
+<title>Aptoide Connect · Daily AI tools brief · 25 Jun 2026</title>
 <link rel="icon" type="image/png" href="../../favicon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -201,7 +201,7 @@
       <h1>Tools worth trying <span class="accent">today</span>.</h1>
     </div>
     <div class="date-block">
-      <div class="day">14</div>
+      <div class="day">25</div>
       <div class="mo">JUN · 2026</div>
     </div>
   </header>
@@ -216,40 +216,40 @@
 
         <article class="focus-item">
           <header class="focus-item-head">
-            <h3>Fable 5 is gone — US export-control order pulled it (and Mythos 5) for everyone on 12 June</h3>
-            <span class="status imminent">Blocked</span>
+            <h3>Claude Tag — @Claude as a permanent multiplayer teammate in Slack</h3>
+            <span class="status new">New</span>
           </header>
           <dl class="facts">
-            <dt>What</dt><dd class="dim">Three days after launch, a US Commerce Department export-control directive (12 June, 5:21 PM ET, Lutnick → Amodei) named Fable 5 and Mythos 5; Anthropic disabled both worldwide because it "cannot filter foreign nationals from US users in real time." The "free until 22 June" window is therefore dead — there is nothing to switch on. This reverses Thursday's brief, which had it free in `/model`.</dd>
-            <dt>Where</dt><dd>Anthropic · API · Claude Code · Bedrock / Vertex / Foundry — all suspended.</dd>
-            <dt>When</dt><dd><span class="pill">Suspended</span>Down since 12 June; no restore date</dd>
-            <dt>Now</dt><dd class="dim">Opus 4.8 is the fallback and is fully available. Anthropic calls the order a "misunderstanding" and says it's working to restore access; a Polymarket market is now tracking the date.</dd>
-            <dt>Next</dt><dd class="next-row">Treat Fable 5 as unavailable indefinitely; build no plans around the 22 June window.</dd>
+            <dt>What</dt><dd class="dim">Anthropic put Claude inside Slack: tag <code>@Claude</code> in a channel with a plain-language request and it plans the task, works through the stages with its connected tools/codebase, and posts the result back in-thread. It's "multiplayer" — one shared Claude per channel that remembers context and anyone can pick up where the last person left off.</dd>
+            <dt>Where</dt><dd>Anthropic · Slack · runs on Opus 4.8.</dd>
+            <dt>When</dt><dd><span class="pill">Live</span>Beta from 23 June 2026</dd>
+            <dt>Now</dt><dd class="dim">Open beta for Claude <strong>Enterprise and Team</strong> customers today; Anthropic says 65% of its own product-team code is written by its internal version. Wider rollout to other surfaces planned.</dd>
+            <dt>Next</dt><dd class="next-row">Watch the connector/permission model before granting repo + data access; expansion beyond Slack promised.</dd>
           </dl>
           <div class="suggested-action">
             <span class="sa-label">Daily-use angle</span>
-            <span class="sa-body">If you'd queued Fable 5 to A/B against Opus 4.8 on a hard refactor before the free window closed, cancel that plan — it's pulled for everyone, US included, with no return date. Anything pointed at it now hard-falls-back to Opus 4.8, so just stay on Opus 4.8 and don't wait for the test window.</span>
+            <span class="sa-body">A shared assistant that lives where the team already talks — delegate a research dig, a draft, or a ticket triage by @-mentioning it in the channel instead of context-switching to a chat window. On Enterprise/Team today, so it's worth wiring into a low-stakes channel this week to feel out the multiplayer model before trusting it with code.</span>
           </div>
-          <a class="focus-src" href="https://www.marktechpost.com/2026/06/13/anthropic-disables-claude-fable-5-and-mythos-5-after-us-government-order/" target="_blank" rel="noopener">Source · MarkTechPost</a>
+          <a class="focus-src" href="https://www.anthropic.com/news/introducing-claude-tag" target="_blank" rel="noopener">Source · Anthropic</a>
         </article>
 
         <article class="focus-item">
           <header class="focus-item-head">
-            <h3>Anthropic programmatic-credit split lands tomorrow (15 June) — claim it today</h3>
-            <span class="status imminent">Imminent</span>
+            <h3>Claude Code 2.1.190–191 — /rewind past /clear, smarter sandbox network prompts, 37% less CPU</h3>
+            <span class="status new">New</span>
           </header>
           <dl class="facts">
-            <dt>What</dt><dd class="dim">From 15 June, anything authenticating through the Agent SDK — `claude -p`, Claude Code GitHub Actions, third-party harnesses — moves off your interactive subscription into a separate per-user programmatic credit at full API rates (Pro $20, Max 5× $100, Max 20× $200; no rollover, no pooling). This is the settled form after January's reversed OAuth block and the Feb–April bans — it is proceeding, not being walked back.</dd>
-            <dt>Where</dt><dd>Anthropic · all Claude subscription tiers.</dd>
-            <dt>When</dt><dd><span class="pill">T-1 day</span>Effective 15 June 2026</dd>
-            <dt>Now</dt><dd class="dim">Claim is a one-time opt-in via Anthropic's account email. Interactive Claude Code TUI, Cowork and claude.ai stay on normal limits. Automated requests hard-stop when the pool empties unless overflow billing is on.</dd>
-            <dt>Next</dt><dd class="next-row">Claim + enable overflow before tomorrow; size the pool from the first metered statement.</dd>
+            <dt>What</dt><dd class="dim">The 24 June builds add <code>/rewind</code> support for resuming a conversation from <em>before</em> a <code>/clear</code>, remember sandbox network hosts you approve with "Yes" for the rest of the session, retry MCP capability-discovery and OAuth on transient errors, and cut streaming CPU by ~37% via text-update coalescing.</dd>
+            <dt>Where</dt><dd>Anthropic · Claude Code CLI (v2.1.190–191).</dd>
+            <dt>When</dt><dd><span class="pill">Shipped</span>24 June 2026</dd>
+            <dt>Now</dt><dd class="dim">Pull it through your normal Claude Code update. Also fixes background agents resurrecting after being stopped and scroll jumping during streaming.</dd>
+            <dt>Next</dt><dd class="next-row">Pair the remembered network prompts with the 2.1.187 credential guard before any unattended run.</dd>
           </dl>
           <div class="suggested-action">
             <span class="sa-label">Daily-use angle</span>
-            <span class="sa-body">This is the last working day before the split: if any unattended Claude runs — a CI step calling `claude -p`, a GitHub Action, a nightly agent — claim the credit and switch on overflow so automation falls back to API pricing instead of dying when the small pool empties. Interactive terminal use is untouched.</span>
+            <span class="sa-body">Everyday coding-agent maintenance: <code>/rewind</code> across <code>/clear</code> means an accidental context wipe is recoverable, the MCP retries cut flaky-server stalls, and the CPU drop is noticeable on long streaming sessions. Free CLI update — worth pulling this week.</span>
           </div>
-          <a class="focus-src" href="https://thenewstack.io/anthropic-agent-sdk-credits/" target="_blank" rel="noopener">Source · The New Stack</a>
+          <a class="focus-src" href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Source · Claude Code changelog</a>
         </article>
 
       </div>
@@ -265,33 +265,43 @@
   <div class="news">
     <ul>
       <li>
-        <div class="date"><span class="day">12</span><span class="dow">Fri</span></div>
+        <div class="date"><span class="day">23</span><span class="dow">Tue</span></div>
         <div>
-          <div class="chips"><span class="chip model">Model</span><span class="chip security">Security</span></div>
-          <div class="head">Anthropic disables Fable 5 and Mythos 5 worldwide after US export-control order</div>
-          <div class="sub">A Commerce Department directive citing national-security risk (cybersecurity/biology capabilities, reportedly triggered by a code-flaw jailbreak claim) forced Anthropic to pull both models for all customers three days post-launch. Opus 4.8 is the fallback; Anthropic says it is working to restore access but has named no date.</div>
-          <div class="why">The strongest model you could point at heavy Angular / React+Next reviews or long Node/Express refactors vanished overnight — re-pin any integration that selected `fable-5` back to Opus 4.8, and don't gate any Connect roadmap item on Fable's return.</div>
-          <a class="news-src" href="https://techcrunch.com/2026/06/09/anthropics-claude-fable-5-is-a-version-of-mythos-the-public-can-access-today/" target="_blank" rel="noopener">Source · TechCrunch</a>
+          <div class="chips"><span class="chip pm-tool">PM tool</span><span class="chip coding-agent">Coding agent</span></div>
+          <div class="head">Anthropic launches Claude Tag — @Claude as a shared teammate inside Slack</div>
+          <div class="sub">Tag <code>@Claude</code> in a channel to delegate a multi-step task; it plans, executes with connected tools/codebases, and replies in-thread. One shared "multiplayer" Claude per channel that remembers context. Beta for Enterprise and Team customers, running on Opus 4.8; Anthropic says 65% of its product team's code now comes from its internal version.</div>
+          <div class="why">A delegation surface that lives in the team's existing Slack — drop a competitor-research ask or a PRD-summary request into a channel and let the team pick up the thread, instead of everyone opening their own chat session.</div>
+          <a class="news-src" href="https://techcrunch.com/2026/06/23/anthropics-claude-tag-is-learning-your-company-one-slack-message-at-a-time/" target="_blank" rel="noopener">Source · TechCrunch</a>
         </div>
       </li>
       <li>
-        <div class="date"><span class="day">10</span><span class="dow">Wed</span></div>
+        <div class="date"><span class="day">24</span><span class="dow">Wed</span></div>
         <div>
-          <div class="chips"><span class="chip coding-agent">Coding agent</span></div>
-          <div class="head">Cursor Bugbot now reviews in ~90 seconds, powered by Composer 2.5</div>
-          <div class="sub">Bugbot's average review dropped from ~5 minutes to ~90 seconds, it finds ~10% more bugs per review (0.62 vs 0.56) and costs ~22% less per run — all from moving onto the cheaper, faster Composer 2.5 model. Scripts pinned to `composer-2` auto-upgrade.</div>
-          <div class="why">A faster, cheaper automated PR reviewer on the Console repos catches more before a human review on the Angular front-end or Node/Express backend, without the 5-minute wait that made it skippable in CI.</div>
-          <a class="news-src" href="https://www.digitalapplied.com/blog/cursor-bugbot-90-second-reviews-june-2026-release" target="_blank" rel="noopener">Source · Digital Applied</a>
-        </div>
-      </li>
-      <li>
-        <div class="date"><span class="day">12</span><span class="dow">Fri</span></div>
-        <div>
-          <div class="chips"><span class="chip coding-agent">Coding agent</span></div>
-          <div class="head">Claude Code doubles rate limits and retries once on the fallback model</div>
-          <div class="sub">Recent builds (through v2.1.176) doubled Claude Code rate limits, raised Opus API limits, and now retry a turn once on the fallback model when the API throws an unexpected non-retryable error. Smaller fixes: conversation-language session titles, a `footerLinksRegexes` setting, longer Bedrock credential caching.</div>
-          <div class="why">Doubled limits plus auto-retry-on-fallback mean a long autonomous refactor across the Console codebases is less likely to die mid-run on a transient API error — fewer babysat sessions during day-to-day FE/BE work.</div>
+          <div class="chips"><span class="chip coding-agent">Coding agent</span><span class="chip mcp">MCP</span></div>
+          <div class="head">Claude Code 2.1.190–191 — /rewind past /clear, session-remembered network hosts, MCP retries</div>
+          <div class="sub">v2.1.191 adds <code>/rewind</code> to resume from before a <code>/clear</code>, remembers sandbox network hosts approved with "Yes" for the session, retries MCP capability discovery + OAuth on transient errors, and reduces streaming CPU ~37%. Also stops stopped background agents from resurrecting and fixes streaming scroll jumps.</div>
+          <div class="why">Tighter agent loops on the Node/Express + Angular/React Console repos: fewer flaky-MCP stalls when a GitHub/Postgres server hiccups, and a recoverable context wipe if a <code>/clear</code> goes wrong mid-debug.</div>
           <a class="news-src" href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Source · Claude Code changelog</a>
+        </div>
+      </li>
+      <li>
+        <div class="date"><span class="day">22</span><span class="dow">Mon</span></div>
+        <div>
+          <div class="chips"><span class="chip coding-agent">Coding agent</span><span class="chip mcp">MCP</span></div>
+          <div class="head">Cursor 3.9 — plugins, skills and MCPs unified into one Customize page</div>
+          <div class="sub">Cursor 3.9 pulls plugins, skills and MCP servers into a single Customize page; recent 3.x builds added Design Mode annotation in canvases and an interactive context-usage report showing where tokens go across the system prompt, tool definitions, rules and skills.</div>
+          <div class="why">If anyone on the team runs Cursor alongside Claude Code, the unified Customize page makes it easier to keep the same MCP set (GitHub, Postgres, Linear) wired across both agents instead of reconfiguring per tool.</div>
+          <a class="news-src" href="https://cursor.com/changelog" target="_blank" rel="noopener">Source · Cursor changelog</a>
+        </div>
+      </li>
+      <li>
+        <div class="date"><span class="day">22</span><span class="dow">Mon</span></div>
+        <div>
+          <div class="chips"><span class="chip coding-agent">Coding agent</span><span class="chip research-tools">Research</span></div>
+          <div class="head">Codex CLI v0.142.0 — multi-agent delegation, token budgets, indexed web search</div>
+          <div class="sub">The stable Codex CLI adds <code>/usage</code> credit redemption, multi-agent delegation modes, configurable rollout token budgets (with remaining-budget reminders that abort a turn when exhausted), an indexed web-search mode, session archiving (<code>/archive</code>), and a Curated/Workspace/Shared plugin browser.</div>
+          <div class="why">For the team's OpenAI-side workflows, the token-budget guardrails put a hard ceiling on a runaway Codex agent run — useful now that GitHub Copilot and others have moved to metered billing and cost visibility matters.</div>
+          <a class="news-src" href="https://developers.openai.com/codex/changelog" target="_blank" rel="noopener">Source · OpenAI Codex changelog</a>
         </div>
       </li>
     </ul>
@@ -307,62 +317,47 @@
 
     <article class="hot" style="--accent: #ff5c7c;">
       <header class="hot-head">
-        <h3>Anthropic programmatic-credit pool — separates tomorrow, 15 June</h3>
-        <span class="status imminent">Imminent</span>
-      </header>
-      <dl class="facts">
-        <dt>What</dt><dd class="dim">Agent SDK, `claude -p`, Claude Code GitHub Actions and third-party agents move to a new per-user programmatic credit at full API rates — separate from interactive limits. Pro $20, Max 5× $100, Max 20× $200; no rollover, no pooling. This is the settled outcome after January's reversed OAuth block and the Feb–April third-party bans, not a fresh proposal.</dd>
-        <dt>Where</dt><dd>Anthropic · all Claude subscription tiers.</dd>
-        <dt>When</dt><dd><span class="pill">T-1 day</span>Effective 15 June 2026</dd>
-        <dt>Impact</dt><dd class="dim">Interactive Claude Code TUI, Cowork and claude.ai stay on normal limits — only scripted / headless usage moves to the metered pool.</dd>
-        <dt>Next</dt><dd class="next-row">Claim and set overflow before tomorrow if any Connect CI runs `claude -p`.</dd>
-      </dl>
-      <a class="hot-src" href="https://codersera.com/blog/anthropic-june-2026-billing-change-claude-code/" target="_blank" rel="noopener">Source · Codersera →</a>
-    </article>
-
-    <article class="hot" style="--accent: #4a86ef;">
-      <header class="hot-head">
-        <h3>Gemini CLI sunsets 18 June — migrate to Antigravity CLI</h3>
-        <span class="status imminent">Imminent</span>
-      </header>
-      <dl class="facts">
-        <dt>What</dt><dd class="dim">On 18 June, Gemini CLI and Gemini Code Assist IDE extensions stop serving Pro, Ultra and free individual users. The replacement is the Go-based Antigravity CLI (`agy`) — faster than the old Node.js tool, carrying Agent Skills, Hooks, Subagents and Extensions as plugins, plus background agents for long-running refactors.</dd>
-        <dt>Where</dt><dd>Antigravity CLI · desktop app · Google AI Pro / Ultra.</dd>
-        <dt>When</dt><dd><span class="pill">T-4 days</span>Cutoff 18 June 2026</dd>
-        <dt>Impact</dt><dd class="dim">Any Gemini CLI call in a script or CI step fails after 18 June. Code Assist Standard/Enterprise and GitHub-via-Google-Cloud licences are exempt.</dd>
-        <dt>Next</dt><dd class="next-row">Repoint any pinned Gemini CLI binary at `agy` before the cutoff.</dd>
-      </dl>
-      <a class="hot-src" href="https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/" target="_blank" rel="noopener">Source · Google Developers blog →</a>
-    </article>
-
-    <article class="hot" style="--accent: #a27aff;">
-      <header class="hot-head">
-        <h3>Claude Opus 4.8 — back to being the top model you can actually use</h3>
+        <h3>Agent-SDK credit metering — still paused, no revised plan yet</h3>
         <span class="status active">Active</span>
       </header>
       <dl class="facts">
-        <dt>What</dt><dd class="dim">With Fable 5 suspended, Opus 4.8 (28 May) is once again the strongest publicly available Claude model — and stays the default in Claude Code and on the paid tiers: strong coding/agentic performance, high-effort default, dynamic workflows, cheaper fast mode. Opus 4.1 retires on the API 5 August 2026.</dd>
-        <dt>Where</dt><dd>Anthropic · Claude Code / API / paid tiers.</dd>
-        <dt>When</dt><dd><span class="pill cool">Default</span>Since 28 May · 4.1 sunset 5 Aug</dd>
-        <dt>Impact</dt><dd class="dim">No model decision to make this week — Opus 4.8 is both default and ceiling until Fable returns. Re-pin any `claude-opus-4-1` integration before August.</dd>
-        <dt>Next</dt><dd class="next-row">Re-pin hardcoded model IDs in the Node/Express backend before 5 August.</dd>
+        <dt>What</dt><dd class="dim">The plan to move the Agent SDK, <code>claude -p</code>, Claude Code GitHub Actions and third-party agents off subscription pools onto separate API-rate credits (announced 14 May) was <strong>paused on 15 June</strong> — the day it was due — after backlash. Anthropic told subscribers "nothing changes for now" and promised advance notice before any revised plan. Ten days on, no new plan has surfaced.</dd>
+        <dt>Where</dt><dd>Anthropic · all paid Claude tiers.</dd>
+        <dt>When</dt><dd><span class="pill cool">Paused</span>Since 15 June 2026</dd>
+        <dt>Impact</dt><dd class="dim">Headless / scripted Claude Code, Agent SDK and GitHub Actions keep drawing from normal Pro/Max limits — no cost pressure to migrate automation off Claude this week.</dd>
+        <dt>Next</dt><dd class="next-row">Watch for the revised plan; the Kahn v. Anthropic class action (filed 15 June) over Max 20× usage proceeds separately.</dd>
       </dl>
-      <a class="hot-src" href="https://www.anthropic.com/news/claude-opus-4-8" target="_blank" rel="noopener">Source · Anthropic →</a>
+      <a class="hot-src" href="https://thenewstack.io/anthropic-pauses-claude-agent-sdk-subscription-change/" target="_blank" rel="noopener">Source · The New Stack →</a>
     </article>
 
-    <article class="hot" style="--accent: #ffd262;">
+    <article class="hot" style="--accent: #3dc7b8;">
       <header class="hot-head">
-        <h3>GitHub Copilot AI Credits meter — live, first invoices land end June</h3>
+        <h3>Claude Design — design-system imports + /design-sync handoff</h3>
         <span class="status live">Live</span>
       </header>
       <dl class="facts">
-        <dt>What</dt><dd class="dim">Since 1 June every monthly Copilot plan meters chat, CLI and agent runs against token-based AI Credits (1 credit = $0.01); Pro includes $10/mo, Business $19, Pro+ and Enterprise $39. On the $10 Pro plan Opus models are gone; when credits run out Copilot stops responding. Code completions stay free.</dd>
-        <dt>Where</dt><dd>GitHub Copilot · VS Code · JetBrains · CLI.</dd>
-        <dt>When</dt><dd><span class="pill cool">Live</span>1 June 2026 · monthly plans migrated</dd>
-        <dt>Impact</dt><dd class="dim">Cost lands on chat/agent users, not completion users; annual seats keep request-based pricing until renewal. Admins get per-user / cost-center caps.</dd>
-        <dt>Next</dt><dd class="next-row">First metered invoices arrive end of June — the real per-seat cost shows up then.</dd>
+        <dt>What</dt><dd class="dim">The 17 June update adds design-system imports from GitHub repos/files, brand controls, WYSIWYG canvas editing, reliable PPTX/PDF export and connectors (Adobe, Canva, Gamma, Vercel, Replit…), plus <code>/design</code> + <code>/design-sync</code> handoff to Claude Code. It shares usage limits with chat, Cowork and Code; 1M+ users in week one.</dd>
+        <dt>Where</dt><dd>Anthropic · Claude Design · paid tiers.</dd>
+        <dt>When</dt><dd><span class="pill cool">Live</span>Since 17 June 2026</dd>
+        <dt>Impact</dt><dd class="dim">A faster route to leadership slides and Partner Console one-pagers; <code>/design-sync</code> can turn a UI mockup into React/Next components for the Console front-ends.</dd>
+        <dt>Next</dt><dd class="next-row">Watch for clean round-tripping with real codebases.</dd>
       </dl>
-      <a class="hot-src" href="https://github.blog/changelog/2026-06-01-updates-to-github-copilot-billing-and-plans/" target="_blank" rel="noopener">Source · GitHub Changelog →</a>
+      <a class="hot-src" href="https://www.techrepublic.com/article/news-anthropic-claude-design-overhaul-enterprise-teams/" target="_blank" rel="noopener">Source · TechRepublic →</a>
+    </article>
+
+    <article class="hot" style="--accent: #9b72ff;">
+      <header class="hot-head">
+        <h3>Claude Opus 4.8 — still the strongest model you can actually use</h3>
+        <span class="status active">Active</span>
+      </header>
+      <dl class="facts">
+        <dt>What</dt><dd class="dim">With Fable 5 suspended and GPT-5.6 slipped to July, Opus 4.8 (28 May) remains the strongest publicly available Claude model and the default in Claude Code and on paid tiers — top of the Intelligence Index, strong coding/agentic performance, cheaper fast mode. Opus 4.1 retires on the API 5 August 2026.</dd>
+        <dt>Where</dt><dd>Anthropic · Claude Code / API / paid tiers.</dd>
+        <dt>When</dt><dd><span class="pill cool">Default</span>Since 28 May · 4.1 sunset 5 Aug</dd>
+        <dt>Impact</dt><dd class="dim">No model decision to make this week — Opus 4.8 is both default and ceiling until Fable returns or GPT-5.6 ships.</dd>
+        <dt>Next</dt><dd class="next-row">Re-pin any <code>claude-opus-4-1</code> integration in the Node/Express backend before 5 August.</dd>
+      </dl>
+      <a class="hot-src" href="https://www.anthropic.com/news/claude-opus-4-8" target="_blank" rel="noopener">Source · Anthropic →</a>
     </article>
 
     <article class="hot" style="--accent: #5ac8ff;">
@@ -371,28 +366,28 @@
         <span class="status active">Active</span>
       </header>
       <dl class="facts">
-        <dt>What</dt><dd class="dim">Largest MCP revision since launch, now in RC: a stateless protocol core (removes the init handshake/session header), server-rendered UI via MCP Apps, a long-running Tasks extension, an Extensions framework, hardened OAuth/OIDC auth, and a formal deprecation policy. Contains breaking changes.</dd>
+        <dt>What</dt><dd class="dim">Largest MCP revision since launch, now in RC: a stateless protocol core (removes the init handshake/session header), server-rendered UI via MCP Apps (sandboxed iframe), a long-running Tasks extension, an Extensions framework, OAuth 2.1/OIDC hardening, and a 12-month deprecation policy. Contains breaking changes.</dd>
         <dt>Where</dt><dd>Model Context Protocol spec.</dd>
         <dt>When</dt><dd><span class="pill cool">RC</span>Final 28 July 2026</dd>
         <dt>Impact</dt><dd class="dim">Any Connect-portal MCP server should target this spec — the stateless core means no sticky sessions, so it runs behind a plain round-robin load balancer; review servers for session/handshake assumptions.</dd>
-        <dt>Next</dt><dd class="next-row">Ten-week validation window; Tier-1 SDK support expected before the 28 July final.</dd>
+        <dt>Next</dt><dd class="next-row">10-week validation window open; Tier-1 SDK support expected before the 28 July final.</dd>
       </dl>
       <a class="hot-src" href="https://blog.modelcontextprotocol.io/posts/2026-07-28-release-candidate/" target="_blank" rel="noopener">Source · MCP blog →</a>
     </article>
 
-    <article class="hot" style="--accent: #2ec47a;">
+    <article class="hot" style="--accent: #4a86ef;">
       <header class="hot-head">
-        <h3>Cursor Composer 2.5 + Design Mode — cheap frontier coding, live UI edits</h3>
-        <span class="status active">Active</span>
+        <h3>Antigravity CLI — Gemini CLI's replacement, on a weekly compute cap</h3>
+        <span class="status live">Live</span>
       </header>
       <dl class="facts">
-        <dt>What</dt><dd class="dim">Composer 2.5 — heavier post-training, 25× more synthetic coding tasks, RL that teaches mid-session error recovery — delivers frontier coding at a fraction of the cost and now powers Bugbot. Design Mode (4 June) edits a live UI from selected elements and turns agent output into shareable interactive canvases.</dd>
-        <dt>Where</dt><dd>Cursor · IDE + in-app browser + SDK.</dd>
-        <dt>When</dt><dd><span class="pill cool">Live</span>Design Mode 4 June · Composer 2.5 default</dd>
-        <dt>Impact</dt><dd class="dim">Composer 2.5 is a cheap default for routine agent work; Design Mode speeds visual edits to the Console UIs without a full code round-trip.</dd>
-        <dt>Next</dt><dd class="next-row">`composer-2` pins auto-upgrade to 2.5 — re-baseline cost expectations.</dd>
+        <dt>What</dt><dd class="dim">Gemini CLI and the Gemini Code Assist IDE extensions stopped serving individual Pro/Ultra/free users on 18 June; the Go-based <code>agy</code> is now Google's only individual command-line route to Gemini. It meters on a weekly compute budget instead of 1,000 requests/day, and shares the agent harness with the Antigravity 2.0 desktop app.</dd>
+        <dt>Where</dt><dd>Antigravity CLI · Google AI Pro / Ultra.</dd>
+        <dt>When</dt><dd><span class="pill cool">Live</span>Since 18 June 2026</dd>
+        <dt>Impact</dt><dd class="dim">Drop-in for light Gemini terminal work, but the weekly cap makes it risky as a high-volume default; Code Assist Standard/Enterprise license holders keep the old CLI for now.</dd>
+        <dt>Next</dt><dd class="next-row">Re-baseline any heavy CI use against the weekly cap; it will list Gemini 3.5 Pro once that ships.</dd>
       </dl>
-      <a class="hot-src" href="https://cursor.com/changelog" target="_blank" rel="noopener">Source · Cursor changelog →</a>
+      <a class="hot-src" href="https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/" target="_blank" rel="noopener">Source · Google Developers Blog →</a>
     </article>
 
   </div>
@@ -405,15 +400,15 @@
 
   <div class="watchlist">
     <ul>
-      <li><strong>Fable 5 / Mythos 5 restoration</strong> — the headline thread now: when (and whether) the US export-control suspension lifts. Anthropic calls the order a "misunderstanding" and says it's working to restore access quickly, but has named no date; a Polymarket market is pricing the restore date. Watch for it to flip back on in `/model`. <a class="watch-src" href="https://polymarket.com/event/claude-fable-5-restored-for-us-customers-by-20260613193753196" target="_blank" rel="noopener">Source · Polymarket</a></li>
-      <li><strong>GPT-5.6 (OpenAI)</strong> — still unconfirmed by OpenAI; leaks and prediction markets point to a June window with deeper long-context reasoning (rumoured >1M effective tokens) and a Codex "UltraFast" low-latency coding mode. GPT-5.5 shipped 23 April. Watch the ChatGPT / API model menus. <a class="watch-src" href="https://www.cometapi.com/gpt-5-6-release-date-features-development/" target="_blank" rel="noopener">Source · CometAPI</a></li>
-      <li><strong>Gemini 3.5 Pro</strong> — announced at I/O (19 May) with a June GA target, but as of mid-June it remains a limited Vertex preview. Targets a 2M-token context and a "Deep Think" mode; worth a look for huge-context repo runs once it ships. <a class="watch-src" href="https://www.techtimes.com/articles/317919/20260606/google-gemini-35-pro-nears-june-launch-2-million-token-context-deep-think-reasoning.htm" target="_blank" rel="noopener">Source · TechTimes</a></li>
-      <li><strong>Grok 5 (xAI)</strong> — the long-delayed xAI flagship is expected in public beta around now with full API access in Q3; reported specs include a 6T-param mixture-of-experts, native multimodal and a 1.5M-token context. One to benchmark against Claude/GPT once it's reachable. <a class="watch-src" href="https://overchat.ai/ai-hub/grok-5-release-date" target="_blank" rel="noopener">Source · AI Hub</a></li>
+      <li><strong>GPT-5.6 (OpenAI)</strong> — the launch window slipped again: Polymarket's "22–28 June" odds collapsed from ~83% to ~18% as that window closed, with a July release now the favorite (~94% by end of month). Still unannounced by OpenAI; rumoured ~1.5M-token context, a refreshed May-2026 cutoff and a redesigned reward-audit pipeline. No try-today path — no rush to set up. <a class="watch-src" href="https://www.techtimes.com/articles/318799/20260621/gpt-56-launch-window-starts-monday-alignment-fix-15m-token-context-inside.htm" target="_blank" rel="noopener">Source · TechTimes</a></li>
+      <li><strong>Gemini 3.5 Pro</strong> — still only a limited Vertex preview; GA overdue against the I/O "next month" promise, ~50–55% odds of shipping by 30 June. Targets a 2M-token context and "Deep Think" (gated to Ultra). Antigravity will list it as a backend once it ships. <a class="watch-src" href="https://www.techtimes.com/articles/317919/20260606/google-gemini-35-pro-nears-june-launch-2-million-token-context-deep-think-reasoning.htm" target="_blank" rel="noopener">Source · TechTimes</a></li>
+      <li><strong>Fable 5 / Mythos 5 restoration</strong> — still offline worldwide as of 25 June, twelve days after the US export-control directive (12 June) forced Anthropic to cut access for all foreign nationals. Anthropic's Chris Ciauri says the models will be back "in the coming days"; prediction markets price ~57% odds of restoration before 1 July, ~75% before 17 July. Watch Anthropic's status page. <a class="watch-src" href="https://explainx.ai/blog/is-fable-5-back-2026" target="_blank" rel="noopener">Source · explainX</a></li>
+      <li><strong>GitHub Copilot AI Credits</strong> — the token-based AI Credits meter has run since 1 June (Pro 1,500 credits, Pro+ 7,000, Business 1,900/seat, Enterprise 3,900/seat; 1 credit = 1¢ of model usage). The first metered invoices land at the end of this month, when the real per-seat cost of chat/agent use becomes visible — and Business/Enterprise's 3-month promo credits run only through 1 September. <a class="watch-src" href="https://github.blog/changelog/2026-06-01-updates-to-github-copilot-billing-and-plans/" target="_blank" rel="noopener">Source · GitHub Changelog</a></li>
     </ul>
   </div>
 
   <footer>
-    Generated 2026-06-14T08:30:00Z
+    Generated 2026-06-25T08:30:00Z
     <div class="legend">
       <span class="chip coding-agent">Coding agent</span>
       <span class="chip mcp">MCP</span>
