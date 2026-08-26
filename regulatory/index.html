@@ -68,17 +68,17 @@
     <div class="bar bar-bottom">
       <span class="days-kicker"><span class="dot"></span>Recent</span>
       <nav class="days" id="days">
-      <a href="?d=2026-08-25" data-date="2026-08-25" class="day-chip active">25 Aug</a>
+      <a href="?d=2026-08-26" data-date="2026-08-26" class="day-chip active">26 Aug</a>
+      <a href="?d=2026-08-25" data-date="2026-08-25" class="day-chip">25 Aug</a>
       <a href="?d=2026-08-24" data-date="2026-08-24" class="day-chip">24 Aug</a>
       <a href="?d=2026-08-23" data-date="2026-08-23" class="day-chip">23 Aug</a>
       <a href="?d=2026-08-22" data-date="2026-08-22" class="day-chip">22 Aug</a>
       <a href="?d=2026-08-21" data-date="2026-08-21" class="day-chip">21 Aug</a>
       <a href="?d=2026-08-20" data-date="2026-08-20" class="day-chip">20 Aug</a>
-      <a href="?d=2026-08-19" data-date="2026-08-19" class="day-chip">19 Aug</a>
       </nav>
     </div>
   </header>
-  <iframe id="brief" src="../briefs/regulatory/2026-08-25.html" title="regulatory brief"></iframe>
+  <iframe id="brief" src="../briefs/regulatory/2026-08-26.html" title="regulatory brief"></iframe>
   <script>
     (function(){
       var iframe = document.getElementById('brief');
@@ -90,7 +90,7 @@
       }
       function currentDate(){
         var p = new URLSearchParams(location.search).get('d');
-        return (p && /^\d{4}-\d{2}-\d{2}$/.test(p)) ? p : '2026-08-25';
+        return (p && /^\d{4}-\d{2}-\d{2}$/.test(p)) ? p : '2026-08-26';
       }
       chips.forEach(function(c){
         c.addEventListener('click', function(e){
@@ -103,7 +103,7 @@
       });
       window.addEventListener('popstate', function(){ setActive(currentDate()); });
       var d = currentDate();
-      if (d !== '2026-08-25') setActive(d);
+      if (d !== '2026-08-26') setActive(d);
     })();
   </script>
 </body>
