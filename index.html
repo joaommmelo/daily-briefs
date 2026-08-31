@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aptoide Connect · Daily briefs</title>
 <link rel="icon" type="image/png" href="favicon.png">
-<meta http-equiv="refresh" content="0; url=./ai/">
+<meta name="theme-color" content="#0d0e24">
+<meta http-equiv="refresh" content="1; url=./ai/">
 <link rel="canonical" href="./ai/">
 <style>
   html,body{height:100%;margin:0}
@@ -14,7 +15,15 @@
 </style>
 </head>
 <body>
-  <p>Redirecting to the <a href="./ai/">AI brief</a>…</p>
-  <script>location.replace('./ai/');</script>
+  <p>Opening the <a href="./ai/">latest brief</a>…</p>
+  <script>
+    // Land on whichever section you read last, not always the AI brief.
+    (function(){
+      var sections = ['ai','regulatory','mobile-distribution'];
+      var last;
+      try { last = localStorage.getItem('brief:lastSection'); } catch (err) {}
+      location.replace('./' + (sections.indexOf(last) > -1 ? last : 'ai') + '/');
+    })();
+  </script>
 </body>
 </html>

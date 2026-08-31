@@ -44,11 +44,26 @@ Daily regulatory brief for **Aptoide Connect** — app-store distribution, alt-s
 ├── scripts/generate-brief.mjs           # Node runner
 ├── prompts/regulatory-digest.md         # the entire brief spec (edit this to tune output)
 ├── briefs/YYYY-MM-DD.html                # one file per day (gitignored until first run)
-├── index.html                           # static redirect → ./ai/ (per-kind pages live at <kind>/index.html)
+├── assets/shell.css                     # the reader shell — styling for every <kind>/index.html
+├── assets/shell.js                      # the reader shell — day switching, freshness, shortcuts
+├── index.html                           # redirect → the section you read last (defaults to ./ai/)
 ├── package.json
 ├── .nvmrc                               # Node 20
 └── README.md
 ```
+
+## Reading the briefs
+
+Each `<kind>/index.html` is a thin reader shell around the day's brief:
+
+- **Archive rail** — the last 10 days as chips; today and yesterday are labelled as such. The rail folds away while you scroll a brief and comes back when you scroll up.
+- **Freshness pill** — green when today's brief is in, amber with a day count when the scheduled run hasn't landed. It is the fastest way to spot a failed routine.
+- **Section switcher** — jumping between Regulatory / AI tools / Mobile gaming keeps the day you are reading, when that day exists for the other section.
+- **Keyboard** — `←` / `→` older/newer day, `1` `2` `3` switch section, `t` jump to the latest, `o` open the brief on its own page.
+- **Copy link** — copies a URL pinned to the day on screen, ready to paste into Slack (the pages carry `og:` tags so the unfurl reads properly).
+
+The shell lives in [`assets/shell.css`](./assets/shell.css) and [`assets/shell.js`](./assets/shell.js) — one copy shared by all three sections. The per-kind `index.html` files are generated from
+`renderLandingPage()` in the runner and should not be hand-edited; run `npm run build:landing` after changing the template.
 
 ## Setup (one-time)
 

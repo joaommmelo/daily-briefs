@@ -31,24 +31,30 @@ const MODEL = process.env.MODEL || "claude-opus-4-7";
 const MAX_SEARCHES = Number(process.env.MAX_SEARCHES || 20);
 const MAX_TOKENS = Number(process.env.MAX_TOKENS || 32000);
 
+// How many days of day-chips the landing pages expose (briefs are pruned at 10).
+const MAX_ARCHIVE_DAYS = 10;
+
 const KINDS = {
   regulatory: {
     promptFile: "regulatory-digest.md",
     label: "regulatory brief",
     short: "Regulatory",
     pageTitle: "Aptoide Connect — Regulatory brief",
+    blurb: "Daily brief on app-store regulation, gatekeeper obligations, alt-store distribution and developer policy.",
   },
   ai: {
     promptFile: "ai-digest.md",
     label: "AI tools brief",
     short: "AI tools",
     pageTitle: "Aptoide Connect — AI tools brief",
+    blurb: "Daily brief on frontier model releases and the AI tools worth trying, swapping or dropping this week.",
   },
   "mobile-distribution": {
     promptFile: "mobile-distribution-digest.md",
     label: "mobile distribution brief",
     short: "Mobile gaming",
     pageTitle: "Aptoide Connect — Mobile gaming distribution brief",
+    blurb: "Daily brief on mobile gaming distribution — stores, publishers, payments and the alt-store market.",
   },
 };
 
@@ -132,86 +138,50 @@ async function generateBrief(kind, today) {
   }
 }
 
-function renderLandingPage(kind, recent) {
+function renderLandingPage(kind, datesByKind) {
   const cfg = KINDS[kind];
-  const latest = recent[0];
+  const dates = datesByKind[kind] || [];
+  const latest = dates[0];
 
-  const switcherChips = Object.keys(KINDS)
-    .map((k) => {
-      const activeClass = k === kind ? " active" : "";
-      return `        <a href="../${k}/" class="sec-chip${activeClass}">${KINDS[k].short}</a>`;
-    })
-    .join("\n");
-  const switcher = `
-      <nav class="sections">
-${switcherChips}
-      </nav>`;
-
-  if (!latest) {
-    return `<!doctype html>
+  const head = `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <title>${cfg.pageTitle}</title>
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="${cfg.blurb}">
+  <meta name="theme-color" content="#0d0e24">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="${cfg.pageTitle}">
+  <meta property="og:description" content="${cfg.blurb}">
+  <meta property="og:image" content="../favicon.png">
   <link rel="icon" type="image/png" href="../favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root{--bg:#0d0e24;--ink:#f2f3ff;--ink-dim:#b7b9e0;--rule:rgba(242,243,255,0.08);--rule-strong:rgba(242,243,255,0.14)}
-    *{box-sizing:border-box}
-    html,body{height:100%;margin:0}
-    body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:'Poppins',system-ui,-apple-system,sans-serif}
-    header.topbar{
-      position:sticky;top:0;z-index:10;
-      background:
-        radial-gradient(120% 200% at 100% -60%, rgba(155,114,255,0.20), transparent 60%),
-        radial-gradient(120% 200% at 0% -60%, rgba(255,149,84,0.16), transparent 60%),
-        rgba(13,14,36,0.86);
-      border-bottom:1px solid var(--rule);
-      backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-    }
-    header.topbar::before{
-      content:"";position:absolute;left:0;right:0;top:0;height:3px;
-      background:linear-gradient(90deg,#ff9554,#ff5c7c 35%,#9b72ff 70%,#6d8cff);
-      box-shadow:0 0 18px rgba(255,92,124,0.55);
-    }
-    .bar{display:flex;align-items:center;gap:14px;padding:11px 18px}
-    .bar-top{justify-content:space-between}
-    .bar-bottom{border-top:1px solid var(--rule);padding-top:9px;padding-bottom:10px}
-    .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-0.01em;white-space:nowrap;font-size:0.95rem}
-    .brand-mark{width:16px;height:16px;border-radius:5px;flex:none;background:linear-gradient(135deg,#ff9554,#ff5c7c 50%,#9b72ff);box-shadow:0 0 14px rgba(255,92,124,0.6)}
-    .brand .accent{background:linear-gradient(90deg,#ff9554,#ff5c7c 55%,#9b72ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-    nav.sections{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(242,243,255,0.05);border:1px solid var(--rule)}
-    .sec-chip{padding:6px 14px;border-radius:999px;color:var(--ink-dim);text-decoration:none;font-size:0.82rem;font-weight:600;white-space:nowrap;transition:color .15s ease,background .15s ease}
-    .sec-chip:hover{color:var(--ink)}
-    .sec-chip.active{background:linear-gradient(135deg,#ff9554,#ff5c7c);color:#1a0e1a;box-shadow:0 6px 18px -8px rgba(255,92,124,0.6)}
-    .days-kicker{display:inline-flex;align-items:center;gap:8px;flex:none;font-size:0.68rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-dim)}
-    .days-kicker .dot{width:8px;height:8px;border-radius:50%;background:#5ee1a6;box-shadow:0 0 10px #5ee1a6;animation:pulse 2.4s ease-in-out infinite}
-    @keyframes pulse{0%,100%{opacity:.6;transform:scale(.85)}50%{opacity:1;transform:scale(1.1)}}
-    nav.days{display:flex;gap:6px;flex:1;overflow-x:auto;scrollbar-width:none}
-    nav.days::-webkit-scrollbar{display:none}
-    .day-chip{padding:6px 13px;border-radius:999px;color:var(--ink-dim);text-decoration:none;font-size:0.82rem;font-weight:500;border:1px solid var(--rule-strong);white-space:nowrap;transition:background .15s ease,border-color .15s ease,color .15s ease}
-    .day-chip:hover{background:rgba(242,243,255,0.06);border-color:rgba(242,243,255,0.22);color:var(--ink)}
-    .day-chip.active{background:linear-gradient(135deg,#9b72ff,#6d8cff);color:#fff;border-color:transparent;box-shadow:0 6px 18px -8px rgba(109,140,255,0.6)}
-    iframe#brief{flex:1;width:100%;border:0;background:var(--bg)}
-    .empty{margin:64px auto;padding:0 24px;max-width:640px}
-    .empty h1{font-weight:800;letter-spacing:-0.02em;background:linear-gradient(90deg,#ff9554,#ff5c7c 55%,#9b72ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-    .empty p{color:var(--ink-dim)}
-    @media (max-width:720px){
-      .bar{padding:9px 12px;gap:10px}
-      .bar-top{flex-wrap:wrap}
-      .brand{font-size:0.88rem}
-      .sec-chip{font-size:0.78rem;padding:5px 11px}
-      .day-chip{font-size:0.78rem;padding:5px 11px}
-    }
-  </style>
-</head>
+  <link rel="stylesheet" href="../assets/shell.css">
+</head>`;
+
+  const brand = `<div class="brand"><span class="brand-mark"></span><span>Aptoide Connect <span class="accent">Daily Briefs</span></span></div>`;
+
+  const switcherChips = Object.keys(KINDS)
+    .map((k, i) => {
+      const activeClass = k === kind ? " active" : "";
+      const current = k === kind ? ' aria-current="page"' : "";
+      return `        <a href="../${k}/" data-kind="${k}" class="sec-chip${activeClass}"${current} title="${KINDS[k].short} brief — press ${i + 1}">${KINDS[k].short}<span class="kbd-hint">${i + 1}</span></a>`;
+    })
+    .join("\n");
+  const switcher = `
+      <nav class="sections" aria-label="Brief sections">
+${switcherChips}
+      </nav>`;
+
+  if (!latest) {
+    return `${head}
 <body>
   <header class="topbar">
     <div class="bar bar-top">
-      <div class="brand"><span class="brand-mark"></span><span>Aptoide Connect <span class="accent">Daily Briefs</span></span></div>${switcher}
+      ${brand}${switcher}
     </div>
   </header>
   <div class="empty">
@@ -223,133 +193,78 @@ ${switcherChips}
 `;
   }
 
-  const navChips = recent
+  const navChips = dates
     .map((date) => {
-      const label = formatDayLabel(date);
       const activeClass = date === latest ? " active" : "";
-      return `      <a href="?d=${date}" data-date="${date}" class="day-chip${activeClass}">${label}</a>`;
+      return `        <a href="?d=${date}" data-date="${date}" class="day-chip${activeClass}">${formatDayLabel(date)}</a>`;
     })
     .join("\n");
 
-  return `<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <title>${cfg.pageTitle}</title>
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <link rel="icon" type="image/png" href="../favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root{--bg:#0d0e24;--ink:#f2f3ff;--ink-dim:#b7b9e0;--rule:rgba(242,243,255,0.08);--rule-strong:rgba(242,243,255,0.14)}
-    *{box-sizing:border-box}
-    html,body{height:100%;margin:0}
-    body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:'Poppins',system-ui,-apple-system,sans-serif}
-    header.topbar{
-      position:sticky;top:0;z-index:10;
-      background:
-        radial-gradient(120% 200% at 100% -60%, rgba(155,114,255,0.20), transparent 60%),
-        radial-gradient(120% 200% at 0% -60%, rgba(255,149,84,0.16), transparent 60%),
-        rgba(13,14,36,0.86);
-      border-bottom:1px solid var(--rule);
-      backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-    }
-    header.topbar::before{
-      content:"";position:absolute;left:0;right:0;top:0;height:3px;
-      background:linear-gradient(90deg,#ff9554,#ff5c7c 35%,#9b72ff 70%,#6d8cff);
-      box-shadow:0 0 18px rgba(255,92,124,0.55);
-    }
-    .bar{display:flex;align-items:center;gap:14px;padding:11px 18px}
-    .bar-top{justify-content:space-between}
-    .bar-bottom{border-top:1px solid var(--rule);padding-top:9px;padding-bottom:10px}
-    .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-0.01em;white-space:nowrap;font-size:0.95rem}
-    .brand-mark{width:16px;height:16px;border-radius:5px;flex:none;background:linear-gradient(135deg,#ff9554,#ff5c7c 50%,#9b72ff);box-shadow:0 0 14px rgba(255,92,124,0.6)}
-    .brand .accent{background:linear-gradient(90deg,#ff9554,#ff5c7c 55%,#9b72ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-    nav.sections{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(242,243,255,0.05);border:1px solid var(--rule)}
-    .sec-chip{padding:6px 14px;border-radius:999px;color:var(--ink-dim);text-decoration:none;font-size:0.82rem;font-weight:600;white-space:nowrap;transition:color .15s ease,background .15s ease}
-    .sec-chip:hover{color:var(--ink)}
-    .sec-chip.active{background:linear-gradient(135deg,#ff9554,#ff5c7c);color:#1a0e1a;box-shadow:0 6px 18px -8px rgba(255,92,124,0.6)}
-    .days-kicker{display:inline-flex;align-items:center;gap:8px;flex:none;font-size:0.68rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-dim)}
-    .days-kicker .dot{width:8px;height:8px;border-radius:50%;background:#5ee1a6;box-shadow:0 0 10px #5ee1a6;animation:pulse 2.4s ease-in-out infinite}
-    @keyframes pulse{0%,100%{opacity:.6;transform:scale(.85)}50%{opacity:1;transform:scale(1.1)}}
-    nav.days{display:flex;gap:6px;flex:1;overflow-x:auto;scrollbar-width:none}
-    nav.days::-webkit-scrollbar{display:none}
-    .day-chip{padding:6px 13px;border-radius:999px;color:var(--ink-dim);text-decoration:none;font-size:0.82rem;font-weight:500;border:1px solid var(--rule-strong);white-space:nowrap;transition:background .15s ease,border-color .15s ease,color .15s ease}
-    .day-chip:hover{background:rgba(242,243,255,0.06);border-color:rgba(242,243,255,0.22);color:var(--ink)}
-    .day-chip.active{background:linear-gradient(135deg,#9b72ff,#6d8cff);color:#fff;border-color:transparent;box-shadow:0 6px 18px -8px rgba(109,140,255,0.6)}
-    iframe#brief{flex:1;width:100%;border:0;background:var(--bg)}
-    @media (max-width:720px){
-      .bar{padding:9px 12px;gap:10px}
-      .bar-top{flex-wrap:wrap}
-      .brand{font-size:0.88rem}
-      .sec-chip{font-size:0.78rem;padding:5px 11px}
-      .day-chip{font-size:0.78rem;padding:5px 11px}
-    }
-  </style>
-</head>
+  const shellData = JSON.stringify({
+    kind,
+    pageTitle: cfg.pageTitle,
+    dates,
+    kindDates: datesByKind,
+  });
+
+  return `${head}
 <body>
   <header class="topbar">
+    <div class="progress" id="progress"></div>
     <div class="bar bar-top">
-      <div class="brand"><span class="brand-mark"></span><span>Aptoide Connect <span class="accent">Daily Briefs</span></span></div>${switcher}
+      ${brand}${switcher}
+      <div class="actions">
+        <span class="freshness" id="freshness"><span class="dot"></span><span class="label">${latest}</span></span>
+        <button class="icon-btn" id="copy-link" type="button" title="Copy a link to this day"><span aria-hidden="true">⧉</span><span class="label">Copy link</span></button>
+        <a class="icon-btn" id="open-raw" href="../briefs/${kind}/${latest}.html" target="_blank" rel="noopener" title="Open the brief on its own page — press O"><span aria-hidden="true">↗</span><span class="label">Full page</span></a>
+      </div>
     </div>
     <div class="bar bar-bottom">
-      <span class="days-kicker"><span class="dot"></span>Recent</span>
-      <nav class="days" id="days">
+      <span class="days-kicker">Archive</span>
+      <nav class="days" id="days" aria-label="Brief dates">
 ${navChips}
       </nav>
     </div>
   </header>
-  <iframe id="brief" src="../briefs/${kind}/${latest}.html" title="${cfg.label}"></iframe>
-  <script>
-    (function(){
-      var iframe = document.getElementById('brief');
-      var chips = document.querySelectorAll('.day-chip');
-      function setActive(date){
-        chips.forEach(function(c){ c.classList.toggle('active', c.dataset.date === date); });
-        iframe.src = '../briefs/${kind}/' + date + '.html';
-        document.title = '${cfg.pageTitle} · ' + date;
-      }
-      function currentDate(){
-        var p = new URLSearchParams(location.search).get('d');
-        return (p && /^\\d{4}-\\d{2}-\\d{2}$/.test(p)) ? p : '${latest}';
-      }
-      chips.forEach(function(c){
-        c.addEventListener('click', function(e){
-          e.preventDefault();
-          var d = c.dataset.date;
-          if (!d) return;
-          history.pushState({d:d}, '', '?d=' + d);
-          setActive(d);
-        });
-      });
-      window.addEventListener('popstate', function(){ setActive(currentDate()); });
-      var d = currentDate();
-      if (d !== '${latest}') setActive(d);
-    })();
-  </script>
+  <div class="stage is-loading">
+    <iframe id="brief" src="../briefs/${kind}/${latest}.html" title="${cfg.label}"></iframe>
+    <div class="loader"><div class="spinner"></div></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <button class="to-top" id="to-top" type="button" aria-label="Back to top" title="Back to top">↑</button>
+  </div>
+  <script id="shell-data" type="application/json">${shellData}</script>
+  <script src="../assets/shell.js"></script>
 </body>
 </html>
 `;
 }
 
-async function buildLandingPage(kind) {
+async function readBriefDates(kind) {
   const briefsDir = path.join(repoRoot, "briefs", kind);
+  try {
+    return (await fs.readdir(briefsDir))
+      .filter((f) => /^\d{4}-\d{2}-\d{2}\.html$/.test(f))
+      .sort()
+      .reverse()
+      .slice(0, MAX_ARCHIVE_DAYS)
+      .map((f) => f.replace(/\.html$/, ""));
+  } catch (err) {
+    if (err.code !== "ENOENT") throw err;
+    return [];
+  }
+}
+
+async function buildLandingPage(kind) {
   const outDir = path.join(repoRoot, kind);
   await fs.mkdir(outDir, { recursive: true });
 
-  let files = [];
-  try {
-    files = (await fs.readdir(briefsDir))
-      .filter((f) => /^\d{4}-\d{2}-\d{2}\.html$/.test(f))
-      .sort()
-      .reverse();
-  } catch (err) {
-    if (err.code !== "ENOENT") throw err;
+  // Every kind's dates, so the section switcher can keep the day you are reading.
+  const datesByKind = {};
+  for (const k of Object.keys(KINDS)) {
+    datesByKind[k] = await readBriefDates(k);
   }
 
-  const recent = files.slice(0, 7).map((f) => f.replace(/\.html$/, ""));
-  const html = renderLandingPage(kind, recent);
+  const html = renderLandingPage(kind, datesByKind);
   await fs.writeFile(path.join(outDir, "index.html"), html);
   console.log(`[${kind}] updated ${kind}/index.html`);
 }

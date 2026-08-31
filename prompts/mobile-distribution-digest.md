@@ -117,11 +117,56 @@ Deadline distance is a tiebreaker, not a gate. A 30-day-out partnership announce
 
 ## 5. Categorize each finding
 
-- **NEW THIS WEEK** — items that first surfaced within the 7-day window. Include: date, chips (tags), 1-line headline, 1–2 sentence sub, "Why you" note specific to Aptoide Connect, **and a clickable source link** (primary source preferred).
+- **NEW THIS WEEK** — items that first surfaced within the 7-day window. Include: date, chips (tags), a ≤12-word headline, a ≤30-word sub, "Why you" note specific to Aptoide Connect, **and a clickable source link** (primary source preferred).
 - **HOT TOPICS (still in play)** — ongoing threads that aren't brand-new but remain material to the competitive picture. Between 4 and 8 items. Each card ends with its source link.
 - **ON WATCH** — trending threads with no near-term action *and* no clear Connect-surface mechanism yet. If you can name the Connect surface that will change and the date it changes, the item belongs in Hot Topics (or Focus Today via the promotion rule above), not here. Each bullet still carries its own source link.
 
-## 6. HTML design spec
+## 6. Writing rules — length budget
+
+The brief is a **three-minute morning scan**, not a report. Every text field has a **hard word cap**. When the
+content does not fit, **cut a fact — never compress it into subclauses**. A field that overflows is trying to say
+two things: keep the one that changes what João does today, and let the source link carry the rest.
+
+| Field | Cap | What it must carry |
+|---|---|---|
+| `<h3>` / `.head` | **12 words** | the news itself — who did what |
+| `.row-gloss` | **14 words** | what the topic *is* — shown only while the row is closed |
+| `.tldr` line | **10 + 12 words** | the title, then its own gloss |
+| `What` | **30 words** | one sentence: the mechanism, or the number |
+| `Where` | **10 words** | vendor · surface |
+| `When` | pill + **4 words** | the date and the distance |
+| `Now` / `Impact` | **20 words** | the state today |
+| `Next` | **15 words** | the next milestone, one clause |
+| `.sub` | **30 words** | what shipped, with the number that matters |
+| `.why` | **25 words** | one concrete tie to João's work |
+| `.sa-body` | **30 words** | the task, what it replaces, try-or-wait |
+| watchlist `<li>` | **30 words** | why it is on the radar — not what it is |
+
+What makes the caps achievable:
+
+- **Lead with the fact.** Price, date, version, verdict in the first clause. Context second, or not at all.
+- **One idea per field.** No "…, which means…", no stacked parentheticals, no three-clause sentences.
+- **Numbers beat narrative.** "$1.25/$4.25 per MTok" says more than "aggressively priced".
+- **Never repeat across fields.** If `What` states the date, `When` carries only the pill and the distance.
+- **Delete the hedging.** "appears to", "it is worth noting", "as of mid-week", "reportedly" — cut, or state the doubt once, plainly.
+- **Trim the title too.** A 20-word `<h3>` is a sentence, not a headline.
+
+Worked example — the same item, before and after:
+
+> ❌ 81 words: *"Meta Superintelligence Labs released Muse Spark 1.1, a multimodal reasoning model built for agentic
+> tasks: 1M-token context, native primary-agent/subagent orchestration, MCP-server and custom-skill support, and
+> direct computer use. The Meta Model API opened in public preview for US developers at $1.25/$4.25 per MTok ($20
+> free credits) — Zuckerberg returned to X to launch it. Vendor benchmarks (SWE-Bench Verified 77.4, SWE-Bench Pro
+> 61.5) sit below GPT-5.5 and Opus 4.8 but at roughly a third the price; independent numbers hadn't landed at launch."*
+>
+> ✅ 21 words: *"Multimodal agentic-coding model: 1M context, MCP, computer use. SWE-Bench Verified 77.4 — below
+> GPT-5.5's 88.7, and vendor-reported."*
+
+The cut facts (Zuckerberg's post, SWE-Bench Pro, the free credits) either move to the field where they belong —
+`Now` carries the pricing — or go, because the source link has them.
+
+
+## 7. HTML design spec
 
 Single self-contained file. Inline CSS in `<style>`. No external JS. Load Poppins from Google Fonts.
 
@@ -167,15 +212,251 @@ Keep every decoration above — the 5 radial gradients, the animated Focus frame
 - **More breathing room.** Add ~10–15% vertical rhythm: `.focus-items` / `.hot-grid` gap **≥ 22px**, `.news li` vertical padding **≥ 20px**, and a touch more space between each section head and its content.
 - **Contrast floor.** Never set sentence-length prose in `--ink-mute` — that token is for eyebrow labels only. Body copy uses `--ink` or `--ink-dim` so it stays legible on the dark canvas.
 
+
+### TL;DR strip + dense rows (the scan layer)
+
+Two structures carry the "read it in three minutes" promise. Both are new — reproduce their CSS exactly.
+
+**A. "Today in 30 seconds"** — a gradient-framed strip directly under the hero, before Focus Today. **3–5 lines, never
+more.** Each line is a link to the anchor of the item it summarises: the Focus items first, then any Hot-topic item with
+a deadline inside 30 days. Each line is **≤ 12 words** and ends with the distance (`New`, `3 days`, `Live`).
+
+```html
+<div class="tldr">
+  <div class="tldr-inner">
+    <div class="tldr-label"><span class="dot"></span>Today in 30 seconds</div>
+    <ul>
+      <li><a href="#f01"><span class="tl-dot new"></span>Muse Spark 1.1 is live on a public API at a third of the price<span class="tl-when">New</span></a></li>
+    </ul>
+  </div>
+</div>
+```
+
+`.tl-dot` takes the same status word as the card it points at (`new` / `imminent` / `launching` / `active`), rendered as a
+7px glowing dot. Give every Focus card an `id="f01"`/`f02`/`f03` and every Hot row an `id="h01"`… so the links land.
+
+```
+.tldr        padding 2px, border-radius 20px, background linear-gradient(135deg, rgba(255,149,84,0.55), rgba(255,92,124,0.5) 45%, rgba(155,114,255,0.55)),
+             box-shadow 0 18px 50px -30px rgba(255,92,124,0.6)
+.tldr-inner  linear-gradient(180deg, var(--bg-2), var(--bg) 88%), border-radius 18px, padding 15px 16px 12px
+.tldr-label  0.66rem, 700, letter-spacing .16em, uppercase, var(--ink-dim); its .dot is the pulsing mint dot
+.tldr a      flex, gap 12px, padding 9px 8px, **no border-radius**, 0.97rem/500, hover background rgba(242,243,255,0.06)
+             (the hover fill spans the whole line and lines up with the separators — never a rounded pill inside a square row)
+.tldr li + li  border-top 1px solid var(--rule)
+.tl-dot      7px circle; .new mint, .imminent urgent, .launching sky, .active violet — each with a matching 9px glow
+.tl-when     margin-left auto, 0.74rem, 700, uppercase, var(--ink-mute); turns var(--focus) on row hover
+```
+
+**B. Rows for § 01 and § 02.** Both use native `<details>` (no JavaScript), but they open differently:
+
+- **§ 01 rows carry `open`** — this week's news is what the reader came for, so it is visible on arrival. The row is
+  collapsible, not collapsed; the chevron is there to *clear* what has been read.
+- **§ 02 rows start closed** — Hot Topics are threads already known from previous days. The summary carries the
+  headline, the `When` pill and the status, which is enough to decide whether the thread moved.
+
+Never collapse anything the reader has not seen before: Focus Today stays as cards, § 01 stays open.
+
+§ 01 row — date, headline, chips:
+
+```html
+<details class="row" open>
+  <summary>
+    <span class="row-date">09<small>Thu</small></span>
+    <span class="row-head">Meta ships Muse Spark 1.1 with a public-preview Model API</span>
+    <span class="row-meta"><div class="chips"><span class="chip model">Model</span></div></span>
+  </summary>
+  <div class="row-body">
+    <div class="sub">…</div>
+    <div class="why">…</div>
+    <a class="news-src" href="…" target="_blank" rel="noopener">Source · label</a>
+  </div>
+</details>
+```
+
+§ 02 row — headline, the `When` pill, status. The `<dl class="facts">` and the source link go inside `.row-body`:
+
+```html
+<details class="row hot" id="h01" style="--accent: #6d8cff">
+  <summary>
+    <span class="row-head">Reach-model choice is now a six-way call</span>
+    <span class="row-meta"><span class="pill cool">Final 28 Jul</span><span class="status active">Active</span></span>
+  </summary>
+  <div class="row-body"><dl class="facts">…</dl><a class="hot-src" …>Source →</a></div>
+</details>
+```
+
+```
+details.row              position relative, border-bottom 0 — the divider is drawn by the next sibling's ::before
+details.row > summary    list-style none (+ ::-webkit-details-marker display none), cursor pointer, flex, gap 12px,
+                         padding 14px, **border-radius 0**, hover background rgba(242,243,255,0.05).
+                         Square on purpose: the rows are separated by straight rules, so a rounded hover fill
+                         reads as a misaligned pill. Same for the [open] background and the .hot rows.
+                         ::after "⌄" pushed right, var(--ink-mute); [open] rotates 180deg and turns var(--focus)
+.row-date                42px, 800/0.95rem, the warm→pink→violet gradient clipped to text; its <small> is the weekday
+                         in 0.58rem uppercase var(--ink-mute) (set -webkit-text-fill-color so it escapes the clip)
+.row-head                flex 1, 0.98rem/600, min-width 0
+.row-meta                flex none, gap 8px — chips, pill, status
+.row-body                padding 2px 14px 18px 68px (§01) / 14px (§02)
+.hot-grid                display block — the cards become a stacked list
+details.row.hot          var(--card), 1px solid var(--rule), border-left 3px solid var(--accent), no ::before stripe,
+                         faint 90deg accent wash at 9%, hover inset 0 0 40px -22px var(--accent);
+                         first/last of type round the top/bottom corners to 14px
+```
+
+**C. The gloss — what a row says when it is closed.** Every § 01 and § 02 row carries a one-line gloss under its
+headline: **≤ 14 words saying what the topic *is*.** Not a restatement of the headline, and not the first half of the
+sub — the sentence a colleague would use to explain why the row exists. The stylesheet hides it once the row opens, so
+it never sits next to the fuller text.
+
+```html
+<span class="row-head">
+  <span class="row-title">Meta ships Muse Spark 1.1 with a public-preview Model API</span>
+  <span class="row-gloss">A fourth frontier coding model — 1M context, MCP, computer use.</span>
+</span>
+```
+
+The `.tldr` lines are built the same way — a short title and its own gloss:
+
+```html
+<a href="#f01"><span class="tl-dot new"></span>
+  <span class="tl-text"><span>Muse Spark 1.1 is live on a public API</span>
+  <span class="tl-gloss">Agentic coding at a third of Opus token cost.</span></span>
+  <span class="tl-when">New</span></a>
+```
+
+```
+.row-head              flex column, gap 3px
+.row-title             0.98rem/600, line-height 1.3
+.row-gloss             0.85rem/400, line-height 1.4, var(--ink-dim)
+details.row[open] > summary .row-gloss   display none
+.tldr a                align-items flex-start; .tl-dot gets margin-top 7px, .tl-when margin-top 3px
+.tl-text               flex column, gap 2px, min-width 0
+.tl-gloss              0.83rem/400, var(--ink-dim), line-height 1.4
+```
+
+Below 720px the summary wraps: `.row-head` takes `flex: 1 1 100%` and `order: 3`, and `.row-body` loses the left indent.
+
+**Focus Today keeps its cards** — it is the one section that is read, not scanned. Do not convert it to rows.
+
+
+### Focus Today — ranked column with a countdown rail
+
+Focus Today is the one section that is **read**, not scanned. It is a single ranked column — never a two-column grid:
+with three items a grid always leaves one card orphaned, and opening or growing one card drags its neighbour's height
+with it. Inside the animated `.focus-wrap` frame:
+
+```html
+<div class="focus-wrap"><div class="focus-inner">
+  <div class="fa-head">
+    <h2>Focus today — do not scroll past</h2>
+    <span class="count">3 items · 2 on a clock</span>
+  </div>
+
+  <div class="fa-item" id="f01">
+    <div class="fa-num">01</div>
+    <div>
+      <h3 class="fa-title">Meta's Muse Spark 1.1 hits a public-preview API at a third of the price</h3>
+      <div class="fa-angle"><span class="l">Daily-use angle</span><span class="b">…</span></div>
+      <dl class="fa-facts">
+        <div><dt>What</dt><dd>…</dd></div>
+        <div><dt>Where</dt><dd>…</dd></div>
+        <div><dt>Now</dt><dd>…</dd></div>
+        <div><dt>Next</dt><dd>…</dd></div>
+      </dl>
+      <a class="focus-src" href="…" target="_blank" rel="noopener">Source · label</a>
+    </div>
+    <div class="fa-count">
+      <span class="n">3</span><span class="u">days left</span>
+      <span class="status imminent">Imminent</span>
+    </div>
+  </div>
+</div></div>
+```
+
+Three things move relative to a plain card:
+
+- **The countdown owns the right rail.** `.fa-count` carries the number big (`3` / `1`) with its unit under it
+  (`days left`, `day out`), then the status pill. An item with no deadline shows `LIVE` at a smaller size with
+  `class="n calm"` (a mint→sky gradient) and its unit (`preview`, `GA`). **No `When` row in the facts** — the rail is
+  the `When`, and repeating it wastes a line.
+- **The angle sits directly under the headline**, before the facts. It is the payload; it does not belong at the bottom
+  of a five-row list.
+- **The facts run in two columns** (`What` / `Where` on the first row, `Now` / `Next` on the second) because the row is
+  now full-width.
+
+The `id="f01"`… anchors are what the `.tldr` lines link to, and the `01/02/03` numerals are the visible half of that
+link. Order the items by deadline distance, soonest first.
+
+```
+.fa-head            flex, align-items baseline, gap 12px, padding-bottom 10px, border-bottom 1px solid var(--rule-strong)
+.fa-head h2         1.15rem/800, flex 1;  .count  0.68rem/700, .14em, uppercase, var(--ink-mute)
+.fa-item            position relative, grid 30px / 1fr / 104px, gap 0 20px, padding 28px 0
+.fa-item + .fa-item::before   the gradient divider below
+.fa-num             0.95rem/800, padding-top 4px, warm→pink→violet gradient clipped to text
+.fa-title           1.2rem/700, line-height 1.3, margin 0 0 12px
+.fa-count           text-align right; .n 1.85rem/800 with the focus→urgent gradient clipped to text
+                    (.n.calm swaps in linear-gradient(135deg,#5ee1a6,#5ac8ff) — set it with **background-image**, not
+                    the `background` shorthand, which resets background-clip and paints a solid block)
+.fa-count .u        0.6rem/700, .14em, uppercase, var(--ink-mute), margin-top 5px
+.fa-angle           same treatment as .suggested-action (multi-stop gradient, orange border, inset glow, → glyph)
+.fa-facts           grid 2 × minmax(0,1fr), gap 16px 26px, margin-top 16px; each fact wrapped in its own <div>
+```
+
+Below 860px the rail moves under the headline as an inline row and the facts collapse to one column.
+
+### Fact labels — label plus a trailing hairline
+
+`<dt>` labels are **not pills.** The page already carries three kinds of pill (status, category chip, `When` pill); a
+fourth makes the card unreadable. The label sits above its value, uppercase, with a hairline running from it to the
+right edge of the column — the same idiom as the `§` section heads, so it reads as a label at a glance and can never
+be confused with a chip.
+
+```
+.facts dt, .fa-facts dt   flex, align-items center, gap 10px, margin-bottom 6px,
+                          0.6rem/700, letter-spacing .14em, uppercase, colour #ffc79a
+        dt::after         content "", flex 1, height 1px,
+                          background linear-gradient(90deg, rgba(255,199,154,.45), transparent)
+.facts dd, .fa-facts dd   margin 0 (0 0 15px when the facts are a single column), 0.95rem, line-height 1.55
+```
+
+Applies everywhere the `.facts` list appears — Focus items and § 02 rows alike.
+
+### Dividers between topics
+
+A `1px solid var(--rule)` rule is invisible on this background — `--rule` is 8% alpha. Every divider **between
+topics** is a gradient hairline instead: warm at the left edge, brightest just after, fading out to the right.
+
+```
+.fa-item + .fa-item::before,
+details.row + details.row::before
+    content "", position absolute, left 0, right 0, top 0, height 1px,
+    background linear-gradient(90deg, color-mix(in srgb, var(--focus) 65%, transparent),
+                               rgba(242,243,255,.20) 13%, rgba(242,243,255,.13) 65%, transparent),
+    box-shadow 0 0 12px -2px rgba(255,149,84,.32)
+
+details.row.hot + details.row.hot::before   same, but starting from color-mix(in srgb, var(--accent) 75%, transparent)
+                                            so each thread's own colour opens its divider; no glow
+.tldr li + li::before                       simpler: linear-gradient(90deg, rgba(242,243,255,.22),
+                                            rgba(242,243,255,.10) 55%, transparent)
+```
+
+Set `border-bottom: 0` on the rows themselves — the `::before` on the *following* sibling draws the line, so no rule
+appears above the first item or below the last.
+
 ### Page structure (in this order)
 
 **HERO** — kicker with pulsing mint dot "Aptoide Connect · Daily mobile gaming distribution brief", h1 "Who's moving <span class='accent'>today</span>." with a warm→pink→violet gradient on `.accent`, and a right-aligned big day-numeral date block (e.g. "22 / MAY · 2026"). **Do not include sub-copy under the h1** — go straight from the hero to the Focus Today section.
 
 **No scoreboard.** Do not render the 4-tile Act-now / New-this-week / Hot-topics / On-watch row. Section counts are visible in the sections themselves.
 
+**TODAY IN 30 SECONDS** — the `.tldr` strip, between the hero and Focus Today. 3–5 links, ≤12 words each, in
+deadline order. This is the only part of the page some mornings get read; make each line stand alone — a title plus a
+gloss that says what it is, never a bare headline.
+
+
 **SECTION TITLES** — `§ 01` / `§ 02` / `§ 03` labels are **gradient text** (`linear-gradient(90deg, var(--focus), var(--urgent) 55%, var(--violet))` clipped to text). The separator line is a `linear-gradient(90deg, var(--rule-strong), transparent 80%)`.
 
-**FOCUS TODAY — do not scroll past** — gradient-framed `.focus-wrap` with an **animated background** cycling between orange → pink → violet → blue:
+**FOCUS TODAY — do not scroll past** — the ranked column specified above (`.fa-head` + one `.fa-item` per item, numbered `01`…, countdown in the right rail). 2–3 items.
 
 ```
 background: linear-gradient(135deg, #ffb06c 0%, #ff5c7c 40%, #c96cff 75%, #6d8cff 100%);
@@ -195,7 +476,7 @@ Outer shadow combines pink + violet halos. Inside: title bar ("Focus today — d
     <span class="status new">New</span>
   </header>
   <dl class="facts">
-    <dt>What</dt>    <dd class="dim">One-sentence explanation.</dd>
+    <dt>What</dt>    <dd class="dim">One sentence, ≤30 words.</dd>
     <dt>Where</dt>   <dd>Vendor / platform / geo.</dd>
     <dt>When</dt>    <dd><span class="pill">Date label</span>Exact date</dd>
     <dt>Now</dt>     <dd class="dim">Current state; how the news lands today.</dd>
@@ -203,7 +484,7 @@ Outer shadow combines pink + violet halos. Inside: title bar ("Focus today — d
   </dl>
   <div class="suggested-action">
     <span class="sa-label">Impact on Connect</span>
-    <span class="sa-body">Concrete, mechanism-level description of how this hits Aptoide Connect: which surface (Aptoide iOS marketplace position, Partner Console game-feed routing, Developer Console submission for game studios, the Aptoide-D2C web-shop pitch for Connect customers) is affected, what changes for that surface, and from when. One or two short sentences, max.</span>
+    <span class="sa-body">≤30 words, mechanism-level: how this hits Aptoide Connect: which surface (Aptoide iOS marketplace position, Partner Console game-feed routing, Developer Console submission for game studios, the Aptoide-D2C web-shop pitch for Connect customers) is affected, what changes for that surface, and from when. One or two short sentences, max.</span>
   </div>
   <a class="focus-src" href="..." target="_blank" rel="noopener">Source · label</a>
 </article>
@@ -222,13 +503,13 @@ Focus item visual rules:
 - Left-gutter `→` glyph with `text-shadow: 0 0 10px rgba(255,149,84,0.8)`.
 - Tiny uppercase `.sa-label` in `var(--focus)`.
 
-**Impact-on-Connect content guidelines:**
+**Impact-on-Connect content guidelines** (≤30 words — the mechanism, one surface, one date):
 - Describe the mechanism of impact, not an action to take. Present/future indicative ("this puts Skich head-to-head with the Aptoide iOS marketplace in Brazil", "this changes the commission floor Connect customers see on D2C purchases"), not imperative.
 - Name the specific surface that's hit: Aptoide iOS marketplace (EU/BR/JP/KR positioning), Partner Console game-feed routing (a named partner store), Developer Console game-studio submission flow, the D2C web-shop pitch Connect makes to its customers, in-app billing terms on connect.aptoide.com, or Aptoide's positioning vs a named competitor (Epic Games Store, Skich, Onside, AltStore PAL).
 - Anchor to a date whenever one exists.
 - Not vague ("important to watch" is bad; "from May 14, every Skich-distributed game can route payments through Xsolla — the same MoR pitch Aptoide makes — narrowing Aptoide's MoR-included differentiator in EU + Brazil" is good).
 
-**§ 01 NEW THIS WEEK** — section title bar. Inside a `.news` card: `<ul>` with `<li>` rows. Each row: left date column (strong day + weekday), right body with chip row + head + sub + `.why` (mini "Why you" with violet uppercase label tying it to a Connect surface) + a trailing `<a class="news-src" href="…" target="_blank" rel="noopener">Source · label</a>` link. The source link is mandatory — every News row must carry one.
+**§ 01 NEW THIS WEEK** — section title bar. Inside a `.news` card: one `<details class="row" open>` per item — open on arrival; the summary carries the date, the headline and the chips; the body carries sub + `.why` (mini "Why you" with violet uppercase label tying it to a Connect surface) + a trailing `<a class="news-src" href="…" target="_blank" rel="noopener">Source · label</a>` link. The source link is mandatory — every News row must carry one.
 
 **§ 02 HOT TOPICS · still in play** — 2-column `.hot-grid` of `<article class="hot">` cards. **Same 5-bullet pattern as Focus items** but using `<dt>Impact</dt>` instead of `<dt>Now</dt>` when the item is already live. Each card:
 - `style="--accent: <hex>"` on the article — picks from palette (violet / sky / urgent / pink / mint / focus-orange).
@@ -282,7 +563,7 @@ Each pill also has `box-shadow: inset 0 0 0 1px <matching-colour 0.25>`.
 
 Below 720px: collapse hero to single column, `.focus-items` to 1 col, `.hot-grid` to 1 col, news `<li>` to 1 col.
 
-## 7. Output format — CRITICAL
+## 8. Output format — CRITICAL
 
 Return **ONLY** the complete HTML document as your final response.
 
@@ -292,14 +573,14 @@ Return **ONLY** the complete HTML document as your final response.
 
 Any text outside the `<!doctype html>` … `</html>` range will be stripped, so don't waste tokens on it.
 
-## 8. Quality bar
+## 9. Quality bar
 
 - **Gaming-only filter applies to every item.** If you cannot say "this lands on mobile gaming distribution or monetization", drop the item, even if it's an interesting general-mobile story.
 - Dates must be correct (anchor to today: {{TODAY}}).
 - **Reversal context is mandatory.** If a partnership, launch, fee change, or deal was announced and then reversed / paused / retracted within the window (or before today), the reversal is mandatory context on the card — in the sub, the Why-you, or both.
 - **Every item on the page must end with a clickable source link — no exceptions.** Every New-this-week row, every Focus Today card, every Hot Topics card, and every On Watch bullet carries its own `<a>` link (primary source preferred; reputable secondary press as fallback). An item without a source link is not shippable — drop the item rather than publish it unsourced.
 - "Why you" notes must tie to a concrete Aptoide Connect surface — Aptoide iOS marketplace positioning (EU / BR / JP / KR), Partner Console game-feed routing to a named partner store, Developer Console game-studio submission flow, the D2C web-shop pitch Connect makes to its customers, Aptoide's positioning vs a named competitor (Epic Games Store, Skich, Onside, AltStore PAL). The Aptoide Android / iOS Billing SDKs are a sibling team — when monetization-stack changes are in scope, frame the impact as "Connect customers' billing path" or "the monetization stack Connect's customers integrate with", never as "your Billing SDK".
-- Keep the prose tight. Each card's `What` is one sentence; `Now`/`Next`/`Impact` each ≤ 2 short lines.
+- Keep to the word budget in the Writing-rules section — it is a cap, not a target. Count the words on the long fields (`What`, `.sub`, `.sa-body`, watchlist bullets) before you emit them.
 - Each Focus Today card MUST end with a concrete Impact-on-Connect callout — mechanism-level, dated if possible, tied to a named Aptoide Connect surface. Never write an imperative to-do; describe what changes for Connect.
 - Vibrancy is part of the brief's identity — keep the saturated gradients, glow stripes, and colour-mix halos described above. Do not flatten back to a monochrome card layout.
 - Chip classes must come from the defined set (`ios-store`, `android-store`, `d2c`, `mor`, `ad-network`, `mmp`, `subscription`, `financing`, `m-and-a`, `partnership`). Pick the closest match — never invent new class names.
