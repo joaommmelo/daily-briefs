@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aptoide Connect · Daily AI tools brief · 24 Sep 2026</title>
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0e24; --bg-2:#141634; --card:#1a1c3c; --card-2:#20234a; --card-hover:#242852;
+  --ink:#f2f3ff; --ink-dim:#c8cbee; --ink-mute:#9398c2;
+  --rule:rgba(242,243,255,0.08); --rule-strong:rgba(242,243,255,0.14);
+  --focus:#ff9554; --urgent:#ff5c7c; --cool:#6d8cff; --violet:#9b72ff;
+  --mint:#5ee1a6; --amber:#ffbe3d; --sky:#5ac8ff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Poppins',system-ui,sans-serif; color:var(--ink); background-color:var(--bg);
+  line-height:1.6; font-size:16px; -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(1400px 800px at 90% -15%, rgba(155,114,255,0.38), transparent 55%),
+    radial-gradient(1100px 700px at -8% 18%, rgba(255,149,84,0.28), transparent 55%),
+    radial-gradient(900px 700px at 35% 55%, rgba(255,92,124,0.18), transparent 60%),
+    radial-gradient(1300px 700px at 55% 115%, rgba(109,140,255,0.28), transparent 55%),
+    radial-gradient(700px 500px at 95% 70%, rgba(94,225,166,0.12), transparent 55%);
+  background-attachment:fixed;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:38px 22px 70px}
+a{color:inherit}
+
+/* HERO */
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding-bottom:26px}
+.kicker{display:inline-flex;align-items:center;gap:9px;font-size:0.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim)}
+.kicker .dot{width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px 2px rgba(94,225,166,.8);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.82)}}
+.hero h1{font-size:2.55rem;font-weight:800;line-height:1.08;margin-top:14px;letter-spacing:-.02em}
+.hero h1 .accent{background:linear-gradient(90deg,var(--focus),var(--urgent) 55%,var(--violet));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.date-block{text-align:right;font-weight:800;line-height:1;white-space:nowrap}
+.date-block .d{font-size:3.1rem;background:linear-gradient(135deg,var(--focus),var(--urgent) 60%,var(--violet));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.date-block .m{font-size:0.82rem;letter-spacing:.22em;color:var(--ink-mute);margin-top:8px;text-transform:uppercase}
+
+/* TLDR */
+.tldr{padding:2px;border-radius:20px;margin:6px 0 40px;
+  background:linear-gradient(135deg,rgba(255,149,84,0.55),rgba(255,92,124,0.5) 45%,rgba(155,114,255,0.55));
+  box-shadow:0 18px 50px -30px rgba(255,92,124,0.6)}
+.tldr-inner{background:linear-gradient(180deg,var(--bg-2),var(--bg) 88%);border-radius:18px;padding:15px 16px 12px}
+.tldr-label{display:flex;align-items:center;gap:9px;font-size:0.66rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:6px}
+.tldr-label .dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 9px 2px rgba(94,225,166,.75);animation:pulse 2.4s ease-in-out infinite}
+.tldr ul{list-style:none}
+.tldr li{position:relative}
+.tldr li+li::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,rgba(242,243,255,.22),rgba(242,243,255,.10) 55%,transparent)}
+.tldr a{display:flex;align-items:flex-start;gap:12px;padding:9px 8px;font-size:0.97rem;font-weight:500;text-decoration:none;color:var(--ink)}
+.tldr a:hover{background:rgba(242,243,255,0.06)}
+.tl-dot{width:7px;height:7px;border-radius:50%;flex:none;margin-top:7px}
+.tl-dot.new{background:var(--mint);box-shadow:0 0 9px 1px var(--mint)}
+.tl-dot.imminent{background:var(--urgent);box-shadow:0 0 9px 1px var(--urgent)}
+.tl-dot.launching{background:var(--sky);box-shadow:0 0 9px 1px var(--sky)}
+.tl-dot.active{background:var(--violet);box-shadow:0 0 9px 1px var(--violet)}
+.tl-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+.tl-gloss{font-size:0.83rem;font-weight:400;color:var(--ink-dim);line-height:1.4}
+.tl-when{margin-left:auto;margin-top:3px;font-size:0.74rem;font-weight:700;text-transform:uppercase;color:var(--ink-mute);white-space:nowrap}
+.tldr a:hover .tl-when{color:var(--focus)}
+
+/* SECTION HEADS */
+.sec{margin:46px 0 20px}
+.sec-num{font-size:0.72rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;
+  background:linear-gradient(90deg,var(--focus),var(--urgent) 55%,var(--violet));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.sec h2{font-size:1.32rem;font-weight:800;margin-top:3px;display:flex;align-items:center;gap:14px}
+.sec h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--rule-strong),transparent 80%)}
+
+/* FOCUS */
+.focus-wrap{padding:2px;border-radius:24px;margin-top:8px;
+  background:linear-gradient(135deg,#ffb06c 0%,#ff5c7c 40%,#c96cff 75%,#6d8cff 100%);
+  background-size:220% 220%;animation:focusShift 9s ease-in-out infinite;
+  box-shadow:0 30px 70px -40px rgba(255,92,124,0.7),0 20px 60px -45px rgba(155,114,255,0.7)}
+@keyframes focusShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.focus-inner{background:linear-gradient(180deg,var(--bg-2),var(--bg) 92%);border-radius:22px;padding:24px 26px 30px}
+.fa-head{display:flex;align-items:baseline;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--rule-strong)}
+.fa-head h2{font-size:1.15rem;font-weight:800;flex:1}
+.fa-head .count{font-size:0.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-mute)}
+.fa-item{position:relative;display:grid;grid-template-columns:30px 1fr 104px;gap:0 20px;padding:28px 0}
+.fa-item+.fa-item::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--focus) 65%,transparent),rgba(242,243,255,.20) 13%,rgba(242,243,255,.13) 65%,transparent);
+  box-shadow:0 0 12px -2px rgba(255,149,84,.32)}
+.fa-num{font-size:0.95rem;font-weight:800;padding-top:4px;background:linear-gradient(135deg,var(--focus),var(--urgent) 60%,var(--violet));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.fa-title{font-size:1.2rem;font-weight:700;line-height:1.3;margin:0 0 12px}
+.fa-angle{position:relative;display:block;padding:12px 14px 12px 34px;border-radius:12px;margin-bottom:4px;
+  background:linear-gradient(135deg,rgba(255,149,84,.20),rgba(255,92,124,.18) 45%,rgba(155,114,255,.20));
+  border:1px solid rgba(255,149,84,.38);
+  box-shadow:inset 0 0 50px -20px rgba(255,149,84,0.4),0 6px 18px -10px rgba(255,92,124,0.35)}
+.fa-angle::before{content:"→";position:absolute;left:12px;top:11px;color:var(--focus);font-weight:800;text-shadow:0 0 10px rgba(255,149,84,0.8)}
+.fa-angle .l{display:block;font-size:0.6rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--focus);margin-bottom:3px}
+.fa-angle .b{font-size:0.95rem;line-height:1.55;color:var(--ink)}
+.fa-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 26px;margin-top:16px}
+.fa-count{text-align:right}
+.fa-count .n{display:block;font-size:1.85rem;font-weight:800;background:linear-gradient(135deg,var(--focus),var(--urgent));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.fa-count .n.calm{font-size:1.3rem;background-image:linear-gradient(135deg,#5ee1a6,#5ac8ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.fa-count .u{display:block;font-size:0.6rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-mute);margin-top:5px}
+.fa-count .status{margin-top:10px}
+
+/* FACTS */
+.facts dt,.fa-facts dt{display:flex;align-items:center;gap:10px;margin-bottom:6px;font-size:0.6rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#ffc79a}
+.facts dt::after,.fa-facts dt::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,199,154,.45),transparent)}
+.facts dd,.fa-facts dd{margin:0;font-size:0.95rem;line-height:1.55;color:var(--ink-dim)}
+.facts .pill,.fa-facts .pill{display:inline-block;margin-right:8px;padding:2px 9px;border-radius:20px;font-size:0.72rem;font-weight:700;background:rgba(109,140,255,.22);color:#b3c3ff}
+
+/* SOURCE LINKS */
+.focus-src,.news-src,.hot-src,.watch-src{display:inline-block;margin-top:12px;font-size:0.8rem;font-weight:600;color:#c9b3ff;text-decoration:none;border-bottom:1px dotted transparent}
+.focus-src:hover,.news-src:hover,.hot-src:hover,.watch-src:hover{border-bottom-color:#c9b3ff}
+
+/* STATUS PILLS */
+.status{display:inline-block;padding:3px 11px;border-radius:20px;font-size:0.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.status.new{background:rgba(94,225,166,.22);color:#8df5c1;box-shadow:inset 0 0 0 1px rgba(94,225,166,.25)}
+.status.imminent{background:rgba(255,92,124,.25);color:#ffa4b7;box-shadow:inset 0 0 0 1px rgba(255,92,124,.25)}
+.status.active{background:rgba(155,114,255,.25);color:#d2bbff;box-shadow:inset 0 0 0 1px rgba(155,114,255,.25)}
+.status.live{background:rgba(94,225,166,.2);color:#7fecb8;box-shadow:inset 0 0 0 1px rgba(94,225,166,.25)}
+.status.launching{background:rgba(90,200,255,.22);color:#a8e2ff;box-shadow:inset 0 0 0 1px rgba(90,200,255,.25)}
+.status.pending{background:rgba(255,190,61,.22);color:#ffdc88;box-shadow:inset 0 0 0 1px rgba(255,190,61,.25)}
+.status.watch{background:rgba(109,140,255,.2);color:#b3c3ff;box-shadow:inset 0 0 0 1px rgba(109,140,255,.25)}
+
+/* NEWS ROWS */
+.news{background:var(--card);border:1px solid var(--rule);border-radius:16px;overflow:hidden}
+details.row{position:relative;border-bottom:0}
+details.row+details.row::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--focus) 65%,transparent),rgba(242,243,255,.20) 13%,rgba(242,243,255,.13) 65%,transparent);
+  box-shadow:0 0 12px -2px rgba(255,149,84,.32)}
+details.row>summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:0}
+details.row>summary::-webkit-details-marker{display:none}
+details.row>summary:hover{background:rgba(242,243,255,0.05)}
+details.row[open]>summary{background:rgba(242,243,255,0.03)}
+details.row>summary::after{content:"⌄";margin-left:auto;color:var(--ink-mute);font-size:1rem;transition:transform .2s;flex:none}
+details.row[open]>summary::after{transform:rotate(180deg);color:var(--focus)}
+.row-date{flex:none;width:42px;font-size:0.95rem;font-weight:800;line-height:1;background:linear-gradient(135deg,var(--focus),var(--urgent) 60%,var(--violet));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.row-date small{display:block;font-size:0.58rem;text-transform:uppercase;color:var(--ink-mute);-webkit-text-fill-color:var(--ink-mute);margin-top:3px;letter-spacing:.08em}
+.row-head{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.row-title{font-size:0.98rem;font-weight:600;line-height:1.3}
+.row-gloss{font-size:0.85rem;font-weight:400;line-height:1.4;color:var(--ink-dim)}
+details.row[open]>summary .row-gloss{display:none}
+.row-meta{flex:none;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-block;padding:3px 10px;border-radius:20px;font-size:0.64rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#fff}
+.chip.coding-agent{background:linear-gradient(135deg,#2ec47a,#1e9d63)}
+.chip.mcp{background:linear-gradient(135deg,#4a86ef,#2f6bd4)}
+.chip.pm-tool{background:linear-gradient(135deg,#f05e95,#c93566)}
+.chip.writing{background:linear-gradient(135deg,#3dc7b8,#1a8a7f)}
+.chip.research-tools{background:linear-gradient(135deg,#f57b45,#d5531e)}
+.chip.model{background:linear-gradient(135deg,#a27aff,#7a4df0)}
+.chip.pricing{background:linear-gradient(135deg,#ffd262,#d59b1f);color:#3a2a05}
+.chip.security{background:linear-gradient(135deg,#ff8787,#ef5a5a)}
+.row-body{padding:2px 14px 18px 68px}
+.sub{font-size:0.95rem;line-height:1.55;color:var(--ink-dim);margin-bottom:10px}
+.why{font-size:0.95rem;line-height:1.55;color:var(--ink-dim)}
+.why b{display:block;font-size:0.6rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#c9a8ff;margin-bottom:3px}
+
+/* HOT */
+.hot-grid{display:block;border-radius:14px;overflow:hidden}
+details.row.hot{background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--accent);position:relative}
+details.row.hot>summary{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 9%,transparent),transparent 60%)}
+details.row.hot>summary:hover{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 14%,transparent),transparent 60%)}
+details.row.hot:first-of-type{border-top-left-radius:14px;border-top-right-radius:14px}
+details.row.hot:last-of-type{border-bottom-left-radius:14px;border-bottom-right-radius:14px}
+details.row.hot+details.row.hot{margin-top:10px}
+details.row.hot+details.row.hot::before{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 75%,transparent),rgba(242,243,255,.16) 20%,rgba(242,243,255,.10) 65%,transparent);box-shadow:none}
+.pill.cool{background:rgba(109,140,255,.22);color:#b3c3ff}
+.pill{display:inline-block;padding:3px 11px;border-radius:20px;font-size:0.7rem;font-weight:700;background:rgba(255,92,124,.22);color:#ffa4b7}
+details.row.hot .row-body{padding:2px 14px 18px 14px}
+details.row.hot .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 26px}
+details.row.hot .facts>div{min-width:0}
+
+/* WATCHLIST */
+.watchlist{border:1.5px dashed var(--rule-strong);border-radius:16px;padding:20px 24px;background:rgba(26,28,60,.4)}
+.watchlist ul{list-style:none;display:flex;flex-direction:column;gap:16px}
+.watchlist li{font-size:0.95rem;line-height:1.55;color:var(--ink-dim);position:relative;padding-left:18px}
+.watchlist li::before{content:"›";position:absolute;left:0;color:var(--focus);font-weight:800}
+.watchlist strong{color:var(--ink)}
+
+/* FOOTER */
+.foot{margin-top:56px;padding-top:22px;border-top:1px solid var(--rule);font-size:0.8rem;color:var(--ink-mute);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.legend{display:flex;gap:8px;flex-wrap:wrap}
+.legend .chip{font-size:0.58rem}
+
+@media(max-width:860px){
+  .fa-item{grid-template-columns:1fr;gap:14px}
+  .fa-num{padding-top:0}
+  .fa-count{text-align:left;display:flex;align-items:center;gap:12px}
+  .fa-count .u{margin-top:0}
+  .fa-count .status{margin-top:0;margin-left:auto}
+  .fa-facts{grid-template-columns:1fr}
+}
+@media(max-width:720px){
+  .hero h1{font-size:2rem}
+  .date-block .d{font-size:2.4rem}
+  details.row.hot .facts{grid-template-columns:1fr}
+  details.row>summary{flex-wrap:wrap}
+  .row-head{flex:1 1 100%;order:3}
+  .row-body{padding-left:14px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div>
+      <span class="kicker"><span class="dot"></span>Aptoide Connect · Daily AI tools brief</span>
+      <h1>Tools worth trying <span class="accent">today</span>.</h1>
+    </div>
+    <div class="date-block"><span class="d">24</span><span class="m">Sep · 2026</span></div>
+  </header>
+
+  <!-- TLDR -->
+  <div class="tldr">
+    <div class="tldr-inner">
+      <div class="tldr-label"><span class="dot"></span>Today in 30 seconds</div>
+      <ul>
+        <li><a href="#f01"><span class="tl-dot imminent"></span>
+          <span class="tl-text"><span>Perplexity retires the Sonar chat API on Sep 27</span>
+          <span class="tl-gloss">Any research code on /chat/completions must move to the Agent API.</span></span>
+          <span class="tl-when">3 days</span></a></li>
+        <li><a href="#f02"><span class="tl-dot new"></span>
+          <span class="tl-text"><span>Claude Code sessions can now message each other</span>
+          <span class="tl-gloss">Parallel sessions share findings; new claude plugin eval scores plugins.</span></span>
+          <span class="tl-when">New</span></a></li>
+        <li><a href="#f03"><span class="tl-dot new"></span>
+          <span class="tl-text"><span>OpenAI Codex puts GPT-6 Astra in the model picker</span>
+          <span class="tl-gloss">Plus turn resume and history — pick the model per task.</span></span>
+          <span class="tl-when">New</span></a></li>
+        <li><a href="#h01"><span class="tl-dot imminent"></span>
+          <span class="tl-text"><span>Gemini omni-flash-preview endpoint deprecates Sep 30</span>
+          <span class="tl-gloss">Move real-time voice prototypes to the current Live models.</span></span>
+          <span class="tl-when">6 days</span></a></li>
+        <li><a href="#h02"><span class="tl-dot imminent"></span>
+          <span class="tl-text"><span>ChatGPT for Word turns on by default Oct 1</span>
+          <span class="tl-gloss">Draft and revise in a Word sidebar; free on every plan.</span></span>
+          <span class="tl-when">7 days</span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FOCUS -->
+  <div class="sec"><span class="sec-num">Focus</span></div>
+  <div class="focus-wrap"><div class="focus-inner">
+    <div class="fa-head">
+      <h2>Focus today — do not scroll past</h2>
+      <span class="count">3 items · 1 on a clock</span>
+    </div>
+
+    <div class="fa-item" id="f01">
+      <div class="fa-num">01</div>
+      <div>
+        <h3 class="fa-title">Perplexity retires the Sonar chat API on Sep 27 — move to the Agent API</h3>
+        <div class="fa-angle"><span class="l">Daily-use angle</span><span class="b">Any research or citation tool built on Perplexity's OpenAI-compatible /chat/completions endpoint stops working Sunday; the replacement Agent API is a different surface with different citation parsing to re-verify. Migrate this week — sonar-pro and sonar-reasoning-pro have no drop-in equivalent.</span></div>
+        <dl class="fa-facts">
+          <div><dt>What</dt><dd>The Sonar Chat Completions endpoint sunsets Sep 27; sonar-pro and sonar-reasoning-pro stop being routable, and the Agent API rejects both model ids outright.</dd></div>
+          <div><dt>Where</dt><dd>Perplexity · developer API</dd></div>
+          <div><dt>Now</dt><dd>Migration banner carries a firm end-of-support date; plain sonar keeps its id on a new transport from Sep 25.</dd></div>
+          <div><dt>Next</dt><dd>Re-verify citation parsing — Agent API returns sources differently.</dd></div>
+        </dl>
+        <a class="focus-src" href="https://docs.perplexity.ai/docs/agent-api/migrate-from-sonar/overview" target="_blank" rel="noopener">Source · Perplexity docs</a>
+      </div>
+      <div class="fa-count">
+        <span class="n">3</span><span class="u">days to sunset</span>
+        <span class="status imminent">Imminent</span>
+      </div>
+    </div>
+
+    <div class="fa-item" id="f02">
+      <div class="fa-num">02</div>
+      <div>
+        <h3 class="fa-title">Claude Code sessions can now message each other, plus a plugin eval harness</h3>
+        <div class="fa-angle"><span class="l">Daily-use angle</span><span class="b">Parallel terminal sessions now exchange findings and flag when another goes idle, so a long refactor in one window can hand context to a test run in another. New claude plugin eval scores a plugin against test cases versus a no-plugin baseline — worth trying this week.</span></div>
+        <dl class="fa-facts">
+          <div><dt>What</dt><dd>Cross-session messaging lets sessions share findings and signal idle state; claude plugin eval runs a plugin against a case suite and grades it, and eval init drafts the cases.</dd></div>
+          <div><dt>Where</dt><dd>Anthropic · Claude Code CLI</dd></div>
+          <div><dt>Now</dt><dd>Live in current builds; prompt-cache reporting also expanded so you can see what your prompt reused.</dd></div>
+          <div><dt>Next</dt><dd>Projects beta coordinates parallel threads and shared memory across repos.</dd></div>
+        </dl>
+        <a class="focus-src" href="https://code.claude.com/docs/en/whats-new" target="_blank" rel="noopener">Source · Claude Code docs</a>
+      </div>
+      <div class="fa-count">
+        <span class="n calm">LIVE</span><span class="u">this week</span>
+        <span class="status new">New</span>
+      </div>
+    </div>
+
+    <div class="fa-item" id="f03">
+      <div class="fa-num">03</div>
+      <div>
+        <h3 class="fa-title">OpenAI Codex adds GPT-6 Astra to the picker plus turn resume and history</h3>
+        <div class="fa-angle"><span class="l">Daily-use angle</span><span class="b">The coding agent now lets you pick GPT-6 Astra per task and adds stronger reasoning controls, so heavy refactors and quick edits use different models in one workflow. Turn resume and history make a long agent run recoverable instead of restarting — reason to revisit Codex this week.</span></div>
+        <dl class="fa-facts">
+          <div><dt>What</dt><dd>Around Sep 17 Codex surfaced GPT-6 Astra in its model picker and in Bedrock catalogs, added reasoning controls, ExternalMessage support, and resume/history for turn selection.</dd></div>
+          <div><dt>Where</dt><dd>OpenAI · Codex (CLI and IDE)</dd></div>
+          <div><dt>Now</dt><dd>Live; Codex and Claude Code share the top of the Terminal-Bench 4.0 board at 58.2 vs 57.9.</dd></div>
+          <div><dt>Next</dt><dd>GPT-6 Astra consumer-tier access still rolling in behind trusted-access gating.</dd></div>
+        </dl>
+        <a class="focus-src" href="https://releasebot.io/updates/openai/codex" target="_blank" rel="noopener">Source · Releasebot · Codex</a>
+      </div>
+      <div class="fa-count">
+        <span class="n calm">LIVE</span><span class="u">Sep 17</span>
+        <span class="status new">New</span>
+      </div>
+    </div>
+
+  </div></div>
+
+  <!-- NEW THIS WEEK -->
+  <div class="sec"><span class="sec-num">§ 01</span><h2>New this week</h2></div>
+  <div class="news">
+
+    <details class="row" open id="n01">
+      <summary>
+        <span class="row-date">27<small>Sun</small></span>
+        <span class="row-head"><span class="row-title">Perplexity retires the Sonar chat API Sep 27; move to the Agent API</span><span class="row-gloss">sonar-pro and sonar-reasoning-pro lose any drop-in equivalent.</span></span>
+        <span class="row-meta"><div class="chips"><span class="chip research-tools">Research</span></div></span>
+      </summary>
+      <div class="row-body">
+        <div class="sub">Perplexity's OpenAI-compatible Sonar /chat/completions endpoint sunsets Sep 27. Plain sonar keeps its id on a new transport from Sep 25, but sonar-pro and sonar-reasoning-pro stop being routable and the Agent API rejects both ids — the nearest presets run a different model with different search behaviour and pricing.</div>
+        <div class="why"><b>Why you</b>Any competitor-research or citation helper the team wired onto Sonar breaks Sunday; budget an hour to port to the Agent API and re-verify how sources come back.</div>
+        <a class="news-src" href="https://docs.perplexity.ai/docs/agent-api/migrate-from-sonar/overview" target="_blank" rel="noopener">Source · Perplexity docs</a>
+      </div>
+    </details>
+
+    <details class="row" open id="n02">
+      <summary>
+        <span class="row-date">23<small>Wed</small></span>
+        <span class="row-head"><span class="row-title">Claude Code sessions can now message each other; plugin eval lands</span><span class="row-gloss">Parallel sessions share findings; a harness scores plugins.</span></span>
+        <span class="row-meta"><div class="chips"><span class="chip coding-agent">Coding agent</span></div></span>
+      </summary>
+      <div class="row-body">
+        <div class="sub">Sessions now exchange findings directly, flag when another session becomes idle, and report more of what happens to your prompt cache. Separately, claude plugin eval runs a plugin against a suite of cases, scores the results and compares to a no-plugin baseline; eval init drafts the cases and graders.</div>
+        <div class="why"><b>Why you</b>Hand a long Node/Next refactor in one session to a test run in another without copy-paste, and prove a team plugin actually helps before rolling it across the repo.</div>
+        <a class="news-src" href="https://code.claude.com/docs/en/whats-new" target="_blank" rel="noopener">Source · Claude Code docs</a>
+      </div>
+    </details>
+
+    <details class="row" open id="n03">
+      <summary>
+        <span class="row-date">17<small>Thu</small></span>
+        <span class="row-head"><span class="row-title">OpenAI Codex adds GPT-6 Astra to the picker plus turn resume</span><span class="row-gloss">Model choice per task; long runs become recoverable.</span></span>
+        <span class="row-meta"><div class="chips"><span class="chip coding-agent">Coding agent</span></div></span>
+      </summary>
+      <div class="row-body">
+        <div class="sub">Codex surfaced GPT-6 Astra in its model picker and Amazon Bedrock catalogs around Sep 17, added stronger reasoning controls and ExternalMessage support for sync/async runs, and new resume and history options for turn selection. Codex and Claude Code share #1 on Terminal-Bench 4.0 (58.2 vs 57.9).</div>
+        <div class="why"><b>Why you</b>Pick a heavier model only for the hard refactor and a lighter one for edits in the same session, and resume a long agent run instead of restarting when it stalls.</div>
+        <a class="news-src" href="https://releasebot.io/updates/openai/codex" target="_blank" rel="noopener">Source · Releasebot · Codex</a>
+      </div>
+    </details>
+
+    <details class="row" open id="n04">
+      <summary>
+        <span class="row-date">20<small>Sun</small></span>
+        <span class="row-head"><span class="row-title">Claude Cowork gets a browser built into the desktop app</span><span class="row-gloss">Claude opens a side-panel browser and drives web pages itself.</span></span>
+        <span class="row-meta"><div class="chips"><span class="chip writing">Writing</span></div></span>
+      </summary>
+      <div class="row-body">
+        <div class="sub">When a Cowork task needs a website, the desktop app now opens a browser in the side panel and navigates, reads, clicks and types on its own — no Chrome extension required. It follows last week's move that brought full Cowork sessions, skills and connectors into the Chrome side panel.</div>
+        <div class="why"><b>Why you</b>Run a competitor-scan or listing-review skill against a live page end to end — pull a rival's pricing tab or a Play Store listing without hopping tools.</div>
+        <a class="news-src" href="https://thenextweb.com/news/anthropic-claude-cowork-built-in-browser-dma-choice-screen" target="_blank" rel="noopener">Source · The Next Web</a>
+      </div>
+    </details>
+
+  </div>
+
+  <!-- HOT TOPICS -->
+  <div class="sec"><span class="sec-num">§ 02</span><h2>Hot topics · still in play</h2></div>
+  <div class="hot-grid">
+
+    <details class="row hot" id="h01" style="--accent:#5ac8ff">
+      <summary>
+        <span class="row-head"><span class="row-title">Gemini omni-flash-preview endpoint deprecates Sep 30</span><span class="row-gloss">Preview voice endpoint retires; 3.8 Live is the successor.</span></span>
+        <span class="row-meta"><span class="pill">Final 30 Sep</span><span class="status imminent">Imminent</span></span>
+      </summary>
+      <div class="row-body"><dl class="facts">
+        <div><dt>What</dt><dd>The gemini-omni-flash-preview endpoint deprecates Sep 30; Gemini 3.8 Live and 3.8 Live Extended Thinking are the production speech-to-speech successors, and Gemini 3.5 Transcribe is now GA for 85+ languages.</dd></div>
+        <div><dt>Where</dt><dd>Google · Gemini API</dd></div>
+        <div><dt>When</dt><dd><span class="pill">Final</span>30 Sep</dd></div>
+        <div><dt>Impact</dt><dd>Any voice or transcription prototype pinned to the preview endpoint needs repointing; the frontier baseline to benchmark against, not a daily tool yet.</dd></div>
+        <div><dt>Next</dt><dd>Antigravity Agent 09-2026 replaces the older preview agent for local tool handling.</dd></div>
+      </dl>
+      <a class="hot-src" href="https://ai.google.dev/gemini-api/docs/changelog" target="_blank" rel="noopener">Source · Gemini API changelog →</a></div>
+    </details>
+
+    <details class="row hot" id="h02" style="--accent:#3dc7b8">
+      <summary>
+        <span class="row-head"><span class="row-title">ChatGPT for Word turns on by default for managed workspaces Oct 1</span><span class="row-gloss">Draft, revise and proofread in a Word sidebar; free on every plan.</span></span>
+        <span class="row-meta"><span class="pill">Default 1 Oct</span><span class="status imminent">Imminent</span></span>
+      </summary>
+      <div class="row-body"><dl class="facts">
+        <div><dt>What</dt><dd>The Sep 17 add-in embeds ChatGPT in a Word sidebar to draft, revise, proofread, summarise and format in place. Free on all tiers including Free; enabled by default for managed workspaces from Oct 1.</dd></div>
+        <div><dt>Where</dt><dd>OpenAI · Microsoft Word (all plans)</dd></div>
+        <div><dt>When</dt><dd><span class="pill">Default</span>1 Oct</dd></div>
+        <div><dt>Impact</dt><dd>Turn a ticket summary into a Partner Console one-pager or PRD inside Word, no hop to the ChatGPT web app.</dd></div>
+        <div><dt>Next</dt><dd>Microsoft 365 admins must still allow the add-in for it to appear.</dd></div>
+      </dl>
+      <a class="hot-src" href="https://help.openai.com/en/articles/20001526-chatgpt-for-word" target="_blank" rel="noopener">Source · OpenAI Help Center →</a></div>
+    </details>
+
+    <details class="row hot" id="h03" style="--accent:#ff5c7c">
+      <summary>
+        <span class="row-head"><span class="row-title">GitHub Copilot retires six models across every surface Oct 19</span><span class="row-gloss">GPT-5.5/5.4/mini, Gemini 3.7 Flash and Grok 4.5 all drop off.</span></span>
+        <span class="row-meta"><span class="pill">Final 19 Oct</span><span class="status imminent">Imminent</span></span>
+      </summary>
+      <div class="row-body"><dl class="facts">
+        <div><dt>What</dt><dd>Sep 18 changelog sets Oct 19 removal of GPT-5.5, GPT-5.4, GPT-5.4 mini, GPT-5 mini, Gemini 3.7 Flash and Grok 4.5 across chat, edits, agent modes and completions. Swaps: GPT-5.6 Sol/Luna, Gemini 3.8 Flash, Grok 4.6.</dd></div>
+        <div><dt>Where</dt><dd>GitHub · Copilot (all surfaces)</dd></div>
+        <div><dt>When</dt><dd><span class="pill">Final</span>19 Oct</dd></div>
+        <div><dt>Impact</dt><dd>Any Copilot config or CI action pinning a retired model falls back to a default mid-review unless repointed.</dd></div>
+        <div><dt>Next</dt><dd>Business/Enterprise auto-enable swaps unless an admin disabled the default.</dd></div>
+      </dl>
+      <a class="hot-src" href="https://github.blog/changelog/2026-09-18-upcoming-deprecation-of-selected-github-copilot-models-in-mid-october/" target="_blank" rel="noopener">Source · GitHub Changelog →</a></div>
+    </details>
+
+    <details class="row hot" id="h04" style="--accent:#f05e95">
+      <summary>
+        <span class="row-head"><span class="row-title">Custom-GPT → Plugins: creation ends Oct 26, retirement Dec 11</span><span class="row-gloss">Instructions become a skill; model and custom actions don't carry.</span></span>
+        <span class="row-meta"><span class="pill">Cut 26 Oct</span><span class="status imminent">Imminent</span></span>
+      </summary>
+      <div class="row-body"><dl class="facts">
+        <div><dt>What</dt><dd>Published GPTs migrate to Plugins — instructions become a skill and connected apps carry over — but the selected model and custom actions do not, and drafts can't migrate.</dd></div>
+        <div><dt>Where</dt><dd>OpenAI · ChatGPT (all plans)</dd></div>
+        <div><dt>When</dt><dd><span class="pill">Cut</span>26 Oct</dd></div>
+        <div><dt>Impact</dt><dd>Any GPT the team uses to draft PRDs or run competitor research needs re-testing as a Plugin and its pinned model reset.</dd></div>
+        <div><dt>Next</dt><dd>Full retirement Dec 11; only a published GPT's creator or an admin can migrate it.</dd></div>
+      </dl>
+      <a class="hot-src" href="https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq" target="_blank" rel="noopener">Source · OpenAI Help Center →</a></div>
+    </details>
+
+    <details class="row hot" id="h05" style="--accent:#a27aff">
+      <summary>
+        <span class="row-head"><span class="row-title">Claude Opus 5.5 is now the default; Sonnet and Haiku 5.5 follow in weeks</span><span class="row-gloss">$4/$20 per MTok, 1M context, ~40% cheaper per task than Opus 5.</span></span>
+        <span class="row-meta"><span class="pill cool">Sep 22</span><span class="status active">Active</span></span>
+      </summary>
+      <div class="row-body"><dl class="facts">
+        <div><dt>What</dt><dd>Opus 5.5 (Sep 22) is the default across the apps, API and Claude Code: 1M context, $4/$20 per MTok, ~40% cheaper per task than Opus 5, at GPT-6 Astra parity for a fraction of the price.</dd></div>
+        <div><dt>Where</dt><dd>Anthropic · apps, API, Claude Code</dd></div>
+        <div><dt>When</dt><dd><span class="pill cool">Sep 22</span>Live</dd></div>
+        <div><dt>Impact</dt><dd>Whole-repo Node/Next reviews and long PRD passes run cheaper; re-test any agent pinning thinking-off or forced tool use — four API behaviours changed.</dd></div>
+        <div><dt>Next</dt><dd>Sonnet 5.5 and Haiku 5.5 "in coming weeks" — likely the new high-volume defaults.</dd></div>
+      </dl>
+      <a class="hot-src" href="https://www.anthropic.com/news/claude-opus-5-5" target="_blank" rel="noopener">Source · Anthropic →</a></div>
+    </details>
+
+    <details class="row hot" id="h06" style="--accent:#2ec47a">
+      <summary>
+        <span class="row-head"><span class="row-title">Cursor Projects: a cloud coordinator over parallel subagents</span><span class="row-gloss">Delegates a feature or migration to many cloud agents at once.</span></span>
+        <span class="row-meta"><span class="pill cool">Sep 10</span><span class="status active">Active</span></span>
+      </summary>
+      <div class="row-body"><dl class="facts">
+        <div><dt>What</dt><dd>A Project holds context for months and delegates to many cloud subagents; the coordinator plans and reviews while agents write code, and a Project runs on its own cloud machine so closing the laptop doesn't stop it.</dd></div>
+        <div><dt>Where</dt><dd>Cursor · Projects</dd></div>
+        <div><dt>When</dt><dd><span class="pill cool">Sep 10</span>Beta</dd></div>
+        <div><dt>Impact</dt><dd>An option for a large Connect refactor or a Node/Postgres migration you'd otherwise chunk by hand across many prompts.</dd></div>
+        <div><dt>Next</dt><dd>Rollout widening; Cursor and Claude Code both now run projects-style coordination.</dd></div>
+      </dl>
+      <a class="hot-src" href="https://cursor.com/changelog" target="_blank" rel="noopener">Source · Cursor changelog →</a></div>
+    </details>
+
+  </div>
+
+  <!-- ON WATCH -->
+  <div class="sec"><span class="sec-num">§ 03</span><h2>On watch</h2></div>
+  <div class="watchlist">
+    <ul>
+      <li><strong>Sonnet 5.5 and Haiku 5.5</strong> — Anthropic says the cheaper 5.5 variants land "in coming weeks"; at the usual price gap they, not Opus, become the default for high-volume review and CI jobs. No date, price or benchmarks yet. <a class="watch-src" href="https://www.anthropic.com/news/claude-opus-5-5" target="_blank" rel="noopener">Source · Anthropic</a></li>
+      <li><strong>Claude Code auto-mode prompt injection</strong> — a subcommand-chain bypass of deny rules stays unpatched in public builds (internal tree-sitter fix pending), so a long tool chain can slip past guardrails; keep untrusted content out of auto-mode sessions. <a class="watch-src" href="https://www.scworld.com/brief/claude-code-vulnerable-to-prompt-injection-due-to-subcommand-limit" target="_blank" rel="noopener">Source · SC Media</a></li>
+      <li><strong>MCP stateless spec (2026-07-28)</strong> — MCP is moving to request/response HTTP servers with a Tasks extension for long-running agents; matters when the team next hosts an MCP server for Jira, Postgres or GitHub context. <a class="watch-src" href="https://blog.modelcontextprotocol.io/posts/2026-07-28/" target="_blank" rel="noopener">Source · MCP blog</a></li>
+    </ul>
+  </div>
+
+  <div class="foot">
+    <span>Generated 2026-09-24T05:00:00Z · Aptoide Connect daily AI tools brief</span>
+    <span class="legend">
+      <span class="chip coding-agent">Coding agent</span>
+      <span class="chip mcp">MCP</span>
+      <span class="chip pm-tool">PM tool</span>
+      <span class="chip writing">Writing</span>
+      <span class="chip research-tools">Research</span>
+      <span class="chip model">Model</span>
+    </span>
+  </div>
+
+</div>
+</body>
+</html>
