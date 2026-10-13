@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aptoide Connect · Daily mobile gaming distribution brief · 13 Oct 2026</title>
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#0d0e24;--bg-2:#141634;--card:#1a1c3c;--card-2:#20234a;--card-hover:#242852;
+--ink:#f2f3ff;--ink-dim:#c8cbee;--ink-mute:#9398c2;
+--rule:rgba(242,243,255,0.08);--rule-strong:rgba(242,243,255,0.14);
+--focus:#ff9554;--urgent:#ff5c7c;--cool:#6d8cff;--violet:#9b72ff;
+--mint:#5ee1a6;--amber:#ffbe3d;--sky:#5ac8ff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0;font-family:'Poppins',system-ui,sans-serif;line-height:1.6;color:var(--ink);
+background:
+radial-gradient(1400px 800px at 90% -15%,rgba(155,114,255,0.38),transparent 55%),
+radial-gradient(1100px 700px at -8% 18%,rgba(255,149,84,0.28),transparent 55%),
+radial-gradient(900px 700px at 35% 55%,rgba(255,92,124,0.18),transparent 60%),
+radial-gradient(1300px 700px at 55% 115%,rgba(109,140,255,0.28),transparent 55%),
+radial-gradient(700px 500px at 95% 70%,rgba(94,225,166,0.12),transparent 55%),
+var(--bg);
+background-attachment:fixed;
+-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:34px 22px 70px}
+a{color:inherit}
+/* HERO */
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:14px 0 26px;border-bottom:1px solid var(--rule-strong)}
+.kicker{display:flex;align-items:center;gap:9px;font-size:0.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim)}
+.kicker .dot{width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px 2px rgba(94,225,166,.8);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.82)}}
+h1{font-size:2.5rem;line-height:1.08;font-weight:800;margin:14px 0 0;letter-spacing:-0.02em}
+h1 .accent{background:linear-gradient(90deg,var(--focus),var(--urgent) 55%,var(--violet));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.date-block{text-align:right;flex:none}
+.date-block .d{font-size:2.6rem;font-weight:800;line-height:1;background:linear-gradient(135deg,var(--focus),var(--urgent) 60%,var(--violet));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.date-block .m{font-size:0.74rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-mute);margin-top:6px}
+/* TLDR */
+.tldr{padding:2px;border-radius:20px;margin:26px 0 8px;background:linear-gradient(135deg,rgba(255,149,84,0.55),rgba(255,92,124,0.5) 45%,rgba(155,114,255,0.55));box-shadow:0 18px 50px -30px rgba(255,92,124,0.6)}
+.tldr-inner{background:linear-gradient(180deg,var(--bg-2),var(--bg) 88%);border-radius:18px;padding:15px 16px 12px}
+.tldr-label{display:flex;align-items:center;gap:8px;font-size:0.66rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:6px}
+.tldr-label .dot{width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px 2px rgba(94,225,166,.8);animation:pulse 2.4s ease-in-out infinite}
+.tldr ul{list-style:none;margin:0;padding:0}
+.tldr li{position:relative}
+.tldr li+li::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,rgba(242,243,255,.22),rgba(242,243,255,.10) 55%,transparent)}
+.tldr a{display:flex;align-items:flex-start;gap:12px;padding:9px 8px;font-size:0.97rem;font-weight:500;text-decoration:none}
+.tldr a:hover{background:rgba(242,243,255,0.06)}
+.tl-dot{width:7px;height:7px;border-radius:50%;flex:none;margin-top:7px}
+.tl-dot.new{background:var(--mint);box-shadow:0 0 9px 1px var(--mint)}
+.tl-dot.imminent{background:var(--urgent);box-shadow:0 0 9px 1px var(--urgent)}
+.tl-dot.launching{background:var(--sky);box-shadow:0 0 9px 1px var(--sky)}
+.tl-dot.active{background:var(--violet);box-shadow:0 0 9px 1px var(--violet)}
+.tl-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+.tl-gloss{font-size:0.83rem;font-weight:400;color:var(--ink-dim);line-height:1.4}
+.tl-when{margin-left:auto;margin-top:3px;font-size:0.74rem;font-weight:700;text-transform:uppercase;color:var(--ink-mute);flex:none}
+.tldr a:hover .tl-when{color:var(--focus)}
+/* SECTION TITLES */
+.sec{display:flex;align-items:center;gap:14px;margin:48px 0 20px}
+.sec-num{font-size:1.15rem;font-weight:800;letter-spacing:.04em;background:linear-gradient(90deg,var(--focus),var(--urgent) 55%,var(--violet));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;white-space:nowrap}
+.sec-line{flex:1;height:1px;background:linear-gradient(90deg,var(--rule-strong),transparent 80%)}
+/* FOCUS */
+.focus-wrap{padding:2px;border-radius:22px;margin-top:24px;background:linear-gradient(135deg,#ffb06c 0%,#ff5c7c 40%,#c96cff 75%,#6d8cff 100%);background-size:220% 220%;animation:focusShift 9s ease-in-out infinite;box-shadow:0 28px 70px -40px rgba(255,92,124,0.7),0 20px 60px -45px rgba(155,114,255,0.6)}
+@keyframes focusShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.focus-inner{background:linear-gradient(180deg,var(--bg-2),var(--bg) 92%);border-radius:20px;padding:22px 26px 10px}
+.fa-head{display:flex;align-items:baseline;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--rule-strong)}
+.fa-head h2{font-size:1.15rem;font-weight:800;flex:1;margin:0}
+.fa-head .count{font-size:0.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-mute)}
+.fa-item{position:relative;display:grid;grid-template-columns:30px 1fr 104px;gap:0 20px;padding:28px 0}
+.fa-item+.fa-item::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--focus) 65%,transparent),rgba(242,243,255,.20) 13%,rgba(242,243,255,.13) 65%,transparent);box-shadow:0 0 12px -2px rgba(255,149,84,.32)}
+.fa-num{font-size:0.95rem;font-weight:800;padding-top:4px;background:linear-gradient(135deg,var(--focus),var(--urgent) 60%,var(--violet));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.fa-title{font-size:1.2rem;font-weight:700;line-height:1.3;margin:0 0 12px}
+.fa-angle{position:relative;display:block;padding:11px 14px 11px 34px;border-radius:12px;background:linear-gradient(135deg,rgba(255,149,84,0.2),rgba(255,92,124,0.18) 50%,rgba(155,114,255,0.2));border:1px solid rgba(255,149,84,0.38);box-shadow:inset 0 0 50px -20px rgba(255,149,84,0.4),0 6px 18px -10px rgba(255,92,124,0.35);margin-bottom:4px}
+.fa-angle::before{content:"→";position:absolute;left:12px;top:11px;color:var(--focus);font-weight:700;text-shadow:0 0 10px rgba(255,149,84,0.8)}
+.fa-angle .l{display:block;font-size:0.6rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--focus);margin-bottom:3px}
+.fa-angle .b{display:block;font-size:0.95rem;line-height:1.55;color:var(--ink)}
+.fa-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 26px;margin-top:16px}
+.fa-facts>div{margin:0}
+.fa-facts dt,.facts dt{display:flex;align-items:center;gap:10px;margin-bottom:6px;font-size:0.6rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#ffc79a}
+.fa-facts dt::after,.facts dt::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,199,154,.45),transparent)}
+.fa-facts dd,.facts dd{margin:0;font-size:0.95rem;line-height:1.55;color:var(--ink-dim)}
+.fa-count{text-align:right}
+.fa-count .n{display:block;font-size:1.85rem;font-weight:800;line-height:1;background:linear-gradient(135deg,var(--focus),var(--urgent));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.fa-count .n.calm{font-size:1.3rem;background-image:linear-gradient(135deg,#5ee1a6,#5ac8ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.fa-count .u{display:block;font-size:0.6rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-mute);margin-top:5px}
+.focus-src,.news-src,.hot-src,.watch-src{display:inline-block;margin-top:12px;font-size:0.8rem;font-weight:600;color:#b9a2ff;text-decoration:none}
+.focus-src:hover,.news-src:hover,.hot-src:hover,.watch-src:hover{text-decoration:underline}
+.status{display:inline-block;margin-top:9px;font-size:0.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:999px}
+.status.new{background:rgba(94,225,166,.22);color:#8df5c1;box-shadow:inset 0 0 0 1px rgba(94,225,166,.25)}
+.status.imminent{background:rgba(255,92,124,.25);color:#ffa4b7;box-shadow:inset 0 0 0 1px rgba(255,92,124,.25)}
+.status.active{background:rgba(155,114,255,.25);color:#d2bbff;box-shadow:inset 0 0 0 1px rgba(155,114,255,.25)}
+.status.live{background:rgba(94,225,166,.2);color:#7fecb8;box-shadow:inset 0 0 0 1px rgba(94,225,166,.25)}
+.status.launching{background:rgba(90,200,255,.22);color:#a8e2ff;box-shadow:inset 0 0 0 1px rgba(90,200,255,.25)}
+.status.pending{background:rgba(255,190,61,.22);color:#ffdc88;box-shadow:inset 0 0 0 1px rgba(255,190,61,.25)}
+.status.watch{background:rgba(109,140,255,.2);color:#b3c3ff;box-shadow:inset 0 0 0 1px rgba(109,140,255,.25)}
+/* NEWS ROWS */
+.news{background:var(--card);border:1px solid var(--rule);border-radius:16px;overflow:hidden}
+details.row{position:relative;border-bottom:0}
+details.row+details.row::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--focus) 65%,transparent),rgba(242,243,255,.20) 13%,rgba(242,243,255,.13) 65%,transparent);box-shadow:0 0 12px -2px rgba(255,149,84,.32)}
+details.row>summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:0}
+details.row>summary::-webkit-details-marker{display:none}
+details.row>summary:hover{background:rgba(242,243,255,0.05)}
+details.row>summary::after{content:"⌄";margin-left:auto;color:var(--ink-mute);font-size:1.1rem;line-height:1;transition:transform .2s,color .2s}
+details.row[open]>summary::after{transform:rotate(180deg);color:var(--focus)}
+details.row[open]>summary{background:rgba(242,243,255,0.03)}
+.row-date{width:42px;flex:none;font-size:0.95rem;font-weight:800;line-height:1.05;background:linear-gradient(135deg,var(--focus),var(--urgent) 60%,var(--violet));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.row-date small{display:block;font-size:0.58rem;text-transform:uppercase;color:var(--ink-mute);-webkit-text-fill-color:var(--ink-mute);margin-top:2px}
+.row-head{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.row-title{font-size:0.98rem;font-weight:600;line-height:1.3}
+.row-gloss{font-size:0.85rem;font-weight:400;line-height:1.4;color:var(--ink-dim)}
+details.row[open]>summary .row-gloss{display:none}
+.row-meta{flex:none;display:flex;gap:8px;align-items:center}
+.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.chip{font-size:0.6rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:4px 8px;border-radius:7px;color:#fff;white-space:nowrap}
+.chip.ios-store{background:linear-gradient(135deg,#4a86ef,#2f6bd4)}
+.chip.android-store{background:linear-gradient(135deg,#2ec47a,#1e9d63)}
+.chip.d2c{background:linear-gradient(135deg,#f57b45,#d5531e)}
+.chip.mor{background:linear-gradient(135deg,#ffd262,#d59b1f);color:#2a2410}
+.chip.ad-network{background:linear-gradient(135deg,#a27aff,#7a4df0)}
+.chip.mmp{background:linear-gradient(135deg,#3dc7b8,#1a8a7f)}
+.chip.subscription{background:linear-gradient(135deg,#f05e95,#c93566)}
+.chip.financing{background:linear-gradient(135deg,#5a7ce0,#3354b8)}
+.chip.m-and-a{background:linear-gradient(135deg,#ff8787,#ef5a5a)}
+.chip.partnership{background:linear-gradient(135deg,#c65cdf,#9931b8)}
+.row-body{padding:2px 14px 20px 68px}
+.sub{font-size:0.95rem;line-height:1.55;color:var(--ink-dim);margin-bottom:10px}
+.why{font-size:0.95rem;line-height:1.55;color:var(--ink-dim)}
+.why b{display:block;font-size:0.6rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#c6a6ff;margin-bottom:3px}
+/* HOT */
+.hot-grid{display:block}
+details.row.hot{background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--accent);margin-bottom:0;position:relative}
+details.row.hot:first-of-type{border-top-left-radius:14px;border-top-right-radius:14px}
+details.row.hot:last-of-type{border-bottom-left-radius:14px;border-bottom-right-radius:14px}
+details.row.hot>summary{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 9%,transparent),transparent 60%)}
+details.row.hot>summary:hover{box-shadow:inset 0 0 40px -22px var(--accent)}
+details.row.hot+details.row.hot::before{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 75%,transparent),rgba(242,243,255,.14) 13%,rgba(242,243,255,.10) 65%,transparent);box-shadow:none}
+.pill{display:inline-block;font-size:0.62rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:rgba(109,140,255,.2);color:#b3c3ff}
+.pill.cool{background:rgba(109,140,255,.2);color:#b3c3ff}
+.row.hot .row-body{padding:2px 16px 18px}
+.facts{margin:0}
+.facts>dt{margin-top:12px}
+.facts>dt:first-child{margin-top:0}
+.facts>dd{margin:0 0 4px}
+/* WATCH */
+.watchlist{border:1px dashed var(--rule-strong);border-radius:16px;padding:20px 24px;background:rgba(26,28,60,0.5)}
+.watchlist ul{list-style:none;margin:0;padding:0}
+.watchlist li{position:relative;padding:14px 0 14px 20px;font-size:0.95rem;line-height:1.55;color:var(--ink-dim)}
+.watchlist li+li{border-top:1px solid var(--rule)}
+.watchlist li::before{content:"◆";position:absolute;left:0;top:14px;color:var(--violet);font-size:0.7rem}
+.watchlist strong{color:var(--ink)}
+/* FOOTER */
+.footer{margin-top:52px;padding-top:22px;border-top:1px solid var(--rule-strong);font-size:0.8rem;color:var(--ink-mute)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.legend .chip{opacity:.9}
+@media(max-width:860px){
+.fa-item{grid-template-columns:1fr;gap:0}
+.fa-num{padding-top:0}
+.fa-count{text-align:left;display:flex;align-items:baseline;gap:10px;margin-top:14px}
+.fa-count .n{font-size:1.3rem}
+.fa-count .u{margin-top:0}
+.fa-facts{grid-template-columns:1fr}
+}
+@media(max-width:720px){
+.hero{flex-direction:column;align-items:flex-start;gap:14px}
+.date-block{text-align:left}
+h1{font-size:2rem}
+.row-body{padding-left:14px}
+.row-meta{flex-wrap:wrap;justify-content:flex-start}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+<div>
+<div class="kicker"><span class="dot"></span>Aptoide Connect · Daily mobile gaming distribution brief</div>
+<h1>Who's moving <span class="accent">today</span>.</h1>
+</div>
+<div class="date-block">
+<div class="d">13</div>
+<div class="m">Oct · 2026</div>
+</div>
+</header>
+
+<div class="tldr">
+<div class="tldr-inner">
+<div class="tldr-label"><span class="dot"></span>Today in 30 seconds</div>
+<ul>
+<li><a href="#f01"><span class="tl-dot imminent"></span><span class="tl-text"><span>AppLovin–Unity sealing hearing Oct 23; written order still pending</span><span class="tl-gloss">Arbitration proceeds; AppLovin stock down ~60%.</span></span><span class="tl-when">10 days</span></a></li>
+<li><a href="#f02"><span class="tl-dot active"></span><span class="tl-text"><span>Incumbents rebuild game discovery & creation around AI</span><span class="tl-gloss">Google Playground live; Game Finder & Gemini discovery rolling.</span></span><span class="tl-when">Active</span></a></li>
+<li><a href="#h02"><span class="tl-dot active"></span><span class="tl-text"><span>iOS alt-marketplace field keeps crowding Aptoide's lane</span><span class="tl-gloss">Epic, Skich (15%), AltStore, Onside across EU, BR, JP.</span></span><span class="tl-when">Live</span></a></li>
+<li><a href="#h03"><span class="tl-dot active"></span><span class="tl-text"><span>Google Play's in-Play rival-store channel still rolling in US</span><span class="tl-gloss">Court-ordered; non-US via ~$5,000/yr Registered program.</span></span><span class="tl-when">Live</span></a></li>
+<li><a href="#h04"><span class="tl-dot active"></span><span class="tl-text"><span>D2C web shops now power 70%+ of the top-100 grossing games</span><span class="tl-gloss">~$17B in 2025; Xsolla, Appcharge, Coda lead the stack.</span></span><span class="tl-when">Live</span></a></li>
+</ul>
+</div>
+</div>
+
+<div class="sec"><span class="sec-num">Focus today</span><span class="sec-line"></span></div>
+
+<div class="focus-wrap"><div class="focus-inner">
+<div class="fa-head">
+<h2>Focus today — do not scroll past</h2>
+<span class="count">2 items · 1 on a clock</span>
+</div>
+
+<div class="fa-item" id="f01">
+<div class="fa-num">01</div>
+<div>
+<h3 class="fa-title">AppLovin's fight with Unity heads to an Oct 23 hearing — written order still pending</h3>
+<div class="fa-angle"><span class="l">Impact on Connect</span><span class="b">AppLovin MAX sets the waterfall economics most Connect-distributed games monetize on. A drawn-out fight plus AppLovin's ~60% 2026 stock slide add instability to the ad-mediation layer Connect's game developers depend on.</span></div>
+<dl class="fa-facts">
+<div><dt>What</dt><dd>A San Francisco court denied AppLovin's TRO against Unity's Ad Quality SDK; the trade-secret and contract claims moved to JAMS arbitration (filed Sep 27). Unity denies wrongdoing.</dd></div>
+<div><dt>Where</dt><dd>AppLovin · Unity LevelPlay · US courts</dd></div>
+<div><dt>Now</dt><dd>The written order explaining the TRO denial is still pending; AppLovin's stock is down ~60% on the year.</dd></div>
+<div><dt>Next</dt><dd>Oct 23 hearing on sealing/records; JAMS arbitration on the SDK claims proceeds.</dd></div>
+</dl>
+<a class="focus-src" href="https://www.tradingpedia.com/2026/10/02/applovin-slides-as-court-declines-bid-to-halt-unity-ad-tool/" target="_blank" rel="noopener">Source · Tradingpedia</a>
+</div>
+<div class="fa-count">
+<span class="n">10</span><span class="u">to hearing</span>
+<span class="status imminent">Imminent</span>
+</div>
+</div>
+
+<div class="fa-item" id="f02">
+<div class="fa-num">02</div>
+<div>
+<h3 class="fa-title">Incumbent stores are rebuilding game creation and discovery around AI</h3>
+<div class="fa-angle"><span class="l">Impact on Connect</span><span class="b">Google and Meta are standing up platform-owned places where games are made, published and found — distribution lanes outside Play and the OEM feeds Aptoide's Partner Console routes to, and the discovery layer its store competes against.</span></div>
+<dl class="fa-facts">
+<div><dt>What</dt><dd>Google's Playground turns prompts into games in a public Explore gallery; a Play "Game Finder"/Gamer-DNA recommender and Gemini-app discovery are rolling; Meta's Horizon Create/Studio do the same on Facebook/Instagram.</dd></div>
+<div><dt>Where</dt><dd>Google · Play · Gemini · Meta Horizon</dd></div>
+<div><dt>Now</dt><dd>Playground live since Oct 7 (US, 18+); Game Finder spotted in a v53.4 teardown, not yet functional; Gemini discovery and Meta tools on waitlist.</dd></div>
+<div><dt>Next</dt><dd>Watch whether these titles become broadly discoverable across Google and Meta's other products.</dd></div>
+</dl>
+<a class="focus-src" href="https://www.androidauthority.com/google-play-ai-game-finder-gamer-dna-3720314" target="_blank" rel="noopener">Source · Android Authority</a>
+</div>
+<div class="fa-count">
+<span class="n calm">ROLLING</span><span class="u">by geo</span>
+<span class="status active">Active</span>
+</div>
+</div>
+
+</div></div>
+
+<div class="sec"><span class="sec-num">§ 01</span><span class="sec-line"></span><span class="sec-num" style="font-size:0.9rem">New this week</span></div>
+
+<div class="news">
+
+<details class="row" open id="n01">
+<summary>
+<span class="row-date">13<small>Mon</small></span>
+<span class="row-head"><span class="row-title">A quiet distribution week — the one live clock is the AppLovin–Unity hearing</span><span class="row-gloss">No fresh iOS-alt launch, D2C deal or distribution M&A broke Oct 6–13.</span></span>
+<span class="row-meta"><div class="chips"><span class="chip ad-network">Ad network</span></div></span>
+</summary>
+<div class="row-body">
+<div class="sub">No new iOS alt-marketplace launch, D2C partnership or distribution M&A surfaced Oct 6–13. The one moving clock is the AppLovin–Unity dispute: the written order on the denied TRO is still pending and an Oct 23 sealing hearing is now 10 days out, with JAMS arbitration proceeding.</div>
+<div class="why"><b>Why you</b>The structural threats around Connect — iOS-alt crowding, the in-Play rival-store channel, D2C maturation — held without a fresh milestone; the real movement is ad-layer instability on the AppLovin MAX waterfall Connect's games monetize on.</div>
+<a class="news-src" href="https://www.pocketgamer.biz/industry/aptoide/" target="_blank" rel="noopener">Source · PocketGamer.biz</a>
+</div>
+</details>
+
+<details class="row" open id="n02">
+<summary>
+<span class="row-date">09<small>Fri</small></span>
+<span class="row-head"><span class="row-title">D2C data firms up: web shops now power 70%+ of top-100 grossing games</span><span class="row-gloss">Out-of-app commerce hit ~$17B in 2025; five vendors lead.</span></span>
+<span class="row-meta"><div class="chips"><span class="chip d2c">D2C</span></div></span>
+</summary>
+<div class="row-body">
+<div class="sub">Fresh market reads frame the standing D2C threat: Xsolla says 70%+ of the top-100 grossing mobile games now run a web shop; Appcharge/GDC data put out-of-app D2C at ~$17B in 2025 (~15% of IAP). Omdia names Xsolla, Appcharge, Coda, FastSpring and Tebex as the leaders.</div>
+<div class="why"><b>Why you</b>The out-of-app billing path Connect's customers integrate with keeps scaling and undercutting store IAP — a data point for the D2C web-shop pitch Connect makes versus Xsolla and Appcharge.</div>
+<a class="news-src" href="https://xsolla.com/blog/mobile-game-d2c-channels-discord-telegram-creator-sales" target="_blank" rel="noopener">Source · Xsolla</a>
+</div>
+</details>
+
+</div>
+
+<div class="sec"><span class="sec-num">§ 02</span><span class="sec-line"></span><span class="sec-num" style="font-size:0.9rem">Hot topics · still in play</span></div>
+
+<div class="hot-grid">
+
+<details class="row hot" id="h01" style="--accent:#a27aff">
+<summary>
+<span class="row-head"><span class="row-title">AppLovin–Unity ad-tool fight → Oct 23 hearing, arbitration under way</span><span class="row-gloss">Injunction denied; SDK dispute in JAMS arbitration; stock down ~60%.</span></span>
+<span class="row-meta"><span class="pill cool">Hearing 23 Oct</span><span class="status imminent">Imminent</span></span>
+</summary>
+<div class="row-body"><dl class="facts">
+<dt>What</dt><dd>A San Francisco court denied AppLovin's emergency bid to stop Unity's Ad Quality SDK data collection; trade-secret/contract claims move to JAMS arbitration (filed Sep 27).</dd>
+<dt>Where</dt><dd>AppLovin · Unity LevelPlay · US courts</dd>
+<dt>When</dt><dd><span class="pill cool">10 days</span>Oct 23 hearing</dd>
+<dt>Impact</dt><dd>AppLovin MAX sets the ad-waterfall economics most Connect-distributed games live on; a drawn-out fight adds instability to that monetization stack.</dd>
+<dt>Next</dt><dd>Written TRO order pending; Oct 23 sealing hearing; arbitration proceeds.</dd>
+</dl><a class="hot-src" href="https://mobilegamer.biz/applovin-sues-unity-over-alleged-data-collection-through-its-ad-quality-sdk/" target="_blank" rel="noopener">Source →</a></div>
+</details>
+
+<details class="row hot" id="h02" style="--accent:#4a86ef">
+<summary>
+<span class="row-head"><span class="row-title">The iOS alt-marketplace field keeps crowding Aptoide's lane</span><span class="row-gloss">Epic, Skich (15%), AltStore, Onside across EU, BR, JP.</span></span>
+<span class="row-meta"><span class="pill cool">Live · EU·BR·JP</span><span class="status active">Active</span></span>
+</summary>
+<div class="row-body"><dl class="facts">
+<dt>What</dt><dd>Epic Games Store, Skich, AltStore PAL and Onside operate across EU-27, with Brazil and Japan open; Skich charges 15% vs Aptoide's 20%, with Xsolla as MoR.</dd>
+<dt>Where</dt><dd>iOS · EU-27, Brazil, Japan</dd>
+<dt>When</dt><dd><span class="pill cool">Live</span>No new entrant this week</dd>
+<dt>Impact</dt><dd>A crowded, price-competitive field pressures where Aptoide's own iOS marketplace can lead on commission and curation.</dd>
+<dt>Next</dt><dd>UK launches await the CMA's mobile-platform conduct measures.</dd>
+</dl><a class="hot-src" href="https://store.epicgames.com/news/epic-games-store-available-now-on-mobile" target="_blank" rel="noopener">Source →</a></div>
+</details>
+
+<details class="row hot" id="h03" style="--accent:#2ec47a">
+<summary>
+<span class="row-head"><span class="row-title">Google Play's in-Play rival-store channel is still rolling out in the US</span><span class="row-gloss">Court-ordered; non-US via a ~$5,000/yr Registered program.</span></span>
+<span class="row-meta"><span class="pill cool">Live · US</span><span class="status active">Active</span></span>
+</summary>
+<div class="row-body"><dl class="facts">
+<dt>What</dt><dd>Under the Epic order, Google lets rival app stores be distributed through Google Play in the US with no sideload step, plus new billing and distribution options.</dd>
+<dt>Where</dt><dd>Google Play · US (court-ordered) · Android</dd>
+<dt>When</dt><dd><span class="pill cool">Live</span>US rolling; no fresh milestone</dd>
+<dt>Impact</dt><dd>The single biggest change to how an Android store like Aptoide could reach US users; outside the US it runs via the paid Registered App Stores program (~$5,000/yr).</dd>
+<dt>Next</dt><dd>Non-US registration terms and market dates still to firm up.</dd>
+</dl><a class="hot-src" href="https://support.google.com/googleplay/android-developer/answer/14159750" target="_blank" rel="noopener">Source →</a></div>
+</details>
+
+<details class="row hot" id="h04" style="--accent:#f57b45">
+<summary>
+<span class="row-head"><span class="row-title">D2C game web shops are now a full out-of-app commerce stack</span><span class="row-gloss">Web shops power 70%+ of top-100 grossing games; ~$17B in 2025.</span></span>
+<span class="row-meta"><span class="pill cool">Live</span><span class="status active">Active</span></span>
+</summary>
+<div class="row-body"><dl class="facts">
+<dt>What</dt><dd>Xsolla says 70%+ of top-100 grossing mobile games run a web shop; out-of-app D2C hit ~$17B in 2025. Global payments and Merchant-of-Record come from one account.</dd>
+<dt>Where</dt><dd>Xsolla · Appcharge · Coda · Stash · web</dd>
+<dt>When</dt><dd><span class="pill cool">Live</span>No new deal this week</dd>
+<dt>Impact</dt><dd>The out-of-app billing path Connect customers integrate with keeps maturing and undercutting store IAP fees.</dd>
+<dt>Next</dt><dd>Watch for the next web-shop/LiveOps releases and new MoR integrations.</dd>
+</dl><a class="hot-src" href="https://xsolla.com/blog/mobile-game-d2c-channels-discord-telegram-creator-sales" target="_blank" rel="noopener">Source →</a></div>
+</details>
+
+<details class="row hot" id="h05" style="--accent:#ff8787">
+<summary>
+<span class="row-head"><span class="row-title">AppLovin's ad-stack dominance consolidates as rivals shrink</span><span class="row-gloss">Mediation consolidating around a few scaled winners.</span></span>
+<span class="row-meta"><span class="pill cool">$2.8B · 44% iOS</span><span class="status active">Active</span></span>
+</summary>
+<div class="row-body"><dl class="facts">
+<dt>What</dt><dd>After buying Unity's ad business (Unity Ads + LevelPlay) for $2.8B, AppLovin lifted its iOS ad-revenue share to 44%; MAX runs first-price auctions across 25+ networks.</dd>
+<dt>Where</dt><dd>AppLovin · Unity LevelPlay · Moloco · Liftoff</dd>
+<dt>When</dt><dd><span class="pill cool">Live</span>Deal closed</dd>
+<dt>Impact</dt><dd>The waterfall economics every Connect-distributed game lives on are set by fewer, larger players — now also under legal scrutiny (§ 01, Focus).</dd>
+<dt>Next</dt><dd>JAMS arbitration with Unity; further bidding-protocol shifts.</dd>
+</dl><a class="hot-src" href="https://www.tradingpedia.com/2026/10/02/applovin-slides-as-court-declines-bid-to-halt-unity-ad-tool/" target="_blank" rel="noopener">Source →</a></div>
+</details>
+
+<details class="row hot" id="h06" style="--accent:#c65cdf">
+<summary>
+<span class="row-head"><span class="row-title">Epic Games Store rides a carrier pre-install channel</span><span class="row-gloss">A games-first rival across iOS, Android, PC — in Brazil too.</span></span>
+<span class="row-meta"><span class="pill cool">Live</span><span class="status active">Active</span></span>
+</summary>
+<div class="row-body"><dl class="facts">
+<dt>What</dt><dd>Epic's mobile store is on Android worldwide and on iOS in the EU under the DMA; it ships on alternative stores including AltStore PAL and Aptoide's iOS store in the EU, with Brazil open.</dd>
+<dt>Where</dt><dd>Epic Games Store · iOS/Android/PC · EU, BR</dd>
+<dt>When</dt><dd><span class="pill cool">Live</span>Rolling out</dd>
+<dt>Impact</dt><dd>A well-funded games-first competitor with a growing pre-install footprint directly contests Aptoide's multi-platform distribution pitch.</dd>
+<dt>Next</dt><dd>Catalogue depth and new carrier/OEM pre-install deals.</dd>
+</dl><a class="hot-src" href="https://store.epicgames.com/news/epic-games-store-available-now-on-mobile" target="_blank" rel="noopener">Source →</a></div>
+</details>
+
+</div>
+
+<div class="sec"><span class="sec-num">§ 03</span><span class="sec-line"></span><span class="sec-num" style="font-size:0.9rem">On watch</span></div>
+
+<div class="watchlist">
+<ul>
+<li><strong>Registered App Stores program, non-US rollout</strong> — Google's paid (~$5,000/yr) in-Play distribution path for third-party stores is slated for markets outside the US in a 2026 Android release; the terms decide how cheaply Aptoide could ride Play's install flow. <a class="watch-src" href="https://support.google.com/googleplay/android-developer/answer/14159750" target="_blank" rel="noopener">Source · Google</a></li>
+<li><strong>UK alt-distribution opening</strong> — Apple and Google carry CMA Strategic Market Status, and steering-conduct measures could force a UK iOS alt-marketplace opening — the next geo where Aptoide's iOS store could launch, alongside new entrants like Skich. <a class="watch-src" href="https://www.gov.uk/cma-cases/investigation-into-apples-and-googles-mobile-ecosystems" target="_blank" rel="noopener">Source · CMA</a></li>
+<li><strong>MGA 2026 app-store benchmark</strong> — PocketGamer's Mobile Games Awards named HUAWEI AppGallery its Leading App Store Experience, with Aptoide, Epic, Skich, Samsung, TapTap and OEM stores shortlisted — a read on how Connect's distribution peers are perceived. <a class="watch-src" href="https://www.pocketgamer.biz/mga2026/winners/leading-app-store-experience/" target="_blank" rel="noopener">Source · PocketGamer.biz</a></li>
+</ul>
+</div>
+
+<div class="footer">
+Generated 2026-10-13T00:00:00Z · Aptoide Connect daily mobile gaming distribution brief.
+<div class="legend">
+<span class="chip ios-store">iOS store</span>
+<span class="chip android-store">Android store</span>
+<span class="chip d2c">D2C</span>
+<span class="chip mor">MoR</span>
+<span class="chip ad-network">Ad network</span>
+<span class="chip mmp">MMP</span>
+<span class="chip subscription">Subscription</span>
+<span class="chip m-and-a">M&A</span>
+<span class="chip partnership">Partnership</span>
+</div>
+</div>
+
+</div>
+</body>
+</html>
