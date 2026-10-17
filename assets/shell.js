@@ -62,17 +62,6 @@
       : "No brief generated since " + latest + ". The scheduled run may have failed.";
   }
 
-  /* ---------- section links keep the day you are reading ---------- */
-  function paintSectionLinks(date) {
-    Array.prototype.forEach.call(document.querySelectorAll(".sec-chip"), function (chip) {
-      var kind = chip.dataset.kind;
-      if (kind === data.kind) return;
-      // only carry the date over if that section actually has that day
-      var has = (data.kindDates[kind] || []).indexOf(date) > -1;
-      chip.href = "../" + kind + "/" + (has ? "?d=" + date : "");
-    });
-  }
-
   function showToast(message) {
     toast.textContent = message;
     toast.classList.add("show");
@@ -106,7 +95,6 @@
     }
     document.title = data.pageTitle + " · " + date;
     rawLink.href = briefUrl(data.kind, date);
-    paintSectionLinks(date);
     setProgress(0);
     toTop.classList.remove("show");
     topbar.classList.remove("is-condensed");
@@ -219,7 +207,6 @@
     history.replaceState({ d: latest }, "", "./");
     showToast("That day isn't in the archive — showing the latest brief.");
   }
-  paintSectionLinks(requested.date);
   rawLink.href = briefUrl(data.kind, requested.date);
   // the server-rendered brief can finish loading before this script runs,
   // in which case the load event above never fires for it

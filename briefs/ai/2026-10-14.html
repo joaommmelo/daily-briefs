@@ -73,8 +73,8 @@ h1 .accent{background:linear-gradient(90deg,var(--focus),var(--urgent) 55%,var(-
 .focus-wrap{padding:2px;border-radius:24px;background:linear-gradient(135deg,#ffb06c 0%,#ff5c7c 40%,#c96cff 75%,#6d8cff 100%);background-size:220% 220%;animation:focusShift 9s ease-in-out infinite;box-shadow:0 24px 60px -34px rgba(255,92,124,0.7),0 10px 40px -30px rgba(155,114,255,0.7)}
 @keyframes focusShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 .focus-inner{background:linear-gradient(180deg,var(--bg-2),var(--bg) 92%);border-radius:22px;padding:24px 26px 10px}
-.fa-head{display:flex;align-items:baseline;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--rule-strong)}
-.fa-head h2{font-size:1.15rem;font-weight:800;flex:1}
+.fa-head{padding-bottom:10px;border-bottom:1px solid var(--rule-strong)}
+.fa-head h2{font-size:1.15rem;font-weight:800}
 .fa-head .count{font-size:0.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-mute)}
 .fa-item{position:relative;display:grid;grid-template-columns:30px 1fr 104px;gap:0 20px;padding:28px 0}
 .fa-item+.fa-item::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--focus) 65%,transparent),rgba(242,243,255,.20) 13%,rgba(242,243,255,.13) 65%,transparent);box-shadow:0 0 12px -2px rgba(255,149,84,.32)}
@@ -164,11 +164,6 @@ details.row.hot .row-body{padding:2px 14px 18px 14px}
 .legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 
 @media(max-width:860px){
-  .fa-item{grid-template-columns:1fr}
-  .fa-num{display:none}
-  .fa-count{text-align:left;display:flex;align-items:center;gap:10px;margin-top:14px}
-  .fa-count .u{margin-top:0}
-  .fa-count .status{margin-top:0}
   .fa-facts{grid-template-columns:1fr}
 }
 @media(max-width:720px){
@@ -178,6 +173,48 @@ details.row.hot .row-body{padding:2px 14px 18px 14px}
   details.row>summary{flex-wrap:wrap}
   .row-head{flex:1 1 100%;order:3}
   .row-body{padding-left:14px}
+}
+
+/* type scale + layout refresh */
+:root{--fs-hero:3.1rem;--fs-display:2.5rem;--fs-section:1.35rem;--fs-item:1.15rem;--fs-row:1.02rem;--fs-body:0.95rem;--fs-small:0.85rem;--fs-meta:0.75rem;--fs-label:0.64rem}
+.datestamp .d{font-size:var(--fs-hero)}
+h1{font-size:var(--fs-display)}
+.sec-title,.fa-head h2{font-size:var(--fs-section);font-weight:800}
+.fa-title{font-size:var(--fs-item);margin:0 0 14px}
+.row-title,.tldr a{font-size:var(--fs-row)}
+.row-title{font-weight:700}
+.fa-facts dd,.facts dd,.fa-angle .b,.sa-body,.watchlist li{font-size:var(--fs-body)}
+.row-gloss,.tl-gloss,.focus-src,.hot-src,.news-src,.watch-src,.footer{font-size:var(--fs-small)}
+.row-date,.tl-when,.kicker,.datestamp .m{font-size:var(--fs-meta)}
+.fa-facts dt,.facts dt,.chip,.status,.pill,.fa-angle .l,.sa-label,.tldr-label{font-size:var(--fs-label)}
+.fa-item{display:block;padding:26px 0}
+.fa-count{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:0 0 12px;text-align:left}
+.fa-count .status{margin:0}
+.fa-clock{--c:var(--urgent);display:inline-flex;align-items:baseline;gap:7px;padding:5px 12px;border-radius:999px;background:color-mix(in srgb,var(--c) 14%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 45%,transparent)}
+.fa-clock.new,.fa-clock.live{--c:var(--mint)}
+.fa-clock.launching{--c:var(--sky)}
+.fa-clock.pending{--c:var(--amber)}
+.fa-clock.active{--c:var(--violet)}
+.fa-clock.watch{--c:var(--cool)}
+.fa-count .fa-clock .n{display:inline;font-size:var(--fs-row);font-weight:800;line-height:1;background:none;color:color-mix(in srgb,var(--c) 70%,#fff);-webkit-text-fill-color:currentColor}
+.fa-count .fa-clock .u{display:inline;margin:0;font-size:var(--fs-meta);font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim)}
+.fa-facts{gap:18px 26px;margin-top:18px}
+h1,.sec-title,.fa-head h2,.fa-title,.row-title{text-wrap:balance}
+.row-kicker{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:6px}
+.row-date{width:auto;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:none;-webkit-text-fill-color:var(--focus);color:var(--focus);line-height:1.2}
+details.row>summary{padding:18px 14px 14px}
+details.row[open]>summary{background:none}
+.row-body,details.row.hot .row-body{padding:10px 14px 22px}
+.facts{display:grid;gap:18px}
+@media(min-width:861px){.news .facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 26px}}
+@media(max-width:860px){
+  :root{--fs-hero:2.4rem;--fs-display:2rem;--fs-section:1.2rem;--fs-item:1.08rem;--fs-row:1rem}
+}
+@media(max-width:720px){
+  details.row>summary{flex-wrap:nowrap}
+  .row-head{flex:1;order:0}
+  details.row.hot>summary{flex-wrap:wrap}
+  details.row.hot .row-head{flex:1 1 100%;order:3}
 }
 </style>
 </head>
@@ -206,11 +243,11 @@ details.row.hot .row-body{padding:2px 14px 18px 14px}
 
   <!-- FOCUS -->
   <div class="focus-wrap"><div class="focus-inner">
-    <div class="fa-head"><h2>Focus today — do not scroll past</h2><span class="count">3 items · 2 on a clock</span></div>
+    <div class="fa-head"><h2>Focus today — do not scroll past</h2></div>
 
     <div class="fa-item" id="f01">
-      <div class="fa-num">01</div>
-      <div>
+      <div class="fa-body">
+        <div class="fa-count"><span class="fa-clock imminent"><span class="n">5</span><span class="u">days left</span></span><span class="status imminent">Imminent</span></div>
         <h3 class="fa-title">GitHub Copilot retires six models Oct 19 — re-pin before the silent swap</h3>
         <div class="fa-angle"><span class="l">Daily-use angle</span><span class="b">If your coding agent pins GPT-5.5 or Grok 4.5 in Copilot, it auto-maps to a successor Oct 19 — re-pin now to avoid a surprise model mid-review this week.</span></div>
         <dl class="fa-facts">
@@ -221,12 +258,11 @@ details.row.hot .row-body{padding:2px 14px 18px 14px}
         </dl>
         <a class="focus-src" href="https://github.blog/changelog/2026-09-18-upcoming-deprecation-of-selected-github-copilot-models-in-mid-october" target="_blank" rel="noopener">Source · GitHub Changelog</a>
       </div>
-      <div class="fa-count"><span class="n">5</span><span class="u">days left</span><span class="status imminent">Imminent</span></div>
     </div>
 
     <div class="fa-item" id="f03">
-      <div class="fa-num">02</div>
-      <div>
+      <div class="fa-body">
+        <div class="fa-count"><span class="fa-clock imminent"><span class="n">15</span><span class="u">days left</span></span><span class="status imminent">Imminent</span></div>
         <h3 class="fa-title">Nano Banana 2.1 is GA — the old image model shuts down Oct 29</h3>
         <div class="fa-angle"><span class="l">Daily-use angle</span><span class="b">Generating mockup or marketing imagery from a prompt via the Gemini image API — swap the model ID now and regression-test character and text rendering before the old one fails.</span></div>
         <dl class="fa-facts">
@@ -237,12 +273,11 @@ details.row.hot .row-body{padding:2px 14px 18px 14px}
         </dl>
         <a class="focus-src" href="https://smartscope.blog/en/blog/gemini-nano-banana-21-api-pricing-migration-2026/" target="_blank" rel="noopener">Source · SmartScope (Google changelog)</a>
       </div>
-      <div class="fa-count"><span class="n">15</span><span class="u">days left</span><span class="status imminent">Imminent</span></div>
     </div>
 
     <div class="fa-item" id="f02">
-      <div class="fa-num">03</div>
-      <div>
+      <div class="fa-body">
+        <div class="fa-count"><span class="status new">New</span></div>
         <h3 class="fa-title">Gemini 4 Argon reaches the Gemini app and Antigravity</h3>
         <div class="fa-angle"><span class="l">Daily-use angle</span><span class="b">A frontier model tuned for long-running software and knowledge work — an alternative to Opus 5.5 / GPT-6 for whole-repo review and multi-step research, reachable today only on paid tiers.</span></div>
         <dl class="fa-facts">
@@ -253,89 +288,70 @@ details.row.hot .row-body{padding:2px 14px 18px 14px}
         </dl>
         <a class="focus-src" href="https://9to5google.com/2026/10/13/gemini-app-4-argon" target="_blank" rel="noopener">Source · 9to5Google</a>
       </div>
-      <div class="fa-count"><span class="n calm">LIVE</span><span class="u">paid tiers</span><span class="status new">New</span></div>
     </div>
 
   </div></div>
 
   <!-- SECTION 01 -->
-  <div class="sec"><div class="sec-head"><span class="sec-num">§ 01</span><span class="sec-title">New this week</span><span class="sec-line"></span></div></div>
+  <div class="sec"><div class="sec-head"><span class="sec-title">New this week</span><span class="sec-line"></span></div></div>
   <div class="news">
 
     <details class="row" open>
       <summary>
-        <span class="row-date">13<small>Mon</small></span>
-        <span class="row-head"><span class="row-title">Gemini 4 Argon rolls out to the Gemini app and Antigravity</span><span class="row-gloss">Google's new flagship arrives on paid tiers for coding and knowledge work.</span></span>
-        <span class="row-meta"><div class="chips"><span class="chip model">Model</span></div></span>
+        <span class="row-head"><span class="row-kicker"><span class="row-date">Tue 13 Oct</span><span class="chip model">Model</span></span><span class="row-title">Gemini 4 Argon rolls out to the Gemini app and Antigravity</span><span class="row-gloss">Google's new flagship arrives on paid tiers for coding and knowledge work.</span></span>
       </summary>
       <div class="row-body">
-        <div class="sub">Argon — announced ~Sep 30 after delays — began reaching AI Pro/Ultra on Oct 13; Antigravity desktop/CLI gate it to Ultra. 1M-token output, intro pricing $2/$10 per MTok.</div>
-        <div class="why"><span class="wl">Why you</span>A third frontier option for single-pass Angular / Next.js repo review and multi-step competitor research, beside Opus 5.5 and GPT-6 on your evaluation shortlist.</div>
+        <dl class="facts"><div><dt>What</dt><dd>Argon — announced ~Sep 30 after delays — began reaching AI Pro/Ultra on Oct 13; Antigravity desktop/CLI gate it to Ultra. 1M-token output, intro pricing $2/$10 per MTok.</dd></div><div><dt>Why you</dt><dd>A third frontier option for single-pass Angular / Next.js repo review and multi-step competitor research, beside Opus 5.5 and GPT-6 on your evaluation shortlist.</dd></div></dl>
         <a class="news-src" href="https://9to5google.com/2026/10/13/gemini-app-4-argon" target="_blank" rel="noopener">Source · 9to5Google</a>
       </div>
     </details>
 
     <details class="row" open>
       <summary>
-        <span class="row-date">19<small>Sun</small></span>
-        <span class="row-head"><span class="row-title">GitHub Copilot's six-model retirement lands Oct 19 — re-pin now</span><span class="row-gloss">Six pinned models disappear from Copilot's picker and auto-map to successors.</span></span>
-        <span class="row-meta"><div class="chips"><span class="chip coding-agent">Coding agent</span></div></span>
+        <span class="row-head"><span class="row-kicker"><span class="row-date">Mon 19 Oct</span><span class="chip coding-agent">Coding agent</span></span><span class="row-title">GitHub Copilot's six-model retirement lands Oct 19 — re-pin now</span><span class="row-gloss">Six pinned models disappear from Copilot's picker and auto-map to successors.</span></span>
       </summary>
       <div class="row-body">
-        <div class="sub">Gemini 3.7 Flash, GPT-5.5/5.4/5.4-mini, GPT-5 mini and Grok 4.5 go on Oct 19 across chat, edits, agent and completions. Enterprise/Business auto-enable successors unless defaults are off.</div>
-        <div class="why"><span class="wl">Why you</span>Any teammate pinning GPT-5.5 or Grok 4.5 in Copilot for FE code review gets a silent model swap — re-pin to 5.6 Sol / 4.6 before Sunday.</div>
+        <dl class="facts"><div><dt>What</dt><dd>Gemini 3.7 Flash, GPT-5.5/5.4/5.4-mini, GPT-5 mini and Grok 4.5 go on Oct 19 across chat, edits, agent and completions. Enterprise/Business auto-enable successors unless defaults are off.</dd></div><div><dt>Why you</dt><dd>Any teammate pinning GPT-5.5 or Grok 4.5 in Copilot for FE code review gets a silent model swap — re-pin to 5.6 Sol / 4.6 before Sunday.</dd></div></dl>
         <a class="news-src" href="https://github.blog/changelog/2026-09-18-upcoming-deprecation-of-selected-github-copilot-models-in-mid-october" target="_blank" rel="noopener">Source · GitHub Changelog</a>
       </div>
     </details>
 
     <details class="row" open>
       <summary>
-        <span class="row-date">07<small>Tue</small></span>
-        <span class="row-head"><span class="row-title">Nano Banana 2.1 goes GA — old image model retires Oct 29</span><span class="row-gloss">Gemini's image model gets a stable successor; the old ID is deprecated.</span></span>
-        <span class="row-meta"><div class="chips"><span class="chip model">Model</span></div></span>
+        <span class="row-head"><span class="row-kicker"><span class="row-date">Wed 7 Oct</span><span class="chip model">Model</span></span><span class="row-title">Nano Banana 2.1 goes GA — old image model retires Oct 29</span><span class="row-gloss">Gemini's image model gets a stable successor; the old ID is deprecated.</span></span>
       </summary>
       <div class="row-body">
-        <div class="sub">gemini-nano-banana-2.1 went Stable Oct 7 (no free tier); predecessor gemini-3.1-flash-image was deprecated Oct 6 and shuts down Oct 29. The 512px tier is gone — 1K is now cheapest.</div>
-        <div class="why"><span class="wl">Why you</span>Any Connect script generating store-listing or one-pager imagery via the Gemini image API needs the new model ID and a character/text-rendering recheck before Oct 29.</div>
+        <dl class="facts"><div><dt>What</dt><dd>gemini-nano-banana-2.1 went Stable Oct 7 (no free tier); predecessor gemini-3.1-flash-image was deprecated Oct 6 and shuts down Oct 29. The 512px tier is gone — 1K is now cheapest.</dd></div><div><dt>Why you</dt><dd>Any Connect script generating store-listing or one-pager imagery via the Gemini image API needs the new model ID and a character/text-rendering recheck before Oct 29.</dd></div></dl>
         <a class="news-src" href="https://smartscope.blog/en/blog/gemini-nano-banana-21-api-pricing-migration-2026/" target="_blank" rel="noopener">Source · SmartScope</a>
       </div>
     </details>
 
     <details class="row" open>
       <summary>
-        <span class="row-date">07<small>Tue</small></span>
-        <span class="row-head"><span class="row-title">Claude Haiku 5.5 ships and becomes Claude Code's default small model</span><span class="row-gloss">Cheap high-volume model plus a 1M-context Claude Code default swap.</span></span>
-        <span class="row-meta"><div class="chips"><span class="chip coding-agent">Coding agent</span><span class="chip pricing">Pricing</span></div></span>
+        <span class="row-head"><span class="row-kicker"><span class="row-date">Wed 7 Oct</span><span class="chip coding-agent">Coding agent</span><span class="chip pricing">Pricing</span></span><span class="row-title">Claude Haiku 5.5 ships and becomes Claude Code's default small model</span><span class="row-gloss">Cheap high-volume model plus a 1M-context Claude Code default swap.</span></span>
       </summary>
       <div class="row-body">
-        <div class="sub">Haiku 5.5 landed Oct 7 at $0.10/$0.50 per MTok for high-volume sub-agent work; Claude Code v2.1.293 (Oct 7) defaults to it with a 1M context, and v2.1.294 (Oct 8) fixed hook enforcement.</div>
-        <div class="why"><span class="wl">Why you</span>Cheaper fan-out for bulk tasks — lint sweeps, test scaffolding, log triage across the Node/Express backend — without burning Opus-tier tokens on each sub-agent.</div>
+        <dl class="facts"><div><dt>What</dt><dd>Haiku 5.5 landed Oct 7 at $0.10/$0.50 per MTok for high-volume sub-agent work; Claude Code v2.1.293 (Oct 7) defaults to it with a 1M context, and v2.1.294 (Oct 8) fixed hook enforcement.</dd></div><div><dt>Why you</dt><dd>Cheaper fan-out for bulk tasks — lint sweeps, test scaffolding, log triage across the Node/Express backend — without burning Opus-tier tokens on each sub-agent.</dd></div></dl>
         <a class="news-src" href="https://www.morphllm.com/best-ai-coding-agents-2026" target="_blank" rel="noopener">Source · Morph coding leaderboard</a>
       </div>
     </details>
 
     <details class="row" open>
       <summary>
-        <span class="row-date">07<small>Tue</small></span>
-        <span class="row-head"><span class="row-title">GPT-6 becomes ChatGPT's default; Intelligent UI reaches the free tier</span><span class="row-gloss">ChatGPT's new default model and interactive-UI feature widen access.</span></span>
-        <span class="row-meta"><div class="chips"><span class="chip model">Model</span></div></span>
+        <span class="row-head"><span class="row-kicker"><span class="row-date">Wed 7 Oct</span><span class="chip model">Model</span></span><span class="row-title">GPT-6 becomes ChatGPT's default; Intelligent UI reaches the free tier</span><span class="row-gloss">ChatGPT's new default model and interactive-UI feature widen access.</span></span>
       </summary>
       <div class="row-body">
-        <div class="sub">GPT-6 became ChatGPT's default Oct 7 (Sol on paid plans), and Intelligent UI — which adds charts, buttons and task tools into a chat — rolled to Free and Go on Oct 8.</div>
-        <div class="why"><span class="wl">Why you</span>Interactive ChatGPT replies can draft a quick roadmap chart or a one-pager layout inline, now reachable from any teammate's free account for PRD and status drafting.</div>
+        <dl class="facts"><div><dt>What</dt><dd>GPT-6 became ChatGPT's default Oct 7 (Sol on paid plans), and Intelligent UI — which adds charts, buttons and task tools into a chat — rolled to Free and Go on Oct 8.</dd></div><div><dt>Why you</dt><dd>Interactive ChatGPT replies can draft a quick roadmap chart or a one-pager layout inline, now reachable from any teammate's free account for PRD and status drafting.</dd></div></dl>
         <a class="news-src" href="https://letsdatascience.com/news/openai-brings-gpt-6-and-intelligent-ui-to-chatgpt-4f0d797c" target="_blank" rel="noopener">Source · LetsDataScience</a>
       </div>
     </details>
 
     <details class="row" open>
       <summary>
-        <span class="row-date">08<small>Wed</small></span>
-        <span class="row-head"><span class="row-title">Google Cloud pushes a Gemini "agent for work" into the enterprise suite</span><span class="row-gloss">Gemini Enterprise agent positioned as the one assistant across Google Cloud.</span></span>
-        <span class="row-meta"><div class="chips"><span class="chip research-tools">Research tools</span></div></span>
+        <span class="row-head"><span class="row-kicker"><span class="row-date">Thu 8 Oct</span><span class="chip research-tools">Research tools</span></span><span class="row-title">Google Cloud pushes a Gemini "agent for work" into the enterprise suite</span><span class="row-gloss">Gemini Enterprise agent positioned as the one assistant across Google Cloud.</span></span>
       </summary>
       <div class="row-body">
-        <div class="sub">Google Cloud introduced a Gemini agent for work on Oct 8, framing Gemini as the single enterprise assistant across its stack as the agent race intensifies.</div>
-        <div class="why"><span class="wl">Why you</span>If Connect runs on Google Workspace, an in-suite agent that summarizes docs and threads could shortcut meeting-prep and stakeholder-update drafting — worth a scoped trial, not a switch.</div>
+        <dl class="facts"><div><dt>What</dt><dd>Google Cloud introduced a Gemini agent for work on Oct 8, framing Gemini as the single enterprise assistant across its stack as the agent race intensifies.</dd></div><div><dt>Why you</dt><dd>If Connect runs on Google Workspace, an in-suite agent that summarizes docs and threads could shortcut meeting-prep and stakeholder-update drafting — worth a scoped trial, not a switch.</dd></div></dl>
         <a class="news-src" href="https://www.cnbc.com/2026/10/08/google-cloud-introduces-gemini-agent-for-work-as-ai-race-heats-up.html" target="_blank" rel="noopener">Source · CNBC</a>
       </div>
     </details>
@@ -343,7 +359,7 @@ details.row.hot .row-body{padding:2px 14px 18px 14px}
   </div>
 
   <!-- SECTION 02 -->
-  <div class="sec"><div class="sec-head"><span class="sec-num">§ 02</span><span class="sec-title">Hot topics · still in play</span><span class="sec-line"></span></div></div>
+  <div class="sec"><div class="sec-head"><span class="sec-title">Hot topics · still in play</span><span class="sec-line"></span></div></div>
   <div class="hot-grid">
 
     <details class="row hot" id="h01" style="--accent:#9b72ff">
@@ -401,7 +417,7 @@ details.row.hot .row-body{padding:2px 14px 18px 14px}
     <details class="row hot" id="h05" style="--accent:#ffbe3d">
       <summary>
         <span class="row-head"><span class="row-title">Gemini's free tier is now Flash-Lite only</span><span class="row-gloss">Google reshuffled which Gemini models each subscription tier can use.</span></span>
-        <span class="row-meta"><span class="pill cool">Live</span><span class="status live">Live</span></span>
+        <span class="row-meta"><span class="status live">Live</span></span>
       </summary>
       <div class="row-body"><dl class="facts">
         <div><dt>What</dt><dd>From Oct 9, personal accounts without a subscription are limited on model access; Flash and Pro sit behind AI Pro/Ultra, which also get Argon first.</dd></div>
@@ -414,7 +430,7 @@ details.row.hot .row-body{padding:2px 14px 18px 14px}
   </div>
 
   <!-- SECTION 03 -->
-  <div class="sec"><div class="sec-head"><span class="sec-num">§ 03</span><span class="sec-title">On watch</span><span class="sec-line"></span></div></div>
+  <div class="sec"><div class="sec-head"><span class="sec-title">On watch</span><span class="sec-line"></span></div></div>
   <div class="watchlist">
     <ul>
       <li><strong>Argon's broad availability</strong> — Google gave no public-release date for Gemini 4 Argon beyond paid API and Ultra, and shelved Gemini 3.5 Pro; watch for a general-access date and independent coding benchmarks before committing. <a class="watch-src" href="https://www.deeplearning.ai/the-batch/argon-a-low-hallucination-model-build-for-knowledge-work" target="_blank" rel="noopener">Source · The Batch</a></li>

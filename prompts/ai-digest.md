@@ -73,7 +73,7 @@ Ties within a tier go to the item with the clearer Connect-workflow hook.
 
 ## 2. Categorize each finding
 
-- **NEW THIS WEEK** — tools that shipped, updated, or changed price within the 7-day window. Include: date, chips (tags), a ≤12-word headline, a ≤30-word sub, "Why you" note tying it to one of João's workflows, **and a clickable source link** (primary source preferred).
+- **NEW THIS WEEK** — tools that shipped, updated, or changed price within the 7-day window. Include: date, chips (tags), a ≤10-word headline, a `What` (≤20 words), a `Why you` tying it to one of João's workflows, **and a clickable source link** (primary source preferred).
 - **HOT TOPICS (still in play)** — ongoing tool threads that are not brand-new but are still the default choice or still worth a switch. Between 4 and 8 items. Each card ends with its source link.
 - **ON WATCH** — tools in limited preview, waitlist, or research preview with no clear try-today path yet. If João could open it this week, it belongs in Hot Topics (or Focus Today via the promotion rule below), not here. Each bullet still carries its own source link.
 
@@ -101,24 +101,29 @@ Deadline distance is a tiebreaker, not a gate. A tool he'd actually use tomorrow
 
 ## 3. Writing rules — length budget
 
-The brief is a **three-minute morning scan**, not a report. Every text field has a **hard word cap**. When the
-content does not fit, **cut a fact — never compress it into subclauses**. A field that overflows is trying to say
-two things: keep the one that changes what João does today, and let the source link carry the rest.
+The brief is a **TLDR**, not a report: for each topic that matters to João, what happened, what is happening, and
+what is going to happen — in that order, and nothing else. He should finish a card without effort and without
+boredom; anyone who wants the detail clicks the source link, which is why every item carries one. If a card reads
+like a changelog or an analyst note, it has failed, however accurate it is.
+
+Every text field has a **hard word cap**. When the content does not fit, **cut a fact — never compress it into
+subclauses**. A field that overflows is trying to say two things: keep the one that changes what João does today, and
+let the source link carry the rest.
 
 | Field | Cap | What it must carry |
 |---|---|---|
-| `<h3>` / `.head` | **12 words** | the news itself — who did what |
-| `.row-gloss` | **14 words** | what the topic *is* — shown only while the row is closed |
-| `.tldr` line | **10 + 12 words** | the title, then its own gloss |
-| `What` | **30 words** | one sentence: the mechanism, or the number |
-| `Where` | **10 words** | vendor · surface |
+| `<h3>` / `.head` | **10 words** | the news itself — who did what |
+| `.row-gloss` | **12 words** | what the topic *is* — shown only while the row is closed |
+| `.tldr` line | **8 + 10 words** | the title, then its own gloss |
+| `.fa-angle` body | **20 words** | the one thing João does about it — never a restatement of the headline |
+| `What` | **20 words** | **what happened** — one sentence: the mechanism, or the number |
+| `Where` | **6 words** | vendor · surface |
 | `When` | pill + **4 words** | the date and the distance |
-| `Now` / `Impact` | **20 words** | the state today |
-| `Next` | **15 words** | the next milestone, one clause |
-| `.sub` | **30 words** | what shipped, with the number that matters |
-| `.why` | **25 words** | one concrete tie to João's work |
-| `.sa-body` | **30 words** | the task, what it replaces, try-or-wait |
-| watchlist `<li>` | **30 words** | why it is on the radar — not what it is |
+| `Now` / `Impact` | **15 words** | **what is happening** — the state today |
+| `Next` | **12 words** | **what is going to happen** — the next milestone, one clause |
+| § 01 `Why you` | **18 words** | one concrete tie to João's work |
+| `.sa-body` | **20 words** | the task, what it replaces, try-or-wait |
+| watchlist `<li>` | **20 words** | why it is on the radar — not what it is |
 
 What makes the caps achievable:
 
@@ -128,6 +133,14 @@ What makes the caps achievable:
 - **Never repeat across fields.** If `What` states the date, `When` carries only the pill and the distance.
 - **Delete the hedging.** "appears to", "it is worth noting", "as of mid-week", "reportedly" — cut, or state the doubt once, plainly.
 - **Trim the title too.** A 20-word `<h3>` is a sentence, not a headline.
+- **Past, present, future.** `What` is what happened, `Now` is what is happening, `Next` is what comes. A field that
+  answers a different question — or the same one as its neighbour — gets cut, not reworded.
+- **Write it the way you would say it to him across the desk.** Plain words, full sentences, no shorthand chains. If
+  he would have to re-read it to parse it, rewrite it.
+- **Three names at most.** A list longer than three (models, IDs, countries, SKUs) becomes "GPT-5.5, Grok 4.5 and four
+  others" — the source link has the full list. No `A→B, C→D, E→F` mapping chains.
+- **Identifiers only when he would type them.** A model ID or API name earns its place only if the action is to grep
+  for it or paste it; otherwise use the product name.
 
 Worked example — the same item, before and after:
 
@@ -142,6 +155,13 @@ Worked example — the same item, before and after:
 
 The cut facts (Zuckerberg's post, SWE-Bench Pro, the free credits) either move to the field where they belong —
 `Now` carries the pricing — or go, because the source link has them.
+
+A second one, from a `Now` field that was within its old cap and still unreadable:
+
+> ❌ 24 words: *"Enterprise/Business auto-enable successors unless defaults are off: GPT-5.5/5.4→5.6 Sol, minis→5.6 Luna,
+> Gemini 3.7 Flash→3.8, Grok 4.5→4.6."*
+>
+> ✅ 13 words: *"Business and Enterprise seats switch to each model's successor automatically unless an admin opted out."*
 
 
 ## 4. HTML design spec
@@ -166,6 +186,31 @@ The path is `../../favicon.png` (not `/favicon.png`) because briefs live at `bri
 --mint: #5ee1a6;  --amber: #ffbe3d;  --sky: #5ac8ff;
 ```
 
+### Type scale — one ladder, every selector on it
+
+Every `font-size` on the page comes from one of these tokens on `:root` — no values in between. Each step is visibly
+smaller than the one above, so the levels never blur: a section heading is always larger than the items inside it, an
+item title larger than a row title, body copy larger than its gloss, and a meta line (dates, distances) larger than an
+eyebrow label.
+
+| Token | Desktop | ≤ 860px | Used by |
+|---|---|---|---|
+| `--fs-hero` | 3.1rem | 2.4rem | `.datestamp .d` |
+| `--fs-display` | 2.5rem | 2rem | `h1` |
+| `--fs-section` | 1.35rem | 1.2rem | `.sec-title`, `.fa-head h2` |
+| `--fs-item` | 1.15rem | 1.08rem | `.fa-title` |
+| `--fs-row` | 1.02rem | 1rem | `.row-title`, `.tldr a`, `.fa-clock .n` |
+| `--fs-body` | 0.95rem | 0.95rem | `dd`, `.fa-angle .b`, `.sa-body`, watchlist `li` |
+| `--fs-small` | 0.85rem | 0.85rem | `.row-gloss`, `.tl-gloss`, every source link, `.footer` |
+| `--fs-meta` | 0.75rem | 0.75rem | `.row-date`, `.fa-clock .u`, `.tl-when`, `.kicker`, `.datestamp .m` — 700, uppercase |
+| `--fs-label` | 0.64rem | 0.64rem | `dt`, `.chip`, `.status`, `.pill`, `.fa-angle .l`, `.sa-label`, `.tldr-label` |
+
+Redefine the tokens that change inside the `@media (max-width:860px)` block, on `:root`; do not restate
+individual selectors' sizes in media queries.
+
+Every heading (`h1`, `.sec-title`, `.fa-head h2`, `.fa-title`, `.row-title`) gets `text-wrap: balance`, so a title
+never ends on one orphaned word.
+
 ### Vibrancy rules (keep the page punchy — not muted)
 
 Body background layers **5 radial gradients** for a saturated, aurora-like canvas:
@@ -184,10 +229,10 @@ Font-family: Poppins 400/500/600/700/800. Use `color-mix(in srgb, …)` for acce
 
 Keep every decoration above — the 5 radial gradients, the animated Focus frame, glow stripes, and `color-mix` halos — exactly as specified. These rules only tune **type and spacing** so the brief is easier to read; they do not flatten the look.
 
-- **Roomier line-height.** `body` line-height **1.6** (up from 1.5). Card prose — `.sub`, `.facts dd`, `.sa-body`, `.why`, watchlist `li` — at line-height **≥ 1.55**.
-- **Bigger body copy.** Sentence-length text reads at **0.95rem minimum**: `.facts dd`, `.sub`, `.sa-body`, `.why`, and watchlist `li` all ≥ 0.95rem. Keep small only the true eyebrow labels (uppercase `dt`, `.sa-label`, `.sec-num`, `.chip`, `.status`, the news date `.dow`).
+- **Roomier line-height.** `body` line-height **1.6** (up from 1.5). Card prose — `.facts dd`, `.sa-body`, watchlist `li` — at line-height **≥ 1.55**.
+- **Bigger body copy.** Sentence-length text reads at `--fs-body`: `.facts dd`, `.sa-body` and watchlist `li`. Only the `--fs-meta` and `--fs-label` steps are smaller (see Type scale).
 - **Comfortable measure.** `.wrap` max-width **1080px** (down from ~1180) so prose lines don't run too wide.
-- **More breathing room.** Add ~10–15% vertical rhythm: `.focus-items` / `.hot-grid` gap **≥ 22px**, `.news li` vertical padding **≥ 20px**, and a touch more space between each section head and its content.
+- **More breathing room.** Add ~10–15% vertical rhythm: `.focus-items` / `.hot-grid` gap **≥ 22px**, § 01 summary vertical padding **≥ 16px**, and a touch more space between each section head and its content.
 - **Contrast floor.** Never set sentence-length prose in `--ink-mute` — that token is for eyebrow labels only. Body copy uses `--ink` or `--ink-dim` so it stays legible on the dark canvas.
 
 
@@ -197,7 +242,7 @@ Two structures carry the "read it in three minutes" promise. Both are new — re
 
 **A. "Today in 30 seconds"** — a gradient-framed strip directly under the hero, before Focus Today. **3–5 lines, never
 more.** Each line is a link to the anchor of the item it summarises: the Focus items first, then any Hot-topic item with
-a deadline inside 30 days. Each line is **≤ 12 words** and ends with the distance (`New`, `3 days`, `Live`).
+a deadline inside 30 days. Each line is **≤ 8 + 10 words** (title + gloss) and ends with the distance (`New`, `3 days`, `Live`).
 
 ```html
 <div class="tldr">
@@ -217,12 +262,12 @@ a deadline inside 30 days. Each line is **≤ 12 words** and ends with the dista
 .tldr        padding 2px, border-radius 20px, background linear-gradient(135deg, rgba(255,149,84,0.55), rgba(255,92,124,0.5) 45%, rgba(155,114,255,0.55)),
              box-shadow 0 18px 50px -30px rgba(255,92,124,0.6)
 .tldr-inner  linear-gradient(180deg, var(--bg-2), var(--bg) 88%), border-radius 18px, padding 15px 16px 12px
-.tldr-label  0.66rem, 700, letter-spacing .16em, uppercase, var(--ink-dim); its .dot is the pulsing mint dot
-.tldr a      flex, gap 12px, padding 9px 8px, **no border-radius**, 0.97rem/500, hover background rgba(242,243,255,0.06)
+.tldr-label  var(--fs-label), 700, letter-spacing .16em, uppercase, var(--ink-dim); its .dot is the pulsing mint dot
+.tldr a      flex, gap 12px, padding 9px 8px, **no border-radius**, var(--fs-row)/500, hover background rgba(242,243,255,0.06)
              (the hover fill spans the whole line and lines up with the separators — never a rounded pill inside a square row)
 .tldr li + li  border-top 1px solid var(--rule)
 .tl-dot      7px circle; .new mint, .imminent urgent, .launching sky, .active violet — each with a matching 9px glow
-.tl-when     margin-left auto, 0.74rem, 700, uppercase, var(--ink-mute); turns var(--focus) on row hover
+.tl-when     margin-left auto, var(--fs-meta), 700, uppercase, var(--ink-mute); turns var(--focus) on row hover
 ```
 
 **B. Rows for § 01 and § 02.** Both use native `<details>` (no JavaScript), but they open differently:
@@ -234,24 +279,30 @@ a deadline inside 30 days. Each line is **≤ 12 words** and ends with the dista
 
 Never collapse anything the reader has not seen before: Focus Today stays as cards, § 01 stays open.
 
-§ 01 row — date, headline, chips:
+§ 01 row — a kicker line (date + chips), the headline, then labelled facts. Nothing sits beside the headline but
+the chevron, so on a phone the date and chips never float next to it:
 
 ```html
 <details class="row" open>
   <summary>
-    <span class="row-date">09<small>Thu</small></span>
-    <span class="row-head">Meta ships Muse Spark 1.1 with a public-preview Model API</span>
-    <span class="row-meta"><div class="chips"><span class="chip model">Model</span></div></span>
+    <span class="row-head">
+      <span class="row-kicker"><span class="row-date">Thu 9 Oct</span><span class="chip model">Model</span></span>
+      <span class="row-title">Meta ships Muse Spark 1.1 with a public-preview Model API</span>
+      <span class="row-gloss">…</span>
+    </span>
   </summary>
   <div class="row-body">
-    <div class="sub">…</div>
-    <div class="why">…</div>
+    <dl class="facts">
+      <div><dt>What</dt><dd>…</dd></div>
+      <div><dt>Why you</dt><dd>…</dd></div>
+    </dl>
     <a class="news-src" href="…" target="_blank" rel="noopener">Source · label</a>
   </div>
 </details>
 ```
 
-§ 02 row — headline, the `When` pill, status. The `<dl class="facts">` and the source link go inside `.row-body`:
+§ 02 row — headline, the `When` pill, status. When the pill would only repeat the status word (`Live` next to
+`LIVE`), drop the pill — it must carry a date or a distance. The `<dl class="facts">` and the source link go inside `.row-body`:
 
 ```html
 <details class="row hot" id="h01" style="--accent: #6d8cff">
@@ -266,15 +317,21 @@ Never collapse anything the reader has not seen before: Focus Today stays as car
 ```
 details.row              position relative, border-bottom 0 — the divider is drawn by the next sibling's ::before
 details.row > summary    list-style none (+ ::-webkit-details-marker display none), cursor pointer, flex, gap 12px,
-                         padding 14px, **border-radius 0**, hover background rgba(242,243,255,0.05).
+                         padding 18px 14px 14px, **border-radius 0**, hover background rgba(242,243,255,0.05).
                          Square on purpose: the rows are separated by straight rules, so a rounded hover fill
-                         reads as a misaligned pill. Same for the [open] background and the .hot rows.
+                         reads as a misaligned pill. **No background on [open]** — a tinted summary over an untinted
+                         body splits one item into two bands, with the first fact jammed against the seam.
                          ::after "⌄" pushed right, var(--ink-mute); [open] rotates 180deg and turns var(--focus)
-.row-date                42px, 800/0.95rem, the warm→pink→violet gradient clipped to text; its <small> is the weekday
-                         in 0.58rem uppercase var(--ink-mute) (set -webkit-text-fill-color so it escapes the clip)
-.row-head                flex 1, 0.98rem/600, min-width 0
-.row-meta                flex none, gap 8px — chips, pill, status
-.row-body                padding 2px 14px 18px 68px (§01) / 14px (§02)
+.row-kicker              flex, align-items center, flex-wrap wrap, gap 10px, margin-bottom 6px (§ 01 only)
+.row-date                var(--fs-meta)/700, letter-spacing .08em, uppercase, solid var(--focus) — no gradient clip,
+                         which turns to mud at this size. Format `Thu 9 Oct`, weekday computed from the date, never guessed. It is the day the news **happened**,
+                         inside the window; a future deadline goes in `What`, never here
+.row-head                flex 1, min-width 0; .row-title var(--fs-row)/700
+.row-meta                flex none, gap 8px — pill and status (§ 02 only)
+.row-body                padding 10px 14px 22px — no left indent; the headline and the first fact need ~24px between
+                         them so the facts read as the body of the title, not a continuation of it
+.facts                   grid, one column, gap 18px
+.news .facts             above 860px: two columns (What | Why you), gap 18px 26px — a full-width line is too long to read
 .hot-grid                display block — the cards become a stacked list
 details.row.hot          var(--card), 1px solid var(--rule), border-left 3px solid var(--accent), no ::before stripe,
                          faint 90deg accent wash at 9%, hover inset 0 0 40px -22px var(--accent);
@@ -304,20 +361,22 @@ The `.tldr` lines are built the same way — a short title and its own gloss:
 
 ```
 .row-head              flex column, gap 3px
-.row-title             0.98rem/600, line-height 1.3
-.row-gloss             0.85rem/400, line-height 1.4, var(--ink-dim)
+.row-title             var(--fs-row)/700, line-height 1.3
+.row-gloss             var(--fs-small)/400, line-height 1.4, var(--ink-dim)
 details.row[open] > summary .row-gloss   display none
 .tldr a                align-items flex-start; .tl-dot gets margin-top 7px, .tl-when margin-top 3px
 .tl-text               flex column, gap 2px, min-width 0
-.tl-gloss              0.83rem/400, var(--ink-dim), line-height 1.4
+.tl-gloss              var(--fs-small)/400, var(--ink-dim), line-height 1.4
 ```
 
-Below 720px the summary wraps: `.row-head` takes `flex: 1 1 100%` and `order: 3`, and `.row-body` loses the left indent.
+Below 720px only the § 02 summary wraps (`details.row.hot > summary`): its `.row-head` takes `flex: 1 1 100%` and
+`order: 3`, so the pill and status sit on a line above the headline. The § 01 summary never wraps — its date and chips
+already live in the kicker, and wrapping it strands the chevron on a line of its own.
 
 **Focus Today keeps its cards** — it is the one section that is read, not scanned. Do not convert it to rows.
 
 
-### Focus Today — ranked column with a countdown rail
+### Focus Today — ranked column, clock above the headline
 
 Focus Today is the one section that is **read**, not scanned. It is a single ranked column — never a two-column grid:
 with three items a grid always leaves one card orphaned, and opening or growing one card drags its neighbour's height
@@ -327,60 +386,59 @@ with it. Inside the animated `.focus-wrap` frame:
 <div class="focus-wrap"><div class="focus-inner">
   <div class="fa-head">
     <h2>Focus today — do not scroll past</h2>
-    <span class="count">3 items · 2 on a clock</span>
   </div>
 
   <div class="fa-item" id="f01">
-    <div class="fa-num">01</div>
-    <div>
-      <h3 class="fa-title">Meta's Muse Spark 1.1 hits a public-preview API at a third of the price</h3>
-      <div class="fa-angle"><span class="l">Daily-use angle</span><span class="b">…</span></div>
-      <dl class="fa-facts">
-        <div><dt>What</dt><dd>…</dd></div>
-        <div><dt>Where</dt><dd>…</dd></div>
-        <div><dt>Now</dt><dd>…</dd></div>
-        <div><dt>Next</dt><dd>…</dd></div>
-      </dl>
-      <a class="focus-src" href="…" target="_blank" rel="noopener">Source · label</a>
-    </div>
-    <div class="fa-count">
-      <span class="n">3</span><span class="u">days left</span>
-      <span class="status imminent">Imminent</span>
-    </div>
+    <div class="fa-count"><span class="fa-clock imminent"><span class="n">3</span><span class="u">days left</span></span><span class="status imminent">Imminent</span></div>
+    <h3 class="fa-title">Meta's Muse Spark 1.1 hits a public-preview API at a third of the price</h3>
+    <div class="fa-angle"><span class="l">Daily-use angle</span><span class="b">…</span></div>
+    <dl class="fa-facts">
+      <div><dt>What</dt><dd>…</dd></div>
+      <div><dt>Where</dt><dd>…</dd></div>
+      <div><dt>Now</dt><dd>…</dd></div>
+      <div><dt>Next</dt><dd>…</dd></div>
+    </dl>
+    <a class="focus-src" href="…" target="_blank" rel="noopener">Source · label</a>
   </div>
 </div></div>
 ```
 
-Three things move relative to a plain card:
+How the card reads, top to bottom:
 
-- **The countdown owns the right rail.** `.fa-count` carries the number big (`3` / `1`) with its unit under it
-  (`days left`, `day out`), then the status pill. An item with no deadline shows `LIVE` at a smaller size with
-  `class="n calm"` (a mint→sky gradient) and its unit (`preview`, `GA`). **No `When` row in the facts** — the rail is
-  the `When`, and repeating it wastes a line.
+- **The clock line comes first** — the same kicker idiom as a § 01 row's date + chips. `.fa-clock` is a tinted capsule
+  holding the number and its unit (`3 days left`, `1 day left`), followed by the status pill. The capsule takes the
+  item's status word as a class and that status's colour. **An item with no deadline has no clock** — just the status
+  pill. Never fill the capsule with a label like `LIVE · paid tiers`. **No `When` row in the facts** — the clock is
+  the `When`.
+- **No ordinal numerals** (`01`, `02`, `03`). They told the reader nothing, and next to a countdown they read as a
+  second number competing with it. The `id="f01"`… anchors stay — the `.tldr` lines link to them.
 - **The angle sits directly under the headline**, before the facts. It is the payload; it does not belong at the bottom
   of a five-row list.
-- **The facts run in two columns** (`What` / `Where` on the first row, `Now` / `Next` on the second) because the row is
-  now full-width.
+- **The facts run in two columns** (`What` / `Where` on the first row, `Now` / `Next` on the second); one column below
+  860px.
 
-The `id="f01"`… anchors are what the `.tldr` lines link to, and the `01/02/03` numerals are the visible half of that
-link. Order the items by deadline distance, soonest first.
+Order the items by deadline distance, soonest first; undated items last.
 
 ```
-.fa-head            flex, align-items baseline, gap 12px, padding-bottom 10px, border-bottom 1px solid var(--rule-strong)
-.fa-head h2         1.15rem/800, flex 1;  .count  0.68rem/700, .14em, uppercase, var(--ink-mute)
-.fa-item            position relative, grid 30px / 1fr / 104px, gap 0 20px, padding 28px 0
+.fa-head            padding-bottom 10px, border-bottom 1px solid var(--rule-strong)
+.fa-head h2         var(--fs-section)/800
+.fa-item            position relative, padding 26px 0
 .fa-item + .fa-item::before   the gradient divider below
-.fa-num             0.95rem/800, padding-top 4px, warm→pink→violet gradient clipped to text
-.fa-title           1.2rem/700, line-height 1.3, margin 0 0 12px
-.fa-count           text-align right; .n 1.85rem/800 with the focus→urgent gradient clipped to text
-                    (.n.calm swaps in linear-gradient(135deg,#5ee1a6,#5ac8ff) — set it with **background-image**, not
-                    the `background` shorthand, which resets background-clip and paints a solid block)
-.fa-count .u        0.6rem/700, .14em, uppercase, var(--ink-mute), margin-top 5px
+.fa-count           flex, align-items center, flex-wrap wrap, gap 10px, margin-bottom 12px
+.fa-clock           --c per status (imminent var(--urgent), new/live var(--mint), launching var(--sky),
+                    pending var(--amber), active var(--violet), watch var(--cool));
+                    inline-flex, align-items baseline, gap 7px, padding 5px 12px, border-radius 999px,
+                    background color-mix(in srgb, var(--c) 14%, transparent),
+                    box-shadow inset 0 0 0 1px color-mix(in srgb, var(--c) 45%, transparent)
+.fa-clock .n        var(--fs-row)/800, line-height 1, color color-mix(in srgb, var(--c) 70%, #fff)
+.fa-clock .u        var(--fs-meta)/700, letter-spacing .1em, uppercase, var(--ink-dim)
+.fa-title           var(--fs-item)/700, line-height 1.3, margin 0 0 14px
 .fa-angle           same treatment as .suggested-action (multi-stop gradient, orange border, inset glow, → glyph)
-.fa-facts           grid 2 × minmax(0,1fr), gap 16px 26px, margin-top 16px; each fact wrapped in its own <div>
+.fa-facts           grid 2 × minmax(0,1fr), gap 18px 26px, margin-top 18px; each fact wrapped in its own <div>
 ```
 
-Below 860px the rail moves under the headline as an inline row and the facts collapse to one column.
+**No item count beside the heading** (no "3 items · 2 on a clock"). The column already shows how many items there
+are and each clock shows its own deadline; on a phone the count only squeezes the heading into three lines.
 
 ### Fact labels — label plus a trailing hairline
 
@@ -391,10 +449,10 @@ be confused with a chip.
 
 ```
 .facts dt, .fa-facts dt   flex, align-items center, gap 10px, margin-bottom 6px,
-                          0.6rem/700, letter-spacing .14em, uppercase, colour #ffc79a
+                          var(--fs-label)/700, letter-spacing .14em, uppercase, colour #ffc79a
         dt::after         content "", flex 1, height 1px,
                           background linear-gradient(90deg, rgba(255,199,154,.45), transparent)
-.facts dd, .fa-facts dd   margin 0 (0 0 15px when the facts are a single column), 0.95rem, line-height 1.55
+.facts dd, .fa-facts dd   margin 0 (0 0 15px when the facts are a single column), var(--fs-body), line-height 1.55
 ```
 
 Applies everywhere the `.facts` list appears — Focus items and § 02 rows alike.
@@ -427,14 +485,14 @@ appears above the first item or below the last.
 
 **No scoreboard.** Do not render the 4-tile Act-now / New-this-week / Hot-topics / On-watch row. Section counts are visible in the sections themselves; the tiles duplicated that and were skipped on read.
 
-**TODAY IN 30 SECONDS** — the `.tldr` strip, between the hero and Focus Today. 3–5 links, ≤12 words each, in
+**TODAY IN 30 SECONDS** — the `.tldr` strip, between the hero and Focus Today. 3–5 links, ≤8 + 10 words each, in
 deadline order. This is the only part of the page some mornings get read; make each line stand alone — a title plus a
 gloss that says what it is, never a bare headline.
 
 
-**SECTION TITLES** — `§ 01` / `§ 02` / `§ 03` labels are **gradient text** (`linear-gradient(90deg, var(--focus), var(--urgent) 55%, var(--violet))` clipped to text). The separator line is a `linear-gradient(90deg, var(--rule-strong), transparent 80%)`.
+**SECTION TITLES** — the title alone (`.sec-title`, `--fs-section`/800), **no `§ 01` / `§ 02` / `§ 03` numerals** — they numbered sections nobody refers to by number and competed with the dates and countdowns. The separator line is a `linear-gradient(90deg, var(--rule-strong), transparent 80%)`.
 
-**FOCUS TODAY — do not scroll past** — the ranked column specified above (`.fa-head` + one `.fa-item` per item, numbered `01`…, countdown in the right rail). 2–3 items.
+**FOCUS TODAY — do not scroll past** — the ranked column specified above (`.fa-head` + one `.fa-item` per item, ids `f01`…, clock line above each headline). 2–3 items.
 
 ```
 background: linear-gradient(135deg, #ffb06c 0%, #ff5c7c 40%, #c96cff 75%, #6d8cff 100%);
@@ -454,7 +512,7 @@ Outer shadow combines pink + violet halos. Inside: title bar ("Focus today — d
     <span class="status new">New</span>
   </header>
   <dl class="facts">
-    <dt>What</dt>    <dd class="dim">One sentence, ≤30 words.</dd>
+    <dt>What</dt>    <dd class="dim">One sentence, ≤20 words.</dd>
     <dt>Where</dt>   <dd>Vendor / platform / access surface.</dd>
     <dt>When</dt>    <dd><span class="pill">Live today</span>Exact date</dd>
     <dt>Now</dt>     <dd class="dim">How you access it today (Pro tier, research preview, waitlist, free, etc.).</dd>
@@ -462,7 +520,7 @@ Outer shadow combines pink + violet halos. Inside: title bar ("Focus today — d
   </dl>
   <div class="suggested-action">
     <span class="sa-label">Daily-use angle</span>
-    <span class="sa-body">≤30 words: the everyday task this tool helps with (coding, code review, writing, research, meetings/notes, slides, prototyping…), what it replaces or augments, and whether it's worth trying this week or waiting for GA.</span>
+    <span class="sa-body">≤20 words: the everyday task this tool helps with (coding, code review, writing, research, meetings/notes, slides, prototyping…), what it replaces or augments, and whether it's worth trying this week or waiting for GA.</span>
   </div>
   <a class="focus-src" href="..." target="_blank" rel="noopener">Source · label</a>
 </article>
@@ -481,14 +539,14 @@ Focus item visual rules:
 - Left-gutter `→` glyph with `text-shadow: 0 0 10px rgba(255,149,84,0.8)`.
 - Tiny uppercase `.sa-label` in `var(--focus)`.
 
-**Daily-use angle content guidelines** (≤30 words — one sentence, two at most):
+**Daily-use angle content guidelines** (≤20 words — one sentence):
 - Lead with the **everyday task** the tool helps with, in plain terms — coding, code review, debugging, writing, research, meeting notes, slides/one-pagers, prototyping, ticket/PRD drafting, and the like. Keep it general: describe the tool's day-to-day use, **not** how it slots into Aptoide Connect. Do **not** name the Connect stack (Angular / React+Next / Node / Postgres / Redis) or product surfaces (Developer Console, Partner Console, connect.aptoide.com) here — that project-specific framing belongs in the "Why you" notes, not the Daily-use angle.
 - Say what it **replaces or augments**, concretely but briefly ("single-pass repo review instead of chunking", "drafts slides from a prompt instead of fighting Keynote"). Not generic ("a powerful new tool").
 - Anchor to access reality: "research preview for Pro/Max today", "GA on May 6", "free tier now", "waitlist open".
 - End with the **try/wait signal**: gated preview → "worth the waitlist"; GA/free → "worth trying this week"; price hike or deprecation → "reconsider the subscription / migrate off".
 - Indicative voice ("this replaces…", "this shortcuts…"), not imperative. The reader decides.
 
-**§ 01 NEW THIS WEEK** — section title bar. Inside a `.news` card: one `<details class="row" open>` per item — open on arrival; the summary carries the date, the headline and the chips; the body carries sub + `.why` (mini "Why you" with violet uppercase label tying it to one of João's workflows) + a trailing `<a class="news-src" href="…" target="_blank" rel="noopener">Source · label</a>` link. The source link is mandatory — every row must carry one.
+**§ 01 NEW THIS WEEK** — section title bar. Inside a `.news` card: one `<details class="row" open>` per item — open on arrival; the summary carries the kicker (date + chips) and the headline; the body carries a `dl.facts` with `What` and `Why you` tying it to one of João's workflows + a trailing `<a class="news-src" href="…" target="_blank" rel="noopener">Source · label</a>` link. The source link is mandatory — every row must carry one.
 
 **§ 02 HOT TOPICS · still in play** — 2-column `.hot-grid` of `<article class="hot">` cards. **Same 5-bullet pattern as Focus items** but using `<dt>Impact</dt>` instead of `<dt>Now</dt>` when the tool is already live and being used. Each card:
 - `style="--accent: <hex>"` on the article — picks from palette (violet / sky / urgent / pink / mint / focus-orange).
@@ -501,7 +559,7 @@ Focus item visual rules:
 - Hover: +3px lift, accent-coloured drop-shadow via `box-shadow: 0 16px 38px -18px color-mix(in srgb, var(--accent) 80%, transparent)`.
 - **Do NOT add the Daily-use-angle callout to Hot Topics** — it lives only inside Focus Today.
 
-**§ 03 ON WATCH** — dashed-border `.watchlist` box with small bullet list. No try-today action, but **every bullet still ends with a clickable source link**. Structure each `<li>` as: `<strong>Tool</strong> — ≤30-word framing (why it's on the radar, not what it is). <a class="watch-src" href="…" target="_blank" rel="noopener">Source · label</a>`. Style `.watch-src` the same as `.news-src` (small, violet, inline).
+**§ 03 ON WATCH** — dashed-border `.watchlist` box with small bullet list. No try-today action, but **every bullet still ends with a clickable source link**. Structure each `<li>` as: `<strong>Tool</strong> — ≤20-word framing (why it's on the radar, not what it is). <a class="watch-src" href="…" target="_blank" rel="noopener">Source · label</a>`. Style `.watch-src` the same as `.news-src` (small, violet, inline).
 
 **FOOTER** — "Generated {ISO timestamp}" + chip legend.
 
@@ -557,7 +615,7 @@ Any text outside the `<!doctype html>` … `</html>` range will be stripped, so 
 - **Reversal context is mandatory.** If a change, rollout, price cut, feature removal, or policy move was announced and then reversed / walked back / paused / retracted within the window (or before today), the reversal is mandatory context on the card — in the sub, the Why-you, or both. A story frozen at the most-dramatic announced-but-reverted state will mislead a reader who acts on it today. Applies equally to tier-1 frontier-lab moves and to stack-tool pricing/tier changes. Example: "Anthropic tests removing Claude Code from Pro" must also note that the test was walked back within hours after backlash; "X tool raises prices 3x" must also note if the rollback was announced the next day.
 - **Every item on the page must end with a clickable source link — no exceptions.** Every New-this-week row, every Focus Today card, every Hot Topics card, and every On Watch bullet carries its own `<a>` link (primary source preferred; reputable secondary press as fallback). An item without a source link is not shippable — drop it rather than publish it unsourced.
 - "Why you" notes must tie to a concrete workflow from João's list (Angular / React+Next FE code review, Node/Express + Postgres/Redis backend debugging, API integration debugging, PRD drafting, roadmap prioritization, competitor research, stakeholder slides, meeting notes, incident debug, dependency evaluation, etc.). Name the actual stack and surface (Developer Console, Partner Console, connect.aptoide.com) where it fits. "Good for productivity" is not a why-you; "drafts a Partner Console one-pager from a ticket summary in ~1 minute" is. Billing SDK debugging is **not** a hands-on workflow — those SDKs aren't his team's code.
-- Keep to the word budget in the Writing-rules section — it is a cap, not a target. Count the words on the long fields (`What`, `.sub`, `.sa-body`, watchlist bullets) before you emit them.
+- Keep to the word budget in the Writing-rules section — it is a cap, not a target. Count the words on the long fields (`What`, `.sa-body`, watchlist bullets) before you emit them.
 - Each Focus Today card MUST end with a short Daily-use-angle callout — one or two sentences, naming the everyday task and the access reality, with an explicit try-this-week / wait-for-GA signal. Keep it general and tool-focused, **not** tied to the Connect stack or product surfaces (that lives in "Why you"). Never write an imperative to-do; describe what the tool is used for and when it's reachable.
 - Vibrancy is part of the brief's identity — keep the saturated gradients, glow stripes, and colour-mix halos described above. Do not flatten back to a monochrome card layout.
 - Chip classes must come from the defined set (`coding-agent`, `mcp`, `pm-tool`, `writing`, `research-tools`, `model`, `pricing`, `security`). Pick the closest match — never invent new class names.

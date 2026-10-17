@@ -73,8 +73,8 @@ h1 .accent{background:linear-gradient(90deg,var(--focus),var(--urgent) 55%,var(-
 .focus-wrap{padding:2px;border-radius:24px;background:linear-gradient(135deg,#ffb06c 0%,#ff5c7c 40%,#c96cff 75%,#6d8cff 100%);background-size:220% 220%;animation:focusShift 9s ease-in-out infinite;box-shadow:0 24px 60px -34px rgba(255,92,124,0.7),0 10px 40px -30px rgba(155,114,255,0.7)}
 @keyframes focusShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 .focus-inner{background:linear-gradient(180deg,var(--bg-2),var(--bg) 92%);border-radius:22px;padding:24px 26px 10px}
-.fa-head{display:flex;align-items:baseline;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--rule-strong)}
-.fa-head h2{font-size:1.15rem;font-weight:800;flex:1}
+.fa-head{padding-bottom:10px;border-bottom:1px solid var(--rule-strong)}
+.fa-head h2{font-size:1.15rem;font-weight:800}
 .fa-head .count{font-size:0.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-mute)}
 .fa-item{position:relative;display:grid;grid-template-columns:30px 1fr 104px;gap:0 20px;padding:28px 0}
 .fa-item+.fa-item::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--focus) 65%,transparent),rgba(242,243,255,.20) 13%,rgba(242,243,255,.13) 65%,transparent);box-shadow:0 0 12px -2px rgba(255,149,84,.32)}
@@ -168,11 +168,6 @@ details.row.hot .row-body{padding:2px 14px 18px 14px}
 .legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 
 @media(max-width:860px){
-  .fa-item{grid-template-columns:1fr}
-  .fa-num{display:none}
-  .fa-count{text-align:left;display:flex;align-items:center;gap:10px;margin-top:14px}
-  .fa-count .u{margin-top:0}
-  .fa-count .status{margin-top:0}
   .fa-facts{grid-template-columns:1fr}
 }
 @media(max-width:720px){
@@ -182,6 +177,48 @@ details.row.hot .row-body{padding:2px 14px 18px 14px}
   details.row>summary{flex-wrap:wrap}
   .row-head{flex:1 1 100%;order:3}
   .row-body{padding-left:14px}
+}
+
+/* type scale + layout refresh */
+:root{--fs-hero:3.1rem;--fs-display:2.5rem;--fs-section:1.35rem;--fs-item:1.15rem;--fs-row:1.02rem;--fs-body:0.95rem;--fs-small:0.85rem;--fs-meta:0.75rem;--fs-label:0.64rem}
+.datestamp .d{font-size:var(--fs-hero)}
+h1{font-size:var(--fs-display)}
+.sec-title,.fa-head h2{font-size:var(--fs-section);font-weight:800}
+.fa-title{font-size:var(--fs-item);margin:0 0 14px}
+.row-title,.tldr a{font-size:var(--fs-row)}
+.row-title{font-weight:700}
+.fa-facts dd,.facts dd,.fa-angle .b,.sa-body,.watchlist li{font-size:var(--fs-body)}
+.row-gloss,.tl-gloss,.focus-src,.hot-src,.news-src,.watch-src,.footer{font-size:var(--fs-small)}
+.row-date,.tl-when,.kicker,.datestamp .m{font-size:var(--fs-meta)}
+.fa-facts dt,.facts dt,.chip,.status,.pill,.fa-angle .l,.sa-label,.tldr-label{font-size:var(--fs-label)}
+.fa-item{display:block;padding:26px 0}
+.fa-count{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:0 0 12px;text-align:left}
+.fa-count .status{margin:0}
+.fa-clock{--c:var(--urgent);display:inline-flex;align-items:baseline;gap:7px;padding:5px 12px;border-radius:999px;background:color-mix(in srgb,var(--c) 14%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 45%,transparent)}
+.fa-clock.new,.fa-clock.live{--c:var(--mint)}
+.fa-clock.launching{--c:var(--sky)}
+.fa-clock.pending{--c:var(--amber)}
+.fa-clock.active{--c:var(--violet)}
+.fa-clock.watch{--c:var(--cool)}
+.fa-count .fa-clock .n{display:inline;font-size:var(--fs-row);font-weight:800;line-height:1;background:none;color:color-mix(in srgb,var(--c) 70%,#fff);-webkit-text-fill-color:currentColor}
+.fa-count .fa-clock .u{display:inline;margin:0;font-size:var(--fs-meta);font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim)}
+.fa-facts{gap:18px 26px;margin-top:18px}
+h1,.sec-title,.fa-head h2,.fa-title,.row-title{text-wrap:balance}
+.row-kicker{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:6px}
+.row-date{width:auto;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:none;-webkit-text-fill-color:var(--focus);color:var(--focus);line-height:1.2}
+details.row>summary{padding:18px 14px 14px}
+details.row[open]>summary{background:none}
+.row-body,details.row.hot .row-body{padding:10px 14px 22px}
+.facts{display:grid;gap:18px}
+@media(min-width:861px){.news .facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 26px}}
+@media(max-width:860px){
+  :root{--fs-hero:2.4rem;--fs-display:2rem;--fs-section:1.2rem;--fs-item:1.08rem;--fs-row:1rem}
+}
+@media(max-width:720px){
+  details.row>summary{flex-wrap:nowrap}
+  .row-head{flex:1;order:0}
+  details.row.hot>summary{flex-wrap:wrap}
+  details.row.hot .row-head{flex:1 1 100%;order:3}
 }
 </style>
 </head>
@@ -211,11 +248,11 @@ details.row.hot .row-body{padding:2px 14px 18px 14px}
 
   <!-- FOCUS -->
   <div class="focus-wrap"><div class="focus-inner">
-    <div class="fa-head"><h2>Focus today — do not scroll past</h2><span class="count">3 items · 1 on a clock</span></div>
+    <div class="fa-head"><h2>Focus today — do not scroll past</h2></div>
 
     <div class="fa-item" id="f01">
-      <div class="fa-num">01</div>
-      <div>
+      <div class="fa-body">
+        <div class="fa-count"><span class="fa-clock imminent"><span class="n">13</span><span class="u">days left</span></span><span class="status imminent">Imminent</span></div>
         <h3 class="fa-title">Google Play's Oct 28 deadline — location-scope rules plus wider child-safety policy</h3>
         <div class="fa-angle"><span class="l">Impact on Connect</span><span class="b">From Oct 28, Play's Location Permissions and expanded Child Safety rules apply; app and game submissions routed through the Developer Console must meet them or face downstream rejection.</span></div>
         <dl class="fa-facts">
@@ -226,12 +263,11 @@ details.row.hot .row-body{padding:2px 14px 18px 14px}
         </dl>
         <a class="focus-src" href="https://developer.android.com/distribute/play-policies" target="_blank" rel="noopener">Source · Google Play policies</a>
       </div>
-      <div class="fa-count"><span class="n">13</span><span class="u">days left</span><span class="status imminent">Imminent</span></div>
     </div>
 
     <div class="fa-item" id="f02">
-      <div class="fa-num">02</div>
-      <div>
+      <div class="fa-body">
+        <div class="fa-count"><span class="status new">New</span></div>
         <h3 class="fa-title">Google Play's post-Epic Catalog Access fees go live for US developers</h3>
         <div class="fa-angle"><span class="l">Impact on Connect</span><span class="b">Play now shares enrolled US developers' listings to registered third-party US stores, but downloads still route through Play with its service fees — shaping how a store like Aptoide surfaces Play titles.</span></div>
         <dl class="fa-facts">
@@ -242,12 +278,11 @@ details.row.hot .row-body{padding:2px 14px 18px 14px}
         </dl>
         <a class="focus-src" href="https://support.google.com/googleplay/android-developer/answer/15582165" target="_blank" rel="noopener">Source · Google Play Console</a>
       </div>
-      <div class="fa-count"><span class="n calm">LIVE</span><span class="u">US</span><span class="status new">New</span></div>
     </div>
 
     <div class="fa-item" id="f03">
-      <div class="fa-num">03</div>
-      <div>
+      <div class="fa-body">
+        <div class="fa-count"><span class="status new">New</span></div>
         <h3 class="fa-title">Apple's single EU terms and 5% core-technology commission are in force</h3>
         <div class="fa-angle"><span class="l">Impact on Connect</span><span class="b">The per-install CTF is gone; a 5% commission now applies to EU alt-marketplace and web digital sales — the fee layer the Aptoide iOS marketplace and its EU developers operate under. Notarization still required.</span></div>
         <dl class="fa-facts">
@@ -258,50 +293,40 @@ details.row.hot .row-body{padding:2px 14px 18px 14px}
         </dl>
         <a class="focus-src" href="https://www.techcentral.ie/apple-adjusts-app-store-commissions-in-eu-to-comply-with-the-digital-markets-act/" target="_blank" rel="noopener">Source · TechCentral</a>
       </div>
-      <div class="fa-count"><span class="n calm">LIVE</span><span class="u">in force</span><span class="status new">New</span></div>
     </div>
 
   </div></div>
 
   <!-- SECTION 01 -->
-  <div class="sec"><div class="sec-head"><span class="sec-num">§ 01</span><span class="sec-title">New this week</span><span class="sec-line"></span></div></div>
+  <div class="sec"><div class="sec-head"><span class="sec-title">New this week</span><span class="sec-line"></span></div></div>
   <div class="news">
 
     <details class="row" open>
       <summary>
-        <span class="row-date">01<small>Thu</small></span>
-        <span class="row-head"><span class="row-title">Apple's EU fee overhaul takes effect — CTF out, 5% commission in</span><span class="row-gloss">A single set of EU terms replaces the per-install Core Technology Fee.</span></span>
-        <span class="row-meta"><div class="chips"><span class="chip ios">iOS</span><span class="chip dma">DMA</span></div></span>
+        <span class="row-head"><span class="row-kicker"><span class="row-date">Thu 1 Oct</span><span class="chip ios">iOS</span><span class="chip dma">DMA</span></span><span class="row-title">Apple's EU fee overhaul takes effect — CTF out, 5% commission in</span><span class="row-gloss">A single set of EU terms replaces the per-install Core Technology Fee.</span></span>
       </summary>
       <div class="row-body">
-        <div class="sub">From Oct 1 Apple dropped the €0.50-per-install CTF for a 5% core-tech commission on EU alt-marketplace and web digital sales; standard tiers are now 26%/20%/15%. The EC is monitoring.</div>
-        <div class="why"><span class="wl">Why you</span>This is the fee layer under the Aptoide iOS marketplace and its EU developers — the CTF's removal lowers the fixed cost of high-volume EU distribution via Connect's iOS lane.</div>
+        <dl class="facts"><div><dt>What</dt><dd>From Oct 1 Apple dropped the €0.50-per-install CTF for a 5% core-tech commission on EU alt-marketplace and web digital sales; standard tiers are now 26%/20%/15%. The EC is monitoring.</dd></div><div><dt>Why you</dt><dd>This is the fee layer under the Aptoide iOS marketplace and its EU developers — the CTF's removal lowers the fixed cost of high-volume EU distribution via Connect's iOS lane.</dd></div></dl>
         <a class="news-src" href="https://www.techcentral.ie/apple-adjusts-app-store-commissions-in-eu-to-comply-with-the-digital-markets-act/" target="_blank" rel="noopener">Source · TechCentral</a>
       </div>
     </details>
 
     <details class="row" open>
       <summary>
-        <span class="row-date">01<small>Thu</small></span>
-        <span class="row-head"><span class="row-title">Google Play's post-Epic Catalog Access fees go live for US developers</span><span class="row-gloss">Play shares US listings to registered third-party stores; Play fees still apply.</span></span>
-        <span class="row-meta"><div class="chips"><span class="chip android">Android</span><span class="chip billing">Billing</span></div></span>
+        <span class="row-head"><span class="row-kicker"><span class="row-date">Thu 1 Oct</span><span class="chip android">Android</span><span class="chip billing">Billing</span></span><span class="row-title">Google Play's post-Epic Catalog Access fees go live for US developers</span><span class="row-gloss">Play shares US listings to registered third-party stores; Play fees still apply.</span></span>
       </summary>
       <div class="row-body">
-        <div class="sub">From Oct 1, enrolled US developers in the external-link and alternative-billing programs must report transactions and pay service fees; the Catalog Access program has run since Jul 22, with downloads still completing via Play.</div>
-        <div class="why"><span class="wl">Why you</span>Directly shapes how a third-party store like Aptoide can surface US Play titles and what economics apply — a precedent for the D2C and Partner Console routing Connect offers.</div>
+        <dl class="facts"><div><dt>What</dt><dd>From Oct 1, enrolled US developers in the external-link and alternative-billing programs must report transactions and pay service fees; the Catalog Access program has run since Jul 22, with downloads still completing via Play.</dd></div><div><dt>Why you</dt><dd>Directly shapes how a third-party store like Aptoide can surface US Play titles and what economics apply — a precedent for the D2C and Partner Console routing Connect offers.</dd></div></dl>
         <a class="news-src" href="https://support.google.com/googleplay/android-developer/answer/15582165" target="_blank" rel="noopener">Source · Google Play Console</a>
       </div>
     </details>
 
     <details class="row" open>
       <summary>
-        <span class="row-date">12<small>Mon</small></span>
-        <span class="row-head"><span class="row-title">Apple ordered to produce payment-decision documents in Epic remand</span><span class="row-gloss">District court weighs what commission Apple may charge on external links.</span></span>
-        <span class="row-meta"><div class="chips"><span class="chip law-us">US law</span><span class="chip competitor">Competitor</span></div></span>
+        <span class="row-head"><span class="row-kicker"><span class="row-date">Mon 12 Oct</span><span class="chip law-us">US law</span><span class="chip competitor">Competitor</span></span><span class="row-title">Apple ordered to produce payment-decision documents in Epic remand</span><span class="row-gloss">District court weighs what commission Apple may charge on external links.</span></span>
       </summary>
       <div class="row-body">
-        <div class="sub">On remand, Apple was ordered to produce ~1.3M non-privileged documents on how it set external-link commissions, and a late extension request was denied; until a rate is approved Apple cannot charge on external payments.</div>
-        <div class="why"><span class="wl">Why you</span>The approved rate sets US anti-steering economics — the precedent for whether Connect's customers can route US buyers to external billing without Apple's fees.</div>
+        <dl class="facts"><div><dt>What</dt><dd>On remand, Apple was ordered to produce ~1.3M non-privileged documents on how it set external-link commissions, and a late extension request was denied; until a rate is approved Apple cannot charge on external payments.</dd></div><div><dt>Why you</dt><dd>The approved rate sets US anti-steering economics — the precedent for whether Connect's customers can route US buyers to external billing without Apple's fees.</dd></div></dl>
         <a class="news-src" href="https://www.imore.com/apple-ordered-produce-payment-documents-epic-games-case" target="_blank" rel="noopener">Source · iMore</a>
       </div>
     </details>
@@ -309,7 +334,7 @@ details.row.hot .row-body{padding:2px 14px 18px 14px}
   </div>
 
   <!-- SECTION 02 -->
-  <div class="sec"><div class="sec-head"><span class="sec-num">§ 02</span><span class="sec-title">Hot topics · still in play</span><span class="sec-line"></span></div></div>
+  <div class="sec"><div class="sec-head"><span class="sec-title">Hot topics · still in play</span><span class="sec-line"></span></div></div>
   <div class="hot-grid">
 
     <details class="row hot" id="h01" style="--accent:#ff5c7c">
@@ -341,7 +366,7 @@ details.row.hot .row-body{padding:2px 14px 18px 14px}
     <details class="row hot" id="h03" style="--accent:#9761e0">
       <summary>
         <span class="row-head"><span class="row-title">Epic v. Apple: SCOTUS cert granted, remand sets the external-link fee</span><span class="row-gloss">Two tracks — a contempt appeal at SCOTUS and a district-court fee remand.</span></span>
-        <span class="row-meta"><span class="pill cool">Pending</span><span class="status pending">Pending</span></span>
+        <span class="row-meta"><span class="status pending">Pending</span></span>
       </summary>
       <div class="row-body"><dl class="facts">
         <div><dt>What</dt><dd>The Supreme Court granted cert (Jun 30) on Apple's contempt appeal; on remand the district court decides the commission Apple may charge on external-link purchases.</dd></div>
@@ -393,7 +418,7 @@ details.row.hot .row-body{padding:2px 14px 18px 14px}
   </div>
 
   <!-- SECTION 03 -->
-  <div class="sec"><div class="sec-head"><span class="sec-num">§ 03</span><span class="sec-title">On watch</span><span class="sec-line"></span></div></div>
+  <div class="sec"><div class="sec-head"><span class="sec-title">On watch</span><span class="sec-line"></span></div></div>
   <div class="watchlist">
     <ul>
       <li><strong>US state age-assurance laws</strong> — California's AB 1043 puts an OS-level age signal on providers from Jan 1 2027; Texas's app-store SB 2420 stays enjoined pending a Fifth Circuit ruling. OS-level signals would flow to apps Connect distributes. <a class="watch-src" href="https://www.privacyworld.blog/2025/10/app-store-age-verification-laws-your-questions-answered/" target="_blank" rel="noopener">Source · Privacy World</a></li>

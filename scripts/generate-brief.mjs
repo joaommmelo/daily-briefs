@@ -138,9 +138,8 @@ async function generateBrief(kind, today) {
   }
 }
 
-function renderLandingPage(kind, datesByKind) {
+function renderLandingPage(kind, dates) {
   const cfg = KINDS[kind];
-  const dates = datesByKind[kind] || [];
   const latest = dates[0];
 
   const head = `<!doctype html>
@@ -204,7 +203,6 @@ ${switcherChips}
     kind,
     pageTitle: cfg.pageTitle,
     dates,
-    kindDates: datesByKind,
   });
 
   return `${head}
@@ -258,13 +256,8 @@ async function buildLandingPage(kind) {
   const outDir = path.join(repoRoot, kind);
   await fs.mkdir(outDir, { recursive: true });
 
-  // Every kind's dates, so the section switcher can keep the day you are reading.
-  const datesByKind = {};
-  for (const k of Object.keys(KINDS)) {
-    datesByKind[k] = await readBriefDates(k);
-  }
-
-  const html = renderLandingPage(kind, datesByKind);
+  const dates = await readBriefDates(kind);
+  const html = renderLandingPage(kind, dates);
   await fs.writeFile(path.join(outDir, "index.html"), html);
   console.log(`[${kind}] updated ${kind}/index.html`);
 }
