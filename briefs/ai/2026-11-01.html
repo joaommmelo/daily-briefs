@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aptoide Connect · Daily AI tools brief · 21 Oct 2026</title>
+<title>Aptoide Connect · Daily AI tools brief · 01 Nov 2026</title>
 <link rel="icon" type="image/png" href="../../favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -58,6 +58,7 @@ h1 .accent{background:linear-gradient(90deg,var(--focus),var(--urgent) 55%,var(-
 .tl-dot.launching{background:var(--sky);box-shadow:0 0 9px 1px var(--sky)}
 .tl-dot.active{background:var(--violet);box-shadow:0 0 9px 1px var(--violet)}
 .tl-dot.live{background:var(--mint);box-shadow:0 0 9px 1px var(--mint)}
+.tl-dot.watch{background:var(--cool);box-shadow:0 0 9px 1px var(--cool)}
 .tl-text{display:flex;flex-direction:column;gap:2px;min-width:0}
 .tl-gloss{font-size:0.83rem;font-weight:400;color:var(--ink-dim);line-height:1.4}
 .tl-when{margin-left:auto;margin-top:3px;font-size:0.74rem;font-weight:700;text-transform:uppercase;color:var(--ink-mute);flex:none}
@@ -199,17 +200,17 @@ h1,.sec-title,.fa-head h2,.fa-title,.row-title{text-wrap:balance}
       <div class="kicker"><span class="dot"></span>Aptoide Connect · Daily AI tools brief</div>
       <h1>Tools worth trying <span class="accent">today</span>.</h1>
     </div>
-    <div class="datestamp"><div class="d">21</div><div class="m">Oct · 2026</div></div>
+    <div class="datestamp"><div class="d">01</div><div class="m">Nov · 2026</div></div>
   </div>
 
   <!-- TLDR -->
   <div class="tldr"><div class="tldr-inner">
     <div class="tldr-label"><span class="dot"></span>Today in 30 seconds</div>
     <ul>
-      <li><a href="#f01"><span class="tl-dot imminent"></span><span class="tl-text"><span>OpenAI shuts the whole GPT-4 era off the API Friday</span><span class="tl-gloss">gpt-4-turbo, o1, o4-mini and gpt-image-1 all go dark.</span></span><span class="tl-when">2 days</span></a></li>
-      <li><a href="#f02"><span class="tl-dot imminent"></span><span class="tl-text"><span>Gemini's old Nano Banana image model stops Oct 29</span><span class="tl-gloss">Repoint image calls to gemini-nano-banana-2.1 now.</span></span><span class="tl-when">8 days</span></a></li>
-      <li><a href="#f03"><span class="tl-dot active"></span><span class="tl-text"><span>Gemini 4 Argon is live in Copilot's model picker</span><span class="tl-gloss">A fresh frontier option for single-pass repo review.</span></span><span class="tl-when">New</span></a></li>
-      <li><a href="#h01"><span class="tl-dot live"></span><span class="tl-text"><span>Claude Sonnet 5.5 is GA on the API at $2/$10</span><span class="tl-gloss">The mid-tier default swap is settled — it shipped.</span></span><span class="tl-when">Live</span></a></li>
+      <li><a href="#f01"><span class="tl-dot new"></span><span class="tl-text"><span>GPT-6.1 Terra is now GA inside GitHub Copilot</span><span class="tl-gloss">OpenAI's cheap mid-tier — $1/$5 per MTok — selectable in the Copilot picker.</span></span><span class="tl-when">New</span></a></li>
+      <li><a href="#f02"><span class="tl-dot launching"></span><span class="tl-text"><span>Claude Duet, a proactive background agent, is in preview</span><span class="tl-gloss">Runs on its own VM, checks your apps, asks before it spends — US waitlist.</span></span><span class="tl-when">Preview</span></a></li>
+      <li><a href="#h02"><span class="tl-dot active"></span><span class="tl-text"><span>Gemini 4 Argon is live; intro pricing ends Nov 30</span><span class="tl-gloss">$2/$10 per MTok now, then doubles to $4/$20 on Dec 1.</span></span><span class="tl-when">Nov 30</span></a></li>
+      <li><a href="#h01"><span class="tl-dot active"></span><span class="tl-text"><span>OpenAI's next API cutoff is Dec 11 — o3 and GPT-5 go dark</span><span class="tl-gloss">Repoint any service pinning those ids before they stop returning.</span></span><span class="tl-when">Dec 11</span></a></li>
     </ul>
   </div></div>
 
@@ -218,42 +219,29 @@ h1,.sec-title,.fa-head h2,.fa-title,.row-title{text-wrap:balance}
     <div class="fa-head"><h2>Focus today — do not scroll past</h2></div>
 
     <div class="fa-item" id="f01">
-      <div class="fa-count"><span class="fa-clock imminent"><span class="n">2</span><span class="u">days left</span></span><span class="status imminent">Imminent</span></div>
-      <h3 class="fa-title">OpenAI shuts down the entire GPT-4 era on the API this Friday, Oct 23</h3>
-      <div class="fa-angle"><span class="l">Daily-use angle</span><span class="b">Any backend on a GPT-4-era ID errors Friday — grep for gpt-4-turbo, o1 and gpt-image-1, then move to the GPT-6 line this week.</span></div>
+      <div class="fa-count"><span class="fa-clock new"><span class="n">New</span><span class="u">this week</span></span><span class="status new">New</span></div>
+      <h3 class="fa-title">GPT-6.1 Terra reaches general availability in GitHub Copilot</h3>
+      <div class="fa-angle"><span class="l">Daily-use angle</span><span class="b">A cheaper, faster mid-tier default for routine agentic coding and terminal work at $1/$5 per MTok — now GA in Copilot's model picker. Worth a trial this week.</span></div>
       <dl class="fa-facts">
-        <div><dt>What</dt><dd>gpt-4-turbo, o1, o4-mini and three other GPT-4-era IDs shut down together; fine-tunes of those bases go dark the same day.</dd></div>
-        <div><dt>Where</dt><dd>OpenAI · API (deprecations)</dd></div>
-        <div><dt>Now</dt><dd>No fallback — pinned requests fail. Listed path: the GPT-6 line for text, gpt-image-2 for images.</dd></div>
-        <div><dt>Next</dt><dd>o3 and the GPT-5 API follow Dec 11 — audit pinned IDs once, not twice.</dd></div>
+        <div><dt>What</dt><dd>GitHub made GPT-6.1 Terra GA in Copilot on Oct 28, billed at provider list pricing and pitched below GPT-6.1 Sol for routine agentic work.</dd></div>
+        <div><dt>Where</dt><dd>GitHub · Copilot model picker</dd></div>
+        <div><dt>Now</dt><dd>Live for Pro, Pro+, Max, Business and Enterprise; gradual rollout, so some seats won't see it yet.</dd></div>
+        <div><dt>Next</dt><dd>Business and Enterprise admins gate access through Copilot model policies.</dd></div>
       </dl>
-      <a class="focus-src" href="https://developers.openai.com/docs/deprecations" target="_blank" rel="noopener">Source · OpenAI Deprecations</a>
+      <a class="focus-src" href="https://visualstudiomagazine.com/articles/2026/10/28/github-copilot-adds-gpt-6-1-terra-for-lower-cost-agentic-coding.aspx" target="_blank" rel="noopener">Source · Visual Studio Magazine</a>
     </div>
 
     <div class="fa-item" id="f02">
-      <div class="fa-count"><span class="fa-clock imminent"><span class="n">8</span><span class="u">days left</span></span><span class="status imminent">Imminent</span></div>
-      <h3 class="fa-title">Gemini's old Nano Banana image model stops returning on Oct 29</h3>
-      <div class="fa-angle"><span class="l">Daily-use angle</span><span class="b">Any image pipeline still on gemini-3.1-flash-image breaks Oct 29 — repoint to gemini-nano-banana-2.1 and regression-test this week.</span></div>
+      <div class="fa-count"><span class="status launching">Launching</span></div>
+      <h3 class="fa-title">Anthropic previews Claude Duet, a proactive agent that works while you step away</h3>
+      <div class="fa-angle"><span class="l">Daily-use angle</span><span class="b">A background agent that triages mail and calendar across connected apps and pings you first — using Claude Code Routines for check-ins. Join the waitlist if US; otherwise wait for EU.</span></div>
       <dl class="fa-facts">
-        <div><dt>What</dt><dd>gemini-3.1-flash-image (Nano Banana 2) was deprecated Oct 6; gemini-nano-banana-2.1 is the GA replacement, with no API free tier.</dd></div>
-        <div><dt>Where</dt><dd>Google · Gemini image API</dd></div>
-        <div><dt>Now</dt><dd>2.1 is cheaper per resolution, but the 512px tier is gone — 512px work now pays at the 1K floor.</dd></div>
-        <div><dt>Next</dt><dd>Verify text rendering and character consistency before pointing production at the new ID.</dd></div>
+        <div><dt>What</dt><dd>Duet runs on its own VM and browser, checks connected accounts every few hours, and asks before it sends, spends, signs or deletes.</dd></div>
+        <div><dt>Where</dt><dd>Anthropic · Claude apps + web</dd></div>
+        <div><dt>Now</dt><dd>Research preview by US waitlist for Pro and Max, on iOS, Android and claude.ai; runs on Opus 5.5, no extra fee.</dd></div>
+        <div><dt>Next</dt><dd>Team, Enterprise and Microsoft 365 support not included yet.</dd></div>
       </dl>
-      <a class="focus-src" href="https://ai.google.dev/gemini-api/docs/deprecations" target="_blank" rel="noopener">Source · Gemini Deprecations</a>
-    </div>
-
-    <div class="fa-item" id="f03">
-      <div class="fa-count"><span class="status active">Active</span></div>
-      <h3 class="fa-title">Gemini 4 Argon is live in GitHub Copilot's model picker</h3>
-      <div class="fa-angle"><span class="l">Daily-use angle</span><span class="b">Argon joins Opus 5.5 and the GPT-6 line as a third single-pass option for repo review — try it in Copilot instead of switching tools. Paid seats only.</span></div>
-      <dl class="fa-facts">
-        <div><dt>What</dt><dd>Generally available Oct 13 on Copilot Pro+, Max, Business and Enterprise across eight IDEs; Google claims 77.9% on DeepSWE v1.1, above Opus 5.5.</dd></div>
-        <div><dt>Where</dt><dd>GitHub Copilot · model picker</dd></div>
-        <div><dt>Now</dt><dd>Rollout is gradual and may not show yet; admins gate it via model policy. Billed at provider list price; benchmarks are vendor-reported.</dd></div>
-        <div><dt>Next</dt><dd>It trails Opus 5.5 on Terminal-Bench 4.0 — compare on your own repo before switching a default.</dd></div>
-      </dl>
-      <a class="focus-src" href="https://cloud.google.com/blog/products/ai-machine-learning/gemini-models-on-github-copilot" target="_blank" rel="noopener">Source · Google Cloud blog</a>
+      <a class="focus-src" href="https://www.vktr.com/ai-platforms/claude-duet-anthropic-previews-an-ai-agent-that-messages-you-first/" target="_blank" rel="noopener">Source · VKTR</a>
     </div>
 
   </div></div>
@@ -262,37 +250,37 @@ h1,.sec-title,.fa-head h2,.fa-title,.row-title{text-wrap:balance}
   <div class="sec"><div class="sec-head"><span class="sec-title">New this week</span><span class="sec-line"></span></div></div>
   <div class="news">
 
-    <details class="row" open>
+    <details class="row" open id="n01">
       <summary>
         <span class="row-head">
-          <span class="row-kicker"><span class="row-date">Mon 13 Oct</span><span class="chips"><span class="chip model">Model</span><span class="chip coding-agent">Coding agent</span></span></span>
-          <span class="row-title">Gemini 4 Argon is generally available inside GitHub Copilot</span>
-          <span class="row-gloss">Google's new flagship joins Copilot's picker on the paid tiers.</span>
+          <span class="row-kicker"><span class="row-date">Wed 28 Oct</span><span class="chips"><span class="chip coding-agent">Coding agent</span><span class="chip model">Model</span></span></span>
+          <span class="row-title">GPT-6.1 Terra goes GA in GitHub Copilot</span>
+          <span class="row-gloss">OpenAI's cheap mid-tier is now in the Copilot model picker.</span>
         </span>
       </summary>
       <div class="row-body">
         <dl class="facts">
-          <div><dt>What</dt><dd>Argon reached Copilot Pro+, Max, Business and Enterprise across eight IDEs; Google reports 77.9% on DeepSWE v1.1, ahead of Opus 5.5 at 74.2%.</dd></div>
-          <div><dt>Why you</dt><dd>A third single-pass option for Angular / Next.js repo review in Copilot, beside Opus 5.5 and the GPT-6 line — no tool switch to compare them.</dd></div>
+          <div><dt>What</dt><dd>GitHub made GPT-6.1 Terra GA in Copilot on Oct 28 at provider list pricing, selectable in the picker across Pro through Enterprise plans.</dd></div>
+          <div><dt>Why you</dt><dd>A cheaper default for API-integration debugging and batch passes on Node/Express, runnable through your Copilot plan.</dd></div>
         </dl>
-        <a class="news-src" href="https://cloud.google.com/blog/products/ai-machine-learning/gemini-models-on-github-copilot" target="_blank" rel="noopener">Source · Google Cloud blog</a>
+        <a class="news-src" href="https://www.technobezz.com/news/github-copilot-adds-gpt-6-1-terra" target="_blank" rel="noopener">Source · Technobezz</a>
       </div>
     </details>
 
-    <details class="row" open>
+    <details class="row" open id="n02">
       <summary>
         <span class="row-head">
-          <span class="row-kicker"><span class="row-date">Sat 18 Oct</span><span class="chips"><span class="chip coding-agent">Coding agent</span></span></span>
-          <span class="row-title">Copilot's six older models are gone — the picker has reshuffled</span>
-          <span class="row-gloss">GPT-5.5/5.4, Gemini 3.7 Flash and Grok 4.5 left the picker mid-month.</span>
+          <span class="row-kicker"><span class="row-date">Mon 26 Oct</span><span class="chips"><span class="chip model">Model</span><span class="chip pricing">Pricing</span></span></span>
+          <span class="row-title">GPT-6.1 Terra ships at $1/$5 — half of Sol</span>
+          <span class="row-gloss">A mid-tier reset: 3× faster agents, ~1M context, cached input $0.05.</span>
         </span>
       </summary>
       <div class="row-body">
         <dl class="facts">
-          <div><dt>What</dt><dd>The six retired models left chat, edits, agent and completions; Business/Enterprise seats auto-mapped to each successor unless admin defaults were off.</dd></div>
-          <div><dt>Why you</dt><dd>If a pinned model silently swapped mid-review, confirm which successor your seat landed on before trusting its passes.</dd></div>
+          <div><dt>What</dt><dd>Terra launched Oct 26 at $1 input / $5 output per MTok — 50% below GPT-5.6 Terra and GPT-6.1 Sol — with 3× faster agents and ~1M context.</dd></div>
+          <div><dt>Why you</dt><dd>Benchmark it against Claude Haiku 5.5 before changing the default on bulk Connect log-parsing and triage jobs.</dd></div>
         </dl>
-        <a class="news-src" href="https://github.blog/changelog/2026-09-18-upcoming-deprecation-of-selected-github-copilot-models-in-mid-october" target="_blank" rel="noopener">Source · GitHub Changelog</a>
+        <a class="news-src" href="https://aiweekly.co/alerts/openai-ships-gpt-61-terra-at-15-per-million-half-of-sol" target="_blank" rel="noopener">Source · AI Weekly</a>
       </div>
     </details>
 
@@ -302,99 +290,99 @@ h1,.sec-title,.fa-head h2,.fa-title,.row-title{text-wrap:balance}
   <div class="sec"><div class="sec-head"><span class="sec-title">Hot topics · still in play</span><span class="sec-line"></span></div></div>
   <div class="hot-grid">
 
-    <details class="row hot" id="h01" style="--accent:#5ee1a6">
+    <details class="row hot" id="h01" style="--accent:#ff5c7c">
       <summary>
-        <span class="row-head">Claude Sonnet 5.5 is GA on the API — the mid-tier default is settled</span>
-        <span class="row-meta"><span class="status live">Live</span></span>
+        <span class="row-head">OpenAI's next API cutoff is Dec 11 — o3 and GPT-5 go dark</span>
+        <span class="row-meta"><span class="pill">Dec 11</span><span class="status active">Active</span></span>
       </summary>
       <div class="row-body">
         <dl class="facts">
-          <div><dt>What</dt><dd>Sonnet 5.5 (claude-sonnet-5-5) is GA on the Anthropic API, Claude app and OpenRouter: $2/$10 per MTok, 1M context, ~30% faster than Sonnet 5.</dd></div>
-          <div><dt>Where</dt><dd>Anthropic · API + clouds</dd></div>
-          <div><dt>Impact</dt><dd>Rivals Opus 5.5 on agentic coding and computer use at half Opus's token price — the default for routine Node/Next.js passes.</dd></div>
-          <div><dt>Next</dt><dd>Rolling to Bedrock/Vertex and coding agents; retest against Opus 5.5 before moving a default.</dd></div>
+          <div><dt>What</dt><dd>gpt-5-2025-08-07, gpt-5-mini/nano, gpt-5-pro and o3-2025-04-16 are removed Dec 11; the GPT-4 era already stopped returning Oct 23.</dd></div>
+          <div><dt>Where</dt><dd>OpenAI · API</dd></div>
+          <div><dt>Impact</dt><dd>Any Connect backend pinning those ids will error; gpt-5.6-sol/terra/luna are the listed replacements.</dd></div>
+          <div><dt>Next</dt><dd>GPT-4o and GPT-4.1 retire Jan 14 — grep Node/Express services before each cutoff.</dd></div>
         </dl>
-        <a class="hot-src" href="https://docs.claude.com/en/docs/about-claude/models/overview" target="_blank" rel="noopener">Source →</a>
+        <a class="hot-src" href="https://developers.openai.com/api/docs/deprecations.md" target="_blank" rel="noopener">Source →</a>
       </div>
     </details>
 
     <details class="row hot" id="h02" style="--accent:#5ac8ff">
       <summary>
-        <span class="row-head">OpenAI's GPT-6 line is the ChatGPT backbone — and Friday's migration target</span>
-        <span class="row-meta"><span class="status live">Live</span></span>
+        <span class="row-head">Gemini 4 Argon is live — intro pricing ends Nov 30</span>
+        <span class="row-meta"><span class="pill cool">To $4/$20 Dec 1</span><span class="status live">Live</span></span>
       </summary>
       <div class="row-body">
         <dl class="facts">
-          <div><dt>What</dt><dd>GPT-6 reached all ChatGPT users this month: Sol powers paid plans, Luna the free tier; Astra leads the API line.</dd></div>
-          <div><dt>Where</dt><dd>OpenAI · ChatGPT + API</dd></div>
-          <div><dt>Impact</dt><dd>The GPT-6 line is the listed successor for both the retired Copilot models and Friday's API shutdown.</dd></div>
-          <div><dt>Next</dt><dd>Re-test Sol against Opus 5.5 and Gemini 4 Argon before changing a default.</dd></div>
+          <div><dt>What</dt><dd>Google made Gemini 4 Argon GA on Oct 13 as its flagship reasoning model: 1M context, model id gemini-4-argon.</dd></div>
+          <div><dt>Where</dt><dd>Google · Gemini API + app</dd></div>
+          <div><dt>Impact</dt><dd>Intro API pricing is $2/$10 per MTok through Nov 30; it doubles to $4/$20 on Dec 1.</dd></div>
+          <div><dt>Next</dt><dd>Benchmark Argon against Opus 5.5 and GPT-6.1 Sol before the price step.</dd></div>
         </dl>
-        <a class="hot-src" href="https://developers.openai.com/docs/models" target="_blank" rel="noopener">Source →</a>
+        <a class="hot-src" href="https://toolhalla.ai/blog/gemini-4-argon-api-price-context-2026" target="_blank" rel="noopener">Source →</a>
       </div>
     </details>
 
     <details class="row hot" id="h03" style="--accent:#9b72ff">
       <summary>
-        <span class="row-head">Gemini 4 Argon: now in Copilot, intro API pricing ends Nov 30</span>
-        <span class="row-meta"><span class="pill cool">Intro to 30 Nov</span><span class="status active">Active</span></span>
+        <span class="row-head">Claude Opus 5.5 holds at $4/$20 per MTok — a fifth off September</span>
+        <span class="row-meta"><span class="status live">Live</span></span>
       </summary>
       <div class="row-body">
         <dl class="facts">
-          <div><dt>What</dt><dd>gemini-4-argon: multimodal in, up to 1M tokens out, adjustable reasoning; now also a Copilot picker option across eight IDEs.</dd></div>
-          <div><dt>Where</dt><dd>Gemini API · AI Studio · Copilot</dd></div>
-          <div><dt>Impact</dt><dd>A third frontier option for single-pass repo review; leads DeepSWE v1.1 but trails Opus on Terminal-Bench 4.0.</dd></div>
-          <div><dt>Next</dt><dd>Intro $2/$10 per MTok rises to $4/$20 on Nov 30; still no free-tier access.</dd></div>
+          <div><dt>What</dt><dd>Opus 5.5 shipped Sep 22 at $4 input / $20 output per MTok (down from $5/$25); 1M context, batch $2/$10.</dd></div>
+          <div><dt>Where</dt><dd>Anthropic · API + clouds</dd></div>
+          <div><dt>Impact</dt><dd>Single-pass frontend-repo reviews on Opus stay a fifth cheaper than in September.</dd></div>
+          <div><dt>Next</dt><dd>Batch and prompt caching cut it further for bulk review runs.</dd></div>
         </dl>
-        <a class="hot-src" href="https://ai.google.dev/pricing" target="_blank" rel="noopener">Source →</a>
+        <a class="hot-src" href="https://www.eesel.ai/blog/claude-opus-5-5-pricing" target="_blank" rel="noopener">Source →</a>
       </div>
     </details>
 
-    <details class="row hot" id="h04" style="--accent:#ff9554">
+    <details class="row hot" id="h04" style="--accent:#5ee1a6">
       <summary>
-        <span class="row-head">Claude Code: Haiku 5.5 default, marketplace plugins, a background agent</span>
+        <span class="row-head">Agent Skills is now a vendor-neutral Linux Foundation standard</span>
         <span class="row-meta"><span class="status active">Active</span></span>
       </summary>
       <div class="row-body">
         <dl class="facts">
-          <div><dt>What</dt><dd>October builds (to v2.1.294) default to Haiku 5.5 (1M context), add one-click marketplace plugin installs, an opt-in background agent and blocking hooks.</dd></div>
+          <div><dt>What</dt><dd>Anthropic donated the Agent Skills spec, name and GitHub org to the Agentic AI Foundation on Oct 22; the file format is unchanged.</dd></div>
+          <div><dt>Where</dt><dd>Anthropic · AAIF (Linux Foundation)</dd></div>
+          <div><dt>Impact</dt><dd>SKILL.md folders written for Claude Code now run in Copilot, Cursor and ChatGPT — 70+ platforms, no rewrite.</dd></div>
+          <div><dt>Next</dt><dd>Versioned releases, a proposal process and security guidance are planned.</dd></div>
+        </dl>
+        <a class="hot-src" href="https://simonwillison.net/2026/Oct/22/donating-agent-skills/" target="_blank" rel="noopener">Source →</a>
+      </div>
+    </details>
+
+    <details class="row hot" id="h05" style="--accent:#6d8cff">
+      <summary>
+        <span class="row-head">GitHub Agent HQ brings Claude, Codex and Terra under one roof</span>
+        <span class="row-meta"><span class="status active">Active</span></span>
+      </summary>
+      <div class="row-body">
+        <dl class="facts">
+          <div><dt>What</dt><dd>Agent HQ runs coding agents from Anthropic, OpenAI, Google and xAI inside a paid Copilot plan; GPT-6.1 Terra went GA there Oct 28.</dd></div>
+          <div><dt>Where</dt><dd>GitHub · Copilot</dd></div>
+          <div><dt>Impact</dt><dd>Fan small fixes out to several agents and review the PRs together, instead of one agent at a time.</dd></div>
+          <div><dt>Next</dt><dd>Third-party agents keep rolling out to Pro+ and Enterprise over coming months.</dd></div>
+        </dl>
+        <a class="hot-src" href="https://thenewstack.io/github-agent-hq/" target="_blank" rel="noopener">Source →</a>
+      </div>
+    </details>
+
+    <details class="row hot" id="h06" style="--accent:#2ec47a">
+      <summary>
+        <span class="row-head">Claude Code's October wave: Haiku 5.5 default, marketplace plugins, blocking hooks</span>
+        <span class="row-meta"><span class="status active">Active</span></span>
+      </summary>
+      <div class="row-body">
+        <dl class="facts">
+          <div><dt>What</dt><dd>October builds default to Haiku 5.5 at 1M context, add one-click marketplace plugin installs and subagent model controls.</dd></div>
           <div><dt>Where</dt><dd>Anthropic · Claude Code CLI</dd></div>
-          <div><dt>Impact</dt><dd>Fan-out and cheap passes on Node/Angular reviews run on Haiku 5.5 by default — faster and cheaper than routing all to Opus.</dd></div>
-          <div><dt>Next</dt><dd>Hooks now block an action when they fail; update past v2.1.293 before relying on them.</dd></div>
+          <div><dt>Impact</dt><dd>Cheap fan-out passes run on Haiku 5.5 by default — cheaper than routing everything to Opus.</dd></div>
+          <div><dt>Next</dt><dd>Settings now sync across Claude Desktop and the gateway; update to pick it up.</dd></div>
         </dl>
-        <a class="hot-src" href="https://docs.claude.com/en/docs/claude-code/changelog" target="_blank" rel="noopener">Source →</a>
-      </div>
-    </details>
-
-    <details class="row hot" id="h05" style="--accent:#ff5c7c">
-      <summary>
-        <span class="row-head">Claude Sonnet 4.5 API retires Nov 30 — plan the swap off pinned 4.5</span>
-        <span class="row-meta"><span class="pill">Final 30 Nov</span><span class="status pending">Pending</span></span>
-      </summary>
-      <div class="row-body">
-        <dl class="facts">
-          <div><dt>What</dt><dd>claude-sonnet-4-5-20250929 was deprecated Sep 30; the listed retirement is Nov 30 (tentative), with claude-sonnet-5-5 the replacement.</dd></div>
-          <div><dt>Where</dt><dd>Anthropic · API (date tentative)</dd></div>
-          <div><dt>Impact</dt><dd>Any service pinning Sonnet 4.5 starts failing after retirement; Bedrock/Vertex run separate schedules.</dd></div>
-          <div><dt>Next</dt><dd>Set an internal cutover before Nov 30 — now that 5.5 is GA, the target is settled.</dd></div>
-        </dl>
-        <a class="hot-src" href="https://docs.claude.com/en/docs/about-claude/model-deprecations" target="_blank" rel="noopener">Source →</a>
-      </div>
-    </details>
-
-    <details class="row hot" id="h06" style="--accent:#6d8cff">
-      <summary>
-        <span class="row-head">MCP's stateless 2026-07-28 spec is the new baseline</span>
-        <span class="row-meta"><span class="status active">Active</span></span>
-      </summary>
-      <div class="row-body">
-        <dl class="facts">
-          <div><dt>What</dt><dd>The 2026-07-28 spec makes MCP stateless with a governed extensions system and hardened auth; SDKs keep both generations alive.</dd></div>
-          <div><dt>Where</dt><dd>Model Context Protocol · spec + SDKs</dd></div>
-          <div><dt>Impact</dt><dd>New MCP servers you wire into a coding agent should target the stateless spec for easier scaling.</dd></div>
-          <div><dt>Next</dt><dd>Audit public servers before adoption — vendors now ship dedicated MCP-server protection.</dd></div>
-        </dl>
-        <a class="hot-src" href="https://modelcontextprotocol.io/specification" target="_blank" rel="noopener">Source →</a>
+        <a class="hot-src" href="https://www.havoptic.com/releases/claude-code/2026/10" target="_blank" rel="noopener">Source →</a>
       </div>
     </details>
 
@@ -404,15 +392,15 @@ h1,.sec-title,.fa-head h2,.fa-title,.row-title{text-wrap:balance}
   <div class="sec"><div class="sec-head"><span class="sec-title">On watch</span><span class="sec-line"></span></div></div>
   <div class="watchlist">
     <ul>
-      <li><strong>OpenAI's next API cutover</strong> — o3 and the GPT-5 line retire Dec 11, the second wave after Friday's GPT-4-era shutdown; audit pinned IDs once to cover both. <a class="watch-src" href="https://developers.openai.com/docs/deprecations" target="_blank" rel="noopener">Source · OpenAI</a></li>
-      <li><strong>Gemini "agent for work"</strong> — a single Gemini agent across Gmail, Drive, Docs and Chat, in private preview; could later shortcut meeting-prep and stakeholder drafting. <a class="watch-src" href="https://blog.google/products/workspace/" target="_blank" rel="noopener">Source · Google Workspace</a></li>
-      <li><strong>xAI Grok 5</strong> — still in training with no public rollout date; worth a shortlist slot only once it ships and independent coding benchmarks land. <a class="watch-src" href="https://x.ai/news" target="_blank" rel="noopener">Source · xAI</a></li>
+      <li><strong>A new Claude reasoning model</strong> — reports say Anthropic is weighing a frontier model to counter GPT-6 Astra; Duet shipped as an agent, but no new reasoning model has a date or name. <a class="watch-src" href="https://digg.com/tech/y8uo5z18" target="_blank" rel="noopener">Source · Digg</a></li>
+      <li><strong>Cursor's next in-house model</strong> — Composer 2 (Kimi K2.5-based, $0.50/$2.50) is live; Cursor is reportedly building a model to rival Anthropic that could reset the IDE default. No date. <a class="watch-src" href="https://alternativeto.net/news/2026/3/cursor-launches-composer-2-ai-coding-model-based-on-kimi-k2-5-with-major-benchmark-gains" target="_blank" rel="noopener">Source · AlternativeTo</a></li>
+      <li><strong>Copilot HydraFusion routing</strong> — multi-model routing (single-model, cascade or critique) is still a research preview reachable via /experimental; no GA date, admins must enable it. <a class="watch-src" href="https://infoq.com/news/2026/09/github-hydrafusion/" target="_blank" rel="noopener">Source · InfoQ</a></li>
     </ul>
   </div>
 
   <!-- FOOTER -->
   <div class="footer">
-    Generated 2026-10-21T00:00:00Z · Aptoide Connect daily AI tools brief
+    Generated 2026-11-01T00:00:00Z · Aptoide Connect daily AI tools brief
     <div class="legend">
       <span class="chip model">Model</span>
       <span class="chip coding-agent">Coding agent</span>
