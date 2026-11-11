@@ -8,13 +8,15 @@
  *   npm run build
  *
  * Every brief is validated first; if any is invalid (missing source, unknown status
- * or chip, bad date…) the build prints every problem and writes nothing.
+ * or chip, bad date, and from DAILY_RULES_FROM a word over its cap or a New item
+ * outside the window…) the build prints every problem and writes nothing.
  */
 
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { KINDS } from "./render/config.mjs";
+import { latestBefore } from "./render/dates.mjs";
 import { buildModel, validateBrief } from "./render/model.mjs";
 import { renderBriefPage } from "./render/brief-page.mjs";
 import { renderShellPage } from "./render/shell-page.mjs";
@@ -31,16 +33,28 @@ async function readChrome() {
   return { light: match[1], dark: match[2] };
 }
 
-async function readBriefs(kind) {
-  const dir = path.join(repoRoot, "briefs", kind);
-  let files;
+async function readDir(dir) {
   try {
-    files = await fs.readdir(dir);
+    return await fs.readdir(dir);
   } catch (err) {
     if (err.code !== "ENOENT") throw err;
     return [];
   }
-  const dates = files.filter((file) => /^\d{4}-\d{2}-\d{2}\.json$/.test(file)).map((file) => file.slice(0, 10)).sort().reverse();
+}
+
+function briefDatesOf(files) {
+  return files.filter((file) => /^\d{4}-\d{2}-\d{2}\.json$/.test(file)).map((file) => file.slice(0, 10)).sort().reverse();
+}
+
+/** The dates of the JSON briefs in a folder, newest first ([] when there is no folder). */
+export async function listBriefDates(dir) {
+  return briefDatesOf(await readDir(dir));
+}
+
+async function readBriefs(kind) {
+  const dir = path.join(repoRoot, "briefs", kind);
+  const files = await readDir(dir);
+  const dates = briefDatesOf(files);
   // a page with no JSON behind it was written by hand or by the old HTML flow: it would
   // silently drop out of the archive, so the build refuses it
   const orphans = files.filter((file) => /^\d{4}-\d{2}-\d{2}\.html$/.test(file) && !dates.includes(file.slice(0, 10)));
@@ -64,6 +78,7 @@ export async function buildSite() {
 
   for (const kind of Object.keys(KINDS)) {
     briefsByKind[kind] = await readBriefs(kind);
+    const dates = briefsByKind[kind].filter((brief) => !brief.orphan).map((brief) => brief.date);
     for (const brief of briefsByKind[kind]) {
       const where = path.relative(repoRoot, brief.file);
       if (brief.orphan) {
@@ -74,7 +89,7 @@ export async function buildSite() {
         problems.push(`${where}: not valid JSON — ${brief.parseError}`);
         continue;
       }
-      for (const problem of validateBrief(kind, brief.date, brief.data)) {
+      for (const problem of validateBrief(kind, brief.date, brief.data, latestBefore(dates, brief.date))) {
         problems.push(`${where}: ${problem}`);
       }
     }

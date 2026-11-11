@@ -14,13 +14,51 @@
  *   hot[]        { id, status, deadline|null, when|null, title, gloss?, what, where, impact | now, next, source }
  *   watch[]      { topic, text, source }
  *   source       { url, publisher }
+ *
+ * Daily rules (prompts/shared-rules.md §1 and §4), on top of the contract for every
+ * brief dated DAILY_RULES_FROM or later:
+ *   - no text field over its word cap (WORD_CAPS)
+ *   - every news[].date inside the window: since the previous brief, 7 days at most
  */
 
 import { KINDS, SECTION_TITLES, STATUS_LABELS } from "./config.mjs";
-import { daysBetween, isIsoDate, shortDate } from "./dates.mjs";
+import { daysBetween, isIsoDate, shiftDays, shortDate } from "./dates.mjs";
+
+// Briefs published before the daily rules existed stay as they were written: the build
+// checks only their contract. Every brief from this date on must also keep the rules.
+const DAILY_RULES_FROM = "2026-11-12";
+
+// New covers what happened since the previous brief; when that brief is older or missing,
+// the window falls back to this many days.
+const MAX_WINDOW_DAYS = 7;
+
+// The caps the prompts give the writer (prompts/shared-rules.md §4), per section and field.
+const WORD_CAPS = {
+  focus: { title: 10, callout: 20, what: 20, where: 6, now: 15, next: 12 },
+  news: { title: 10, gloss: 12, what: 20, whyYou: 18 },
+  hot: { title: 10, gloss: 12, what: 20, where: 6, when: 4, now: 15, impact: 15, next: 12 },
+  watch: { text: 20 },
+  summary: { title: 8, gloss: 10 },
+};
 
 function isText(value) {
   return typeof value === "string" && value.trim() !== "";
+}
+
+function listOf(value) {
+  return Array.isArray(value) ? value : [];
+}
+
+/** Words as the writer is told to count them: a token with a letter or digit, so a dash or arrow is none. */
+function countWords(text) {
+  return text.split(/\s+/).filter((token) => /[\p{L}\p{N}]/u.test(token)).length;
+}
+
+/** The dates a New item may carry: from the previous brief's date (inclusive) to the brief's own. */
+export function newsWindow(briefDate, previousDate) {
+  const floor = shiftDays(briefDate, -MAX_WINDOW_DAYS);
+  const start = previousDate !== null && previousDate > floor ? previousDate : floor;
+  return { start, end: briefDate };
 }
 
 class Problems {
@@ -83,10 +121,59 @@ class Problems {
     }
     return value;
   }
+
+  wordCap(item, field, cap, path) {
+    if (!isText(item[field])) {
+      return;
+    }
+    const words = countWords(item[field]);
+    if (words > cap) {
+      this.add(`${path}.${field}`, `${words} words, cap ${cap} — cut a fact, don't compress it`);
+    }
+  }
+
+  newsDate(item, window, path) {
+    if (!isIsoDate(item.date)) {
+      return;
+    }
+    if (item.date < window.start || item.date > window.end) {
+      this.add(`${path}.date`, `${item.date} is outside the window ${window.start} → ${window.end} — New holds only what happened since the previous brief; a carried thread goes in Hot`);
+    }
+  }
 }
 
-/** Problems with a brief's data, or [] when it can be rendered. */
-export function validateBrief(kind, fileDate, data) {
+/**
+ * Problems with a brief on disk, or [] when it can be rendered. Briefs dated before
+ * DAILY_RULES_FROM are archived as published and checked against the contract only.
+ * `previousDate` is the date of the newest earlier brief of the same kind, or null.
+ */
+export function validateBrief(kind, fileDate, data, previousDate) {
+  if (fileDate < DAILY_RULES_FROM) {
+    return contractProblems(kind, fileDate, data);
+  }
+  return validateNewBrief(kind, fileDate, data, previousDate);
+}
+
+/** Problems with a newly written brief, whatever its date: the contract plus the daily rules. */
+export function validateNewBrief(kind, fileDate, data, previousDate) {
+  return [...contractProblems(kind, fileDate, data), ...dailyRuleProblems(fileDate, data, previousDate)];
+}
+
+function dailyRuleProblems(fileDate, data, previousDate) {
+  const problems = new Problems();
+  for (const [section, caps] of Object.entries(WORD_CAPS)) {
+    listOf(data[section]).forEach((item, index) => {
+      for (const [field, cap] of Object.entries(caps)) {
+        problems.wordCap(item, field, cap, `${section}[${index}]`);
+      }
+    });
+  }
+  const window = newsWindow(fileDate, previousDate);
+  listOf(data.news).forEach((item, index) => problems.newsDate(item, window, `news[${index}]`));
+  return problems.list;
+}
+
+function contractProblems(kind, fileDate, data) {
   const problems = new Problems();
   const chipKeys = KINDS[kind].chips.map((chip) => chip.key);
 

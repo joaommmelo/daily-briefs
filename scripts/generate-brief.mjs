@@ -4,10 +4,11 @@
  * the in-chat equivalent).
  *
  * Generates the briefs in parallel by calling the Anthropic Messages API with
- * Claude + the hosted web_search tool. Each prompt returns the day's brief as
- * JSON (see scripts/render/model.mjs for the contract); it is validated and
- * written to briefs/<kind>/YYYY-MM-DD.json, then the site is rebuilt
- * (scripts/build-site.mjs) — the brief pages and the per-kind shells.
+ * Claude + the hosted web_search tool. Each request is the beat prompt, the shared
+ * rules and the previous brief of that kind; it returns the day's brief as JSON
+ * (see scripts/render/model.mjs for the contract), which is validated against the
+ * contract and the daily rules and written to briefs/<kind>/YYYY-MM-DD.json, then
+ * the site is rebuilt (scripts/build-site.mjs) — the brief pages and the per-kind shells.
  * The repo-root index.html is a static redirect and is not regenerated here.
  *
  * Env:
@@ -25,8 +26,9 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { KINDS } from "./render/config.mjs";
-import { validateBrief } from "./render/model.mjs";
-import { buildSite } from "./build-site.mjs";
+import { latestBefore } from "./render/dates.mjs";
+import { validateNewBrief } from "./render/model.mjs";
+import { buildSite, listBriefDates } from "./build-site.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, "..");
@@ -51,15 +53,37 @@ function extractJson(text) {
   return JSON.parse(body);
 }
 
+/** The newest brief of this kind dated before `today` — the baseline the daily rules build on — or null. */
+async function readPreviousBrief(kind, today) {
+  const dir = path.join(repoRoot, "briefs", kind);
+  const date = latestBefore(await listBriefDates(dir), today);
+  if (date === null) return null;
+  const data = JSON.parse(await fs.readFile(path.join(dir, `${date}.json`), "utf8"));
+  return { date, data };
+}
+
+/** Beat prompt, shared rules, then the previous brief — the same reading order /brief gives its subagents. */
+async function composePrompt(kind, today, previous) {
+  const readPrompt = (file) => fs.readFile(path.join(repoRoot, "prompts", file), "utf8");
+  const rules = await Promise.all([readPrompt(KINDS[kind].promptFile), readPrompt("shared-rules.md")]);
+  const baseline = previous === null
+    ? "## The previous brief\n\nThere is none for this beat: the window is the last 7 days."
+    : `## The previous brief (${previous.date})\n\n\`\`\`json\n${JSON.stringify(previous.data, null, 2)}\n\`\`\``;
+  return [
+    ...rules.map((text) => text.replaceAll("{{TODAY}}", today)),
+    baseline,
+    "Return only the brief's JSON object: no preamble, no commentary, no Markdown fence.",
+  ].join("\n\n");
+}
+
 async function generateBrief(kind, today) {
-  const cfg = KINDS[kind];
-  if (!cfg) throw new Error(`unknown kind: ${kind}`);
+  if (!KINDS[kind]) throw new Error(`unknown kind: ${kind}`);
 
-  const promptPath = path.join(repoRoot, "prompts", cfg.promptFile);
-  const template = await fs.readFile(promptPath, "utf8");
-  const prompt = template.replaceAll("{{TODAY}}", today);
+  const previous = await readPreviousBrief(kind, today);
+  const prompt = await composePrompt(kind, today, previous);
+  const previousDate = previous === null ? null : previous.date;
 
-  console.log(`[${kind}] model=${MODEL} date=${today} max_searches=${MAX_SEARCHES}`);
+  console.log(`[${kind}] model=${MODEL} date=${today} previous=${previousDate} max_searches=${MAX_SEARCHES}`);
 
   const client = new Anthropic();
   const response = await client.messages.create({
@@ -94,7 +118,7 @@ async function generateBrief(kind, today) {
   }
 
   const brief = extractJson(text);
-  const problems = validateBrief(kind, today, brief);
+  const problems = validateNewBrief(kind, today, brief, previousDate);
   if (problems.length > 0) {
     throw new Error(`[${kind}] the brief is not publishable:\n  - ${problems.join("\n  - ")}`);
   }

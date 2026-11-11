@@ -17,7 +17,9 @@ Daily briefs for **Aptoide Connect** — regulatory (app-store distribution, alt
 ┌────────────────────────────┐
 │ scripts/generate-brief.mjs │
 │   - reads prompts/<kind>-  │
-│     digest.md              │
+│     digest.md + shared-    │
+│     rules.md + the previous│
+│     brief                  │
 │   - calls Claude + hosted  │
 │     web_search tool        │
 │   - validates the JSON     │
@@ -43,8 +45,10 @@ Daily briefs for **Aptoide Connect** — regulatory (app-store distribution, alt
 ├── .github/workflows/daily-brief.yml    # cron schedule + API call + commit
 ├── scripts/generate-brief.mjs           # API runner: prompt → JSON brief → build
 ├── scripts/build-site.mjs               # npm run build: validates every brief, renders the pages
+├── scripts/check-brief.mjs              # npm run check -- <file>: checks one new brief, writes nothing
 ├── scripts/render/                      # data contract (model.mjs), brief + shell templates, per-brief config
-├── prompts/<kind>-digest.md             # what to research and how to write it (content only)
+├── prompts/<kind>-digest.md             # each beat: reader, scope, sources, horizon, Focus triggers, chips
+├── prompts/shared-rules.md              # every brief: daily cadence, sources, word caps, JSON, precedence
 ├── briefs/<kind>/YYYY-MM-DD.json        # one brief per day — the source of truth
 ├── briefs/<kind>/YYYY-MM-DD.html        # rendered from the JSON by the build; never edit by hand
 ├── assets/tokens.css                    # the design tokens: colours (light + dark), type, the chrome colour
@@ -140,7 +144,8 @@ npm run build
 
 ## Tuning the output
 
-- **Content** — edit `prompts/<kind>-digest.md` to change what Claude researches, how it categorizes findings and how it writes. The whole file is passed as the user message, with `{{TODAY}}` replaced by today's UTC date. Its **Output** section is the JSON contract; keep it in step with `scripts/render/model.mjs`, which enforces it.
+- **Content** — each brief is written from its beat prompt (`prompts/<kind>-digest.md`: reader, scope, where the news is, horizon, Focus triggers, callout, chips, a writing example) followed by `prompts/shared-rules.md` (the daily cadence, the source bar, the word caps, the JSON format, and which rule wins when two collide) and the previous brief. `{{TODAY}}` is replaced by the brief's date. A rule that applies to every brief belongs in `shared-rules.md`; keep its JSON section and word caps in step with `scripts/render/model.mjs`, which enforces them.
+- **Daily rules in the build** — from 2026-11-12 (`DAILY_RULES_FROM` in `scripts/render/model.mjs`) the build also rejects a brief with a field over its word cap or a New item dated outside the window (since the previous brief, 7 days at most). Earlier briefs are archived as published and checked against the contract only. `npm run check -- briefs/<kind>/<date>.json` runs the same checks on one new brief, whatever its date.
 - **Look** — colours (each declared once with its light and dark value), type and the browser-chrome colour live in [`assets/tokens.css`](./assets/tokens.css); layout in `assets/brief.css` / `assets/shell.css`; markup in `scripts/render/`. Run `npm run build` after a change — every archived brief is re-rendered, no model call.
 - **Per-brief copy** — headline, callout name and the chip vocabulary (keys, labels, colour order) are in [`scripts/render/config.mjs`](./scripts/render/config.mjs).
 
@@ -160,7 +165,7 @@ Opus runs cost roughly 5× a Sonnet run. Switch `MODEL=claude-sonnet-4-6` if leg
 |---|---|---|
 | Workflow fails with `ANTHROPIC_API_KEY is not set` | Secret missing | Add it under Settings → Secrets → Actions |
 | `no JSON object found in model output` | Model wrapped the response in prose | Re-run (`workflow_dispatch`); if it recurs, strengthen the end of the prompt's Output section |
-| `[build] failed: N problem(s), nothing written` | A brief breaks the contract (no source, unknown chip/status, past deadline…) | Each line names the file and field; fix the JSON and run `npm run build` again |
+| `[build] failed: N problem(s), nothing written` | A brief breaks the contract (no source, unknown chip/status, past deadline…) or, from 2026-11-12, a word cap or the New window | Each line names the file and field; fix the JSON and run `npm run build` again |
 | Workflow runs but no commit appears | Nothing changed — only possible if the model produced a byte-identical file. Rare. | `git log` to confirm; re-run with `FORCE_DATE` to test |
 | Scheduled runs stop silently | Repo had no commits for 60 days (GitHub pauses schedules) | Push anything; schedules resume |
 | Model returns 429 | Rate limit | The workflow auto-opens a GitHub issue. Re-run manually once the limit resets |

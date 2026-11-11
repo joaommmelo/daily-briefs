@@ -10,7 +10,8 @@
   "scripts": {
     "generate": "node scripts/generate-brief.mjs",
     "generate:today": "node scripts/generate-brief.mjs",
-    "build": "node scripts/build-site.mjs"
+    "build": "node scripts/build-site.mjs",
+    "check": "node scripts/check-brief.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.30.0"

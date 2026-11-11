@@ -16,6 +16,17 @@ export function daysBetween(fromIso, toIso) {
   return Math.round((toUtc(toIso) - toUtc(fromIso)) / DAY_MS);
 }
 
+/** "2026-11-12", -7 → "2026-11-05" */
+export function shiftDays(iso, days) {
+  return new Date(toUtc(iso) + days * DAY_MS).toISOString().slice(0, 10);
+}
+
+/** The newest of `dates` strictly before `iso`, or null when there is none. */
+export function latestBefore(dates, iso) {
+  const earlier = dates.filter((date) => date < iso).sort();
+  return earlier.length === 0 ? null : earlier[earlier.length - 1];
+}
+
 /** "2026-11-12" → { day: 12, month: "Nov", year: 2026, weekday: "Thursday" } */
 export function dateParts(iso) {
   const date = new Date(toUtc(iso));

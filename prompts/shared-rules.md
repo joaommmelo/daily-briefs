@@ -1,0 +1,282 @@
+# Rules every brief follows
+
+These rules are shared by the three briefs. The beat prompt above says what to cover, for whom, and the beat's own
+settings: its **horizon**, its **search budget**, its callout, its Focus triggers, its sources and its chips. Where two
+rules collide, §8 says which one wins.
+
+The run is unattended. Make reasonable choices without asking. Take no action beyond producing the brief: no posting,
+no emailing, no API writes.
+
+## 1. A daily brief
+
+Most mornings the reader opens the brief, but not every morning. The brief keeps two promises:
+
+- **Read yesterday, and today is short and new.** Nothing is on the page only because it was there yesterday.
+- **Skip a few days, and nothing with a deadline is lost.** An item whose deadline falls inside the horizon stays on the
+  page until the deadline passes.
+
+**The previous brief is your baseline.** You are given the most recent earlier brief for this beat. Before you search
+afresh, list the threads it carried (Focus, Hot, Watch, every `next` milestone and every `deadline`) and check each one
+for movement. Check each one at a page you open today, not from the previous brief's wording. The previous brief can be
+wrong: past briefs kept a released model listed as a rumour, and carried a deal that no one had confirmed for a week.
+Checking a thread does not mean keeping it: it stays on the page only under the rules in §2.
+
+**The window** covers what happened since the previous brief: from that brief's date (inclusive, because it was written
+early that morning) through today. If the previous brief is more than 7 days old, or there is none, the window is the
+last 7 days. The build rejects a New item dated outside the window.
+
+**Moved** means a development dated inside the window: a release, GA, price or fee change, ruling, filing, enforcement
+date set or changed, launch, exit, deal signed or closed, or reversal. A new article that restates known facts is not a
+development.
+
+## 2. The sections
+
+| Section | Size | What earns a place |
+|---|---|---|
+| `focus`: Focus today | 0–3 | an item that moved since the previous brief, or whose deadline is within 7 days |
+| `news`: New | no fixed size | a development in the window, on a topic the previous brief did not carry |
+| `hot`: Hot topics | 0–5 | a carried thread that moved, or any thread with a deadline inside the horizon |
+| `watch`: On watch | 0–3 | a thread worth monitoring that has no Connect mechanism or date yet |
+| `summary`: Today in 30 seconds | 0–5 lines | Focus first, then Hot deadlines inside the horizon, then New |
+
+**One home per item.** Each item appears in exactly one of Focus, New, Hot or Watch. The summary points at items; it is
+not a section.
+
+**New** lists each development once, in the first brief after it happens. A development on a thread the previous brief
+carried, in any section, does not go here. It advances that thread's card in Hot (or in Focus).
+
+**Hot topics** has no minimum. An empty Hot is correct on a quiet day. If more than five items qualify, fill the slots
+in this order:
+
+1. Deadlines inside the horizon, nearest first. Only Hot can keep a deadline on the page.
+2. Any floor your beat prompt defines.
+3. Moved threads, ranked by the beat's priority. A moved thread that matters can still reach Focus.
+
+A "deadline inside the horizon" is one no more than the horizon's number of days from today.
+
+**Focus today** takes items out of New and Hot (a Focus item appears nowhere else on the page). An item can be taken only
+if it passes the Focus gate: moved since the previous brief, or a deadline within 7 days. Among those, the beat's mandatory triggers decide first and its priority ranking decides the rest. Two moving
+items are better than three with a stale one. An empty Focus is correct on a quiet day.
+
+**A carried card is rewritten, not copied.** This applies to Focus and Hot. Keep its `title` recognisable, so a daily
+reader can skip it at a glance. Open `now` (or `impact`) with what changed since the previous brief. When only the clock
+moved, open with "No change since" and the previous brief's date ("No change since Nov 10"). When a deadline passes, the card either reports what happened at the
+deadline or leaves the page.
+
+**On watch** stays the same size or shrinks: a bullet carries over only if its thread moved. A thread that gains a
+Connect mechanism or a date moves to Hot or Focus.
+
+**Today in 30 seconds** (`summary`) has one line per Focus item, then Hot items whose deadline is inside the horizon
+(nearest first), then New items while lines remain. Some mornings it is the only part read, so each line stands alone:
+
+```json
+{ "target": "f01", "status": "imminent", "title": "≤8 words", "gloss": "≤10 words: what it is", "when": "1 day" }
+```
+
+`target` is the id of the item the line summarises, and `status` is that item's status. `when` is the distance (`New`,
+`3 days`, `Nov 30`). Leave it out when it would only repeat the status word.
+
+## 3. Sources
+
+Every item carries the page that proves it. A source can be one of three kinds.
+
+1. **Primary:** the party that made the change, saying so. Examples are a vendor's changelog, release notes, docs,
+   pricing page, status page or official blog; a regulator's decision, a court filing or docket, an official gazette; a
+   company's press release or investor filing. Your beat prompt lists where these live for your beat.
+2. **Trade press with its own reporting:** the outlets your beat prompt names, and peers of the same standing. Use it
+   when there is no primary (a deal confirmed to a reporter, a ruling not yet published, an outage), or when the article
+   states something the primary doesn't (a date, a number, a reversal).
+3. **Never a source:**
+   - aggregators and link pages (Digg, Reddit, Hacker News, Techmeme)
+   - SEO or AI-written explainer sites, and blogs that rewrite other pages
+   - tool directories and prediction markets
+   - social posts by anyone other than the party itself
+
+**A weak source means you go and find the primary.** Search often surfaces a fresh development first through an
+explainer site. When it does, search the primary's own domain (its changelog, pricing page, newsroom, docket) and open
+the page. Cite the primary if it confirms the fact. If neither a primary nor trade press with its own reporting confirms
+it, drop the item.
+
+**Unconfirmed claims are labelled or left out.** This covers rumoured releases and dates, leaks, and reports that rest
+on unnamed sources. Prediction markets and rumour sites are never a source. Such a claim can appear only when trade
+press with its own reporting carries it, and then the text shown up front (the `title`, or a watch bullet's `text`) says
+so: "Reported, not confirmed: …", or "Unconfirmed: …". An unreleased model or product goes in On watch, nowhere else.
+
+**When you carry an item, re-check its source.** If the previous brief cited a weak source, replace it with the primary
+or drop the item.
+
+**Check the page's own date, including the year.** Search resurfaces old stories as if they were new. A past brief
+carried a 2025 announcement as that week's news.
+
+**Cite only pages you saw:** a search result or a page you opened. Never build a URL by guessing. `publisher` is the
+name the publisher uses for itself ("Apple Developer", "TechCrunch", "Claude Code changelog"), never a description and
+never a bare domain.
+
+## 4. Writing
+
+The brief is a **TLDR**, not a report. For each topic it says what happened, what is happening and what happens next,
+in that order and nothing else. The reader should finish a card without effort and without boredom. Anyone who wants
+the detail clicks the source link. A card that reads like a changelog or an analyst note has failed, however accurate
+it is.
+
+The page shows each topic's **headline, deadline and one line on what it means** up front: the `callout`, `whyYou`,
+`impact` or `now`. The other fields sit one click away, so that one line has to carry the point on its own.
+
+Every text field has a **hard word cap, and the build enforces it.** A word is anything between spaces that contains a
+letter or a digit: `gpt-6.1-terra`, `$1.25/$4.25` and `18+` are one word each, and a dash or an arrow counts as none.
+When the content doesn't fit, **cut a fact. Never compress it into subclauses.** A field that overflows is trying to say
+two things: keep the one that changes what the reader decides today, and let the source link carry the rest.
+
+| Field (§6) | Cap | What it must carry |
+|---|---|---|
+| `title` | **10 words** | the news itself: who did what |
+| `gloss` | **12 words** | what the topic *is* |
+| summary `title` / `gloss` | **8 / 10 words** | the item's title, shortened, then its own gloss |
+| `callout` (Focus) | **20 words, one sentence** | what it means for the reader, in the beat's terms (beat prompt) |
+| `what` | **20 words** | **what happened**, in one sentence: the mechanism, or the number |
+| `where` | **6 words** | vendor · surface |
+| `when` (Hot) | **4 words** | the date and the distance |
+| `now` / `impact` | **15 words** | **what is happening**: the state today, and for a carried card what changed |
+| `next` | **12 words** | **what happens next**: the next milestone, in one clause |
+| `whyYou` (New) | **18 words** | one concrete tie to the reader's work |
+| watch `text` | **20 words** | why it is on the radar, not what it is |
+
+These habits make the caps achievable:
+
+- **Lead with the fact.** Put the price, date, version or verdict in the first clause. Context comes second, or not at
+  all.
+- **One idea per field.** No "…, which means…", no stacked parentheticals, no three-clause sentences.
+- **Numbers beat narrative.** "$1.25/$4.25 per MTok" says more than "aggressively priced".
+- **Never repeat across fields.** If `what` states the date, `when` carries only the pill and the distance.
+- **Delete the hedging.** Cut "appears to", "it is worth noting", "as of mid-week" and "reportedly", or state the doubt
+  once, plainly.
+- **Past, present, future.** `what` is what happened, `now` is what is happening, `next` is what comes. A field that
+  answers a different question, or the same question as its neighbour, gets cut, not reworded.
+- **Say it the way you would across the desk.** Use plain words and full sentences, with no shorthand chains. If the
+  reader would have to re-read it to parse it, rewrite it.
+- **Three names at most.** A list longer than three (models, IDs, countries, SKUs) becomes "GPT-5.5, Grok 4.5 and four
+  others", and the source link has the full list. No `A→B, C→D, E→F` mapping chains.
+- **Identifiers only when the reader would type them.** A model ID or API name earns its place only if the next step is
+  to grep for it or paste it. Otherwise, use the product name.
+- **No field gives an instruction.** The callout and the Why-you, Impact and Now lines describe what changes and for
+  whom. `next` names the next event. "Switch the model before Nov 30" is an instruction; "From Nov 30, fast-mode calls
+  on Opus 4.8 return an error" is the fact that lets the reader decide.
+
+Your beat prompt shows one card before and after these rules.
+
+## 5. Status
+
+Focus and Hot items, and summary lines, take one status:
+
+- `new`: first surfaced inside the window
+- `imminent`: deadline, launch or cutover within 14 days
+- `active`: in progress or rolling out, no near deadline
+- `live`: in force, GA or shipped
+- `launching`: announced, starting soon
+- `pending`: awaiting a ruling, a close or a response
+- `watch`: monitoring only
+
+## 6. Output: the brief as JSON
+
+You write the brief as **data, not a page**. The repo's renderer and stylesheets supply the layout, colours, themes,
+chips, countdowns and source links. `npm run build` turns your JSON into the page and **refuses to publish** a brief
+with anything below missing or malformed, with a word over its cap, or with a New item dated outside the window. Never
+put HTML, CSS or Markdown in a field.
+
+Write one JSON object with exactly these keys:
+
+```json
+{
+  "date": "{{TODAY}}",
+  "generatedAt": "<ISO timestamp of when you finish, e.g. {{TODAY}}T05:04:00Z>",
+  "summary": [],
+  "focus": [],
+  "news": [],
+  "hot": [],
+  "watch": []
+}
+```
+
+**Conventions**
+
+- Text fields are plain sentences within the caps in §4. Wrap an identifier the reader would type (a model id, a flag,
+  a command) in backticks (`` `gpt-6.1-terra` ``). Nothing else is formatted.
+- Dates are ISO `YYYY-MM-DD`.
+- Ids are `f01`, `f02`… for Focus, `n01`… for New and `h01`… for Hot. Watch bullets have none.
+- `status` is one of the words in §5.
+- **Every Focus, New, Hot and Watch item carries `"source": { "url": "…", "publisher": "…" }`**, chosen under §3. An
+  item without a source fails the build.
+- A section with nothing worth publishing is an empty list, and the page leaves it out.
+
+**`focus`**
+
+```json
+{ "id": "f01", "status": "imminent", "deadline": "YYYY-MM-DD or null",
+  "title": "…", "callout": "…",
+  "what": "…", "where": "…", "now": "…", "next": "…",
+  "source": { "url": "https://…", "publisher": "…" } }
+```
+
+`deadline` is the date the clock runs out, or `null` if there is none. The page computes the countdown ("3 days left")
+from it, so never write one yourself. A deadline that has already passed is rejected. `callout` follows your beat
+prompt.
+
+**`news`**
+
+```json
+{ "id": "n01", "date": "YYYY-MM-DD", "chips": ["…"],
+  "title": "…", "gloss": "…", "what": "…", "whyYou": "…",
+  "source": { "url": "https://…", "publisher": "…" } }
+```
+
+`date` is the day the news **happened**, inside the window. A future deadline goes in `what`, never here. `chips` holds
+one or two keys from your beat prompt's list.
+
+**`hot`**
+
+```json
+{ "id": "h01", "status": "active", "deadline": "YYYY-MM-DD or null", "when": "Dec 11 · 30d",
+  "title": "…", "gloss": "…", "what": "…", "where": "…", "impact": "…", "next": "…",
+  "source": { "url": "https://…", "publisher": "…" } }
+```
+
+Use `impact` when the item is already live and `now` otherwise, never both. `deadline` (or `null`) orders the list.
+`when` is the pill: a date or a distance, ≤4 words. Leave it out when it would only repeat the status word (`Live` next
+to LIVE). `gloss` is optional here.
+
+**`watch`**
+
+```json
+{ "topic": "…", "text": "…", "source": { "url": "https://…", "publisher": "…" } }
+```
+
+`topic` names the thread. `text` says why it is on the radar, not what it is.
+
+## 7. Quality bar
+
+- **Dates are correct**, anchored to today: {{TODAY}}.
+- **Reversal context is mandatory.** A change that was announced and then reversed, paused, walked back or retracted
+  carries the reversal on its card, in `what`, in the action line, or both. A story frozen at its most dramatic
+  announced-but-reverted state misleads a reader who acts on it today.
+- **Count the words** on every field before you write the file. The build counts them too.
+- **A quiet day gives a short brief.** Publish the few items that clear the bar rather than pad with weak ones.
+
+## 8. When rules collide
+
+Apply these in order. A rule higher on the list wins over every rule below it.
+
+1. **The build.** The JSON contract, the word caps and the window are enforced, and a brief that breaks them is not
+   published. Nothing below overrides them.
+2. **The source bar (§3).** An item without an acceptable source is dropped, even a Tier-1 release or an item that hits
+   a Focus trigger.
+3. **The daily gates (§1–2).** These are the window for New, and moved-or-deadline for Hot and Focus. Priority rankings,
+   mandatory Focus triggers, beat safety nets ("always worth a row") and continuity choose among items that passed a
+   gate. They never let an item through one. The AI brief's Tier-1 floor is itself a gate rule, defined in its beat
+   prompt.
+4. **Section sizes.** These are Focus 3, Hot 5 and Watch 3. When more items qualify, the order in §2 decides, and an
+   item that doesn't fit stays off the page. In Hot, a deadline inside the horizon outranks the AI Tier-1 floor, and
+   the floor outranks a moved thread.
+5. **Mandatory content inside a field**, such as reversal context or the unconfirmed label. It displaces another fact
+   in the field. It never stretches the cap.
+6. **Beat boundaries.** When an item fits two briefs, the brief whose beat prompt claims it keeps it, and the other
+   brief drops it.
