@@ -66,11 +66,11 @@ jobs:
           stamp="${FORCE_DATE:-$(date -u +%Y-%m-%d)}"
           kind="${KIND:-all}"
           case "$kind" in
-            ai)                  needed=("briefs/ai/${stamp}.html") ;;
-            regulatory)          needed=("briefs/regulatory/${stamp}.html") ;;
-            mobile-distribution) needed=("briefs/mobile-distribution/${stamp}.html") ;;
-            both)                needed=("briefs/ai/${stamp}.html" "briefs/regulatory/${stamp}.html") ;;
-            all|"")              needed=("briefs/ai/${stamp}.html" "briefs/regulatory/${stamp}.html" "briefs/mobile-distribution/${stamp}.html") ;;
+            ai)                  needed=("briefs/ai/${stamp}.json") ;;
+            regulatory)          needed=("briefs/regulatory/${stamp}.json") ;;
+            mobile-distribution) needed=("briefs/mobile-distribution/${stamp}.json") ;;
+            both)                needed=("briefs/ai/${stamp}.json" "briefs/regulatory/${stamp}.json") ;;
+            all|"")              needed=("briefs/ai/${stamp}.json" "briefs/regulatory/${stamp}.json" "briefs/mobile-distribution/${stamp}.json") ;;
           esac
           missing=0
           for f in "${needed[@]}"; do

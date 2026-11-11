@@ -1,0 +1,112 @@
+/*
+ * Shared foundation for every page, shell and brief alike.
+ *
+ * Theming: each token is declared once with its light and dark value (light-dark()),
+ * and `color-scheme` picks the side. Unset, it follows the OS; the shell's toggle
+ * pins it with data-theme on <html>. Print always resolves to light.
+ *
+ * Tones: every status and category colour is one hue (--h) run through the same
+ * recipe — a tinted fill, an ink that reads on it, and a saturated signal for bars,
+ * dots and large numerals. tokens.css sets the recipe's lightness and chroma.
+ */
+
+:root { color-scheme: light dark; }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+@media print {
+  :root, :root[data-theme] { color-scheme: light; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: var(--link); }
+code { font-family: var(--font-mono); font-size: 0.88em; padding: 0.05em 0.35em; border-radius: 4px; background: var(--surface-2); color: var(--ink); overflow-wrap: anywhere; }
+h1, h2, h3, .balance { text-wrap: balance; }
+p, dd, li { text-wrap: pretty; }
+
+:where(a, button, summary, [tabindex]):focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 6px; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---------- tones ---------- */
+.tone {
+  --tone-bg: light-dark(oklch(var(--tone-bg-l) var(--tone-bg-c) var(--h)), oklch(var(--tone-bg-l-dark) var(--tone-bg-c-dark) var(--h)));
+  --tone-ink: light-dark(oklch(var(--tone-ink-l) var(--tone-ink-c) var(--h)), oklch(var(--tone-ink-l-dark) var(--tone-ink-c-dark) var(--h)));
+  --tone-signal: light-dark(oklch(var(--tone-sig-l) var(--tone-sig-c) var(--h)), oklch(var(--tone-sig-l-dark) var(--tone-sig-c-dark) var(--h)));
+  --tone-wash: light-dark(oklch(var(--tone-wash-l) var(--tone-wash-c) var(--h)), oklch(var(--tone-wash-l-dark) var(--tone-wash-c-dark) var(--h)));
+}
+
+/* status hues — same meaning in every option and every brief */
+.s-imminent  { --h: 16; }
+.s-new       { --h: 152; }
+.s-live      { --h: 178; }
+.s-active    { --h: 300; }
+.s-launching { --h: 232; }
+.s-pending   { --h: 72; }
+.s-watch     { --h: 262; }
+
+/* category hues — slot order comes from each brief's legend */
+.cat-1  { --h: 300; }
+.cat-2  { --h: 152; }
+.cat-3  { --h: 252; }
+.cat-4  { --h: 350; }
+.cat-5  { --h: 192; }
+.cat-6  { --h: 48; }
+.cat-7  { --h: 88; }
+.cat-8  { --h: 22; }
+.cat-9  { --h: 276; }
+.cat-10 { --h: 128; }
+.cat-11 { --h: 214; }
+.cat-12 { --h: 328; }
+
+/* the label always carries the meaning; colour only reinforces it */
+.status, .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--tone-ink);
+  background: var(--tone-bg);
+}
+
+/* ---------- source links: "Source · Publisher" ---------- */
+.src {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35em;
+  max-width: 100%;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--link);
+  text-decoration: none;
+}
+.src .src-k { color: var(--ink-3); font-weight: 600; }
+.src .src-pub { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); overflow-wrap: anywhere; }
+.src .src-arrow { font-size: 0.9em; }
+.src:hover .src-pub { text-decoration-color: currentColor; }
+
+/* Transitions go to 0s, not 0.01ms: a non-zero duration on `*` would switch on transitions
+   for every property (transition-property defaults to `all`), so a theme change would
+   interpolate every colour instead of snapping. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0s !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
+}

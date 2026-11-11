@@ -1,19 +1,8 @@
-/* Shell for the per-kind brief pages: day switching, section switching,
-   freshness, keyboard nav, reading progress. One file, shared by all kinds. */
+/* Reader shell: the theme toggle, then day switching, section switching, freshness,
+   keyboard and reading progress. One file, shared by the three briefs. */
 (function () {
-  var data = JSON.parse(document.getElementById("shell-data").textContent);
-  var dates = data.dates;                 // newest-first, e.g. ["2026-07-16", …]
-  var latest = dates[0];
-
-  var stage = document.querySelector(".stage");
   var iframe = document.getElementById("brief");
-  var daysNav = document.getElementById("days");
-  var toast = document.getElementById("toast");
-  var toTop = document.getElementById("to-top");
-  var progress = document.getElementById("progress");
-  var copyBtn = document.getElementById("copy-link");
-  var topbar = document.querySelector(".topbar");
-  var rawLink = document.getElementById("open-raw");
+  var themeButtons = document.querySelectorAll("[data-theme-choice]");
 
   var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   var DOW = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
@@ -22,9 +11,54 @@
   function daysBetween(a, b) {
     return Math.round((Date.parse(b + "T00:00:00Z") - Date.parse(a + "T00:00:00Z")) / 86400000);
   }
-  function briefUrl(kind, date) { return "../briefs/" + kind + "/" + date + ".html"; }
+  function briefUrl(date) { return "../briefs/" + data.kind + "/" + date + ".html"; }
 
-  /* ---------- day chip labels: Today / Yesterday / Thu 14 Jul ---------- */
+  /* ---------- theme: shell and brief always switch together ---------- */
+  function paintThemeButtons(mode) {
+    Array.prototype.forEach.call(themeButtons, function (button) {
+      button.setAttribute("aria-pressed", String(button.dataset.themeChoice === mode));
+    });
+  }
+
+  function applyThemeToBrief(mode) {
+    if (!iframe) return;                  // empty section: no brief on the page
+    try {
+      if (iframe.contentWindow && iframe.contentWindow.briefTheme) iframe.contentWindow.briefTheme.apply(mode);
+    } catch (err) { /* cross-origin (file://) — the brief reads storage itself on load */ }
+  }
+
+  Array.prototype.forEach.call(themeButtons, function (button) {
+    button.addEventListener("click", function () {
+      var mode = button.dataset.themeChoice;
+      window.briefTheme.save(mode);
+      paintThemeButtons(mode);
+      applyThemeToBrief(mode);
+    });
+  });
+
+  window.addEventListener("storage", function (event) {
+    if (event.key === "brief:theme" || event.key === null) paintThemeButtons(window.briefTheme.read());
+  });
+  paintThemeButtons(window.briefTheme.read());
+
+  // a section with no briefs yet has the toggle but no archive
+  var dataNode = document.getElementById("shell-data");
+  if (!dataNode) return;
+
+  var data = JSON.parse(dataNode.textContent);
+  var dates = data.dates;                 // newest first
+  var latest = dates[0];
+
+  var stage = document.querySelector(".stage");
+  var daysNav = document.getElementById("days");
+  var toast = document.getElementById("toast");
+  var toTop = document.getElementById("to-top");
+  var progress = document.getElementById("progress");
+  var copyBtn = document.getElementById("copy-link");
+  var topbar = document.querySelector(".topbar");
+  var rawLink = document.getElementById("open-raw");
+
+  /* ---------- day chip labels: Today / Yesterday / 9 Nov ---------- */
   function labelFor(date) {
     var age = daysBetween(date, todayISO());
     if (age === 0) return { main: "Today", dow: "" };
@@ -36,8 +70,7 @@
   function paintChipLabels() {
     Array.prototype.forEach.call(daysNav.querySelectorAll(".day-chip"), function (chip) {
       var label = labelFor(chip.dataset.date);
-      chip.innerHTML = "";
-      chip.appendChild(document.createTextNode(label.main));
+      chip.textContent = label.main;
       if (label.dow) {
         var dow = document.createElement("span");
         dow.className = "dow";
@@ -50,12 +83,9 @@
   /* ---------- freshness pill: is the routine still running? ---------- */
   function paintFreshness() {
     var pill = document.getElementById("freshness");
-    if (!pill) return;
     var age = daysBetween(latest, todayISO());
-    var text = age <= 0 ? "Live · today"
-      : age === 1 ? "Latest · yesterday"
-      : age + " days behind";
-    pill.className = "freshness " + (age <= 0 ? "is-live" : age === 1 ? "" : "is-stale");
+    var text = age <= 0 ? "Live · today" : age === 1 ? "Latest · yesterday" : age + " days behind";
+    pill.className = "freshness" + (age <= 0 ? " tone s-live is-live" : age === 1 ? "" : " tone s-pending is-stale");
     pill.querySelector(".label").textContent = text;
     pill.title = age <= 0
       ? "Today's brief is in — the 06:00 CET run landed."
@@ -88,13 +118,13 @@
       }
     });
 
-    var src = briefUrl(data.kind, date);
+    var src = briefUrl(date);
     if (iframe.getAttribute("src") !== src) {
       stage.classList.add("is-loading");
       iframe.src = src;
     }
     document.title = data.pageTitle + " · " + date;
-    rawLink.href = briefUrl(data.kind, date);
+    rawLink.href = src;
     setProgress(0);
     toTop.classList.remove("show");
     topbar.classList.remove("is-condensed");
@@ -118,7 +148,7 @@
     progress.style.width = Math.max(0, Math.min(1, ratio)) * 100 + "%";
   }
 
-  function wireIframeScroll() {
+  function wireIframe() {
     try {
       var win = iframe.contentWindow;
       var doc = iframe.contentDocument;
@@ -134,12 +164,10 @@
         lastY = y;
       };
       win.addEventListener("scroll", onScroll, { passive: true });
-      // keyboard shortcuts must work while the iframe holds focus
+      // shortcuts must keep working while the brief holds focus
       doc.addEventListener("keydown", onKeydown);
       onScroll();
-    } catch (err) {
-      /* cross-origin (e.g. opened over file://) — progress bar just stays put */
-    }
+    } catch (err) { /* cross-origin (file://) — progress bar just stays put */ }
   }
 
   function scrollBriefToTop() {
@@ -156,7 +184,7 @@
     if (event.key === "ArrowLeft" && index < dates.length - 1) { go(dates[index + 1]); event.preventDefault(); return; }
     if (event.key === "ArrowRight" && index > 0) { go(dates[index - 1]); event.preventDefault(); return; }
     if (event.key === "t") { go(latest); return; }
-    if (event.key === "o") { window.open(briefUrl(data.kind, current), "_blank", "noopener"); return; }
+    if (event.key === "o" || event.key === "O") { window.open(briefUrl(current), "_blank", "noopener"); return; }
 
     var slot = { "1": 0, "2": 1, "3": 2 }[event.key];
     if (slot !== undefined) {
@@ -179,11 +207,11 @@
 
   function onBriefLoaded() {
     stage.classList.remove("is-loading");
-    wireIframeScroll();
+    applyThemeToBrief(window.briefTheme.read());
+    wireIframe();
   }
 
   iframe.addEventListener("load", onBriefLoaded);
-
   window.addEventListener("popstate", function () { setActive(requestedDate().date); });
   document.addEventListener("keydown", onKeydown);
   toTop.addEventListener("click", scrollBriefToTop);
@@ -207,7 +235,6 @@
     history.replaceState({ d: latest }, "", "./");
     showToast("That day isn't in the archive — showing the latest brief.");
   }
-  rawLink.href = briefUrl(data.kind, requested.date);
   // the server-rendered brief can finish loading before this script runs,
   // in which case the load event above never fires for it
   try {

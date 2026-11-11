@@ -1,0 +1,230 @@
+{
+  "date": "2026-11-04",
+  "generatedAt": "2026-11-04T00:00:00Z",
+  "summary": [
+    {
+      "target": "f01",
+      "status": "new",
+      "title": "GPT-6.1 Terra is live in Codex at half the price",
+      "gloss": "Astra-level computer use and coding for $1/$5 per MTok.",
+      "when": "New"
+    },
+    {
+      "target": "f02",
+      "status": "imminent",
+      "title": "Anthropic's new usage policy hits API traffic Nov 12",
+      "gloss": "Automated Claude pipelines must comply — review the changes.",
+      "when": "8 days"
+    },
+    {
+      "target": "h01",
+      "status": "active",
+      "title": "Gemini 4 Argon intro pricing ends, then doubles Dec 1",
+      "gloss": "$2/$10 per MTok now → $4/$20 next month.",
+      "when": "Nov 30"
+    },
+    {
+      "target": "h02",
+      "status": "active",
+      "title": "OpenAI's o3 and GPT-5 API snapshots go dark Dec 11",
+      "gloss": "Repoint any backend pinning those model ids.",
+      "when": "Dec 11"
+    },
+    {
+      "target": "h04",
+      "status": "active",
+      "title": "GitHub Agent HQ runs Claude and Codex from the Copilot CLI",
+      "gloss": "Repo-scoped custom agents in your terminal review loop.",
+      "when": "Live"
+    }
+  ],
+  "focus": [
+    {
+      "id": "f01",
+      "status": "new",
+      "deadline": null,
+      "title": "GPT-6.1 Terra ships at $1/$5 — half the price of Sol, in Codex now",
+      "callout": "A fast computer-use + coding model at half the token cost of the last tier — swap bulk Codex and API runs onto it and cut spend roughly in half. Live in Codex today; worth benchmarking against your current default this week.",
+      "what": "OpenAI's GPT-6.1 Terra matches GPT-6 Astra on computer use and coding at a tenth of Astra's token price; 3× faster on multi-step tasks.",
+      "where": "OpenAI · Codex, ChatGPT Work, API",
+      "now": "Live for Plus/Pro/Enterprise; API id gpt-6.1-terra at $1/$5 per MTok; Codex CLI needs v0.159.0+.",
+      "next": "Independent benchmarks still landing; system card flags \"Critical\" cyber capability.",
+      "source": {
+        "url": "https://bleepingcomputer.com/news/artificial-intelligence/openai-launches-gpt-61-terra-with-3x-faster-ai-agents-50-percent-lower-pricing",
+        "publisher": "BleepingComputer"
+      }
+    },
+    {
+      "id": "f02",
+      "status": "imminent",
+      "deadline": "2026-11-12",
+      "title": "Anthropic's revised usage policy takes effect Nov 12 — and it covers the API",
+      "callout": "The updated rules apply to API traffic, not just the chat apps, so any automated Claude pipeline you run falls under them from Nov 12. Worth a read of what changed before the date, not after.",
+      "what": "Anthropic's revised usage policy, announced Oct 8, takes effect Nov 12 and applies to API usage, not only Claude.ai.",
+      "where": "Anthropic · usage policy",
+      "now": "Current policy in force until Nov 12; review what tightened for automated and agentic use.",
+      "next": "Enforcement mechanics for API vs chat still unclear; watch the docs.",
+      "source": {
+        "url": "https://entrepreneurloop.com/claude-abuse-ban-november-12/",
+        "publisher": "Entrepreneur Loop"
+      }
+    }
+  ],
+  "news": [
+    {
+      "id": "n01",
+      "date": "2026-10-26",
+      "chips": [
+        "model",
+        "pricing"
+      ],
+      "title": "GPT-6.1 Terra lands in Codex at $1/$5, half the previous tier",
+      "gloss": "Astra-level computer use and coding at a tenth of Astra's price.",
+      "what": "GPT-6.1 Terra matches GPT-6 Astra on computer use and coding at a tenth of its token price, 3× faster on multi-step tasks; id gpt-6.1-terra, $1/$5 per MTok.",
+      "whyYou": "Run bulk Codex passes — PR review, test scaffolding, API-integration debugging on Node/Express — at roughly half your current token cost.",
+      "source": {
+        "url": "https://winbuzzer.com/2026/10/27/openai-gpt-6-1-terra-boosts-coding-at-lower-cost-xcxwbn/",
+        "publisher": "WinBuzzer"
+      }
+    },
+    {
+      "id": "n02",
+      "date": "2026-10-26",
+      "chips": [
+        "research-tools"
+      ],
+      "title": "Artificial Analysis charts Terra on the cost-efficiency frontier",
+      "gloss": "Early third-party reads put Terra near Astra quality, far cheaper.",
+      "what": "OpenAI reports Terminal-Bench 4.0 at 50.3% (vs 21.5% for GPT-5.6 Terra); OpenRouter's Artificial-Analysis table lists ~55.6% at max effort. Fully independent runs pending.",
+      "whyYou": "Benchmark Terra on your own repo review before trusting vendor numbers — OpenAI still points to Sol/Astra for the hardest coding.",
+      "source": {
+        "url": "https://artificialanalysis.ai/articles/gpt-6-1-terra-pushes-the-cost-efficiency-frontier",
+        "publisher": "Artificial Analysis"
+      }
+    }
+  ],
+  "hot": [
+    {
+      "id": "h01",
+      "status": "active",
+      "deadline": "2026-12-01",
+      "when": "To $4/$20 Dec 1",
+      "title": "Gemini 4 Argon intro pricing ends Nov 30 — then doubles",
+      "gloss": null,
+      "what": "Google's flagship Gemini 4 Argon (GA Oct 13, 1M context, id gemini-4-argon) is still on introductory API pricing.",
+      "where": "Google · Gemini API + app",
+      "next": "Benchmark Argon for bulk research and review runs before the price step.",
+      "source": {
+        "url": "https://letsdatascience.com/news/gemini-4-argon-undercuts-claude-on-price-73027210",
+        "publisher": "letsdatascience.com"
+      },
+      "impact": "Intro rate is $2/$10 per MTok through Nov 30, then doubles to $4/$20 on Dec 1; batch $1/$5."
+    },
+    {
+      "id": "h02",
+      "status": "active",
+      "deadline": "2026-12-11",
+      "when": "Dec 11 · 37d",
+      "title": "OpenAI's next API cutoff is Dec 11 — o3 and GPT-5 go dark",
+      "gloss": null,
+      "what": "gpt-5-2025-08-07, gpt-5-mini/nano, gpt-5-pro and o3-2025-04-16 are removed Dec 11; the GPT-4 snapshots already stopped returning in October.",
+      "where": "OpenAI · API",
+      "next": "GPT-4o and GPT-4.1 retire Jan 14 — grep Node/Express services before each cutoff.",
+      "source": {
+        "url": "https://developers.openai.com/docs/deprecations",
+        "publisher": "openai.com"
+      },
+      "impact": "Any Connect backend pinning those ids will start erroring; move to current GPT-6.1 ids first."
+    },
+    {
+      "id": "h03",
+      "status": "live",
+      "deadline": null,
+      "when": null,
+      "title": "Claude Opus 5.5 holds the top coding slot at $4/$20",
+      "gloss": null,
+      "what": "Opus 5.5 (GA Sep 22, id claude-opus-5-5) runs at Fable-5.1 quality on most work, 40% cheaper to serve than Opus 5; early reads keep it ahead of Terra on hardest coding.",
+      "where": "Anthropic · API + Claude apps",
+      "next": "Sonnet/Haiku 5.5 round out the family; watch for an Opus point update.",
+      "source": {
+        "url": "https://www.anthropic.com/claude-opus-5-5",
+        "publisher": "anthropic.com"
+      },
+      "impact": "Stays the default for deep frontend-repo review; Terra is the cheaper bulk option, not a straight swap."
+    },
+    {
+      "id": "h04",
+      "status": "active",
+      "deadline": null,
+      "when": null,
+      "title": "GitHub's Agent HQ puts custom agents in the Copilot CLI",
+      "gloss": null,
+      "what": "Agent HQ lets Copilot run Claude, Codex and Copilot agents together; custom agents defined in a Markdown file now work in the Copilot CLI.",
+      "where": "GitHub · Agent HQ + Copilot CLI",
+      "next": "Third-party agents keep expanding to Pro+ and Enterprise seats.",
+      "source": {
+        "url": "https://github.blog/news-insights/product-news/welcome-home-agents/",
+        "publisher": "github.blog"
+      },
+      "impact": "Wire repo-scoped agents into terminal review and fix-up loops under your Copilot plan."
+    },
+    {
+      "id": "h05",
+      "status": "active",
+      "deadline": null,
+      "when": null,
+      "title": "Claude Code's October wave: Haiku 5.5 default, marketplace plugins",
+      "gloss": null,
+      "what": "October Claude Code builds default fan-out to Haiku 5.5 at 1M context and add one-click marketplace plugin installs.",
+      "where": "Anthropic · Claude Code CLI",
+      "next": "Session-resume, MCP auth and log-safety fixes landed; update to pick them up.",
+      "source": {
+        "url": "https://www.testingcatalog.com/anthropic-launches-plugin-support-for-claude-code-beta",
+        "publisher": "testingcatalog.com"
+      },
+      "impact": "Cheap parallel passes run on Haiku 5.5 by default instead of routing everything to Opus."
+    },
+    {
+      "id": "h06",
+      "status": "launching",
+      "deadline": "2026-11-30",
+      "when": "Reset to Nov 30",
+      "title": "Claude Duet preview still US-only — limit reset runs through Nov 30",
+      "gloss": null,
+      "what": "Duet, Anthropic's proactive background agent (preview Oct 21), is still a US waitlist release for Pro and Max; no Team/Enterprise date.",
+      "where": "Anthropic · Claude apps + web",
+      "next": "Team, Enterprise and wider regions promised \"later\", no date.",
+      "source": {
+        "url": "https://itdaily.com/news/software/claude-duet/",
+        "publisher": "itdaily.com"
+      },
+      "impact": "Approved users get one reset of 5-hour and weekly limits through Nov 30; no EU date."
+    }
+  ],
+  "watch": [
+    {
+      "topic": "GPT-6.1 Sol / GPT-6 Astra",
+      "text": "OpenAI still recommends the pricier Sol and Astra tiers for the hardest coding; Terra is the cheap workhorse, not a top-end replacement.",
+      "source": {
+        "url": "https://winbuzzer.com/2026/10/27/openai-gpt-6-1-terra-boosts-coding-at-lower-cost-xcxwbn/",
+        "publisher": "WinBuzzer"
+      }
+    },
+    {
+      "topic": "A new Claude frontier model",
+      "text": "reports say Anthropic is weighing a new model to counter GPT-6 Astra; no name or date, and CEO Amodei has publicly urged an AI slowdown.",
+      "source": {
+        "url": "https://digg.com/tech/y8uo5z18",
+        "publisher": "Digg"
+      }
+    },
+    {
+      "topic": "Cursor's next in-house model",
+      "text": "Composer 2 is Cursor 3's default; a from-scratch Composer 3 is rumored but unconfirmed, with no official date.",
+      "source": {
+        "url": "https://forum.cursor.com/t/when-will-grok-4-7-and-composer-2-6-3-0-be-released-confused-about-cursors-model-strategy/171830",
+        "publisher": "Cursor forum"
+      }
+    }
+  ]
+}

@@ -1,0 +1,246 @@
+{
+  "date": "2026-11-07",
+  "generatedAt": "2026-11-07T00:00:00Z",
+  "summary": [
+    {
+      "target": "f01",
+      "status": "imminent",
+      "title": "Apple forces dating and companion apps to an 18+ rating",
+      "gloss": "New App Store declarations land Nov 16; all apps by January.",
+      "when": "9 days"
+    },
+    {
+      "target": "f02",
+      "status": "new",
+      "title": "Google's revised Play Terms of Service are now in force",
+      "gloss": "New distribution and billing clauses live since Nov 5.",
+      "when": "Live"
+    },
+    {
+      "target": "h04",
+      "status": "active",
+      "title": "Japan's Play alternative-billing deadline lands Dec 1",
+      "gloss": "Korea's external-pay change follows on Dec 31.",
+      "when": "Dec 1"
+    },
+    {
+      "target": "h02",
+      "status": "active",
+      "title": "Apple's Australian stay hearing is docketed for Dec 16",
+      "gloss": "iOS must open to rival stores by March 2027, pending appeal.",
+      "when": "Dec 16"
+    },
+    {
+      "target": "h01",
+      "status": "launching",
+      "title": "EU age app and ID wallet due in under two months",
+      "gloss": "Each state must offer a wallet by Dec 24; rollout fragments.",
+      "when": "Dec 24"
+    }
+  ],
+  "focus": [
+    {
+      "id": "f01",
+      "status": "imminent",
+      "deadline": "2026-11-16",
+      "title": "Apple forces dating and companion apps to an 18+ rating from Nov 16",
+      "callout": "Developer Console submissions must carry Apple's new dating and location declarations from Nov 16; an unflagged dating app is rejected downstream.",
+      "what": "Apple's Nov 2 notice sets an 18+ minimum for dating apps and virtual companions, plus a shared-location declaration.",
+      "where": "Apple · App Store Connect",
+      "now": "New questionnaire items go live Nov 16; developers must answer them on any app update after that.",
+      "next": "Every app must complete the declarations by Jan 12, 2027.",
+      "source": {
+        "url": "https://developer.apple.com/news/?id=yxkh08us",
+        "publisher": "Apple Developer"
+      }
+    },
+    {
+      "id": "f02",
+      "status": "new",
+      "deadline": null,
+      "title": "Google's revised Play Terms of Service are now in force",
+      "callout": "Updated Play distribution and billing terms took effect Nov 5; they govern every Connect customer who ships through Google Play.",
+      "what": "Google's revised Play Terms of Service, previewed Oct 14, took effect Nov 5; continued use counts as acceptance.",
+      "where": "Google · Play Terms of Service",
+      "now": "Live for all developers since Nov 5; the prior terms no longer apply.",
+      "next": "Review the diff against any Play-side integration Connect customers rely on.",
+      "source": {
+        "url": "https://play.google.com/about/play-terms/",
+        "publisher": "Google Play"
+      }
+    }
+  ],
+  "news": [
+    {
+      "id": "n01",
+      "date": "2026-11-02",
+      "chips": [
+        "ios",
+        "age"
+      ],
+      "title": "Apple adds dating and companion descriptors, forcing an 18+ rating",
+      "gloss": "New App Store age declarations for dating, companions and shared location.",
+      "what": "Apple's Nov 2 notice sets an 18+ minimum for dating apps and virtual companions, effective in App Store Connect Nov 16.",
+      "whyYou": "Dating or companion apps submitted through the Developer Console must carry the 18+ declaration before they ship.",
+      "source": {
+        "url": "https://developer.apple.com/news/?id=yxkh08us",
+        "publisher": "Apple Developer"
+      }
+    },
+    {
+      "id": "n02",
+      "date": "2026-11-05",
+      "chips": [
+        "android"
+      ],
+      "title": "Google's revised Play Terms of Service take effect",
+      "gloss": "New Play distribution and billing clauses, previewed in October.",
+      "what": "Google's updated Play Terms of Service, previewed Oct 14, took effect Nov 5; continued use counts as acceptance.",
+      "whyYou": "Confirm any Play-side integration Connect customers rely on still complies with the revised distribution and billing terms.",
+      "source": {
+        "url": "https://play.google.com/about/play-terms/",
+        "publisher": "Google Play"
+      }
+    },
+    {
+      "id": "n03",
+      "date": "2026-10-31",
+      "chips": [
+        "ios",
+        "billing"
+      ],
+      "title": "Apple cuts its Taiwan App Store commission to 26%",
+      "gloss": "Standard fee drops from 30% after a Fair Trade Commission probe.",
+      "what": "Apple lowered Taiwan's standard App Store commission from 30% to 26% on Oct 31, settling a Fair Trade Commission probe.",
+      "whyYou": "A rare gatekeeper fee cut; a data point for the iOS economics Connect's customers weigh in Asia.",
+      "source": {
+        "url": "https://macrumors.com/2026/10/29/app-store-fees-taiwan/",
+        "publisher": "MacRumors"
+      }
+    }
+  ],
+  "hot": [
+    {
+      "id": "h01",
+      "status": "launching",
+      "deadline": "2026-12-24",
+      "when": "Dec 24 · 47d",
+      "title": "EU age-verification app and EUDI Wallet due by Dec 24",
+      "gloss": null,
+      "what": "Every member state must offer at least one EUDI Wallet by Dec 24; the age-verification app rides the same infrastructure.",
+      "where": "EU · eIDAS / age app",
+      "next": "Watch which states ship and how age checks reach app installs.",
+      "source": {
+        "url": "https://www.mobileidworld.com/eu-age-verification-app-targets-smartphone-rollout-across-member-states-by-end-of-2026/",
+        "publisher": "mobileidworld.com"
+      },
+      "impact": "The Commission doubts all states will hit the deadline; national rollouts and age gates fragment."
+    },
+    {
+      "id": "h02",
+      "status": "active",
+      "deadline": "2026-12-16",
+      "when": "Dec 16 · 39d",
+      "title": "Apple's Australian stay hearing is docketed for Dec 16",
+      "gloss": null,
+      "what": "The Federal Court ordered Apple to allow rival stores, sideloading and alternative payments on iOS in Australia from March 1, 2027.",
+      "where": "Australia · Federal Court",
+      "next": "The stay hearing is set for Dec 16; a win pauses the opening.",
+      "source": {
+        "url": "https://www.mlex.com/mlex/articles/2541610",
+        "publisher": "mlex.com"
+      },
+      "impact": "Apple will appeal and seek a stay; notarisation and a security scan still apply."
+    },
+    {
+      "id": "h03",
+      "status": "active",
+      "deadline": "2026-12-31",
+      "when": "Dec 31 · 54d",
+      "title": "Korea's external-payment order: Google's change due Dec 31",
+      "gloss": null,
+      "what": "Korea's regulator ordered Google and Apple to permit external payment and change review practices; Google's compliance step is due Dec 31.",
+      "where": "Korea · KCC",
+      "next": "Google rolls out the Korea change by year-end; watch Apple's parallel move.",
+      "source": {
+        "url": "https://www.koreaherald.com/article/10918092",
+        "publisher": "koreaherald.com"
+      },
+      "impact": "Alternative-payment steering is now live or imminent across EU, Brazil and Korea."
+    },
+    {
+      "id": "h04",
+      "status": "active",
+      "deadline": "2026-12-01",
+      "when": "Dec 1 · 24d",
+      "title": "Play's external-billing changes hit Japan and Korea this quarter",
+      "gloss": null,
+      "what": "Japan's MSCA forces Play to allow alternative billing and linkouts; a payment-authorization deadline lands Dec 1, Korea's change Dec 31.",
+      "where": "Japan · Korea · Google Play",
+      "next": "Dec 1 Japan authorization, then Korea's Dec 31 compliance step.",
+      "source": {
+        "url": "https://appbot.co/blog/google-play-app-store-changes/",
+        "publisher": "appbot.co"
+      },
+      "impact": "Connect customers on Play gain alternative-billing and external-link options as each deadline lands."
+    },
+    {
+      "id": "h05",
+      "status": "live",
+      "deadline": null,
+      "when": null,
+      "title": "Android developer verification is live in four markets",
+      "gloss": null,
+      "what": "Developer verification has been live in Brazil, Indonesia, Singapore and Thailand since Sep 30; over 99% of apps are registered.",
+      "where": "Google · Android + partner stores",
+      "next": "Global enforcement across certified Android devices arrives in 2027.",
+      "source": {
+        "url": "https://developer.android.com/developer-verification/guides",
+        "publisher": "android.com"
+      },
+      "impact": "Unverified developers' apps cannot install in those markets; GetApps and Galaxy Store are in the first phase."
+    },
+    {
+      "id": "h06",
+      "status": "pending",
+      "deadline": "2027-01-11",
+      "when": "Args 11 Jan",
+      "title": "US Supreme Court will hear Apple's App Store contempt appeal",
+      "gloss": null,
+      "what": "The Court will hear Apple's appeal of the Epic contempt finding; arguments are set for Jan 11, 2027.",
+      "where": "US · Supreme Court",
+      "next": "Oral arguments Jan 11; the DOJ urges narrowing the contempt grounds.",
+      "source": {
+        "url": "https://www.iclarified.com/100784/supreme-court-rejects-apples-bid-to-pause-app-store-contempt-ruling",
+        "publisher": "iclarified.com"
+      },
+      "impact": "The anti-steering order and fee math hold while the appeal runs; a ruling is due by mid-2027."
+    }
+  ],
+  "watch": [
+    {
+      "topic": "Brazil's open iOS market",
+      "text": "Apple's CADE settlement opened iOS to rival stores and third-party payment; CADE demanded proof of implementation in July, and a Google Play probe runs in parallel.",
+      "source": {
+        "url": "https://www.mlex.com/mlex/articles/2497110",
+        "publisher": "MLex"
+      }
+    },
+    {
+      "topic": "US state app-store age laws",
+      "text": "Texas SB 2420 has been in force since June; California's AB 1043 takes effect Jan 1, 2027, with Utah, Louisiana and Alabama enacted.",
+      "source": {
+        "url": "https://www.macrumors.com/2026/06/03/apple-app-store-texas-sb-2420",
+        "publisher": "MacRumors"
+      }
+    },
+    {
+      "topic": "UK CMA conduct requirements",
+      "text": "Apple and Google carry Strategic Market Status; the CMA is moving from voluntary commitments toward binding conduct requirements on both ecosystems.",
+      "source": {
+        "url": "https://www.gov.uk/government/news/cma-secures-commitments-from-apple-and-google-to-improve-fairness-in-app-store-processes-and-enhance-ios-interoperability",
+        "publisher": "GOV.UK"
+      }
+    }
+  ]
+}

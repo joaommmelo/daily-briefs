@@ -1,0 +1,214 @@
+{
+  "date": "2026-11-11",
+  "generatedAt": "2026-11-11T00:00:00Z",
+  "summary": [
+    {
+      "target": "f01",
+      "status": "pending",
+      "title": "Unity drew a ~$25B takeover approach from the EA buyers",
+      "gloss": "Silver Lake and Saudi PIF eye the engine and LevelPlay.",
+      "when": "Talks"
+    },
+    {
+      "target": "f02",
+      "status": "active",
+      "title": "Google Play rebuilds game discovery around AI and video",
+      "gloss": "Game Finder, Ask Play comparisons, Sidekick overlay.",
+      "when": "Active"
+    },
+    {
+      "target": "h02",
+      "status": "active",
+      "title": "Australia's iOS opening firms up for March 2027",
+      "gloss": "A fourth geo where Aptoide could run an iOS store.",
+      "when": "Dec 16"
+    },
+    {
+      "target": "h03",
+      "status": "active",
+      "title": "Epic Games Store mobile nears its 70M-install target",
+      "gloss": "Epic's iOS and Android store adds third-party games.",
+      "when": "Active"
+    },
+    {
+      "target": "h06",
+      "status": "active",
+      "title": "AppLovin and Unity fight in court over ad data",
+      "gloss": "Mediation rivalry sharpens as Unity faces a takeover.",
+      "when": "Active"
+    }
+  ],
+  "focus": [
+    {
+      "id": "f01",
+      "status": "pending",
+      "deadline": null,
+      "title": "Unity drew a ~$25B takeover approach from the EA buyers",
+      "callout": "Unity owns LevelPlay mediation and the engine behind countless games; new ownership could reshape the monetization stack Connect's studio customers depend on.",
+      "what": "Reuters reported Nov 5 that Silver Lake and Saudi Arabia's PIF — the EA buyers — approached Unity about a takeover valued near $25 billion.",
+      "where": "Unity · engine + ad-tech",
+      "now": "Talks are preliminary and nothing is signed; Unity hired a bank. Silver Lake holds ~8% and Egon Durban sits on Unity's board.",
+      "next": "Watch for a confirmed approach, a formal sale process, or antitrust scrutiny.",
+      "source": {
+        "url": "https://pocketgamer.biz/silver-lake-and-pif-explore-25bn-deal-to-acquire-unity",
+        "publisher": "PocketGamer.biz"
+      }
+    },
+    {
+      "id": "f02",
+      "status": "active",
+      "deadline": null,
+      "title": "Google Play rebuilds game discovery around AI and video",
+      "callout": "A tailored Game Finder and AI-sorted search change how games are found on Play, raising the discovery bar Aptoide's storefront competes against.",
+      "what": "Play's Game Finder tailors recommendations and shows friends' games; Ask Play generates side-by-side comparisons; Play Shorts previews games.",
+      "where": "Google · Play Store",
+      "now": "Game Finder is rolling out US-English first (from Oct 13); the Sidekick in-game overlay has passed 285M users. EEA markets lag.",
+      "next": "Wider language and region expansion still underway; Game Trials extend to PC.",
+      "source": {
+        "url": "https://mobilegamer.biz/google-play-is-adding-a-raft-of-new-discovery-curation-and-ai-features/",
+        "publisher": "MobileGamer.biz"
+      }
+    }
+  ],
+  "news": [
+    {
+      "id": "n01",
+      "date": "2026-11-05",
+      "chips": [
+        "m-and-a"
+      ],
+      "title": "Silver Lake and Saudi PIF approach Unity at a ~$25B value",
+      "gloss": "The EA buyers eye the engine and LevelPlay mediation.",
+      "what": "Reuters reported Nov 5 that the Silver Lake and PIF consortium that bought EA approached Unity about a takeover valued near $25 billion.",
+      "whyYou": "Unity's LevelPlay mediation sits in the monetization stack Connect's studio customers use; ownership upheaval could reshape it.",
+      "source": {
+        "url": "https://pocketgamer.biz/silver-lake-and-pif-explore-25bn-deal-to-acquire-unity",
+        "publisher": "PocketGamer.biz"
+      }
+    }
+  ],
+  "hot": [
+    {
+      "id": "h01",
+      "status": "active",
+      "deadline": null,
+      "when": null,
+      "title": "Google Play rebuilds game discovery around AI and video",
+      "gloss": null,
+      "what": "Play's Ask Play chatbot, Play Shorts previews, a new Game Finder and AI-sorted search reshape how games are discovered.",
+      "where": "Google · Play Store",
+      "next": "Rollout widens beyond US-English devices; EEA still lags.",
+      "source": {
+        "url": "https://mobilegamer.biz/google-play-is-adding-a-raft-of-new-discovery-curation-and-ai-features/",
+        "publisher": "mobilegamer.biz"
+      },
+      "impact": "Raises the discovery bar Aptoide's storefront competes against; the Sidekick overlay now tops 285M users."
+    },
+    {
+      "id": "h02",
+      "status": "active",
+      "deadline": "2026-12-16",
+      "when": "Dec 16 · 35d",
+      "title": "Australia's iOS opening firms up for March 2027",
+      "gloss": null,
+      "what": "The Federal Court ordered iOS in Australia open to rival stores and payments from March 1, 2027; Apple seeks a stay.",
+      "where": "Australia · iOS",
+      "next": "The stay hearing on Dec 16 decides whether the date holds.",
+      "source": {
+        "url": "https://www.mlex.com/mlex/articles/2541610",
+        "publisher": "mlex.com"
+      },
+      "impact": "A fourth region after the EU, Brazil and Japan where Aptoide could launch an iOS store."
+    },
+    {
+      "id": "h03",
+      "status": "active",
+      "deadline": null,
+      "when": null,
+      "title": "Epic Games Store mobile nears its 70M-install target",
+      "gloss": null,
+      "what": "Epic reported 40M+ mobile installs with a 70M year-end goal; it now lists third-party titles alongside its own.",
+      "where": "Epic · iOS + Android (EU)",
+      "next": "Self-publishing tools and catalogue growth continue into 2027.",
+      "source": {
+        "url": "https://www.pocketgamer.biz/epic-games-store-hits-40m-mobile-installs-and-eyes-70-by-the-end-of-the-year",
+        "publisher": "pocketgamer.biz"
+      },
+      "impact": "The largest alt-marketplace rival keeps crowding the lane Aptoide wants on iOS."
+    },
+    {
+      "id": "h04",
+      "status": "live",
+      "deadline": null,
+      "when": null,
+      "title": "Xsolla Web Shop is now a full out-of-app commerce stack",
+      "gloss": null,
+      "what": "Xsolla's Web Shop Ecosystem (Aug 12) bundles engagement, monetization and operations in one account; it powers 800+ mobile-game shops.",
+      "where": "Xsolla · D2C web shop",
+      "next": "More studios route purchases off-store as store fees bite.",
+      "source": {
+        "url": "https://xsolla.com/newsroom/xsolla-web-shop-becomes-a-complete-d2-c-ecosystem-for-mobile-games",
+        "publisher": "xsolla.com"
+      },
+      "impact": "D2C keeps maturing as an alternative to store billing for studios."
+    },
+    {
+      "id": "h05",
+      "status": "live",
+      "deadline": null,
+      "when": null,
+      "title": "Coda's D2C commerce now ships inside the Unity IAP SDK",
+      "gloss": null,
+      "what": "Coda's direct-to-consumer commerce is available through Unity's IAP SDK, letting studios add out-of-app purchases without extra integration.",
+      "where": "Coda × Unity · D2C",
+      "next": "D2C rails keep bundling into the engines studios already run.",
+      "source": {
+        "url": "https://kyodonewsprwire.jp/release/202607283231",
+        "publisher": "kyodonewsprwire.jp"
+      },
+      "impact": "Lowers the build cost of off-store monetization for the many games already on Unity."
+    },
+    {
+      "id": "h06",
+      "status": "active",
+      "deadline": null,
+      "when": null,
+      "title": "AppLovin and Unity fight in court over ad-quality data",
+      "gloss": null,
+      "what": "AppLovin sued Unity to stop its SDK collecting data on ads MAX wins; AppLovin says it may feed Unity's own ad models.",
+      "where": "Unity LevelPlay vs AppLovin MAX",
+      "next": "Unity offered to disable the tool for MAX auctions; the court fight continues.",
+      "source": {
+        "url": "https://ppc.land/applovin-sues-unity-to-halt-ad-quality-data-collection-within-5-business-days/",
+        "publisher": "ppc.land"
+      },
+      "impact": "The two biggest mediation stacks Connect's studios run are now openly at war, as Unity faces a takeover."
+    }
+  ],
+  "watch": [
+    {
+      "topic": "Liftoff's ad-tech IPO",
+      "text": "Liftoff Mobile has filed to go public, a listing that could reprice the mobile-game mediation stack Connect's studios depend on.",
+      "source": {
+        "url": "https://gamesbeat.com/liftoff-mobile-files-to-go-public-in-ad-tech-ipo/",
+        "publisher": "GamesBeat"
+      }
+    },
+    {
+      "topic": "Stash × Adyen D2C payments",
+      "text": "Stash and Adyen pair enterprise-grade payments with game web shops, deepening the D2C rails studios can reach off-store.",
+      "source": {
+        "url": "https://gamesbeat.com/stash-and-adyen-partner-to-bring-enterprise-grade-payments-to-game-web-shops/",
+        "publisher": "GamesBeat"
+      }
+    },
+    {
+      "topic": "Samsung Galaxy Store games push",
+      "text": "Samsung keeps positioning Galaxy Store and Gaming Hub as a games channel at an 80/20 split, a growing Android alt-store route.",
+      "source": {
+        "url": "https://gamesbeat.com/?p=110768",
+        "publisher": "GamesBeat"
+      }
+    }
+  ]
+}

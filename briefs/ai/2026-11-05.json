@@ -1,0 +1,230 @@
+{
+  "date": "2026-11-05",
+  "generatedAt": "2026-11-05T00:00:00Z",
+  "summary": [
+    {
+      "target": "f01",
+      "status": "imminent",
+      "title": "Anthropic's new usage policy hits API traffic Nov 12",
+      "gloss": "Automated Claude pipelines must comply — read the diff now.",
+      "when": "7 days"
+    },
+    {
+      "target": "f02",
+      "status": "launching",
+      "title": "Google unveils Gemini 4 Carbon, its new frontier model",
+      "gloss": "#1 on Artificial Analysis — but cyber-defenders get it first.",
+      "when": "New"
+    },
+    {
+      "target": "h01",
+      "status": "active",
+      "title": "Gemini 4 Argon intro pricing ends, then doubles Dec 1",
+      "gloss": "$2/$10 per MTok now → $4/$20 next month.",
+      "when": "Nov 30"
+    },
+    {
+      "target": "h03",
+      "status": "active",
+      "title": "OpenAI's o3 and GPT-5 API snapshots go dark Dec 11",
+      "gloss": "Repoint any backend pinning those model ids.",
+      "when": "Dec 11"
+    },
+    {
+      "target": "h02",
+      "status": "active",
+      "title": "GPT-6.1 Terra is the cheap coding workhorse at $1/$5",
+      "gloss": "Half the price of Sol, live in Codex now.",
+      "when": "Live"
+    }
+  ],
+  "focus": [
+    {
+      "id": "f01",
+      "status": "imminent",
+      "deadline": "2026-11-12",
+      "title": "Anthropic's revised usage policy takes effect Nov 12 — and it covers the API",
+      "callout": "The updated rules apply to developer and API access, not just the chat apps, so any automated Claude pipeline falls under them from Nov 12. Read what changed before the date, not after.",
+      "what": "Anthropic's revised usage policy, announced Oct 8, takes effect Nov 12; it consolidates high-risk-use rules and adds an abuse-toward-Claude clause.",
+      "where": "Anthropic · usage policy",
+      "now": "Current policy in force until Nov 12; scope covers API, cloud routes, resellers. No pricing change in this update.",
+      "next": "Enforcement mechanics for API vs chat still unclear; watch the docs.",
+      "source": {
+        "url": "https://latenode.com/news/anthropic-adds-claude-abuse-rule-policy-takes-effect-nov-12",
+        "publisher": "Latenode"
+      }
+    },
+    {
+      "id": "f02",
+      "status": "launching",
+      "deadline": null,
+      "title": "Google unveils Gemini 4 Carbon — its strongest model, cyber-defenders first",
+      "callout": "The new frontier Gemini tops the Artificial Analysis index, but access opens to security partners first — not developers. Nothing to adopt yet; wait for the broader rollout before benchmarking it against your default.",
+      "what": "Gemini 4 Carbon, announced Oct 28, ranks #1 on Artificial Analysis's Intelligence Index (59); Google claims 2× more secure-code success over Argon.",
+      "where": "Google · Gemini frontier model",
+      "now": "Limited to cyber-defense partners via the Fairwind Program; developer, business and consumer access promised later.",
+      "next": "Broader developer rollout and an API id to follow; Argon stays the usable flagship meanwhile.",
+      "source": {
+        "url": "https://betanews.com/article/gemini-4-carbon-cyber-defenders/",
+        "publisher": "BetaNews"
+      }
+    }
+  ],
+  "news": [
+    {
+      "id": "n01",
+      "date": "2026-10-28",
+      "chips": [
+        "model",
+        "security"
+      ],
+      "title": "Google unveils Gemini 4 Carbon, a cyber-defense-first frontier model",
+      "gloss": "A new top-end Gemini, two weeks after Argon went GA.",
+      "what": "Gemini 4 Carbon leads the Artificial Analysis Intelligence Index at 59 and claims a 2× uplift in secure-code generation; access opens to security partners first.",
+      "whyYou": "The next model you may route backend and research work to once it reaches developers — benchmark it then against Argon and Opus 5.5.",
+      "source": {
+        "url": "https://www.khaleejtimes.com/business/google-launches-gemini-4-carbon-ai-model-with-cybersecurity-focus-2",
+        "publisher": "Khaleej Times"
+      }
+    },
+    {
+      "id": "n02",
+      "date": "2026-10-28",
+      "chips": [
+        "research-tools"
+      ],
+      "title": "Artificial Analysis ranks Carbon first on its Intelligence Index",
+      "gloss": "Independent index puts the new Gemini ahead of the field.",
+      "what": "Carbon scored 59 on the updated Artificial Analysis Intelligence Index — top of the table — though most benchmarks are still Google's own internal numbers.",
+      "whyYou": "A single ranking isn't a reason to switch; wait for broad access and run it on your own repo review before trusting the headline score.",
+      "source": {
+        "url": "https://artificialanalysis.ai/models/releases/gemini-4-carbon",
+        "publisher": "Artificial Analysis"
+      }
+    }
+  ],
+  "hot": [
+    {
+      "id": "h01",
+      "status": "active",
+      "deadline": "2026-12-01",
+      "when": "To $4/$20 Dec 1",
+      "title": "Gemini 4 Argon intro pricing ends Nov 30 — then doubles",
+      "gloss": null,
+      "what": "Argon (GA Oct 13, 1M context, id gemini-4-argon) is now broadly available across the API, AI Studio, and Pro/Ultra app tiers.",
+      "where": "Google · Gemini API + app",
+      "next": "Benchmark Argon for bulk research and review runs before the price step.",
+      "source": {
+        "url": "https://letsdatascience.com/news/google-opens-gemini-4-argon-to-gemini-app-subscribers-6313cd7e",
+        "publisher": "letsdatascience.com"
+      },
+      "impact": "Intro rate is $2/$10 per MTok through Nov 30, then doubles to $4/$20 on Dec 1; batch $1/$5."
+    },
+    {
+      "id": "h02",
+      "status": "new",
+      "deadline": null,
+      "when": null,
+      "title": "GPT-6.1 Terra is the cheap coding workhorse at $1/$5",
+      "gloss": null,
+      "what": "Terra (shipped Oct 26, id gpt-6.1-terra) matches GPT-6 Astra on computer use and coding at a tenth of its price, 3× faster on multi-step tasks.",
+      "where": "OpenAI · Codex, ChatGPT Work, API",
+      "next": "OpenAI still points to Sol/Astra for the hardest coding; benchmark before a full swap.",
+      "source": {
+        "url": "https://winbuzzer.com/2026/10/27/openai-gpt-6-1-terra-boosts-coding-at-lower-cost-xcxwbn/",
+        "publisher": "winbuzzer.com"
+      },
+      "impact": "Run bulk Codex passes — PR review, test scaffolding, Node/Express debugging — at roughly half your current token cost."
+    },
+    {
+      "id": "h03",
+      "status": "active",
+      "deadline": "2026-12-11",
+      "when": "Dec 11 · 36d",
+      "title": "OpenAI's next API cutoff is Dec 11 — o3 and GPT-5 go dark",
+      "gloss": null,
+      "what": "gpt-5-2025-08-07, gpt-5-mini/nano, gpt-5-pro and o3-2025-04-16 are removed Dec 11; the GPT-4 snapshots already stopped returning in October.",
+      "where": "OpenAI · API",
+      "next": "GPT-4o and GPT-4.1 retire Jan 14 — grep Node/Express services before each cutoff.",
+      "source": {
+        "url": "https://developers.openai.com/docs/deprecations",
+        "publisher": "openai.com"
+      },
+      "impact": "Any Connect backend pinning those ids will start erroring; move to current GPT-6.1 ids first."
+    },
+    {
+      "id": "h04",
+      "status": "live",
+      "deadline": null,
+      "when": null,
+      "title": "Claude Opus 5.5 holds the top coding slot at $4/$20",
+      "gloss": null,
+      "what": "Opus 5.5 (GA Sep 22, id claude-opus-5-5) runs at Fable-5.1 quality on most work, 40% cheaper to serve than Opus 5; early reads keep it ahead of Terra on hardest coding.",
+      "where": "Anthropic · API + Claude apps",
+      "next": "Watch for an Opus point update as Google and OpenAI ship new frontier tiers.",
+      "source": {
+        "url": "https://www.anthropic.com/claude-opus-5-5",
+        "publisher": "anthropic.com"
+      },
+      "impact": "Stays the default for deep frontend-repo review; Terra is the cheaper bulk option, not a straight swap."
+    },
+    {
+      "id": "h05",
+      "status": "active",
+      "deadline": null,
+      "when": null,
+      "title": "GitHub's Agent HQ puts custom agents in the Copilot CLI",
+      "gloss": null,
+      "what": "Agent HQ lets Copilot run Claude, Codex and Copilot agents together; custom agents defined in a Markdown file now work in the Copilot CLI.",
+      "where": "GitHub · Agent HQ + Copilot CLI",
+      "next": "Third-party agents keep expanding to Pro+ and Enterprise seats.",
+      "source": {
+        "url": "https://github.blog/news-insights/product-news/welcome-home-agents/",
+        "publisher": "github.blog"
+      },
+      "impact": "Wire repo-scoped agents into terminal review and fix-up loops under your Copilot plan."
+    },
+    {
+      "id": "h06",
+      "status": "launching",
+      "deadline": "2026-11-30",
+      "when": "Reset to Nov 30",
+      "title": "Claude Duet preview still US-only — limit reset runs to Nov 30",
+      "gloss": null,
+      "what": "Duet, Anthropic's proactive background agent (preview Oct 21), is still a US waitlist release for Pro and Max; no Team/Enterprise date.",
+      "where": "Anthropic · Claude apps + web",
+      "next": "Team, Enterprise and wider regions promised \"later\", no date.",
+      "source": {
+        "url": "https://itdaily.com/news/software/claude-duet/",
+        "publisher": "itdaily.com"
+      },
+      "impact": "Approved users get one reset of 5-hour and weekly limits through Nov 30; no EU date."
+    }
+  ],
+  "watch": [
+    {
+      "topic": "A new Claude frontier model",
+      "text": "with Gemini 4 Carbon and GPT-6 Astra out, reports say Anthropic is weighing its own counter; no name or date yet.",
+      "source": {
+        "url": "https://digg.com/tech/y8uo5z18",
+        "publisher": "Digg"
+      }
+    },
+    {
+      "topic": "Gemini 4 Carbon broad access",
+      "text": "Google says developer, business and consumer rollout follows the cyber-defense preview, but has given no date or API id.",
+      "source": {
+        "url": "https://letsdatascience.com/news/google-announces-gemini-4-carbon-limiting-first-access-to-cy-f33fd14e",
+        "publisher": "Let's Data Science"
+      }
+    },
+    {
+      "topic": "Cursor's from-scratch model",
+      "text": "Composer 2.5 (on Kimi K2.5) is the current default; Cursor has teased a first fully in-house model, unnamed and undated.",
+      "source": {
+        "url": "https://forum.cursor.com/t/when-will-grok-4-7-and-composer-2-6-3-0-be-released-confused-about-cursors-model-strategy/171830",
+        "publisher": "Cursor forum"
+      }
+    }
+  ]
+}

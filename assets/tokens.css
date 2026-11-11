@@ -1,0 +1,60 @@
+/* Design tokens — the one set of colours, type and spacing every page uses.
+   "Sunset": the brief's orange → pink → violet identity. Each colour is declared once
+   with its light and dark value; base.css picks the side (see the theming note there). */
+:root {
+  --font-sans: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* browser chrome: the shell's top bar, and the theme-color the build writes into every
+     page's <meta> (scripts/build-site.mjs reads it from here — keep it two hex values) */
+  --chrome: light-dark(#ffffff, #14163a);
+
+  /* neutrals — lavender-tinted light, the familiar midnight indigo dark */
+  --bg:          light-dark(oklch(97.2% 0.016 305), oklch(15.5% 0.045 280));
+  --surface:     light-dark(#ffffff, oklch(21% 0.05 281));
+  --surface-2:   light-dark(oklch(95.4% 0.022 305), oklch(25.5% 0.058 281));
+  --ink:         light-dark(oklch(22% 0.06 290), oklch(96.5% 0.012 285));
+  --ink-2:       light-dark(oklch(38% 0.05 290), oklch(86% 0.03 285));
+  --ink-3:       light-dark(oklch(48.5% 0.045 290), oklch(75% 0.04 285));
+  --line:        light-dark(oklch(91.5% 0.022 305), oklch(30% 0.05 281));
+  --line-strong: light-dark(oklch(85% 0.032 305), oklch(39% 0.06 281));
+  --link:        light-dark(oklch(47% 0.21 305), oklch(81% 0.13 305));
+  --focus-ring:  light-dark(oklch(52% 0.23 300), oklch(80% 0.15 55));
+  --ok-ink:      light-dark(oklch(45% 0.12 152), oklch(85% 0.12 152));
+  --shadow-soft:   light-dark(oklch(40% 0.06 290 / 0.14), oklch(0% 0 0 / 0.5));
+  --shadow-strong: light-dark(oklch(35% 0.1 290 / 0.32), oklch(0% 0 0 / 0.75));
+
+  /* brand — deep stops under white text in light, neon stops under dark ink in dark */
+  --brand-1: light-dark(oklch(54% 0.19 40), oklch(80% 0.15 55));
+  --brand-2: light-dark(oklch(51% 0.22 6), oklch(71% 0.2 10));
+  --brand-3: light-dark(oklch(46% 0.24 293), oklch(70% 0.18 293));
+  --brand-gradient: linear-gradient(118deg, var(--brand-1), var(--brand-2) 50%, var(--brand-3));
+  --on-brand: light-dark(#ffffff, oklch(17% 0.06 300));
+  --brand-glow: light-dark(oklch(55% 0.22 6 / 0.5), oklch(70% 0.2 10 / 0.55));
+
+  /* action line — a warm wash with a gradient spine */
+  --action-bg:    light-dark(oklch(96.6% 0.022 40), oklch(25.5% 0.06 335));
+  --action-label: light-dark(oklch(48% 0.18 35), oklch(83% 0.12 50));
+
+  /* tone recipe (see base.css) */
+  --tone-bg-l: 94.5%;  --tone-bg-c: 0.05;   --tone-bg-l-dark: 31%;  --tone-bg-c-dark: 0.085;
+  --tone-ink-l: 41%;   --tone-ink-c: 0.15;  --tone-ink-l-dark: 88%; --tone-ink-c-dark: 0.1;
+  --tone-sig-l: 60%;   --tone-sig-c: 0.2;   --tone-sig-l-dark: 76%; --tone-sig-c-dark: 0.17;
+  --tone-wash-l: 98%;  --tone-wash-c: 0.014; --tone-wash-l-dark: 23%; --tone-wash-c-dark: 0.05;
+
+  /* type ladder */
+  --fs-display: clamp(2.1rem, 1.5rem + 2.2vw, 3.1rem);
+  --fs-section: 1.5rem;
+  --fs-title:   1.26rem;
+  --fs-lead:    1.06rem;
+  --fs-body:    1rem;
+  --fs-detail:  0.92rem;
+  --fs-small:   0.85rem;
+  --fs-meta:    0.76rem;
+  --fs-label:   0.68rem;
+
+  --chrome-shadow: none;
+}
+@media (max-width: 600px) {
+  :root { --fs-section: 1.3rem; --fs-title: 1.14rem; --fs-lead: 1.02rem; }
+}

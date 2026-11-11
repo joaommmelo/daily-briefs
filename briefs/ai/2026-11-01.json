@@ -1,0 +1,224 @@
+{
+  "date": "2026-11-01",
+  "generatedAt": "2026-11-01T00:00:00Z",
+  "summary": [
+    {
+      "target": "f01",
+      "status": "new",
+      "title": "GPT-6.1 Terra is now GA inside GitHub Copilot",
+      "gloss": "OpenAI's cheap mid-tier — $1/$5 per MTok — selectable in the Copilot picker.",
+      "when": "New"
+    },
+    {
+      "target": "f02",
+      "status": "launching",
+      "title": "Claude Duet, a proactive background agent, is in preview",
+      "gloss": "Runs on its own VM, checks your apps, asks before it spends — US waitlist.",
+      "when": "Preview"
+    },
+    {
+      "target": "h02",
+      "status": "active",
+      "title": "Gemini 4 Argon is live; intro pricing ends Nov 30",
+      "gloss": "$2/$10 per MTok now, then doubles to $4/$20 on Dec 1.",
+      "when": "Nov 30"
+    },
+    {
+      "target": "h01",
+      "status": "active",
+      "title": "OpenAI's next API cutoff is Dec 11 — o3 and GPT-5 go dark",
+      "gloss": "Repoint any service pinning those ids before they stop returning.",
+      "when": "Dec 11"
+    }
+  ],
+  "focus": [
+    {
+      "id": "f01",
+      "status": "new",
+      "deadline": null,
+      "title": "GPT-6.1 Terra reaches general availability in GitHub Copilot",
+      "callout": "A cheaper, faster mid-tier default for routine agentic coding and terminal work at $1/$5 per MTok — now GA in Copilot's model picker. Worth a trial this week.",
+      "what": "GitHub made GPT-6.1 Terra GA in Copilot on Oct 28, billed at provider list pricing and pitched below GPT-6.1 Sol for routine agentic work.",
+      "where": "GitHub · Copilot model picker",
+      "now": "Live for Pro, Pro+, Max, Business and Enterprise; gradual rollout, so some seats won't see it yet.",
+      "next": "Business and Enterprise admins gate access through Copilot model policies.",
+      "source": {
+        "url": "https://visualstudiomagazine.com/articles/2026/10/28/github-copilot-adds-gpt-6-1-terra-for-lower-cost-agentic-coding.aspx",
+        "publisher": "Visual Studio Magazine"
+      }
+    },
+    {
+      "id": "f02",
+      "status": "launching",
+      "deadline": null,
+      "title": "Anthropic previews Claude Duet, a proactive agent that works while you step away",
+      "callout": "A background agent that triages mail and calendar across connected apps and pings you first — using Claude Code Routines for check-ins. Join the waitlist if US; otherwise wait for EU.",
+      "what": "Duet runs on its own VM and browser, checks connected accounts every few hours, and asks before it sends, spends, signs or deletes.",
+      "where": "Anthropic · Claude apps + web",
+      "now": "Research preview by US waitlist for Pro and Max, on iOS, Android and claude.ai; runs on Opus 5.5, no extra fee.",
+      "next": "Team, Enterprise and Microsoft 365 support not included yet.",
+      "source": {
+        "url": "https://www.vktr.com/ai-platforms/claude-duet-anthropic-previews-an-ai-agent-that-messages-you-first/",
+        "publisher": "VKTR"
+      }
+    }
+  ],
+  "news": [
+    {
+      "id": "n01",
+      "date": "2026-10-28",
+      "chips": [
+        "coding-agent",
+        "model"
+      ],
+      "title": "GPT-6.1 Terra goes GA in GitHub Copilot",
+      "gloss": "OpenAI's cheap mid-tier is now in the Copilot model picker.",
+      "what": "GitHub made GPT-6.1 Terra GA in Copilot on Oct 28 at provider list pricing, selectable in the picker across Pro through Enterprise plans.",
+      "whyYou": "A cheaper default for API-integration debugging and batch passes on Node/Express, runnable through your Copilot plan.",
+      "source": {
+        "url": "https://www.technobezz.com/news/github-copilot-adds-gpt-6-1-terra",
+        "publisher": "Technobezz"
+      }
+    },
+    {
+      "id": "n02",
+      "date": "2026-10-26",
+      "chips": [
+        "model",
+        "pricing"
+      ],
+      "title": "GPT-6.1 Terra ships at $1/$5 — half of Sol",
+      "gloss": "A mid-tier reset: 3× faster agents, ~1M context, cached input $0.05.",
+      "what": "Terra launched Oct 26 at $1 input / $5 output per MTok — 50% below GPT-5.6 Terra and GPT-6.1 Sol — with 3× faster agents and ~1M context.",
+      "whyYou": "Benchmark it against Claude Haiku 5.5 before changing the default on bulk Connect log-parsing and triage jobs.",
+      "source": {
+        "url": "https://aiweekly.co/alerts/openai-ships-gpt-61-terra-at-15-per-million-half-of-sol",
+        "publisher": "AI Weekly"
+      }
+    }
+  ],
+  "hot": [
+    {
+      "id": "h01",
+      "status": "active",
+      "deadline": "2026-12-11",
+      "when": "Dec 11",
+      "title": "OpenAI's next API cutoff is Dec 11 — o3 and GPT-5 go dark",
+      "gloss": null,
+      "what": "gpt-5-2025-08-07, gpt-5-mini/nano, gpt-5-pro and o3-2025-04-16 are removed Dec 11; the GPT-4 era already stopped returning Oct 23.",
+      "where": "OpenAI · API",
+      "next": "GPT-4o and GPT-4.1 retire Jan 14 — grep Node/Express services before each cutoff.",
+      "source": {
+        "url": "https://developers.openai.com/api/docs/deprecations.md",
+        "publisher": "openai.com"
+      },
+      "impact": "Any Connect backend pinning those ids will error; gpt-5.6-sol/terra/luna are the listed replacements."
+    },
+    {
+      "id": "h02",
+      "status": "live",
+      "deadline": "2026-12-01",
+      "when": "To $4/$20 Dec 1",
+      "title": "Gemini 4 Argon is live — intro pricing ends Nov 30",
+      "gloss": null,
+      "what": "Google made Gemini 4 Argon GA on Oct 13 as its flagship reasoning model: 1M context, model id gemini-4-argon.",
+      "where": "Google · Gemini API + app",
+      "next": "Benchmark Argon against Opus 5.5 and GPT-6.1 Sol before the price step.",
+      "source": {
+        "url": "https://toolhalla.ai/blog/gemini-4-argon-api-price-context-2026",
+        "publisher": "toolhalla.ai"
+      },
+      "impact": "Intro API pricing is $2/$10 per MTok through Nov 30; it doubles to $4/$20 on Dec 1."
+    },
+    {
+      "id": "h03",
+      "status": "live",
+      "deadline": null,
+      "when": null,
+      "title": "Claude Opus 5.5 holds at $4/$20 per MTok — a fifth off September",
+      "gloss": null,
+      "what": "Opus 5.5 shipped Sep 22 at $4 input / $20 output per MTok (down from $5/$25); 1M context, batch $2/$10.",
+      "where": "Anthropic · API + clouds",
+      "next": "Batch and prompt caching cut it further for bulk review runs.",
+      "source": {
+        "url": "https://www.eesel.ai/blog/claude-opus-5-5-pricing",
+        "publisher": "eesel.ai"
+      },
+      "impact": "Single-pass frontend-repo reviews on Opus stay a fifth cheaper than in September."
+    },
+    {
+      "id": "h04",
+      "status": "active",
+      "deadline": null,
+      "when": null,
+      "title": "Agent Skills is now a vendor-neutral Linux Foundation standard",
+      "gloss": null,
+      "what": "Anthropic donated the Agent Skills spec, name and GitHub org to the Agentic AI Foundation on Oct 22; the file format is unchanged.",
+      "where": "Anthropic · AAIF (Linux Foundation)",
+      "next": "Versioned releases, a proposal process and security guidance are planned.",
+      "source": {
+        "url": "https://simonwillison.net/2026/Oct/22/donating-agent-skills/",
+        "publisher": "simonwillison.net"
+      },
+      "impact": "SKILL.md folders written for Claude Code now run in Copilot, Cursor and ChatGPT — 70+ platforms, no rewrite."
+    },
+    {
+      "id": "h05",
+      "status": "active",
+      "deadline": null,
+      "when": null,
+      "title": "GitHub Agent HQ brings Claude, Codex and Terra under one roof",
+      "gloss": null,
+      "what": "Agent HQ runs coding agents from Anthropic, OpenAI, Google and xAI inside a paid Copilot plan; GPT-6.1 Terra went GA there Oct 28.",
+      "where": "GitHub · Copilot",
+      "next": "Third-party agents keep rolling out to Pro+ and Enterprise over coming months.",
+      "source": {
+        "url": "https://thenewstack.io/github-agent-hq/",
+        "publisher": "thenewstack.io"
+      },
+      "impact": "Fan small fixes out to several agents and review the PRs together, instead of one agent at a time."
+    },
+    {
+      "id": "h06",
+      "status": "active",
+      "deadline": null,
+      "when": null,
+      "title": "Claude Code's October wave: Haiku 5.5 default, marketplace plugins, blocking hooks",
+      "gloss": null,
+      "what": "October builds default to Haiku 5.5 at 1M context, add one-click marketplace plugin installs and subagent model controls.",
+      "where": "Anthropic · Claude Code CLI",
+      "next": "Settings now sync across Claude Desktop and the gateway; update to pick it up.",
+      "source": {
+        "url": "https://www.havoptic.com/releases/claude-code/2026/10",
+        "publisher": "havoptic.com"
+      },
+      "impact": "Cheap fan-out passes run on Haiku 5.5 by default — cheaper than routing everything to Opus."
+    }
+  ],
+  "watch": [
+    {
+      "topic": "A new Claude reasoning model",
+      "text": "reports say Anthropic is weighing a frontier model to counter GPT-6 Astra; Duet shipped as an agent, but no new reasoning model has a date or name.",
+      "source": {
+        "url": "https://digg.com/tech/y8uo5z18",
+        "publisher": "Digg"
+      }
+    },
+    {
+      "topic": "Cursor's next in-house model",
+      "text": "Composer 2 (Kimi K2.5-based, $0.50/$2.50) is live; Cursor is reportedly building a model to rival Anthropic that could reset the IDE default. No date.",
+      "source": {
+        "url": "https://alternativeto.net/news/2026/3/cursor-launches-composer-2-ai-coding-model-based-on-kimi-k2-5-with-major-benchmark-gains",
+        "publisher": "AlternativeTo"
+      }
+    },
+    {
+      "topic": "Copilot HydraFusion routing",
+      "text": "multi-model routing (single-model, cascade or critique) is still a research preview reachable via /experimental; no GA date, admins must enable it.",
+      "source": {
+        "url": "https://infoq.com/news/2026/09/github-hydrafusion/",
+        "publisher": "InfoQ"
+      }
+    }
+  ]
+}

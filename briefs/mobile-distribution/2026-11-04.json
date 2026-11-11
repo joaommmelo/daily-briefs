@@ -1,0 +1,190 @@
+{
+  "date": "2026-11-04",
+  "generatedAt": "2026-11-04T00:00:00Z",
+  "summary": [
+    {
+      "target": "f01",
+      "status": "active",
+      "title": "Apple's Australia stay hearing is docketed for Dec 16",
+      "gloss": "A new iOS alt-distribution region for Aptoide's lane in 2027.",
+      "when": "Dec 16"
+    },
+    {
+      "target": "f02",
+      "status": "new",
+      "title": "No Man's Sky caps Apple's premium-games push on iOS",
+      "gloss": "Apple hardens its first-party store with paid console ports.",
+      "when": "New"
+    },
+    {
+      "target": "h01",
+      "status": "active",
+      "title": "Incumbent stores rebuild game discovery around AI and video",
+      "gloss": "Game Finder, Play Shorts and Ask Play keep rolling out.",
+      "when": "Active"
+    },
+    {
+      "target": "h04",
+      "status": "active",
+      "title": "AppLovin consolidates ad-tech as Unity exits",
+      "gloss": "$2.8B deal narrows mediation choice for studios.",
+      "when": "Active"
+    }
+  ],
+  "focus": [
+    {
+      "id": "f01",
+      "status": "active",
+      "deadline": "2026-12-16",
+      "title": "Australia's iOS opening firms up — Apple's stay hearing is set for Dec 16",
+      "callout": "Australia becomes a new iOS alt-marketplace region in 2027 — a positioning target for Aptoide's iOS store against Epic and Onside, once a stay or appeal clears.",
+      "what": "The Oct 22 Federal Court order forces rival stores, direct downloads and alternative payment for Australian iPhones from March 1, 2027.",
+      "where": "Australia · iOS distribution",
+      "now": "Apple's bid to pause the remedies is listed for Dec 16; the ACCC has leave to intervene on relief.",
+      "next": "Fee and entitlement terms still unset; a granted stay could move the March date.",
+      "source": {
+        "url": "https://www.mlex.com/mlex/articles/2541610",
+        "publisher": "MLex"
+      }
+    },
+    {
+      "id": "f02",
+      "status": "new",
+      "deadline": null,
+      "title": "No Man's Sky caps Apple's premium-games push on iOS",
+      "callout": "Apple stacks paid flagship titles on its first-party App Store — hardening the iOS storefront Aptoide's marketplace competes against in the EU and Brazil.",
+      "what": "No Man's Sky arrived on iPhone and iPad Oct 28 — free to try, $19.99 full unlock — capping Apple's Indie Games Week.",
+      "where": "Apple · App Store (iOS)",
+      "now": "Seven indie debuts, including Sifu, featured all week; Apple leans on editorial curation and premium console ports.",
+      "next": "Apple keeps courting premium console ports to its first-party store.",
+      "source": {
+        "url": "https://www.apple.com/newsroom/2026/10/app-store-indie-games-week-kicks-off-today/",
+        "publisher": "Apple Newsroom"
+      }
+    }
+  ],
+  "news": [
+    {
+      "id": "n01",
+      "date": "2026-10-28",
+      "chips": [
+        "ios-store"
+      ],
+      "title": "No Man's Sky lands on iOS for a one-time $19.99",
+      "gloss": "A premium console port caps Apple's Indie Games Week.",
+      "what": "No Man's Sky arrived on iPhone and iPad Oct 28, free to try with a one-time $19.99 unlock — the capstone of the Oct 12 Indie Games Week.",
+      "whyYou": "Apple is hardening its first-party store as a premium-games destination — the iOS storefront Aptoide's marketplace competes against.",
+      "source": {
+        "url": "https://mobilegamer.biz/no-mans-sky-is-coming-to-iphone-and-ipad-on-october-28/",
+        "publisher": "MobileGamer.biz"
+      }
+    },
+    {
+      "id": "n02",
+      "date": "2026-10-29",
+      "chips": [
+        "ios-store"
+      ],
+      "title": "Apple's Australian stay hearing is now docketed for Dec 16",
+      "gloss": "The pause fight before iOS opens to rival stores in March.",
+      "what": "Apple's bid to pause the Oct 22 remedies order is listed for Dec 16; the order opens iOS to rival stores and payments from March 1, 2027.",
+      "whyYou": "Australia joins the EU, Japan and Brazil as a lane for Aptoide's iOS marketplace — the Dec 16 outcome sets the timing.",
+      "source": {
+        "url": "https://www.mlex.com/mlex/articles/2541610",
+        "publisher": "MLex"
+      }
+    }
+  ],
+  "hot": [
+    {
+      "id": "h01",
+      "status": "active",
+      "deadline": null,
+      "when": null,
+      "title": "Incumbent stores keep rebuilding game discovery around AI and video",
+      "gloss": null,
+      "what": "Google Play's Oct 13 wave — Game Finder on \"Gamer DNA\", Play Shorts video feed, PC game trials, Ask Play comparisons — keeps rolling out in US English.",
+      "where": "Google Play + App Store · discovery",
+      "next": "Game Finder and Play Shorts expand past US English market by market.",
+      "source": {
+        "url": "https://mobilegamer.biz/google-play-is-adding-a-raft-of-new-discovery-curation-and-ai-features/",
+        "publisher": "mobilegamer.biz"
+      },
+      "impact": "The incumbents keep widening their discovery lead over the surfaces Aptoide competes on."
+    },
+    {
+      "id": "h02",
+      "status": "active",
+      "deadline": null,
+      "when": null,
+      "title": "The iOS alt-marketplace field keeps crowding Aptoide's lane",
+      "gloss": null,
+      "what": "Epic's mobile store passed 40M installs and eyes 70M by year-end, with self-publishing open; AltStore PAL, Skich and Onside also run across the EU.",
+      "where": "EU + Japan + Brazil · iOS marketplaces",
+      "next": "Watch which catalog each pulls as Australia and the UK open.",
+      "source": {
+        "url": "https://www.pocketgamer.biz/epic-games-store-hits-40m-mobile-installs-and-eyes-70-by-the-end-of-the-year",
+        "publisher": "pocketgamer.biz"
+      },
+      "impact": "Direct rivals to Aptoide's iOS marketplace in its launch geos, with Australia next in 2027."
+    },
+    {
+      "id": "h03",
+      "status": "live",
+      "deadline": null,
+      "when": null,
+      "title": "D2C game web shops are now a full out-of-app commerce stack",
+      "gloss": null,
+      "what": "Xsolla's Web Shop Ecosystem, Coda's Unity IAP integration and AppCharge now bundle storefront, payments and attribution for games.",
+      "where": "D2C · web-shop platforms",
+      "next": "Xsolla's ecosystem keeps rolling out products through 2026; more engine integrations follow.",
+      "source": {
+        "url": "https://www.gamedeveloper.com/press-release/xsolla-web-shop-becomes-a-complete-d2c-ecosystem-for-mobile-games",
+        "publisher": "gamedeveloper.com"
+      },
+      "impact": "These are the rails Connect's D2C pitch competes with — or could partner on."
+    },
+    {
+      "id": "h04",
+      "status": "active",
+      "deadline": null,
+      "when": "$2.8B",
+      "title": "Unity exits ad-tech as AppLovin consolidates the stack",
+      "gloss": null,
+      "what": "Unity agreed to sell Unity Ads and its mediation platform to AppLovin for $2.8B, refocusing on the engine.",
+      "where": "Unity · ad mediation",
+      "next": "Watch the handover and any data dispute as the deal closes.",
+      "source": {
+        "url": "https://www.theatdb.com/news/unity-technologies-sells-ad-tech-division-to-applovin-for-28-billion",
+        "publisher": "theatdb.com"
+      },
+      "impact": "Mediation and publishing choices narrow for the studios Connect distributes."
+    }
+  ],
+  "watch": [
+    {
+      "topic": "Stash × Adyen D2C payments",
+      "text": "Stash and Adyen pair enterprise-grade payments with game web shops, deepening the D2C rails Connect's out-of-app pitch meets.",
+      "source": {
+        "url": "https://www.pocketgamer.biz/stash-and-adyen-partner-to-power-scalable-d2c-monetisation-for-game-developers",
+        "publisher": "PocketGamer.biz"
+      }
+    },
+    {
+      "topic": "Samsung Galaxy Store games push",
+      "text": "Samsung keeps positioning Galaxy Store and Gaming Hub as a games channel on an 80/20 developer split, a growing Android alt-distribution rival.",
+      "source": {
+        "url": "https://gamesbeat.com/?p=110768",
+        "publisher": "GamesBeat"
+      }
+    },
+    {
+      "topic": "Google Play PC game trials",
+      "text": "Play's new PC↔mobile trial surface lets users sample Android games on desktop, extending the incumbent's cross-platform discovery reach.",
+      "source": {
+        "url": "https://www.fonearena.com/blog/494951/google-play-personal-app-creation-game-finder-ask-play-comparisons.html/amp",
+        "publisher": "FoneArena"
+      }
+    }
+  ]
+}

@@ -2,37 +2,86 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Aptoide Connect — Mobile gaming distribution brief</title>
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Aptoide Connect — Mobile gaming distribution brief</title>
   <meta name="description" content="Daily brief on mobile gaming distribution — stores, publishers, payments and the alt-store market.">
-  <meta name="theme-color" content="#0d0e24">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" data-scheme="light" data-light="#ffffff" data-dark="#14163a" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" data-scheme="dark" data-light="#ffffff" data-dark="#14163a" content="#14163a">
+  <script>/* Inlined into the <head> of every shell and brief page, before any stylesheet,
+   so the stored theme is on <html> before first paint. "system" is the absence
+   of a stored choice: CSS then follows prefers-color-scheme on its own. */
+(function () {
+  var KEY = "brief:theme";
+  var root = document.documentElement;
+
+  function read() {
+    try {
+      var stored = localStorage.getItem(KEY);
+      return stored === "light" || stored === "dark" ? stored : "system";
+    } catch (err) {
+      return "system";
+    }
+  }
+
+  function apply(mode) {
+    var forced = mode === "light" || mode === "dark";
+    if (forced) root.setAttribute("data-theme", mode);
+    else root.removeAttribute("data-theme");
+    var metas = document.querySelectorAll('meta[name="theme-color"]');
+    for (var i = 0; i < metas.length; i++) {
+      var meta = metas[i];
+      meta.setAttribute("content", meta.getAttribute("data-" + (forced ? mode : meta.getAttribute("data-scheme"))));
+    }
+  }
+
+  function save(mode) {
+    try {
+      if (mode === "system") localStorage.removeItem(KEY);
+      else localStorage.setItem(KEY, mode);
+    } catch (err) { /* storage blocked: the choice lasts for this page only */ }
+    apply(mode);
+  }
+
+  apply(read());
+  window.briefTheme = { read: read, apply: apply, save: save };
+  // another tab or the shell changed it: follow along
+  window.addEventListener("storage", function (event) {
+    if (event.key === KEY || event.key === null) apply(read());
+  });
+})();</script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Aptoide Connect — Mobile gaming distribution brief">
   <meta property="og:description" content="Daily brief on mobile gaming distribution — stores, publishers, payments and the alt-store market.">
-  <meta property="og:image" content="../favicon.png">
+  <meta property="og:image" content="https://catappult.github.io/connect-daily-brief/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="../favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/base.css">
   <link rel="stylesheet" href="../assets/shell.css">
 </head>
-<body>
+<body class="shell">
   <header class="topbar">
     <div class="progress" id="progress"></div>
     <div class="bar bar-top">
-      <div class="brand"><span class="brand-mark"></span><span>Aptoide Connect <span class="accent">Daily Briefs</span></span></div>
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name"><span class="org">Aptoide Connect </span><span class="accent">Daily Briefs</span></span></div>
       <nav class="sections" aria-label="Brief sections">
-        <a href="../regulatory/" data-kind="regulatory" class="sec-chip" title="Regulatory brief — press 1">Regulatory<span class="kbd-hint">1</span></a>
-        <a href="../ai/" data-kind="ai" class="sec-chip" title="AI tools brief — press 2">AI tools<span class="kbd-hint">2</span></a>
-        <a href="../mobile-distribution/" data-kind="mobile-distribution" class="sec-chip active" aria-current="page" title="Mobile gaming brief — press 3">Mobile gaming<span class="kbd-hint">3</span></a>
+        <a href="../regulatory/" data-kind="regulatory" class="sec-chip" title="Regulatory brief — press 1">Regulatory<span class="kbd-hint" aria-hidden="true">1</span></a>
+        <a href="../ai/" data-kind="ai" class="sec-chip" title="AI tools brief — press 2">AI tools<span class="kbd-hint" aria-hidden="true">2</span></a>
+        <a href="../mobile-distribution/" data-kind="mobile-distribution" class="sec-chip active" aria-current="page" title="Mobile gaming brief — press 3">Mobile gaming<span class="kbd-hint" aria-hidden="true">3</span></a>
       </nav>
       <div class="actions">
-        <span class="freshness" id="freshness"><span class="dot"></span><span class="label">2026-11-11</span></span>
-        <button class="icon-btn" id="copy-link" type="button" title="Copy a link to this day"><span aria-hidden="true">⧉</span><span class="label">Copy link</span></button>
-        <a class="icon-btn" id="open-raw" href="../briefs/mobile-distribution/2026-11-11.html" target="_blank" rel="noopener" title="Open the brief on its own page — press O"><span aria-hidden="true">↗</span><span class="label">Full page</span></a>
+        <button class="icon-btn" id="copy-link" type="button" title="Copy a link to this day"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span class="label">Copy link</span></button>
+        <a class="icon-btn" id="open-raw" href="../briefs/mobile-distribution/2026-11-11.html" target="_blank" rel="noopener" title="Open the brief on its own page — press O"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="label">Full page</span></a>
+        <div class="theme-toggle" role="group" aria-label="Colour theme"><button type="button" data-theme-choice="system" aria-pressed="false" title="Follow your system setting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span class="label">System</span><span class="sr-only"> theme</span></button><button type="button" data-theme-choice="light" aria-pressed="false" title="Always light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="label">Light</span><span class="sr-only"> theme</span></button><button type="button" data-theme-choice="dark" aria-pressed="false" title="Always dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span class="label">Dark</span><span class="sr-only"> theme</span></button></div>
       </div>
     </div>
     <div class="bar bar-bottom">
+      <span class="freshness" id="freshness"><span class="dot"></span><span class="label">2026-11-11</span></span>
       <span class="days-kicker">Archive</span>
       <nav class="days" id="days" aria-label="Brief dates">
         <a href="?d=2026-11-11" data-date="2026-11-11" class="day-chip active">11 Nov</a>
@@ -52,7 +101,7 @@
     <iframe id="brief" src="../briefs/mobile-distribution/2026-11-11.html" title="mobile distribution brief"></iframe>
     <div class="loader"><div class="spinner"></div></div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <button class="to-top" id="to-top" type="button" aria-label="Back to top" title="Back to top">↑</button>
+    <button class="to-top" id="to-top" type="button" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
   </div>
   <script id="shell-data" type="application/json">{"kind":"mobile-distribution","pageTitle":"Aptoide Connect — Mobile gaming distribution brief","dates":["2026-11-11","2026-11-10","2026-11-09","2026-11-08","2026-11-07","2026-11-06","2026-11-05","2026-11-04","2026-11-03","2026-11-02"]}</script>
   <script src="../assets/shell.js"></script>

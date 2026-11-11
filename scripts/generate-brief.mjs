@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 /**
- * Daily brief generator for Aptoide Connect.
+ * Daily brief generator for Aptoide Connect (the API path; the /brief skill is
+ * the in-chat equivalent).
  *
- * Generates two briefs in parallel — a regulatory brief and an AI brief —
- * by calling the Anthropic Messages API with Claude + the hosted web_search
- * tool, extracting the HTML dashboard each prompt produces, and writing them
- * to briefs/<kind>/YYYY-MM-DD.html. Also regenerates the per-kind landing
- * pages at <kind>/index.html. The repo-root index.html is a static redirect to
- * the AI brief (./ai/) and is not regenerated here.
+ * Generates the briefs in parallel by calling the Anthropic Messages API with
+ * Claude + the hosted web_search tool. Each prompt returns the day's brief as
+ * JSON (see scripts/render/model.mjs for the contract); it is validated and
+ * written to briefs/<kind>/YYYY-MM-DD.json, then the site is rebuilt
+ * (scripts/build-site.mjs) — the brief pages and the per-kind shells.
+ * The repo-root index.html is a static redirect and is not regenerated here.
  *
  * Env:
  *   ANTHROPIC_API_KEY  required
@@ -23,6 +24,9 @@ import Anthropic from "@anthropic-ai/sdk";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { KINDS } from "./render/config.mjs";
+import { validateBrief } from "./render/model.mjs";
+import { buildSite } from "./build-site.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, "..");
@@ -31,54 +35,20 @@ const MODEL = process.env.MODEL || "claude-opus-4-7";
 const MAX_SEARCHES = Number(process.env.MAX_SEARCHES || 20);
 const MAX_TOKENS = Number(process.env.MAX_TOKENS || 32000);
 
-// How many days of day-chips the landing pages expose (briefs are pruned at 10).
-const MAX_ARCHIVE_DAYS = 10;
-
-const KINDS = {
-  regulatory: {
-    promptFile: "regulatory-digest.md",
-    label: "regulatory brief",
-    short: "Regulatory",
-    pageTitle: "Aptoide Connect — Regulatory brief",
-    blurb: "Daily brief on app-store regulation, gatekeeper obligations, alt-store distribution and developer policy.",
-  },
-  ai: {
-    promptFile: "ai-digest.md",
-    label: "AI tools brief",
-    short: "AI tools",
-    pageTitle: "Aptoide Connect — AI tools brief",
-    blurb: "Daily brief on frontier model releases and the AI tools worth trying, swapping or dropping this week.",
-  },
-  "mobile-distribution": {
-    promptFile: "mobile-distribution-digest.md",
-    label: "mobile distribution brief",
-    short: "Mobile gaming",
-    pageTitle: "Aptoide Connect — Mobile gaming distribution brief",
-    blurb: "Daily brief on mobile gaming distribution — stores, publishers, payments and the alt-store market.",
-  },
-};
-
 function todayISO() {
   return new Date().toISOString().slice(0, 10);
 }
 
-function extractHtml(text) {
-  const fence = text.match(/```html\s*([\s\S]*?)```/i);
-  if (fence) return fence[1].trim();
-
-  const lower = text.toLowerCase();
-  const start = lower.indexOf("<!doctype html");
-  if (start < 0) throw new Error("no <!doctype html> found in model output");
-  const end = lower.lastIndexOf("</html>");
-  if (end < 0) throw new Error("no </html> found in model output");
-  return text.slice(start, end + "</html>".length).trim();
-}
-
-function formatDayLabel(dateStr) {
-  const d = new Date(`${dateStr}T00:00:00Z`);
-  const day = d.getUTCDate();
-  const mon = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getUTCMonth()];
-  return `${day} ${mon}`;
+function extractJson(text) {
+  const fence = text.match(/```json\s*([\s\S]*?)```/i);
+  const body = (() => {
+    if (fence) return fence[1];
+    const start = text.indexOf("{");
+    const end = text.lastIndexOf("}");
+    if (start < 0 || end < start) throw new Error("no JSON object found in model output");
+    return text.slice(start, end + 1);
+  })();
+  return JSON.parse(body);
 }
 
 async function generateBrief(kind, today) {
@@ -123,143 +93,23 @@ async function generateBrief(kind, today) {
     throw new Error(`[${kind}] model returned no text content`);
   }
 
-  const html = extractHtml(text);
+  const brief = extractJson(text);
+  const problems = validateBrief(kind, today, brief);
+  if (problems.length > 0) {
+    throw new Error(`[${kind}] the brief is not publishable:\n  - ${problems.join("\n  - ")}`);
+  }
 
   const briefsDir = path.join(repoRoot, "briefs", kind);
   await fs.mkdir(briefsDir, { recursive: true });
-  const outPath = path.join(briefsDir, `${today}.html`);
-  await fs.writeFile(outPath, html);
-  console.log(`[${kind}] wrote ${outPath} (${html.length} bytes)`);
+  const outPath = path.join(briefsDir, `${today}.json`);
+  await fs.writeFile(outPath, `${JSON.stringify(brief, null, 2)}\n`);
+  console.log(`[${kind}] wrote ${outPath}`);
 
   if (response.usage) {
     console.log(
       `[${kind}] tokens in=${response.usage.input_tokens} out=${response.usage.output_tokens}`,
     );
   }
-}
-
-function renderLandingPage(kind, dates) {
-  const cfg = KINDS[kind];
-  const latest = dates[0];
-
-  const head = `<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <title>${cfg.pageTitle}</title>
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="${cfg.blurb}">
-  <meta name="theme-color" content="#0d0e24">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="${cfg.pageTitle}">
-  <meta property="og:description" content="${cfg.blurb}">
-  <meta property="og:image" content="../favicon.png">
-  <link rel="icon" type="image/png" href="../favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/shell.css">
-</head>`;
-
-  const brand = `<div class="brand"><span class="brand-mark"></span><span>Aptoide Connect <span class="accent">Daily Briefs</span></span></div>`;
-
-  const switcherChips = Object.keys(KINDS)
-    .map((k, i) => {
-      const activeClass = k === kind ? " active" : "";
-      const current = k === kind ? ' aria-current="page"' : "";
-      return `        <a href="../${k}/" data-kind="${k}" class="sec-chip${activeClass}"${current} title="${KINDS[k].short} brief — press ${i + 1}">${KINDS[k].short}<span class="kbd-hint">${i + 1}</span></a>`;
-    })
-    .join("\n");
-  const switcher = `
-      <nav class="sections" aria-label="Brief sections">
-${switcherChips}
-      </nav>`;
-
-  if (!latest) {
-    return `${head}
-<body>
-  <header class="topbar">
-    <div class="bar bar-top">
-      ${brand}${switcher}
-    </div>
-  </header>
-  <div class="empty">
-    <h1>${cfg.pageTitle}</h1>
-    <p>No briefs yet. The first scheduled run will appear here.</p>
-  </div>
-</body>
-</html>
-`;
-  }
-
-  const navChips = dates
-    .map((date) => {
-      const activeClass = date === latest ? " active" : "";
-      return `        <a href="?d=${date}" data-date="${date}" class="day-chip${activeClass}">${formatDayLabel(date)}</a>`;
-    })
-    .join("\n");
-
-  const shellData = JSON.stringify({
-    kind,
-    pageTitle: cfg.pageTitle,
-    dates,
-  });
-
-  return `${head}
-<body>
-  <header class="topbar">
-    <div class="progress" id="progress"></div>
-    <div class="bar bar-top">
-      ${brand}${switcher}
-      <div class="actions">
-        <span class="freshness" id="freshness"><span class="dot"></span><span class="label">${latest}</span></span>
-        <button class="icon-btn" id="copy-link" type="button" title="Copy a link to this day"><span aria-hidden="true">⧉</span><span class="label">Copy link</span></button>
-        <a class="icon-btn" id="open-raw" href="../briefs/${kind}/${latest}.html" target="_blank" rel="noopener" title="Open the brief on its own page — press O"><span aria-hidden="true">↗</span><span class="label">Full page</span></a>
-      </div>
-    </div>
-    <div class="bar bar-bottom">
-      <span class="days-kicker">Archive</span>
-      <nav class="days" id="days" aria-label="Brief dates">
-${navChips}
-      </nav>
-    </div>
-  </header>
-  <div class="stage is-loading">
-    <iframe id="brief" src="../briefs/${kind}/${latest}.html" title="${cfg.label}"></iframe>
-    <div class="loader"><div class="spinner"></div></div>
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <button class="to-top" id="to-top" type="button" aria-label="Back to top" title="Back to top">↑</button>
-  </div>
-  <script id="shell-data" type="application/json">${shellData}</script>
-  <script src="../assets/shell.js"></script>
-</body>
-</html>
-`;
-}
-
-async function readBriefDates(kind) {
-  const briefsDir = path.join(repoRoot, "briefs", kind);
-  try {
-    return (await fs.readdir(briefsDir))
-      .filter((f) => /^\d{4}-\d{2}-\d{2}\.html$/.test(f))
-      .sort()
-      .reverse()
-      .slice(0, MAX_ARCHIVE_DAYS)
-      .map((f) => f.replace(/\.html$/, ""));
-  } catch (err) {
-    if (err.code !== "ENOENT") throw err;
-    return [];
-  }
-}
-
-async function buildLandingPage(kind) {
-  const outDir = path.join(repoRoot, kind);
-  await fs.mkdir(outDir, { recursive: true });
-
-  const dates = await readBriefDates(kind);
-  const html = renderLandingPage(kind, dates);
-  await fs.writeFile(path.join(outDir, "index.html"), html);
-  console.log(`[${kind}] updated ${kind}/index.html`);
 }
 
 async function main() {
@@ -298,17 +148,9 @@ async function main() {
     }
   });
 
-  // Always rebuild the per-kind landing pages for whatever is on disk
-  // (including briefs from prior runs and from kinds skipped this run).
-  // The repo-root index.html is a static redirect to ./ai/ — not regenerated.
-  for (const k of allKinds) {
-    try {
-      await buildLandingPage(k);
-    } catch (err) {
-      console.error(`[${k}] landing-page build failed:`, err);
-      if (!failed.includes(k)) failed.push(k);
-    }
-  }
+  // Always rebuild the site from whatever briefs are on disk (including prior
+  // runs and kinds skipped this run).
+  await buildSite();
 
   if (process.env.GITHUB_OUTPUT) {
     await fs.appendFile(
@@ -322,7 +164,7 @@ async function main() {
   }
 }
 
-export { buildLandingPage, generateBrief };
+export { generateBrief };
 
 const isMain = import.meta.url === `file://${process.argv[1]}`;
 if (isMain) main().catch((err) => {

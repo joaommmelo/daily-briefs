@@ -1,0 +1,229 @@
+{
+  "date": "2026-11-03",
+  "generatedAt": "2026-11-03T00:00:00Z",
+  "summary": [
+    {
+      "target": "f01",
+      "status": "new",
+      "title": "Message threads land in the Claude Messages API",
+      "gloss": "Send only each new turn between agent steps — public beta.",
+      "when": "New"
+    },
+    {
+      "target": "f02",
+      "status": "new",
+      "title": "Claude now watermarks text output on older models too",
+      "gloss": "Invisible provenance marker, no opt-out on most models.",
+      "when": "New"
+    },
+    {
+      "target": "h03",
+      "status": "imminent",
+      "title": "Claude's updated usage policy takes effect Nov 12",
+      "gloss": "Covers API traffic — review automated-pipeline rules first.",
+      "when": "Nov 12"
+    },
+    {
+      "target": "h02",
+      "status": "active",
+      "title": "Gemini 4 Argon intro pricing ends, then doubles Dec 1",
+      "gloss": "$2/$10 per MTok now → $4/$20 on Dec 1.",
+      "when": "Nov 30"
+    },
+    {
+      "target": "h01",
+      "status": "active",
+      "title": "OpenAI's o3 and GPT-5 API snapshots go dark Dec 11",
+      "gloss": "Repoint any service pinning those ids now.",
+      "when": "Dec 11"
+    }
+  ],
+  "focus": [
+    {
+      "id": "f01",
+      "status": "new",
+      "deadline": null,
+      "title": "Claude's Messages API adds message threads in public beta",
+      "callout": "Long agent loops can send only each new turn instead of replaying the whole transcript — less latency and token spend. In public beta now; worth trying on a side agent this week.",
+      "what": "Anthropic added message threads to the Messages API in public beta — pass a thread id and each call sends only new turns, not the full history.",
+      "where": "Anthropic · Messages API",
+      "now": "Public beta at standard Claude token rates and existing rate limits; enabled with a thread parameter on requests.",
+      "next": "General availability and SDK helpers expected to follow; no date.",
+      "source": {
+        "url": "https://kantan.news/news/anthropic-launches-message-sequences-feature-for-claude-api",
+        "publisher": "Kantan News"
+      }
+    },
+    {
+      "id": "f02",
+      "status": "new",
+      "deadline": null,
+      "title": "Claude extends invisible text watermarking to older models",
+      "callout": "Anything you draft in Claude — PRDs, release notes, marketing copy — now carries a hidden provenance marker, with no opt-out on most models. Worth knowing before you paste Claude prose into public-facing text.",
+      "what": "Anthropic is extending its text watermark to older models including Opus 4.7, Opus 4.6 and Sonnet 4.6; there is no way to opt out.",
+      "where": "Anthropic · Claude models",
+      "now": "Rolling out across apps and API; a couple of older models can strip it via sampling settings.",
+      "next": "Newer models already watermarked; coverage widens with no user toggle.",
+      "source": {
+        "url": "https://uk.finance.yahoo.com/news/anthropic-claude-now-leave-trail-151343512.html",
+        "publisher": "Yahoo Finance"
+      }
+    }
+  ],
+  "news": [
+    {
+      "id": "n01",
+      "date": "2026-11-02",
+      "chips": [
+        "mcp"
+      ],
+      "title": "Claude Messages API gains message threads in public beta",
+      "gloss": "Agents send only each new turn between steps, cutting replay.",
+      "what": "Anthropic added message threads to the Messages API in public beta — pass a thread id and each call sends only new turns, not the full history.",
+      "whyYou": "Trim latency and token cost on any long-running agent you build on Node/Express — ticket triage, release-note drafts, PR-review bots.",
+      "source": {
+        "url": "https://kantan.news/news/anthropic-launches-message-sequences-feature-for-claude-api",
+        "publisher": "Kantan News"
+      }
+    },
+    {
+      "id": "n02",
+      "date": "2026-11-02",
+      "chips": [
+        "security"
+      ],
+      "title": "Claude extends text watermarking to older models, no opt-out",
+      "gloss": "Invisible provenance marker now spans Opus 4.x and Sonnet 4.6.",
+      "what": "Anthropic is extending its text watermark to older models including Opus 4.7, Opus 4.6 and Sonnet 4.6, with no way to opt out.",
+      "whyYou": "Know Claude-drafted PRDs, docs and leadership one-pagers carry a hidden marker before you publish them externally.",
+      "source": {
+        "url": "https://uk.finance.yahoo.com/news/anthropic-claude-now-leave-trail-151343512.html",
+        "publisher": "Yahoo Finance"
+      }
+    }
+  ],
+  "hot": [
+    {
+      "id": "h01",
+      "status": "active",
+      "deadline": "2026-12-11",
+      "when": "Dec 11 · 38d",
+      "title": "OpenAI's next API cutoff is Dec 11 — o3 and GPT-5 go dark",
+      "gloss": null,
+      "what": "gpt-5-2025-08-07, gpt-5-mini/nano, gpt-5-pro and o3-2025-04-16 are removed Dec 11; the GPT-4 snapshots already stopped returning in October.",
+      "where": "OpenAI · API",
+      "next": "GPT-4o and GPT-4.1 retire Jan 14 — grep Node/Express services before each cutoff.",
+      "source": {
+        "url": "https://developers.openai.com/docs/deprecations",
+        "publisher": "openai.com"
+      },
+      "impact": "Any Connect backend pinning those ids will start erroring; move to the current GPT-5.6 / GPT-6 ids first."
+    },
+    {
+      "id": "h02",
+      "status": "live",
+      "deadline": "2026-12-01",
+      "when": "To $4/$20 Dec 1",
+      "title": "Gemini 4 Argon is live — intro pricing ends Nov 30",
+      "gloss": null,
+      "what": "Google's flagship Gemini 4 Argon (GA Oct 13, 1M context, id gemini-4-argon) is still on introductory API pricing.",
+      "where": "Google · Gemini API + app",
+      "next": "Benchmark Argon for bulk research and review runs before the price step.",
+      "source": {
+        "url": "https://letsdatascience.com/news/gemini-4-argon-undercuts-claude-on-price-73027210",
+        "publisher": "letsdatascience.com"
+      },
+      "impact": "Intro rate is $2/$10 per MTok through Nov 30, then doubles to $4/$20 on Dec 1; batch $1/$5."
+    },
+    {
+      "id": "h03",
+      "status": "imminent",
+      "deadline": "2026-11-12",
+      "when": "Nov 12 · 9d",
+      "title": "Anthropic's revised usage policy takes effect Nov 12",
+      "gloss": null,
+      "what": "Anthropic's revised usage policy, announced Oct 8, takes effect Nov 12 and applies to API traffic, not just the chat apps.",
+      "where": "Anthropic · usage policy",
+      "next": "Enforcement mechanics for API vs chat still unclear; watch the docs.",
+      "source": {
+        "url": "https://entrepreneurloop.com/claude-abuse-ban-november-12/",
+        "publisher": "entrepreneurloop.com"
+      },
+      "impact": "Automated Claude pipelines must comply with the updated rules from Nov 12 — review what changed."
+    },
+    {
+      "id": "h04",
+      "status": "launching",
+      "deadline": "2026-11-30",
+      "when": "Reset to Nov 30",
+      "title": "Claude Duet preview still US-only — limit reset runs through Nov 30",
+      "gloss": null,
+      "what": "Duet, Anthropic's proactive background agent (preview Oct 21), is still a US waitlist release for Pro and Max; no Team/Enterprise date.",
+      "where": "Anthropic · Claude apps + web",
+      "next": "Team, Enterprise and wider regions promised \"later\", no date.",
+      "source": {
+        "url": "https://itdaily.com/news/software/claude-duet/",
+        "publisher": "itdaily.com"
+      },
+      "impact": "Approved users get one reset of 5-hour and weekly limits through Nov 30; no France/EU date."
+    },
+    {
+      "id": "h05",
+      "status": "active",
+      "deadline": null,
+      "when": null,
+      "title": "GitHub's Agent HQ puts custom agents in the Copilot CLI",
+      "gloss": null,
+      "what": "Agent HQ lets Copilot run Claude, Codex and Copilot agents together; custom agents defined in a Markdown file now work in the Copilot CLI.",
+      "where": "GitHub · Agent HQ + Copilot CLI",
+      "next": "Third-party agents keep expanding to Pro+ and Enterprise seats.",
+      "source": {
+        "url": "https://github.blog/news-insights/product-news/welcome-home-agents/",
+        "publisher": "github.blog"
+      },
+      "impact": "Wire repo-scoped agents into terminal review and fix-up loops under your Copilot plan."
+    },
+    {
+      "id": "h06",
+      "status": "active",
+      "deadline": null,
+      "when": null,
+      "title": "Claude Code's October wave: Haiku 5.5 default, marketplace plugins",
+      "gloss": null,
+      "what": "October Claude Code builds (around v2.1.309) default fan-out to Haiku 5.5 at 1M context and add one-click marketplace plugin installs.",
+      "where": "Anthropic · Claude Code CLI",
+      "next": "Session-resume, MCP auth and log-safety fixes landed; update to pick them up.",
+      "source": {
+        "url": "https://docs.anthropic.com/en/release-notes/claude-code",
+        "publisher": "anthropic.com"
+      },
+      "impact": "Cheap parallel passes run on Haiku 5.5 by default instead of routing everything to Opus."
+    }
+  ],
+  "watch": [
+    {
+      "topic": "GPT-6 Astra broader rollout",
+      "text": "OpenAI's GPT-6 Astra (limited Sept 3 launch, id gpt-6-astra) is widening from Daybreak customers to Plus, Pro and Enterprise tiers.",
+      "source": {
+        "url": "https://www.foxbusiness.com/technology/openai-unveils-gpt-6-astra-major-advances-ai-capabilities",
+        "publisher": "Fox Business"
+      }
+    },
+    {
+      "topic": "Cursor's next in-house model",
+      "text": "Composer 2 is Cursor 3's in-house default; a from-scratch Composer 3 is rumored but unconfirmed, with no official date.",
+      "source": {
+        "url": "https://forum.cursor.com/t/when-will-grok-4-7-and-composer-2-6-3-0-be-released-confused-about-cursors-model-strategy/171830",
+        "publisher": "Cursor forum"
+      }
+    },
+    {
+      "topic": "A new Claude reasoning model",
+      "text": "reports say Anthropic is weighing a frontier reasoning model to counter GPT-6 Astra; no name or date yet.",
+      "source": {
+        "url": "https://digg.com/tech/y8uo5z18",
+        "publisher": "Digg"
+      }
+    }
+  ]
+}

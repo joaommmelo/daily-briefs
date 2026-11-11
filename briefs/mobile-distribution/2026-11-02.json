@@ -1,0 +1,222 @@
+{
+  "date": "2026-11-02",
+  "generatedAt": "2026-11-02T00:00:00Z",
+  "summary": [
+    {
+      "target": "f01",
+      "status": "active",
+      "title": "Apple's Australia stay hearing is now docketed for Dec 16",
+      "gloss": "A new iOS alt-distribution region for Aptoide's lane in 2027.",
+      "when": "Dec 16"
+    },
+    {
+      "target": "f02",
+      "status": "new",
+      "title": "No Man's Sky caps Apple's premium-games push on iOS",
+      "gloss": "Apple hardens its first-party store with paid console ports.",
+      "when": "New"
+    },
+    {
+      "target": "h01",
+      "status": "active",
+      "title": "Incumbent stores rebuild game discovery around AI and video",
+      "gloss": "Game Finder, Sprints and Ask Play keep rolling out.",
+      "when": "Active"
+    },
+    {
+      "target": "h06",
+      "status": "live",
+      "title": "Mobile spend keeps shifting from IAP toward web and subs",
+      "gloss": "Q3 IAP fell 7% to $19.6B as web shops rise.",
+      "when": "Live"
+    }
+  ],
+  "focus": [
+    {
+      "id": "f01",
+      "status": "active",
+      "deadline": "2026-12-16",
+      "title": "Australia's iOS opening firms up — Apple's stay hearing is set for December 16",
+      "callout": "Australia becomes a new iOS alt-marketplace region in 2027 — a positioning target for Aptoide's iOS store against Epic and Onside, once a stay or appeal clears.",
+      "what": "The Oct 22 Federal Court order forces rival stores, direct downloads and alternative payment for Australian iPhones from March 1, 2027.",
+      "where": "Australia · iOS distribution",
+      "now": "Apple's bid to pause the remedies is now listed for Dec 16; it is not required to host rival stores inside its own App Store.",
+      "next": "Fee and entitlement terms still unset; a granted stay could move the March date.",
+      "source": {
+        "url": "https://www.mlex.com/mlex/articles/2541610",
+        "publisher": "MLex"
+      }
+    },
+    {
+      "id": "f02",
+      "status": "new",
+      "deadline": null,
+      "title": "No Man's Sky caps Apple's premium-games push on iOS",
+      "callout": "Apple stacks paid flagship titles on its first-party App Store — hardening the iOS storefront Aptoide's marketplace competes against in the EU and Brazil.",
+      "what": "No Man's Sky arrived on iPhone and iPad Oct 28 — free to try, $19.99 full unlock — capping Apple's Oct 12 Indie Games Week.",
+      "where": "Apple · App Store (iOS)",
+      "now": "Seven indie debuts, including Sifu, featured all week; Apple leans on editorial curation and premium console ports.",
+      "next": "Apple keeps courting premium console ports to its first-party store.",
+      "source": {
+        "url": "https://engadget.com/2283704/no-mans-sky-is-coming-to-iphone-and-ipad-as-the-app-store-celebrates-indie-games-week/",
+        "publisher": "Engadget"
+      }
+    }
+  ],
+  "news": [
+    {
+      "id": "n01",
+      "date": "2026-10-29",
+      "chips": [
+        "ios-store"
+      ],
+      "title": "Apple's Australian stay hearing is now docketed for Dec 16",
+      "gloss": "The pause fight before iOS opens to rival stores in March.",
+      "what": "Apple's bid to pause the Oct 22 remedies order is listed for Dec 16; the order opens iOS to rival stores and payments from March 1, 2027.",
+      "whyYou": "Australia joins the EU, Japan and Brazil as a lane for Aptoide's iOS marketplace — the Dec 16 outcome sets the timing.",
+      "source": {
+        "url": "https://www.mlex.com/mlex/articles/2541610",
+        "publisher": "MLex"
+      }
+    },
+    {
+      "id": "n02",
+      "date": "2026-10-28",
+      "chips": [
+        "ios-store"
+      ],
+      "title": "No Man's Sky lands on iOS for a one-time $19.99",
+      "gloss": "A premium console port caps Apple's Indie Games Week.",
+      "what": "No Man's Sky arrived on iPhone and iPad Oct 28, free to try with a one-time $19.99 unlock — the capstone of the Oct 12 Indie Games Week.",
+      "whyYou": "Apple is hardening its first-party store as a premium-games destination — the iOS storefront Aptoide's marketplace competes against.",
+      "source": {
+        "url": "https://www.apple.com/my/newsroom/2026/10/app-store-indie-games-week-kicks-off-today/",
+        "publisher": "Apple Newsroom"
+      }
+    }
+  ],
+  "hot": [
+    {
+      "id": "h01",
+      "status": "active",
+      "deadline": null,
+      "when": null,
+      "title": "Incumbent stores keep rebuilding game discovery around AI and video",
+      "gloss": null,
+      "what": "Google Play's Oct 13 wave — Game Finder, 48-hour Sprints, Sidekick clip capture, Play Fest — keeps rolling out; Ask Play now does side-by-side app comparisons.",
+      "where": "Google Play + App Store · discovery",
+      "next": "Game Finder expands past US English market by market.",
+      "source": {
+        "url": "https://android-developers.googleblog.com/2026/10/new-tools-for-discovery-and-engagement.html",
+        "publisher": "googleblog.com"
+      },
+      "impact": "The incumbents keep widening their discovery lead over the surfaces Aptoide competes on."
+    },
+    {
+      "id": "h02",
+      "status": "active",
+      "deadline": null,
+      "when": null,
+      "title": "The iOS alt-marketplace field keeps crowding Aptoide's lane",
+      "gloss": null,
+      "what": "AltStore PAL, Epic Games Store, Skich and Onside are live across the EU and, for some, Japan and Brazil; Xsolla is merchant of record on the Skich Store.",
+      "where": "EU + Japan + Brazil · iOS marketplaces",
+      "next": "Watch which catalog each pulls as Australia and the UK open.",
+      "source": {
+        "url": "https://www.pocketgamer.biz/xsolla-partners-with-skich-to-support-alternative-mobile-game-distribution/",
+        "publisher": "pocketgamer.biz"
+      },
+      "impact": "Direct rivals to Aptoide's iOS marketplace in its launch geos, with Australia next in 2027."
+    },
+    {
+      "id": "h03",
+      "status": "active",
+      "deadline": null,
+      "when": null,
+      "title": "Epic's mobile Games Store passes 40M installs, eyes 70M by year-end",
+      "gloss": null,
+      "what": "Epic's mobile store crossed 40M installs and targets 70M by year-end; mobile self-publishing opened and webshops rolled to developers.",
+      "where": "Epic Games Store · iOS + Android",
+      "next": "Watch whether the 70M year-end install target lands.",
+      "source": {
+        "url": "https://www.pocketgamer.biz/epic-games-store-hits-40m-mobile-installs-and-eyes-70-by-the-end-of-the-year",
+        "publisher": "pocketgamer.biz"
+      },
+      "impact": "The best-funded iOS alt-marketplace rival keeps scaling the lane Aptoide is entering."
+    },
+    {
+      "id": "h04",
+      "status": "live",
+      "deadline": null,
+      "when": null,
+      "title": "D2C game web shops are now a full out-of-app commerce stack",
+      "gloss": null,
+      "what": "Xsolla's Web Shop Ecosystem, Coda (Unity IAP integration) and AppCharge now bundle storefront, payments and attribution for games.",
+      "where": "D2C · web-shop platforms",
+      "next": "Xsolla's next-gen webshop is slated for late 2026; more engine integrations follow.",
+      "source": {
+        "url": "https://www.gamedeveloper.com/press-release/xsolla-web-shop-becomes-a-complete-d2c-ecosystem-for-mobile-games",
+        "publisher": "gamedeveloper.com"
+      },
+      "impact": "These are the rails Connect's D2C pitch competes with — or could partner on."
+    },
+    {
+      "id": "h05",
+      "status": "active",
+      "deadline": null,
+      "when": null,
+      "title": "Unity exits ad-tech as AppLovin consolidates the stack",
+      "gloss": null,
+      "what": "Unity agreed to sell Unity Ads and its mediation platform to AppLovin for $2.8B, refocusing on the engine; the two are now sparring over MAX ad data.",
+      "where": "Unity · ad mediation",
+      "next": "A data dispute between the two could complicate the handover as it closes.",
+      "source": {
+        "url": "https://www.theatdb.com/news/unity-technologies-sells-ad-tech-division-to-applovin-for-28-billion",
+        "publisher": "theatdb.com"
+      },
+      "impact": "Mediation and publishing choices narrow for the studios Connect distributes."
+    },
+    {
+      "id": "h06",
+      "status": "live",
+      "deadline": null,
+      "when": null,
+      "title": "Mobile out-of-app spend keeps shifting toward web and subscriptions",
+      "gloss": null,
+      "what": "Aream & Co data via PocketGamer puts Q3 2026 mobile IAP at $19.6B, down 7% YoY — the softest IAP quarter as web shops take share.",
+      "where": "Market data · Aream & Co",
+      "next": "Watch whether web-shop share keeps rising into Q4 holiday spend.",
+      "source": {
+        "url": "https://www.pocketgamer.biz/hot-five-flow-games-secures-46m-mobile-iaps-down-7-and-squad-busters-ending-service-in-december/",
+        "publisher": "pocketgamer.biz"
+      },
+      "impact": "The out-of-app and subscription shift strengthens Connect's D2C and alt-distribution pitch."
+    }
+  ],
+  "watch": [
+    {
+      "topic": "Flexion's alternative-store distribution",
+      "text": "Flexion keeps routing big titles to Amazon, Samsung, Xiaomi GetApps, Epic and ONE Store on its Digital Turbine tie-up — the Partner Console lane Aptoide plays in.",
+      "source": {
+        "url": "https://www.pocketgamer.biz/flexion-and-digital-turbine-partner-for-alternative-app-distribution",
+        "publisher": "PocketGamer.biz"
+      }
+    },
+    {
+      "topic": "Samsung Galaxy Store games push",
+      "text": "Samsung keeps positioning Galaxy Store and Gaming Hub as a games channel with better developer terms, a growing Android alt-distribution rival.",
+      "source": {
+        "url": "https://gamesbeat.com/samsung-galaxy-app-store-gains-ground-in-the-u-s-with-each-smartphone-launch/",
+        "publisher": "GamesBeat"
+      }
+    },
+    {
+      "topic": "Huawei–Tencent revenue-share spat",
+      "text": "a dispute over game revenue splits highlights rising tension between OEM app stores and big publishers over distribution economics.",
+      "source": {
+        "url": "https://www.kr-asia.com/huaweis-spat-with-tencent-over-revenue-sharing-highlights-tensions-in-game-distribution",
+        "publisher": "KrASIA"
+      }
+    }
+  ]
+}

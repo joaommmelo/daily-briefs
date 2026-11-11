@@ -1,0 +1,230 @@
+{
+  "date": "2026-11-07",
+  "generatedAt": "2026-11-07T00:00:00Z",
+  "summary": [
+    {
+      "target": "f01",
+      "status": "new",
+      "title": "The EA buyers are now in talks to acquire Unity",
+      "gloss": "Saudi PIF-led group eyes the engine and LevelPlay mediation.",
+      "when": "New"
+    },
+    {
+      "target": "f02",
+      "status": "active",
+      "title": "Google Play rebuilds game discovery around AI and video",
+      "gloss": "Ask Play, Play Shorts and AI search reshape how games surface.",
+      "when": "Live"
+    },
+    {
+      "target": "h01",
+      "status": "active",
+      "title": "Australia's iOS opening firms up for March 2027",
+      "gloss": "A new geo where Aptoide could run an iOS marketplace.",
+      "when": "Dec 16"
+    },
+    {
+      "target": "h02",
+      "status": "active",
+      "title": "Epic Games Store mobile nears its 70M-install target",
+      "gloss": "Epic's iOS and Android store adds third-party games.",
+      "when": "Active"
+    },
+    {
+      "target": "h03",
+      "status": "active",
+      "title": "AppLovin's $2.8B buy of Unity's ad-tech still awaits close",
+      "gloss": "Consolidates mobile-game ad mediation under AppLovin.",
+      "when": "Pending"
+    }
+  ],
+  "focus": [
+    {
+      "id": "f01",
+      "status": "pending",
+      "deadline": null,
+      "title": "The Saudi-led consortium that bought EA is now in talks for Unity",
+      "callout": "Unity owns LevelPlay mediation and the engine behind countless games; new ownership could reshape the monetization stack Connect's studios depend on.",
+      "what": "Reuters reports the PIF-led group that bought EA is in talks to acquire Unity, valued around $25 billion.",
+      "where": "Unity · ad-tech + engine",
+      "now": "Talks only; no deal announced, and Unity just sold its ad division to AppLovin.",
+      "next": "Watch for confirmation or denial, and any antitrust scrutiny.",
+      "source": {
+        "url": "https://mobilegamer.biz/the-saudi-led-consortium-that-bought-ea-is-in-talks-to-acquire-unity-says-reuters/",
+        "publisher": "MobileGamer.biz"
+      }
+    },
+    {
+      "id": "f02",
+      "status": "active",
+      "deadline": null,
+      "title": "Google Play rebuilds game discovery around AI search and video feeds",
+      "callout": "Ask Play and Play Shorts change how games are found on Play, raising the discovery bar Aptoide's storefront competes against.",
+      "what": "Play's Gemini-powered Ask Play, TikTok-style Play Shorts previews, a You tab and AI-sorted search reshape game discovery.",
+      "where": "Google · Play Store",
+      "now": "Rolling out US-English first; EEA markets lag well behind.",
+      "next": "Wider language and region expansion still underway.",
+      "source": {
+        "url": "https://mobilegamer.biz/google-play-is-adding-a-raft-of-new-discovery-curation-and-ai-features/",
+        "publisher": "MobileGamer.biz"
+      }
+    }
+  ],
+  "news": [
+    {
+      "id": "n01",
+      "date": "2026-11-06",
+      "chips": [
+        "m-and-a"
+      ],
+      "title": "The EA buyers are now in talks to acquire Unity, says Reuters",
+      "gloss": "Saudi PIF-led consortium eyes the engine and LevelPlay mediation.",
+      "what": "Reuters reports the PIF-led consortium that bought EA is in talks to acquire Unity, a deal valued near $25 billion.",
+      "whyYou": "Unity's LevelPlay mediation sits in the monetization stack Connect's studio customers use; ownership upheaval could reshape it.",
+      "source": {
+        "url": "https://mobilegamer.biz/the-saudi-led-consortium-that-bought-ea-is-in-talks-to-acquire-unity-says-reuters/",
+        "publisher": "MobileGamer.biz"
+      }
+    },
+    {
+      "id": "n02",
+      "date": "2026-10-30",
+      "chips": [
+        "android-store",
+        "partnership"
+      ],
+      "title": "NEXUS signs a Dubai MoU to publish local games globally via ONE Store",
+      "gloss": "ONE Store's distribution network to carry Dubai-made games worldwide.",
+      "what": "NEXUS signed an Oct 30 MoU with the Dubai Media Council to publish and distribute Dubai-developed games globally through subsidiary ONE Store.",
+      "whyYou": "A rival alt-store expanding its publishing footprint — the kind of feed routing Aptoide's Partner Console competes with.",
+      "source": {
+        "url": "https://www.pocketgamer.biz/nexus-signs-mou-with-dubai-to-support-local-game-studios-and-global-publishing/",
+        "publisher": "PocketGamer.biz"
+      }
+    }
+  ],
+  "hot": [
+    {
+      "id": "h01",
+      "status": "active",
+      "deadline": "2026-12-16",
+      "when": "Dec 16 · 39d",
+      "title": "Australia's iOS opening firms up for March 2027",
+      "gloss": null,
+      "what": "The Federal Court ordered iOS in Australia open to rival stores and payments from March 1, 2027; Apple seeks a stay.",
+      "where": "Australia · iOS",
+      "next": "The stay hearing on Dec 16 decides whether the date holds.",
+      "source": {
+        "url": "https://www.mlex.com/mlex/articles/2541610",
+        "publisher": "mlex.com"
+      },
+      "impact": "A fourth region after the EU, Brazil and Japan where Aptoide could launch an iOS store."
+    },
+    {
+      "id": "h02",
+      "status": "active",
+      "deadline": null,
+      "when": "Live",
+      "title": "Epic Games Store mobile nears its 70M-install target",
+      "gloss": null,
+      "what": "Epic reported 40M+ mobile installs with a 70M year-end goal; it now lists third-party titles alongside its own.",
+      "where": "Epic · iOS + Android (EU)",
+      "next": "Self-publishing tools and catalogue growth continue into 2027.",
+      "source": {
+        "url": "https://www.pocketgamer.biz/epic-games-store-hits-40m-mobile-installs-and-eyes-70-by-the-end-of-the-year",
+        "publisher": "pocketgamer.biz"
+      },
+      "impact": "The largest alt-marketplace rival keeps crowding the lane Aptoide wants on iOS."
+    },
+    {
+      "id": "h03",
+      "status": "pending",
+      "deadline": null,
+      "when": "Pending close",
+      "title": "AppLovin's $2.8B buy of Unity's ad-tech still awaits close",
+      "gloss": null,
+      "what": "AppLovin agreed to buy Unity's ad-tech division for $2.8B; the deal consolidates game ad mediation but has not closed.",
+      "where": "AppLovin · Unity ad-tech",
+      "next": "Watch for close and any regulatory review.",
+      "source": {
+        "url": "https://www.theatdb.com/news/unity-technologies-sells-ad-tech-division-to-applovin-for-28-billion",
+        "publisher": "theatdb.com"
+      },
+      "impact": "Fewer independent mediation options for studios; the PIF talks target Unity's remaining engine business."
+    },
+    {
+      "id": "h04",
+      "status": "live",
+      "deadline": null,
+      "when": null,
+      "title": "Xsolla Web Shop is now a full out-of-app commerce stack",
+      "gloss": null,
+      "what": "Xsolla's Web Shop Ecosystem (Aug 12) bundles engagement, monetization and operations in one Mobile Games Account; it powers 800+ shops.",
+      "where": "Xsolla · D2C web shop",
+      "next": "More studios route purchases off-store as store fees bite.",
+      "source": {
+        "url": "https://www.gamedeveloper.com/press-release/xsolla-web-shop-becomes-a-complete-d2c-ecosystem-for-mobile-games",
+        "publisher": "gamedeveloper.com"
+      },
+      "impact": "D2C keeps maturing as an alternative to store billing for studios."
+    },
+    {
+      "id": "h05",
+      "status": "active",
+      "deadline": null,
+      "when": null,
+      "title": "Google Play rebuilds game discovery around AI and video",
+      "gloss": null,
+      "what": "Play's Ask Play chatbot, Play Shorts video previews, a You tab and AI-sorted search reshape how games are discovered.",
+      "where": "Google · Play Store",
+      "next": "Rollout widens beyond US-English devices over coming months.",
+      "source": {
+        "url": "https://mobilegamer.biz/google-play-is-adding-a-raft-of-new-discovery-curation-and-ai-features/",
+        "publisher": "mobilegamer.biz"
+      },
+      "impact": "Raises the discovery bar Aptoide's storefront competes against; EEA still lags."
+    },
+    {
+      "id": "h06",
+      "status": "active",
+      "deadline": null,
+      "when": null,
+      "title": "Apple hardens its first-party store with premium game pushes",
+      "gloss": null,
+      "what": "Apple ran Indie Games Week and keeps curating premium console ports, reinforcing first-party App Store discovery against alt-marketplaces.",
+      "where": "Apple · App Store",
+      "next": "Expect continued premium-title merchandising through the holidays.",
+      "source": {
+        "url": "https://www.apple.com/newsroom/2026/10/app-store-indie-games-week-kicks-off-today/",
+        "publisher": "apple.com"
+      },
+      "impact": "The incumbent store leans on editorial curation as rivals open on iOS."
+    }
+  ],
+  "watch": [
+    {
+      "topic": "Liftoff's ad-tech IPO",
+      "text": "Liftoff Mobile has filed to go public, a listing that could reprice the mobile-game mediation stack.",
+      "source": {
+        "url": "https://gamesbeat.com/liftoff-mobile-files-to-go-public-in-ad-tech-ipo/",
+        "publisher": "GamesBeat"
+      }
+    },
+    {
+      "topic": "Stash × Adyen D2C payments",
+      "text": "Stash and Adyen pair enterprise-grade payments with game web shops, deepening the D2C rails studios can reach.",
+      "source": {
+        "url": "https://gamesbeat.com/stash-and-adyen-partner-to-bring-enterprise-grade-payments-to-game-web-shops/",
+        "publisher": "GamesBeat"
+      }
+    },
+    {
+      "topic": "Samsung Galaxy Store games push",
+      "text": "Samsung keeps positioning Galaxy Store and Gaming Hub as a games channel, a growing Android alt-store route.",
+      "source": {
+        "url": "https://gamesbeat.com/?p=110768",
+        "publisher": "GamesBeat"
+      }
+    }
+  ]
+}

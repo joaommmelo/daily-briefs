@@ -1,0 +1,230 @@
+{
+  "date": "2026-11-09",
+  "generatedAt": "2026-11-09T00:00:00Z",
+  "summary": [
+    {
+      "target": "f01",
+      "status": "imminent",
+      "title": "Cursor loses OpenAI models Wednesday — three days out",
+      "gloss": "GPT drops out of Cursor; Claude, Gemini, Grok stay.",
+      "when": "3 days"
+    },
+    {
+      "target": "f02",
+      "status": "imminent",
+      "title": "Anthropic's revised usage policy hits the API Wednesday",
+      "gloss": "Automated Claude pipelines fall under the new rules.",
+      "when": "3 days"
+    },
+    {
+      "target": "f03",
+      "status": "new",
+      "title": "OpenAI ships GPT-Image 2.6 across ChatGPT, Codex and the API",
+      "gloss": "Prompt-to-mockup image model, free tier included.",
+      "when": "New"
+    },
+    {
+      "target": "h01",
+      "status": "active",
+      "title": "Gemini 4 Argon intro pricing ends Nov 30, then doubles",
+      "gloss": "$2/$10 per MTok now → $4/$20 Dec 1.",
+      "when": "Nov 30"
+    },
+    {
+      "target": "h02",
+      "status": "active",
+      "title": "OpenAI's o3 and GPT-5 API snapshots go dark Dec 11",
+      "gloss": "Repoint any backend pinning those model ids.",
+      "when": "Dec 11"
+    }
+  ],
+  "focus": [
+    {
+      "id": "f01",
+      "status": "imminent",
+      "deadline": "2026-11-12",
+      "title": "Cursor loses access to OpenAI models on Nov 12 — three days out, still no reprieve",
+      "callout": "If anyone codes in Cursor on a GPT model, move the picker to Claude, Gemini or Grok before Wednesday. No deal to extend access has surfaced, and Composer 2.5 is Cursor's own fallback.",
+      "what": "OpenAI ends Cursor's model access after SpaceX bought parent Anysphere; GPT ids stop resolving in Cursor on Nov 12.",
+      "where": "OpenAI · Cursor IDE",
+      "now": "GPT is roughly 5% of Cursor traffic; Claude, Gemini, Grok and Cursor's Composer 2.5 keep working as defaults.",
+      "next": "GPT stays reachable in OpenAI's own Codex and API; no OpenAI model returns to Cursor.",
+      "source": {
+        "url": "https://www.tomsguide.com/ai/openai-is-leaving-cursor-in-november-here-are-your-3-options",
+        "publisher": "Tom's Guide"
+      }
+    },
+    {
+      "id": "f02",
+      "status": "imminent",
+      "deadline": "2026-11-12",
+      "title": "Anthropic's revised usage policy takes effect Nov 12 — and it covers the API",
+      "callout": "The updated rules apply to developer and API access, not just the chat apps, so any automated Claude pipeline falls under them from Wednesday. Read the diff before the date, not after.",
+      "what": "Revised usage policy announced Oct 8 takes effect Nov 12; it adds a model-abuse clause and new limits on reselling or proxying Claude.",
+      "where": "Anthropic · usage policy",
+      "now": "Prior policy in force until Nov 12; AWS confirms no change to Bedrock pricing, model ids or API behaviour.",
+      "next": "Continued use on or after Nov 12 counts as acceptance of the new terms.",
+      "source": {
+        "url": "https://dev.classmethod.jp/en/articles/anthropic-usage-policy-update-bedrock-health/",
+        "publisher": "Classmethod (AWS Health)"
+      }
+    },
+    {
+      "id": "f03",
+      "status": "new",
+      "deadline": null,
+      "title": "OpenAI ships GPT-Image 2.6 across ChatGPT, Codex and the API — free tier included",
+      "callout": "Turns a text prompt into a mockup, diagram or marketing image without leaving ChatGPT; Flare is the fast draft, Sunburst the high-detail render. Free tier now, so worth trying this week.",
+      "what": "GPT-Image 2.6 shipped Nov 4 in two variants: Flare for speed, Sunburst for detail and edit consistency; ids gpt-image-2.6-flare / -sunburst.",
+      "where": "OpenAI · ChatGPT, Codex, API",
+      "now": "Live on every ChatGPT tier including free, and in the API; already surfacing on OpenRouter and Netlify's AI Gateway.",
+      "next": "Expect provider hosting and tooling to settle around the two model ids.",
+      "source": {
+        "url": "https://www.netlify.com/changelog/gpt-image-2-6-sunburst-flare-ai-gateway/",
+        "publisher": "Netlify changelog"
+      }
+    }
+  ],
+  "news": [
+    {
+      "id": "n01",
+      "date": "2026-11-04",
+      "chips": [
+        "writing",
+        "model"
+      ],
+      "title": "OpenAI ships GPT-Image 2.6 — Flare and Sunburst, free tier included",
+      "gloss": "Prompt-to-image model in ChatGPT, Codex and the API.",
+      "what": "Two variants shipped Nov 4: Flare for fast drafts, Sunburst for detail and edit consistency. Live across ChatGPT (incl. free), Codex and the API.",
+      "whyYou": "Drafts a Partner Console one-pager mockup or a diagram from a prompt, instead of hand-building it in Figma or Keynote.",
+      "source": {
+        "url": "https://www.netlify.com/changelog/gpt-image-2-6-sunburst-flare-ai-gateway/",
+        "publisher": "Netlify changelog"
+      }
+    },
+    {
+      "id": "n02",
+      "date": "2026-11-05",
+      "chips": [
+        "model",
+        "security"
+      ],
+      "title": "OpenAI ships GPT-6 Cyber — the first public GPT-6 Astra variant",
+      "gloss": "A GPT-6 Astra model tuned for authorized vulnerability research.",
+      "what": "GPT-6 Cyber, a GPT-6 Astra variant for authorized vuln research, shipped Nov 5 behind an application gate at $20/$100 per MTok; ExploitGym 48.5%.",
+      "whyYou": "Not a daily coding tool and it is application-gated — its real signal is that GPT-6 Astra is now a real, deployed base model.",
+      "source": {
+        "url": "https://siliconangle.com/?p=853283",
+        "publisher": "SiliconANGLE"
+      }
+    }
+  ],
+  "hot": [
+    {
+      "id": "h01",
+      "status": "active",
+      "deadline": "2026-12-01",
+      "when": "To $4/$20 Dec 1",
+      "title": "Gemini 4 Argon intro pricing ends Nov 30 — then doubles",
+      "gloss": null,
+      "what": "Argon (GA Oct 13, 1M context, id gemini-4-argon) is broadly available across the paid API, AI Studio, and Pro/Ultra app tiers.",
+      "where": "Google · Gemini API + app",
+      "next": "Benchmark Argon for bulk research and review runs before the price step — 21 days out.",
+      "source": {
+        "url": "https://letsdatascience.com/news/gemini-4-argon-undercuts-claude-on-price-73027210",
+        "publisher": "letsdatascience.com"
+      },
+      "impact": "Intro rate is $2/$10 per MTok through Nov 30, then doubles to $4/$20 on Dec 1; batch $1/$5."
+    },
+    {
+      "id": "h02",
+      "status": "active",
+      "deadline": "2026-12-11",
+      "when": "Dec 11 · 32d",
+      "title": "OpenAI's next API cutoff is Dec 11 — o3 and GPT-5 go dark",
+      "gloss": null,
+      "what": "gpt-5-2025-08-07, gpt-5-mini/nano, gpt-5-pro and o3-2025-04-16 are removed Dec 11; replacements are the gpt-5.6-sol/terra/luna ids.",
+      "where": "OpenAI · API",
+      "next": "GPT-4o and GPT-4.1 retire Jan 14 — grep Node/Express services before each cutoff.",
+      "source": {
+        "url": "https://developers.openai.com/api/docs/deprecations.md",
+        "publisher": "openai.com"
+      },
+      "impact": "Any Connect backend pinning those ids will start erroring; move to current GPT-6.1 or 5.6 ids first."
+    },
+    {
+      "id": "h03",
+      "status": "live",
+      "deadline": null,
+      "when": null,
+      "title": "GPT-6.1 Terra is the cheap coding workhorse at $1/$5",
+      "gloss": null,
+      "what": "Terra (shipped Oct 26, id gpt-6.1-terra) cuts price 50% vs Sol to $1/$5 and runs multi-step tasks ~3× faster; needs Codex CLI 0.159.0+.",
+      "where": "OpenAI · Codex, ChatGPT Work, API",
+      "next": "OpenAI still points to Astra for the hardest coding, now that GPT-6 Cyber confirms Astra is deployed.",
+      "source": {
+        "url": "https://bleepingcomputer.com/news/artificial-intelligence/openai-launches-gpt-61-terra-with-3x-faster-ai-agents-50-percent-lower-pricing",
+        "publisher": "bleepingcomputer.com"
+      },
+      "impact": "Run bulk Codex passes — PR review, test scaffolding, Node/Express debugging — at roughly half your current token cost."
+    },
+    {
+      "id": "h04",
+      "status": "live",
+      "deadline": null,
+      "when": null,
+      "title": "Claude Opus 5.5 holds the top coding slot at $4/$20",
+      "gloss": null,
+      "what": "Opus 5.5 (GA Sep 22, id claude-opus-5-5) leads agentic coding — Terminal-Bench 4.0 at 66.4 — and costs 20% less than Opus 5; cache reads $0.20/MTok.",
+      "where": "Anthropic · API + Claude apps",
+      "next": "Anthropic reportedly weighs a new model to counter GPT-6 Astra; no name or date yet.",
+      "source": {
+        "url": "https://www.anthropic.com/news/claude-opus-5-5",
+        "publisher": "anthropic.com"
+      },
+      "impact": "Stays the default for deep frontend-repo review; Terra is the cheaper bulk option, not a straight swap."
+    },
+    {
+      "id": "h05",
+      "status": "active",
+      "deadline": null,
+      "when": null,
+      "title": "GitHub's Agent HQ puts custom agents in the Copilot CLI",
+      "gloss": null,
+      "what": "Agent HQ runs Claude, Codex and Copilot agents together; custom agents defined in a Markdown file now work in the Copilot CLI.",
+      "where": "GitHub · Agent HQ + Copilot CLI",
+      "next": "Third-party agents keep expanding to Pro+ and Enterprise seats.",
+      "source": {
+        "url": "https://windowsreport.com/github-launches-agent-hq-to-streamline-ai-development-across-its-platform/",
+        "publisher": "windowsreport.com"
+      },
+      "impact": "Wire repo-scoped agents into terminal review and fix-up loops under your Copilot plan."
+    }
+  ],
+  "watch": [
+    {
+      "topic": "OpenAI's next flagship — GPT-6.2 Astra",
+      "text": "the id keeps surfacing in Codex analytics and raw API responses; Altman said the next generation comes \"soon\" on Nov 2. Still no model id, system card or try-path.",
+      "source": {
+        "url": "https://overchat.ai/ai-hub/gpt-6-2-release-date",
+        "publisher": "Overchat"
+      }
+    },
+    {
+      "topic": "Anthropic's next frontier model",
+      "text": "the 5.5 family is complete (Opus, Sonnet, Haiku); reports say a model to counter GPT-6 Astra is being weighed, with no name or date yet.",
+      "source": {
+        "url": "https://digg.com/ai/o61pjxs3",
+        "publisher": "Digg"
+      }
+    },
+    {
+      "topic": "Cursor's own in-house flagship after SpaceX",
+      "text": "Composer 2.5 shipped in May as the fallback; a from-scratch flagship trained with xAI on Colossus 2 to replace lost OpenAI access is still teased and undated.",
+      "source": {
+        "url": "https://news.bloombergtax.com/esg/ai-coding-startup-cursor-plans-new-model-to-rival-anthropic",
+        "publisher": "Bloomberg"
+      }
+    }
+  ]
+}

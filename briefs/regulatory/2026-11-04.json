@@ -1,0 +1,224 @@
+{
+  "date": "2026-11-04",
+  "generatedAt": "2026-11-04T00:00:00Z",
+  "summary": [
+    {
+      "target": "f01",
+      "status": "imminent",
+      "title": "Google's new Play Terms of Service take effect tomorrow",
+      "gloss": "Read the Nov 5 diff for billing and distribution clauses.",
+      "when": "1 day"
+    },
+    {
+      "target": "f02",
+      "status": "active",
+      "title": "Korea's external-pay order: Google's change due Dec 31",
+      "gloss": "Steering to alt payment now spans EU, Brazil and Korea.",
+      "when": "Dec 31"
+    },
+    {
+      "target": "h01",
+      "status": "active",
+      "title": "Apple's Australia stay hearing is set for Dec 16",
+      "gloss": "iOS must open to rival stores by March 2027, pending appeal.",
+      "when": "Dec 16"
+    },
+    {
+      "target": "h02",
+      "status": "imminent",
+      "title": "EU age app and ID wallet due in under two months",
+      "gloss": "Each state must offer a wallet by Dec 24; rollout fragments.",
+      "when": "Dec 24"
+    }
+  ],
+  "focus": [
+    {
+      "id": "f01",
+      "status": "imminent",
+      "deadline": "2026-11-05",
+      "title": "Google's revised Play Terms of Service take effect tomorrow",
+      "callout": "A Play Terms revision can touch the billing, external-offer and distribution clauses Connect's Play-routed customers integrate with — read the diff the moment it posts Nov 5.",
+      "what": "Google's Play Terms of Service update takes effect Nov 5, 2026; the current terms apply until then, with a preview linked on the terms page.",
+      "where": "Google Play · Terms of Service",
+      "now": "Follows the service-fee/billing-fee split (10% service + market billing fee) rolling out since June 30.",
+      "next": "Compare the new text against today's billing and distribution clauses on Nov 5.",
+      "source": {
+        "url": "https://play.google.com/about/play-terms",
+        "publisher": "Google Play Terms"
+      }
+    },
+    {
+      "id": "f02",
+      "status": "active",
+      "deadline": "2026-12-31",
+      "title": "Korea's external-payment order: Google's change lands Dec 31",
+      "callout": "The IAP terms Connect's customers integrate with loosen in another live market — external-payment steering now spans the EU, Brazil and Korea from Dec 31.",
+      "what": "Korea's media commission fined Google ₩42.9B and Apple ₩20.8B on Oct 28 and ordered external-payment links plus faster app reviews.",
+      "where": "South Korea · Telecommunications Business Act",
+      "now": "Both file compliance plans within a month; Google's implementation is set for Dec 31.",
+      "next": "Apple rejects the fine and is weighing an appeal; Google is reviewing.",
+      "source": {
+        "url": "https://www.koreatimes.co.kr/business/companies/20261028/korea-fines-google-apple-combined-476-mil-over-in-app-payment-practices",
+        "publisher": "Korea Times"
+      }
+    }
+  ],
+  "news": [
+    {
+      "id": "n01",
+      "date": "2026-10-28",
+      "chips": [
+        "law-asia",
+        "billing"
+      ],
+      "title": "Korea fines Apple and Google, orders external-payment links",
+      "gloss": "First enforcement wave under the anti-steering amendment.",
+      "what": "Korea's media commission fined Google ₩42.9B and Apple ₩20.8B on Oct 28, ordered external-payment links and faster reviews; three months to comply.",
+      "whyYou": "Another live market where Connect's customers can steer to alternative payment — the external-link story now spans the EU, Brazil and Korea.",
+      "source": {
+        "url": "https://www.mlex.com/mlex/articles/2543298",
+        "publisher": "MLex"
+      }
+    },
+    {
+      "id": "n02",
+      "date": "2026-10-28",
+      "chips": [
+        "android",
+        "age"
+      ],
+      "title": "Google Play's October policy wave is now in force",
+      "gloss": "Contacts picker, account transfer and child-safety rules land.",
+      "what": "From Oct 28, broad contacts access needs the picker, ownership changes must use the Console workflow, and child-safety standards reach anonymous-chat apps.",
+      "whyYou": "Audit Play-routed apps in the Developer Console — pre-review checks flag over-broad contacts and location declarations now.",
+      "source": {
+        "url": "https://developer.android.com/distribute/play-policies",
+        "publisher": "Google Play policies"
+      }
+    }
+  ],
+  "hot": [
+    {
+      "id": "h01",
+      "status": "active",
+      "deadline": "2026-12-16",
+      "when": "Dec 16 · 42d",
+      "title": "Apple's Australian stay hearing is docketed for Dec 16",
+      "gloss": null,
+      "what": "The Federal Court's Oct 22 order forces rival stores, direct downloads and alternative payment for Australian iPhones from March 1, 2027.",
+      "where": "Australia · Federal Court",
+      "next": "Apple's bid to pause the remedies is listed for Dec 16; ACCC may intervene.",
+      "source": {
+        "url": "https://www.mlex.com/mlex/articles/2541610",
+        "publisher": "mlex.com"
+      },
+      "impact": "Australia becomes a new iOS alt-distribution region and Partner Console routing target — unless Dec 16 moves the date."
+    },
+    {
+      "id": "h02",
+      "status": "imminent",
+      "deadline": "2026-12-24",
+      "when": "Dec 24 · 50d",
+      "title": "EU age-verification app + EUDI Wallet due by Dec 24",
+      "gloss": null,
+      "what": "Each state must offer at least one EU-compliant wallet by Dec 24; the age app shares the same specs as a stopgap.",
+      "where": "EU · age verification + digital ID",
+      "next": "The Commission doubts all 27 meet the date; rollout stays uneven.",
+      "source": {
+        "url": "https://www.mobileidworld.com/eu-age-verification-app-targets-smartphone-rollout-across-member-states-by-end-of-2026/",
+        "publisher": "mobileidworld.com"
+      },
+      "impact": "States split between the wallet and national apps — a fragmented age-gating stack for EU downloads."
+    },
+    {
+      "id": "h03",
+      "status": "live",
+      "deadline": null,
+      "when": null,
+      "title": "Android developer verification is live in four markets",
+      "gloss": null,
+      "what": "Enforcement began Sep 30 in Brazil, Indonesia, Singapore and Thailand; Google says 99% of Play apps auto-registered, and EMM-managed apps are exempt.",
+      "where": "Android · developer verification",
+      "next": "Google plans global expansion to all certified-device apps in 2027.",
+      "source": {
+        "url": "https://developer.android.com/developer-verification/guides",
+        "publisher": "android.com"
+      },
+      "impact": "Unverified developers can't ship to certified devices in Connect's BR/ID/SG/TH core — KYC gates onboarding."
+    },
+    {
+      "id": "h04",
+      "status": "live",
+      "deadline": null,
+      "when": null,
+      "title": "Apple's revised EU terms live since Oct 1 — groups say still non-compliant",
+      "gloss": null,
+      "what": "Apple's agreed EU App Store terms took effect Oct 1; a flat 5% Core Technology Commission replaces the per-install Core Technology Fee.",
+      "where": "EU · DMA compliance",
+      "next": "Commission review continues; no non-compliance decision yet.",
+      "source": {
+        "url": "https://threema.com/en/blog/posts/open-letter-dma",
+        "publisher": "threema.com"
+      },
+      "impact": "Complainants say the terms still breach the DMA; the fee math reshapes what Connect's EU customers net."
+    },
+    {
+      "id": "h05",
+      "status": "active",
+      "deadline": null,
+      "when": null,
+      "title": "US Supreme Court will hear Apple's App Store contempt appeal",
+      "gloss": null,
+      "what": "The Court agreed to hear Apple's appeal of the Epic contempt ruling and declined to pause it, so US external-payment links stay allowed meanwhile.",
+      "where": "US · Supreme Court",
+      "next": "Briefing and argument scheduling follow; no decision date yet.",
+      "source": {
+        "url": "https://www.iclarified.com/100784/supreme-court-rejects-apples-bid-to-pause-app-store-contempt-ruling",
+        "publisher": "iclarified.com"
+      },
+      "impact": "A ruling could reset US anti-steering terms Connect's customers rely on for external payment."
+    },
+    {
+      "id": "h06",
+      "status": "active",
+      "deadline": null,
+      "when": null,
+      "title": "Brazil's iOS store is open to rival stores and third-party payments",
+      "gloss": null,
+      "what": "Apple's CADE settlement opened iOS Brazil to rival stores and third-party payments on June 19; Epic later launched a store there.",
+      "where": "Brazil · CADE",
+      "next": "Apple's appeals continue; watch which catalog each rival store pulls.",
+      "source": {
+        "url": "https://digitalpolicyalert.org/change/666",
+        "publisher": "digitalpolicyalert.org"
+      },
+      "impact": "Brazil, a Connect core market, is a live iOS alt-distribution and third-party-payment region."
+    }
+  ],
+  "watch": [
+    {
+      "topic": "Play Integrity anti-sideloading dialog",
+      "text": "Google's GET_LICENSED remediation prompt (\"Get this app from Play\") is reaching users of sideloaded apps; developers can then block functionality.",
+      "source": {
+        "url": "https://www.phonearena.com/news/android-app-developers-gain-a-new-tool-against-sideloading_id162474",
+        "publisher": "PhoneArena"
+      }
+    },
+    {
+      "topic": "US state app-store age laws",
+      "text": "Texas SB 2420 is in force after the Supreme Court declined to block it; California's AB 1043 takes effect Jan 1, 2027, with Utah and Louisiana live.",
+      "source": {
+        "url": "https://www.engadget.com/california-enacts-age-gate-law-for-app-stores-172802711.html",
+        "publisher": "Engadget"
+      }
+    },
+    {
+      "topic": "EU DMA non-compliance probes",
+      "text": "the Commission is investigating Apple's alternative-store fees and Google's anti-steering limits; confirmed breaches carry fines up to 10% of global turnover.",
+      "source": {
+        "url": "https://ieu-monitoring.com/editorial/digital-markets-act-eu-commission-investigates-non-compliance-by-alphabet-apple-meta-and-amazon/431584/",
+        "publisher": "IEU Monitoring"
+      }
+    }
+  ]
+}
