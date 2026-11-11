@@ -158,7 +158,8 @@ Ties within a tier go to the item with the clearer Connect-workflow hook.
 
 **Tier-1 floor.** A Tier-1 release never vanishes the day after it ships:
 
-- On the first brief after it ships, it is a New item, or Focus if it hits a trigger.
+- On the first brief that has it, it is a New item, or Focus if it hits a trigger. A release every brief missed is a
+  late catch (shared rules §1), so it still gets that first day.
 - For the next 7 days after the ship date, it keeps a Hot card even when nothing moved. This is the floor in shared
   rules §2: it ranks after deadlines and before moved threads. Its `now` or `impact` gives the state today (price,
   availability, what it replaces), not the launch headline again.

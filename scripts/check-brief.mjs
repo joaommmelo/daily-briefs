@@ -1,21 +1,22 @@
 #!/usr/bin/env node
 /**
  * Checks one newly written brief: the data contract plus the daily rules (word caps,
- * the New window), whatever its date. Each /brief subagent runs it on the file it wrote,
- * so briefs written in parallel never fail each other's check. Writes nothing.
+ * the New window, no repeat of an earlier brief's New item), whatever its date. Each
+ * /brief subagent runs it on the file it wrote, so briefs written in parallel never
+ * fail each other's check. Writes nothing.
  *
  *   npm run check -- briefs/<kind>/<date>.json
  *
- * The kind is the folder's name and the date the file's; the previous brief, which opens
- * the window, is the newest JSON brief dated before it in the same folder.
+ * The kind is the folder's name and the date the file's; the earlier briefs it is checked
+ * against are the JSON briefs dated before it in the same folder.
  */
 
 import fs from "node:fs/promises";
 import path from "node:path";
 import { KINDS } from "./render/config.mjs";
-import { isIsoDate, latestBefore } from "./render/dates.mjs";
+import { isIsoDate } from "./render/dates.mjs";
 import { newsWindow, validateNewBrief } from "./render/model.mjs";
-import { listBriefDates } from "./build-site.mjs";
+import { readBriefsBefore } from "./build-site.mjs";
 
 async function checkBrief(file) {
   const kind = path.basename(path.dirname(file));
@@ -27,8 +28,8 @@ async function checkBrief(file) {
     throw new Error(`${file}: the file must be named YYYY-MM-DD.json`);
   }
   const data = JSON.parse(await fs.readFile(file, "utf8"));
-  const previousDate = latestBefore(await listBriefDates(path.dirname(file)), date);
-  return { problems: validateNewBrief(kind, date, data, previousDate), window: newsWindow(date, previousDate) };
+  const earlier = await readBriefsBefore(path.dirname(file), date);
+  return { problems: validateNewBrief(kind, date, data, earlier), window: newsWindow(date) };
 }
 
 const file = process.argv[2];

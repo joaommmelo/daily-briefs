@@ -18,7 +18,8 @@
  * Daily rules (prompts/shared-rules.md §1 and §4), on top of the contract for every
  * brief dated DAILY_RULES_FROM or later:
  *   - no text field over its word cap (WORD_CAPS)
- *   - every news[].date inside the window: since the previous brief, 7 days at most
+ *   - every news[].date inside the last 7 days (the window)
+ *   - no news item that an earlier brief already carried in New (same date, same source)
  */
 
 import { KINDS, SECTION_TITLES, STATUS_LABELS } from "./config.mjs";
@@ -28,9 +29,9 @@ import { daysBetween, isIsoDate, shiftDays, shortDate } from "./dates.mjs";
 // checks only their contract. Every brief from this date on must also keep the rules.
 const DAILY_RULES_FROM = "2026-11-12";
 
-// New covers what happened since the previous brief; when that brief is older or missing,
-// the window falls back to this many days.
-const MAX_WINDOW_DAYS = 7;
+// New holds what is new to the reader: a development from the last 7 days that no earlier
+// brief carried — usually what happened since the previous brief, sometimes a late catch.
+const WINDOW_DAYS = 7;
 
 // The caps the prompts give the writer (prompts/shared-rules.md §4), per section and field.
 const WORD_CAPS = {
@@ -54,11 +55,35 @@ function countWords(text) {
   return text.split(/\s+/).filter((token) => /[\p{L}\p{N}]/u.test(token)).length;
 }
 
-/** The dates a New item may carry: from the previous brief's date (inclusive) to the brief's own. */
-export function newsWindow(briefDate, previousDate) {
-  const floor = shiftDays(briefDate, -MAX_WINDOW_DAYS);
-  const start = previousDate !== null && previousDate > floor ? previousDate : floor;
-  return { start, end: briefDate };
+/** The dates a New item may carry: the last 7 days, up to the brief's own date. */
+export function newsWindow(briefDate) {
+  return { start: shiftDays(briefDate, -WINDOW_DAYS), end: briefDate };
+}
+
+/** A New item's identity across briefs: the day it happened and the page that proves it, or null. */
+function newsKey(item) {
+  const source = item.source;
+  if (!isIsoDate(item.date) || source === null || typeof source !== "object" || !isText(source.url)) {
+    return null;
+  }
+  return `${item.date} ${source.url.replace(/#.*$/, "").replace(/\/+$/, "")}`;
+}
+
+/** The New items the earlier briefs inside the window carried: news key → that brief's date. */
+function carriedNews(earlierBriefs, window, briefDate) {
+  const carried = new Map();
+  for (const earlier of earlierBriefs) {
+    if (earlier.date < window.start || earlier.date >= briefDate) {
+      continue;
+    }
+    for (const item of listOf(earlier.data.news)) {
+      const key = newsKey(item);
+      if (key !== null) {
+        carried.set(key, earlier.date);
+      }
+    }
+  }
+  return carried;
 }
 
 class Problems {
@@ -137,7 +162,14 @@ class Problems {
       return;
     }
     if (item.date < window.start || item.date > window.end) {
-      this.add(`${path}.date`, `${item.date} is outside the window ${window.start} → ${window.end} — New holds only what happened since the previous brief; a carried thread goes in Hot`);
+      this.add(`${path}.date`, `${item.date} is outside the window ${window.start} → ${window.end} — New holds developments from the last 7 days only`);
+    }
+  }
+
+  newsRepeat(item, carried, path) {
+    const carriedOn = carried.get(newsKey(item));
+    if (carriedOn !== undefined) {
+      this.add(path, `already in New on ${carriedOn} (same date and source) — a carried thread goes in Hot, not New again`);
     }
   }
 }
@@ -145,21 +177,21 @@ class Problems {
 /**
  * Problems with a brief on disk, or [] when it can be rendered. Briefs dated before
  * DAILY_RULES_FROM are archived as published and checked against the contract only.
- * `previousDate` is the date of the newest earlier brief of the same kind, or null.
+ * `earlierBriefs` are the same kind's briefs dated before it, as { date, data }.
  */
-export function validateBrief(kind, fileDate, data, previousDate) {
+export function validateBrief(kind, fileDate, data, earlierBriefs) {
   if (fileDate < DAILY_RULES_FROM) {
     return contractProblems(kind, fileDate, data);
   }
-  return validateNewBrief(kind, fileDate, data, previousDate);
+  return validateNewBrief(kind, fileDate, data, earlierBriefs);
 }
 
 /** Problems with a newly written brief, whatever its date: the contract plus the daily rules. */
-export function validateNewBrief(kind, fileDate, data, previousDate) {
-  return [...contractProblems(kind, fileDate, data), ...dailyRuleProblems(fileDate, data, previousDate)];
+export function validateNewBrief(kind, fileDate, data, earlierBriefs) {
+  return [...contractProblems(kind, fileDate, data), ...dailyRuleProblems(fileDate, data, earlierBriefs)];
 }
 
-function dailyRuleProblems(fileDate, data, previousDate) {
+function dailyRuleProblems(fileDate, data, earlierBriefs) {
   const problems = new Problems();
   for (const [section, caps] of Object.entries(WORD_CAPS)) {
     listOf(data[section]).forEach((item, index) => {
@@ -168,8 +200,12 @@ function dailyRuleProblems(fileDate, data, previousDate) {
       }
     });
   }
-  const window = newsWindow(fileDate, previousDate);
-  listOf(data.news).forEach((item, index) => problems.newsDate(item, window, `news[${index}]`));
+  const window = newsWindow(fileDate);
+  const carried = carriedNews(earlierBriefs, window, fileDate);
+  listOf(data.news).forEach((item, index) => {
+    problems.newsDate(item, window, `news[${index}]`);
+    problems.newsRepeat(item, carried, `news[${index}]`);
+  });
   return problems.list;
 }
 
@@ -271,8 +307,11 @@ function item(fields) {
   };
 }
 
-/** Normalises a valid brief into one item shape for every section, in reading order. */
-export function buildModel(kind, data) {
+/**
+ * Normalises a valid brief into one item shape for every section, in reading order.
+ * `previousDate` (or null) names the brief a quiet day is measured against.
+ */
+export function buildModel(kind, data, previousDate) {
   const config = KINDS[kind];
   const slotOf = (key) => config.chips.findIndex((chip) => chip.key === key) + 1;
   const labelOf = (key) => config.chips.find((chip) => chip.key === key).label;
@@ -345,6 +384,8 @@ export function buildModel(kind, data) {
     generatedAt: data.generatedAt,
     config,
     sections: SECTION_TITLES,
+    quiet: [focus, news, hot, watch].every((section) => section.length === 0),
+    previous: previousDate !== null && daysBetween(previousDate, data.date) <= WINDOW_DAYS ? shortDate(previousDate) : null,
     summary,
     focus,
     news,

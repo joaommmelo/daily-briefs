@@ -15,34 +15,38 @@ Most mornings the reader opens the brief, but not every morning. The brief keeps
 - **Skip a few days, and nothing with a deadline is lost.** An item whose deadline falls inside the horizon stays on the
   page until the deadline passes.
 
-**The previous brief is your baseline.** You are given the most recent earlier brief for this beat. Before you search
+**The previous brief is your baseline.** You are given the most recent earlier brief for this beat, and what the other
+briefs of the last 7 days carried. Before you search
 afresh, list the threads it carried (Focus, Hot, Watch, every `next` milestone and every `deadline`) and check each one
 for movement. Check each one at a page you open today, not from the previous brief's wording. The previous brief can be
 wrong: past briefs kept a released model listed as a rumour, and carried a deal that no one had confirmed for a week.
 Checking a thread does not mean keeping it: it stays on the page only under the rules in §2.
 
-**The window** covers what happened since the previous brief: from that brief's date (inclusive, because it was written
-early that morning) through today. If the previous brief is more than 7 days old, or there is none, the window is the
-last 7 days. The build rejects a New item dated outside the window.
+**New means new to the reader:** a development dated in the last 7 days (the window) that no earlier brief carried.
+Usually that means something that happened since the previous brief, on or after that brief's date, because it was
+written early that morning. It can also be a **late catch**: a development from earlier in the window that every brief
+since then missed. A late catch is dated the day it happened, like any New item. Before you list one, check that none of
+the briefs of the last 7 days carried it. The build rejects a New item dated more than 7 days back, and one that repeats a
+New item of an earlier brief (same date, same source).
 
-**Moved** means a development dated inside the window: a release, GA, price or fee change, ruling, filing, enforcement
-date set or changed, launch, exit, deal signed or closed, or reversal. A new article that restates known facts is not a
-development.
+**Moved** means a thread has a development that is new to the reader in that sense: a release, GA, price or fee change,
+ruling, filing, enforcement date set or changed, launch, exit, deal signed or closed, or reversal. A new article that
+restates known facts is not a development.
 
 ## 2. The sections
 
 | Section | Size | What earns a place |
 |---|---|---|
-| `focus`: Focus today | 0–3 | an item that moved since the previous brief, or whose deadline is within 7 days |
-| `news`: New | no fixed size | a development in the window, on a topic the previous brief did not carry |
+| `focus`: Focus today | 0–3 | an item that moved, or whose deadline is within 7 days |
+| `news`: New | no fixed size | a development new to the reader, on a topic the previous brief did not carry |
 | `hot`: Hot topics | 0–5 | a carried thread that moved, or any thread with a deadline inside the horizon |
 | `watch`: On watch | 0–3 | a thread worth monitoring that has no Connect mechanism or date yet |
-| `summary`: Today in 30 seconds | 0–5 lines | Focus first, then Hot deadlines inside the horizon, then New |
+| `summary`: Today in 30 seconds | 1–5 lines | Focus first, then Hot deadlines inside the horizon, then New, then the rest of Hot |
 
 **One home per item.** Each item appears in exactly one of Focus, New, Hot or Watch. The summary points at items; it is
 not a section.
 
-**New** lists each development once, in the first brief after it happens. A development on a thread the previous brief
+**New** lists each development once, in the first brief that has it. A development on a thread the previous brief
 carried, in any section, does not go here. It advances that thread's card in Hot (or in Focus).
 
 **Hot topics** has no minimum. An empty Hot is correct on a quiet day. If more than five items qualify, fill the slots
@@ -55,19 +59,21 @@ in this order:
 A "deadline inside the horizon" is one no more than the horizon's number of days from today.
 
 **Focus today** takes items out of New and Hot (a Focus item appears nowhere else on the page). An item can be taken only
-if it passes the Focus gate: moved since the previous brief, or a deadline within 7 days. Among those, the beat's mandatory triggers decide first and its priority ranking decides the rest. Two moving
-items are better than three with a stale one. An empty Focus is correct on a quiet day.
+if it passes the Focus gate: it moved (§1), or its deadline is within 7 days. A late catch passes the gate on the day
+it first appears. Among the items that pass, the beat's mandatory triggers decide first and its priority ranking decides
+the rest. Two moving items are better than three with a stale one. An empty Focus is correct on a quiet day.
 
 **A carried card is rewritten, not copied.** This applies to Focus and Hot. Keep its `title` recognisable, so a daily
 reader can skip it at a glance. Open `now` (or `impact`) with what changed since the previous brief. When only the clock
-moved, open with "No change since" and the previous brief's date ("No change since Nov 10"). When a deadline passes, the card either reports what happened at the
-deadline or leaves the page.
+moved, open with "No change since" and the previous brief's date ("No change since Nov 10"). When a deadline passes,
+the card either reports what happened at the deadline or leaves the page.
 
 **On watch** stays the same size or shrinks: a bullet carries over only if its thread moved. A thread that gains a
 Connect mechanism or a date moves to Hot or Focus.
 
 **Today in 30 seconds** (`summary`) has one line per Focus item, then Hot items whose deadline is inside the horizon
-(nearest first), then New items while lines remain. Some mornings it is the only part read, so each line stands alone:
+(nearest first), then New items, then the remaining Hot items, while lines remain. It has at least one line whenever the
+page has an item. Some mornings it is the only part read, so each line stands alone:
 
 ```json
 { "target": "f01", "status": "imminent", "title": "≤8 words", "gloss": "≤10 words: what it is", "when": "1 day" }
@@ -75,6 +81,9 @@ Connect mechanism or a date moves to Hot or Focus.
 
 `target` is the id of the item the line summarises, and `status` is that item's status. `when` is the distance (`New`,
 `3 days`, `Nov 30`). Leave it out when it would only repeat the status word.
+
+**A quiet day can leave the page empty.** When nothing moved and no deadline falls inside the horizon, write every list
+empty. Never pad. The page then says that nothing in scope moved since the previous brief.
 
 ## 3. Sources
 
@@ -180,7 +189,8 @@ Focus and Hot items, and summary lines, take one status:
 
 You write the brief as **data, not a page**. The repo's renderer and stylesheets supply the layout, colours, themes,
 chips, countdowns and source links. `npm run build` turns your JSON into the page and **refuses to publish** a brief
-with anything below missing or malformed, with a word over its cap, or with a New item dated outside the window. Never
+with anything below missing or malformed, a word over its cap, a New item dated more than 7 days back, or a New item
+an earlier brief already carried. Never
 put HTML, CSS or Markdown in a field.
 
 Write one JSON object with exactly these keys:

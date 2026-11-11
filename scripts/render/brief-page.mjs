@@ -69,6 +69,21 @@ function summaryLine(line) {
       </li>`;
 }
 
+/** On a day with nothing to report, one line says so — an empty page reads like a failed run. */
+function quietLine(model) {
+  const since = model.previous === null ? "in the last 7 days" : `since ${model.previous}`;
+  return `<p class="tl-quiet">Nothing in scope has moved ${since}, and no deadline is coming up.</p>`;
+}
+
+function summaryBody(model) {
+  if (model.quiet) {
+    return quietLine(model);
+  }
+  return `<ol class="tl-list">
+      ${model.summary.map(summaryLine).join("\n      ")}
+      </ol>`;
+}
+
 function section(id, title, body) {
   return `<section class="sec${id === "focus" ? " sec--focus" : ""}" id="${id}" aria-labelledby="${id}-h">
       ${sectionHead(`${id}-h`, title)}
@@ -113,9 +128,7 @@ export function renderBriefPage(model, chrome) {
   <main class="column">
     <section class="tldr" id="summary" aria-labelledby="summary-h">
       <h2 class="tldr-h" id="summary-h"><span class="pulse" aria-hidden="true"></span>Today in 30 seconds</h2>
-      <ol class="tl-list">
-      ${model.summary.map(summaryLine).join("\n      ")}
-      </ol>
+      ${summaryBody(model)}
     </section>
 
     ${blocks.filter((block) => block !== "").join("\n\n    ")}

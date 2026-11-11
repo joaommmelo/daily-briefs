@@ -5,7 +5,8 @@
  *
  * Generates the briefs in parallel by calling the Anthropic Messages API with
  * Claude + the hosted web_search tool. Each request is the beat prompt, the shared
- * rules and the previous brief of that kind; it returns the day's brief as JSON
+ * rules, the previous brief of that kind and what the other briefs of the last 7 days
+ * carried; it returns the day's brief as JSON
  * (see scripts/render/model.mjs for the contract), which is validated against the
  * contract and the daily rules and written to briefs/<kind>/YYYY-MM-DD.json, then
  * the site is rebuilt (scripts/build-site.mjs) — the brief pages and the per-kind shells.
@@ -26,9 +27,8 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { KINDS } from "./render/config.mjs";
-import { latestBefore } from "./render/dates.mjs";
-import { validateNewBrief } from "./render/model.mjs";
-import { buildSite, listBriefDates } from "./build-site.mjs";
+import { newsWindow, validateNewBrief } from "./render/model.mjs";
+import { buildSite, readBriefsBefore } from "./build-site.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, "..");
@@ -53,25 +53,33 @@ function extractJson(text) {
   return JSON.parse(body);
 }
 
-/** The newest brief of this kind dated before `today` — the baseline the daily rules build on — or null. */
-async function readPreviousBrief(kind, today) {
-  const dir = path.join(repoRoot, "briefs", kind);
-  const date = latestBefore(await listBriefDates(dir), today);
-  if (date === null) return null;
-  const data = JSON.parse(await fs.readFile(path.join(dir, `${date}.json`), "utf8"));
-  return { date, data };
+/** One line per item the given briefs carried inside the window, so a late catch is never a repeat. */
+function carriedLines(briefs, today) {
+  const { start } = newsWindow(today);
+  return briefs
+    .filter((brief) => brief.date >= start)
+    .flatMap(({ date, data }) => [...data.focus, ...data.news, ...data.hot, ...data.watch]
+      .map((item) => `- ${date} · ${item.title ?? item.topic} · ${item.source.url}`));
 }
 
-/** Beat prompt, shared rules, then the previous brief — the same reading order /brief gives its subagents. */
-async function composePrompt(kind, today, previous) {
+/**
+ * Beat prompt, shared rules, the previous brief (`earlier[0]`), then what the other
+ * briefs of the last 7 days carried — the same reading /brief gives its subagents.
+ */
+async function composePrompt(kind, today, earlier) {
   const readPrompt = (file) => fs.readFile(path.join(repoRoot, "prompts", file), "utf8");
   const rules = await Promise.all([readPrompt(KINDS[kind].promptFile), readPrompt("shared-rules.md")]);
-  const baseline = previous === null
+  const baseline = earlier.length === 0
     ? "## The previous brief\n\nThere is none for this beat: the window is the last 7 days."
-    : `## The previous brief (${previous.date})\n\n\`\`\`json\n${JSON.stringify(previous.data, null, 2)}\n\`\`\``;
+    : `## The previous brief (${earlier[0].date})\n\n\`\`\`json\n${JSON.stringify(earlier[0].data, null, 2)}\n\`\`\``;
+  const carried = carriedLines(earlier.slice(1), today);
+  const recent = carried.length === 0
+    ? []
+    : [`## Also carried by the other briefs of the last 7 days\n\nA late catch is none of these.\n\n${carried.join("\n")}`];
   return [
     ...rules.map((text) => text.replaceAll("{{TODAY}}", today)),
     baseline,
+    ...recent,
     "Return only the brief's JSON object: no preamble, no commentary, no Markdown fence.",
   ].join("\n\n");
 }
@@ -79,9 +87,9 @@ async function composePrompt(kind, today, previous) {
 async function generateBrief(kind, today) {
   if (!KINDS[kind]) throw new Error(`unknown kind: ${kind}`);
 
-  const previous = await readPreviousBrief(kind, today);
-  const prompt = await composePrompt(kind, today, previous);
-  const previousDate = previous === null ? null : previous.date;
+  const earlier = await readBriefsBefore(path.join(repoRoot, "briefs", kind), today);
+  const prompt = await composePrompt(kind, today, earlier);
+  const previousDate = earlier.length === 0 ? "none" : earlier[0].date;
 
   console.log(`[${kind}] model=${MODEL} date=${today} previous=${previousDate} max_searches=${MAX_SEARCHES}`);
 
@@ -118,7 +126,7 @@ async function generateBrief(kind, today) {
   }
 
   const brief = extractJson(text);
-  const problems = validateNewBrief(kind, today, brief, previousDate);
+  const problems = validateNewBrief(kind, today, brief, earlier);
   if (problems.length > 0) {
     throw new Error(`[${kind}] the brief is not publishable:\n  - ${problems.join("\n  - ")}`);
   }

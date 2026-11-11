@@ -8,8 +8,9 @@
  *   npm run build
  *
  * Every brief is validated first; if any is invalid (missing source, unknown status
- * or chip, bad date, and from DAILY_RULES_FROM a word over its cap or a New item
- * outside the window…) the build prints every problem and writes nothing.
+ * or chip, bad date, and from DAILY_RULES_FROM a word over its cap, a New item outside
+ * the last 7 days or one an earlier brief already carried…) the build prints every
+ * problem and writes nothing.
  */
 
 import fs from "node:fs/promises";
@@ -46,9 +47,13 @@ function briefDatesOf(files) {
   return files.filter((file) => /^\d{4}-\d{2}-\d{2}\.json$/.test(file)).map((file) => file.slice(0, 10)).sort().reverse();
 }
 
-/** The dates of the JSON briefs in a folder, newest first ([] when there is no folder). */
-export async function listBriefDates(dir) {
-  return briefDatesOf(await readDir(dir));
+/** The JSON briefs in a folder dated before `date`, newest first, as { date, data }. */
+export async function readBriefsBefore(dir, date) {
+  const dates = briefDatesOf(await readDir(dir)).filter((earlier) => earlier < date);
+  return Promise.all(dates.map(async (earlier) => ({
+    date: earlier,
+    data: JSON.parse(await fs.readFile(path.join(dir, `${earlier}.json`), "utf8")),
+  })));
 }
 
 async function readBriefs(kind) {
@@ -78,7 +83,7 @@ export async function buildSite() {
 
   for (const kind of Object.keys(KINDS)) {
     briefsByKind[kind] = await readBriefs(kind);
-    const dates = briefsByKind[kind].filter((brief) => !brief.orphan).map((brief) => brief.date);
+    const readable = briefsByKind[kind].filter((brief) => brief.data !== null);
     for (const brief of briefsByKind[kind]) {
       const where = path.relative(repoRoot, brief.file);
       if (brief.orphan) {
@@ -89,7 +94,8 @@ export async function buildSite() {
         problems.push(`${where}: not valid JSON — ${brief.parseError}`);
         continue;
       }
-      for (const problem of validateBrief(kind, brief.date, brief.data, latestBefore(dates, brief.date))) {
+      const earlier = readable.filter((other) => other.date < brief.date);
+      for (const problem of validateBrief(kind, brief.date, brief.data, earlier)) {
         problems.push(`${where}: ${problem}`);
       }
     }
@@ -99,8 +105,9 @@ export async function buildSite() {
   }
 
   for (const [kind, briefs] of Object.entries(briefsByKind)) {
+    const dates = briefs.map((brief) => brief.date);
     for (const brief of briefs) {
-      const html = renderBriefPage(buildModel(kind, brief.data), chrome);
+      const html = renderBriefPage(buildModel(kind, brief.data, latestBefore(dates, brief.date)), chrome);
       await fs.writeFile(path.join(repoRoot, "briefs", kind, `${brief.date}.html`), html);
     }
     await fs.mkdir(path.join(repoRoot, kind), { recursive: true });

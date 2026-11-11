@@ -52,6 +52,7 @@ body.brief {
 .tldr-h { display: flex; align-items: center; gap: 10px; color: var(--ink); font-size: var(--fs-meta); font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; }
 .tldr-h .pulse { color: var(--brand-2); }
 .tl-list { margin-top: 10px; }
+.tl-quiet { margin-top: 10px; padding: 14px 0; color: var(--ink-2); font-size: var(--fs-lead); line-height: 1.45; }
 .tl-line { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 16px; padding: 14px 0; }
 .tl-line + .tl-line { border-top: 1px solid var(--line); }
 .tl-meta { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding-top: 3px; }
