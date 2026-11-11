@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aptoide Connect · Daily regulatory brief · 31 Oct 2026</title>
+<title>Aptoide Connect · Daily AI tools brief · 11 Nov 2026</title>
 <link rel="icon" type="image/png" href="../../favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -112,18 +112,14 @@ h1 .accent{background:linear-gradient(90deg,var(--focus),var(--urgent) 55%,var(-
 /* chips */
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{font-size:0.6rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:4px 8px;border-radius:7px;color:#fff;white-space:nowrap}
-.chip.android{background:linear-gradient(135deg,#2ec47a,#1e9d63)}
-.chip.ios{background:linear-gradient(135deg,#4a86ef,#2f6bd4)}
-.chip.law-eu{background:linear-gradient(135deg,#a27aff,#7a4df0)}
-.chip.law-uk{background:linear-gradient(135deg,#5a7ce0,#3354b8)}
-.chip.law-br{background:linear-gradient(135deg,#c65cdf,#9931b8)}
-.chip.law-us{background:linear-gradient(135deg,#9761e0,#6a35b8)}
-.chip.law-asia{background:linear-gradient(135deg,#3dc7b8,#1a8a7f)}
-.chip.dsa{background:linear-gradient(135deg,#f05e95,#c93566)}
-.chip.dma{background:linear-gradient(135deg,#f57b45,#d5531e)}
-.chip.age{background:linear-gradient(135deg,#e75a93,#b52f62)}
-.chip.billing{background:linear-gradient(135deg,#ffd262,#d59b1f);color:#2a2000}
-.chip.competitor{background:linear-gradient(135deg,#ff8787,#ef5a5a)}
+.chip.coding-agent{background:linear-gradient(135deg,#2ec47a,#1e9d63)}
+.chip.mcp{background:linear-gradient(135deg,#4a86ef,#2f6bd4)}
+.chip.pm-tool{background:linear-gradient(135deg,#f05e95,#c93566)}
+.chip.writing{background:linear-gradient(135deg,#3dc7b8,#1a8a7f)}
+.chip.research-tools{background:linear-gradient(135deg,#f57b45,#d5531e)}
+.chip.model{background:linear-gradient(135deg,#a27aff,#7a4df0)}
+.chip.pricing{background:linear-gradient(135deg,#ffd262,#d59b1f);color:#2a2000}
+.chip.security{background:linear-gradient(135deg,#ff8787,#ef5a5a)}
 
 /* NEWS rows */
 .news{background:var(--card);border:1px solid var(--rule);border-radius:16px;overflow:hidden}
@@ -201,20 +197,21 @@ h1,.sec-title,.fa-head h2,.fa-title,.row-title{text-wrap:balance}
   <!-- HERO -->
   <div class="hero">
     <div>
-      <div class="kicker"><span class="dot"></span>Aptoide Connect · Daily regulatory brief</div>
-      <h1>What you need to know <span class="accent">today</span>.</h1>
+      <div class="kicker"><span class="dot"></span>Aptoide Connect · Daily AI tools brief</div>
+      <h1>Tools worth trying <span class="accent">today</span>.</h1>
     </div>
-    <div class="datestamp"><div class="d">31</div><div class="m">Oct · 2026</div></div>
+    <div class="datestamp"><div class="d">11</div><div class="m">Nov · 2026</div></div>
   </div>
 
   <!-- TLDR -->
   <div class="tldr"><div class="tldr-inner">
     <div class="tldr-label"><span class="dot"></span>Today in 30 seconds</div>
     <ul>
-      <li><a href="#f01"><span class="tl-dot new"></span><span class="tl-text"><span>Google Play's location-permission policy is now in force</span><span class="tl-gloss">Live Oct 28; pre-review checks flag bad declarations before submission.</span></span><span class="tl-when">Live</span></a></li>
-      <li><a href="#f02"><span class="tl-dot new"></span><span class="tl-text"><span>Korea fines Apple and Google, orders external pay</span><span class="tl-gloss">63.7B won total; three months to allow outside payment links.</span></span><span class="tl-when">New</span></a></li>
-      <li><a href="#h02"><span class="tl-dot imminent"></span><span class="tl-text"><span>EU age app and ID wallet due in under two months</span><span class="tl-gloss">Each state must offer a solution by Dec 24; rollout fragmented.</span></span><span class="tl-when">Dec 24</span></a></li>
-      <li><a href="#h01"><span class="tl-dot active"></span><span class="tl-text"><span>Australia orders Apple to open iOS by March 2027</span><span class="tl-gloss">Rival stores and alt payment; Apple's stay bid heard Dec 16.</span></span><span class="tl-when">Mar 2027</span></a></li>
+      <li><a href="#f01"><span class="tl-dot imminent"></span><span class="tl-text"><span>Cursor loses OpenAI models tomorrow — last day to switch</span><span class="tl-gloss">GPT drops out of Cursor; Claude, Gemini, Grok stay.</span></span><span class="tl-when">1 day</span></a></li>
+      <li><a href="#h01"><span class="tl-dot imminent"></span><span class="tl-text"><span>Anthropic's revised usage policy hits the API tomorrow</span><span class="tl-gloss">Automated Claude pipelines fall under the new rules.</span></span><span class="tl-when">1 day</span></a></li>
+      <li><a href="#f02"><span class="tl-dot imminent"></span><span class="tl-text"><span>Claude Code drops fast mode for Opus 4.8 on Nov 30</span><span class="tl-gloss">Move the model to Opus 5.5 to keep the speedup.</span></span><span class="tl-when">Nov 30</span></a></li>
+      <li><a href="#n01"><span class="tl-dot new"></span><span class="tl-text"><span>Perplexity Teammates run ongoing work on the Max tier</span><span class="tl-gloss">Always-on agents across Slack and Perplexity Computer.</span></span><span class="tl-when">New</span></a></li>
+      <li><a href="#h02"><span class="tl-dot active"></span><span class="tl-text"><span>Gemini 4 Argon intro pricing ends Nov 30, then doubles</span><span class="tl-gloss">$2/$10 per MTok now → $4/$20 Dec 1.</span></span><span class="tl-when">Nov 30</span></a></li>
     </ul>
   </div></div>
 
@@ -223,29 +220,29 @@ h1,.sec-title,.fa-head h2,.fa-title,.row-title{text-wrap:balance}
     <div class="fa-head"><h2>Focus today — do not scroll past</h2></div>
 
     <div class="fa-item" id="f01">
-      <div class="fa-count"><span class="fa-clock live"><span class="n">Live</span><span class="u">Oct 28</span></span><span class="status new">New</span></div>
-      <h3 class="fa-title">Google Play's location-permission policy is now in force</h3>
-      <div class="fa-angle"><span class="l">Impact on Connect</span><span class="b">Play-routed apps over-requesting precise location now risk rejection — the Developer Console must flag non-compliant location declarations before Play rejects submissions downstream.</span></div>
+      <div class="fa-count"><span class="fa-clock imminent"><span class="n">1</span><span class="u">day left</span></span><span class="status imminent">Imminent</span></div>
+      <h3 class="fa-title">Cursor loses access to OpenAI models tomorrow — Nov 12, still no reprieve</h3>
+      <div class="fa-angle"><span class="l">Daily-use angle</span><span class="b">If anyone codes in Cursor on a GPT model, move the picker to Claude, Gemini or Grok today. BYOK keeps GPT but loses Tab, Auto and cloud agents; Composer 2.5 is Cursor's own fallback.</span></div>
       <dl class="fa-facts">
-        <div><dt>What</dt><dd>The location button became the required scope for one-time precise access on Oct 28; persistent access needs a Play Console declaration.</dd></div>
-        <div><dt>Where</dt><dd>Google Play · developer policy</dd></div>
-        <div><dt>Now</dt><dd>Pre-review checks have flagged location and contacts permission issues since Oct 27; over-broad requests risk rejection.</dd></div>
-        <div><dt>Next</dt><dd>Contacts Permissions policy enforces Jan 27, 2027 — audit declarations before then.</dd></div>
+        <div><dt>What</dt><dd>OpenAI ends Cursor's direct model access on Nov 12 after SpaceX bought parent Anysphere; GPT ids stop resolving in Cursor.</dd></div>
+        <div><dt>Where</dt><dd>OpenAI · Cursor IDE</dd></div>
+        <div><dt>Now</dt><dd>GPT is ~5% of Cursor traffic; Claude, Gemini, Grok and Composer 2.5 stay as defaults. No extension has surfaced.</dd></div>
+        <div><dt>Next</dt><dd>GPT stays in OpenAI's own Codex and API; no OpenAI model returns to Cursor, including Astra.</dd></div>
       </dl>
-      <a class="focus-src" href="https://developer.android.com/distribute/play-policies" target="_blank" rel="noopener">Source · Google Play policies</a>
+      <a class="focus-src" href="https://www.tomsguide.com/ai/openai-is-leaving-cursor-in-november-here-are-your-3-options" target="_blank" rel="noopener">Source · Tom's Guide</a>
     </div>
 
     <div class="fa-item" id="f02">
-      <div class="fa-count"><span class="fa-clock new"><span class="n">New</span><span class="u">Oct 28</span></span><span class="status new">New</span></div>
-      <h3 class="fa-title">Korea fines Apple and Google, orders external-payment links</h3>
-      <div class="fa-angle"><span class="l">Impact on Connect</span><span class="b">Korea joins the anti-steering wave — the IAP terms Connect's customers integrate with loosen in another live market, with a three-month compliance deadline.</span></div>
+      <div class="fa-count"><span class="fa-clock imminent"><span class="n">19</span><span class="u">days left</span></span><span class="status imminent">Imminent</span></div>
+      <h3 class="fa-title">Claude Code retires fast mode for Opus 4.8 on Nov 30 — move to Opus 5.5</h3>
+      <div class="fa-angle"><span class="l">Daily-use angle</span><span class="b">If you run Claude Code on Opus 4.8 with fast mode, switch the model to Opus 5.5 before Nov 30 — after that, fast-mode calls on 4.8 error instead of falling back to standard. Do it this week.</span></div>
       <dl class="fa-facts">
-        <div><dt>What</dt><dd>Korea's media commission fined Google 42.9B won and Apple 20.8B won on Oct 28 and ordered external-payment links over forced IAP.</dd></div>
-        <div><dt>Where</dt><dd>South Korea · Telecommunications Business Act</dd></div>
-        <div><dt>Now</dt><dd>Both have three months to comply and revise commissions; Apple disagrees and weighs legal options.</dd></div>
-        <div><dt>Next</dt><dd>Google's external-payment changes already take effect Dec 31.</dd></div>
+        <div><dt>What</dt><dd>Fast mode for Opus 4.8 was deprecated Oct 30 and is removed Nov 30; after removal, fast-mode requests on 4.8 return an error, not a standard-Opus fallback.</dd></div>
+        <div><dt>Where</dt><dd>Anthropic · Claude Code</dd></div>
+        <div><dt>Now</dt><dd>v2.1.319 (Nov 6) is the current build; fast mode still works on 4.8 until Nov 30. Opus 5.5 keeps the speedup.</dd></div>
+        <div><dt>Next</dt><dd>Repoint the model before the cutoff to avoid a mid-session error on a running agent.</dd></div>
       </dl>
-      <a class="focus-src" href="https://www.koreatimes.co.kr/business/companies/20261028/korea-fines-google-apple-combined-476-mil-over-in-app-payment-practices" target="_blank" rel="noopener">Source · Korea Times</a>
+      <a class="focus-src" href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Source · Claude Code changelog</a>
     </div>
 
   </div></div>
@@ -257,34 +254,34 @@ h1,.sec-title,.fa-head h2,.fa-title,.row-title{text-wrap:balance}
     <details class="row" open id="n01">
       <summary>
         <span class="row-head">
-          <span class="row-kicker"><span class="row-date">Wed 28 Oct</span><span class="chips"><span class="chip law-asia">Law · Asia</span><span class="chip billing">Billing</span></span></span>
-          <span class="row-title">Korea fines Apple and Google, orders external-payment links</span>
-          <span class="row-gloss">First enforcement under the 2021 anti-steering amendment.</span>
+          <span class="row-kicker"><span class="row-date">Thu 5 Nov</span><span class="chips"><span class="chip research-tools">Research</span><span class="chip pm-tool">PM tool</span></span></span>
+          <span class="row-title">Perplexity ships Teammates — always-on agents on the Max tier</span>
+          <span class="row-gloss">Persistent Perplexity agents that run ongoing work unattended.</span>
         </span>
       </summary>
       <div class="row-body">
         <dl class="facts">
-          <div><dt>What</dt><dd>Korea fined Google 42.9B won and Apple 20.8B won on Oct 28, ordered external-payment links and faster reviews; three months to comply.</dd></div>
-          <div><dt>Why you</dt><dd>Another live market where Connect's customers can steer users to alternative payment — the external-link story now spans the EU, Brazil and Korea.</dd></div>
+          <div><dt>What</dt><dd>"Teammates" run ongoing work across connected apps (Slack, Perplexity Computer) without re-prompting; web rollout limited to Max at $200/mo, free during a launch promo.</dd></div>
+          <div><dt>Why you</dt><dd>Hand a Teammate standing competitor-tracking or release-note research instead of re-running a Perplexity query each morning.</dd></div>
         </dl>
-        <a class="news-src" href="https://www.wpxi.com/news/technology/south-korea-fines/7EHUGYL2EMYKTOXX5HAYDKSGBQ/" target="_blank" rel="noopener">Source · AP via WPXI</a>
+        <a class="news-src" href="https://www.techrepublic.com/article/news-perplexity-teammates-ai-agents-pricing-features/" target="_blank" rel="noopener">Source · TechRepublic</a>
       </div>
     </details>
 
     <details class="row" open id="n02">
       <summary>
         <span class="row-head">
-          <span class="row-kicker"><span class="row-date">Wed 28 Oct</span><span class="chips"><span class="chip android">Android</span></span></span>
-          <span class="row-title">Google Play's precise-location policy takes effect</span>
-          <span class="row-gloss">The location button becomes the required one-time scope.</span>
+          <span class="row-kicker"><span class="row-date">Fri 6 Nov</span><span class="chips"><span class="chip coding-agent">Coding agent</span><span class="chip mcp">MCP</span></span></span>
+          <span class="row-title">Claude Code v2.1.319 — MCP tasks run in the background</span>
+          <span class="row-gloss">Latest Claude Code build; new terminal and permission controls.</span>
         </span>
       </summary>
       <div class="row-body">
         <dl class="facts">
-          <div><dt>What</dt><dd>From Oct 28, apps must use the location button for one-time precise access; persistent access needs a Play Console declaration.</dd></div>
-          <div><dt>Why you</dt><dd>Audit Play-routed apps in the Developer Console — pre-review checks have flagged over-broad location declarations since Oct 27.</dd></div>
+          <div><dt>What</dt><dd>Adds MCP task backgrounding in the terminal, <code>permissions.denyInsteadOfPrompting</code>, <code>/claude-api latency-optimize</code>, and <code>CLAUDE_CODE_DISABLE_FEATURE_FLAGS</code>.</dd></div>
+          <div><dt>Why you</dt><dd>denyInsteadOfPrompting lets a Claude Code run on your Node/Express repo finish unattended in CI instead of stalling on a permission prompt.</dd></div>
         </dl>
-        <a class="news-src" href="https://www.helpnetsecurity.com/2026/04/16/google-play-store-policy-updates/" target="_blank" rel="noopener">Source · Help Net Security</a>
+        <a class="news-src" href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Source · Claude Code changelog</a>
       </div>
     </details>
 
@@ -296,97 +293,97 @@ h1,.sec-title,.fa-head h2,.fa-title,.row-title{text-wrap:balance}
 
     <details class="row hot" id="h01" style="--accent:#ff5c7c">
       <summary>
-        <span class="row-head">Australia orders Apple to open iOS to rival stores by March 2027</span>
-        <span class="row-meta"><span class="pill">Mar 1 2027</span><span class="status active">Active</span></span>
+        <span class="row-head">Anthropic's revised usage policy takes effect tomorrow</span>
+        <span class="row-meta"><span class="pill">Effective Nov 12</span><span class="status imminent">Imminent</span></span>
       </summary>
       <div class="row-body">
         <dl class="facts">
-          <div><dt>What</dt><dd>The Federal Court's Oct 22 remedies judgment orders rival stores, direct downloads and alternative payment for Australian iPhone users by March 1, 2027.</dd></div>
-          <div><dt>Where</dt><dd>Australia · Federal Court</dd></div>
-          <div><dt>Impact</dt><dd>A fresh Partner Console routing target and a D2C opening in Australia next year.</dd></div>
-          <div><dt>Next</dt><dd>Apple's bid to pause the remedies is heard Dec 16; an appeal could move the date.</dd></div>
+          <div><dt>What</dt><dd>Revised usage policy (announced Oct 8) takes effect Nov 12; adds a model-abuse clause and limits on reselling or proxying Claude. It applies to the API, not just the chat apps.</dd></div>
+          <div><dt>Where</dt><dd>Anthropic · usage policy</dd></div>
+          <div><dt>Impact</dt><dd>Any automated Claude pipeline the team runs falls under the new rules from tomorrow; AWS confirms no Bedrock pricing, id or behaviour change.</dd></div>
+          <div><dt>Next</dt><dd>Continued use on or after Nov 12 counts as acceptance of the new terms.</dd></div>
         </dl>
-        <a class="hot-src" href="https://www.mlex.com/mlex/articles/2541037/apple-must-open-ios-to-rival-app-stores-payments-in-australia-judge-rules" target="_blank" rel="noopener">Source →</a>
+        <a class="hot-src" href="https://dev.classmethod.jp/en/articles/anthropic-usage-policy-update-bedrock-health/" target="_blank" rel="noopener">Source →</a>
       </div>
     </details>
 
-    <details class="row hot" id="h02" style="--accent:#a27aff">
+    <details class="row hot" id="h02" style="--accent:#5ac8ff">
       <summary>
-        <span class="row-head">EU age-verification app + EUDI Wallet due by Dec 24</span>
-        <span class="row-meta"><span class="pill">Due Dec 24</span><span class="status imminent">Imminent</span></span>
+        <span class="row-head">Gemini 4 Argon intro pricing ends Nov 30 — then doubles</span>
+        <span class="row-meta"><span class="pill cool">To $4/$20 Dec 1</span><span class="status active">Active</span></span>
       </summary>
       <div class="row-body">
         <dl class="facts">
-          <div><dt>What</dt><dd>Each state must offer at least one EU-compliant wallet by Dec 24; the age app is a stopgap sharing the same specs.</dd></div>
-          <div><dt>Where</dt><dd>EU · age verification + digital ID</dd></div>
-          <div><dt>Impact</dt><dd>States pilot on divergent paths — a fragmented age-gating stack for EU downloads.</dd></div>
-          <div><dt>Next</dt><dd>Germany and others decline a single app; the Commission doubts all 27 meet the date.</dd></div>
+          <div><dt>What</dt><dd>Argon (GA Oct 13, 1M context, id gemini-4-argon) is broadly available across the paid API, AI Studio, and Pro/Ultra app tiers.</dd></div>
+          <div><dt>Where</dt><dd>Google · Gemini API + app</dd></div>
+          <div><dt>Impact</dt><dd>Intro rate is $2/$10 per MTok through Nov 30, then $4/$20 on Dec 1; batch $1/$5 → $2/$10, cached $0.10 → $0.20.</dd></div>
+          <div><dt>Next</dt><dd>Benchmark Argon for bulk research and review runs before the step — 19 days out.</dd></div>
         </dl>
-        <a class="hot-src" href="https://digital-strategy.ec.europa.eu/en/news/commission-urges-member-states-rollout-eu-age-verification-app" target="_blank" rel="noopener">Source →</a>
+        <a class="hot-src" href="https://www.buildmvpfast.com/blog/gemini-4-argon-pricing-intro-rates-2026" target="_blank" rel="noopener">Source →</a>
       </div>
     </details>
 
-    <details class="row hot" id="h03" style="--accent:#f57b45">
+    <details class="row hot" id="h03" style="--accent:#ff5c7c">
       <summary>
-        <span class="row-head">Apple's revised EU terms live since Oct 1 — groups say still non-compliant</span>
-        <span class="row-meta"><span class="status live">Live</span></span>
+        <span class="row-head">OpenAI's next API cutoff is Dec 11 — o3 and GPT-5 go dark</span>
+        <span class="row-meta"><span class="pill">Dec 11 · 30d</span><span class="status active">Active</span></span>
       </summary>
       <div class="row-body">
         <dl class="facts">
-          <div><dt>What</dt><dd>Apple's agreed EU App Store terms took effect Oct 1; a flat 5% Core Technology Commission replaces the per-install Core Technology Fee.</dd></div>
-          <div><dt>Where</dt><dd>EU · DMA compliance</dd></div>
-          <div><dt>Impact</dt><dd>18 groups told the Commission the terms still breach the DMA; the fee math reshapes what Connect's EU customers net.</dd></div>
-          <div><dt>Next</dt><dd>Commission review continues; no non-compliance decision yet.</dd></div>
+          <div><dt>What</dt><dd>gpt-5-2025-08-07, gpt-5-mini/nano, gpt-5-pro and o3-2025-04-16 are removed Dec 11; replacements are the gpt-5.6-sol/terra/luna ids.</dd></div>
+          <div><dt>Where</dt><dd>OpenAI · API</dd></div>
+          <div><dt>Impact</dt><dd>Any Connect backend pinning those ids will start erroring; move to current GPT-6.1 or 5.6 ids first.</dd></div>
+          <div><dt>Next</dt><dd>GPT-4o and GPT-4.1 retire Jan 14 — grep Node/Express services before each cutoff.</dd></div>
         </dl>
-        <a class="hot-src" href="https://mobilegamer.biz/apples-new-eu-app-store-terms-still-breach-the-dma-says-european-developer-coalition/" target="_blank" rel="noopener">Source →</a>
+        <a class="hot-src" href="https://developers.openai.com/api/docs/deprecations.md" target="_blank" rel="noopener">Source →</a>
       </div>
     </details>
 
     <details class="row hot" id="h04" style="--accent:#2ec47a">
       <summary>
-        <span class="row-head">Android developer verification is live in four markets</span>
+        <span class="row-head">GPT-6.1 Terra is the cheap coding workhorse at $1/$5</span>
         <span class="row-meta"><span class="status live">Live</span></span>
       </summary>
       <div class="row-body">
         <dl class="facts">
-          <div><dt>What</dt><dd>Enforcement began Sep 30 in Brazil, Indonesia, Singapore and Thailand across participating stores; a free, no-ID tier covers hobbyists.</dd></div>
-          <div><dt>Where</dt><dd>Android · developer verification</dd></div>
-          <div><dt>Impact</dt><dd>Unverified developers can't ship to certified devices in Connect's BR/ID/SG/TH core — KYC gates onboarding.</dd></div>
-          <div><dt>Next</dt><dd>Google plans global expansion to all certified-device apps in 2027.</dd></div>
+          <div><dt>What</dt><dd>Terra (shipped Oct 26, id gpt-6.1-terra) cuts price 50% vs Sol to $1/$5 and runs multi-step tasks ~3× faster; needs Codex CLI 0.159.0+.</dd></div>
+          <div><dt>Where</dt><dd>OpenAI · Codex, ChatGPT Work, API</dd></div>
+          <div><dt>Impact</dt><dd>Run bulk Codex passes — PR review, test scaffolding, Node/Express debugging — at roughly half your current token cost.</dd></div>
+          <div><dt>Next</dt><dd>OpenAI still points to Astra for the hardest coding; GPT-6 Cyber confirms Astra is deployed.</dd></div>
         </dl>
-        <a class="hot-src" href="https://developer.android.com/developer-verification" target="_blank" rel="noopener">Source →</a>
+        <a class="hot-src" href="https://bleepingcomputer.com/news/artificial-intelligence/openai-launches-gpt-61-terra-with-3x-faster-ai-agents-50-percent-lower-pricing" target="_blank" rel="noopener">Source →</a>
       </div>
     </details>
 
     <details class="row hot" id="h05" style="--accent:#ffbe3d">
       <summary>
-        <span class="row-head">Google Play's contacts-permission limits enforce Jan 27</span>
-        <span class="row-meta"><span class="pill">Jan 27 2027</span><span class="status pending">Pending</span></span>
+        <span class="row-head">Claude Opus 5.5 holds the top coding slot at $4/$20</span>
+        <span class="row-meta"><span class="status live">Live</span></span>
       </summary>
       <div class="row-body">
         <dl class="facts">
-          <div><dt>What</dt><dd>A separate Play policy limits apps' access to the contacts permission, enforcing Jan 27, 2027, alongside the location changes.</dd></div>
-          <div><dt>Where</dt><dd>Google Play · developer policy</dd></div>
-          <div><dt>Impact</dt><dd>Play-routed apps over-requesting contacts risk rejection through the Developer Console.</dd></div>
-          <div><dt>Next</dt><dd>Audit contacts declarations now that pre-review checks are live.</dd></div>
+          <div><dt>What</dt><dd>Opus 5.5 (GA Sep 22, id claude-opus-5-5) leads agentic coding — Terminal-Bench 4.0 at 66.4 — and costs 20% less than Opus 5; cache reads $0.20/MTok.</dd></div>
+          <div><dt>Where</dt><dd>Anthropic · API + Claude apps</dd></div>
+          <div><dt>Impact</dt><dd>Stays the default for deep frontend-repo review, and the migration target when Opus 4.8 fast mode retires Nov 30.</dd></div>
+          <div><dt>Next</dt><dd>Fable 5.2 is still in testing; no GA model id or date.</dd></div>
         </dl>
-        <a class="hot-src" href="https://developer.android.com/distribute/play-policies" target="_blank" rel="noopener">Source →</a>
+        <a class="hot-src" href="https://www.anthropic.com/news/claude-opus-5-5" target="_blank" rel="noopener">Source →</a>
       </div>
     </details>
 
-    <details class="row hot" id="h06" style="--accent:#c65cdf">
+    <details class="row hot" id="h06" style="--accent:#9b72ff">
       <summary>
-        <span class="row-head">Brazil's iOS store is open to rival stores and third-party payments</span>
+        <span class="row-head">GitHub's Agent HQ puts custom agents in the Copilot CLI</span>
         <span class="row-meta"><span class="status active">Active</span></span>
       </summary>
       <div class="row-body">
         <dl class="facts">
-          <div><dt>What</dt><dd>Apple's CADE settlement opened iOS Brazil to rival stores and third-party payments on June 19; Epic later launched a store there.</dd></div>
-          <div><dt>Where</dt><dd>Brazil · CADE</dd></div>
-          <div><dt>Impact</dt><dd>Brazil, a Connect core market, is a live iOS alt-distribution and third-party-payment region.</dd></div>
-          <div><dt>Next</dt><dd>Apple's appeals continue; watch which catalog each rival store pulls.</dd></div>
+          <div><dt>What</dt><dd>Agent HQ runs Claude, Codex and Copilot agents together; custom agents defined in a Markdown file now work in the Copilot CLI.</dd></div>
+          <div><dt>Where</dt><dd>GitHub · Agent HQ + Copilot CLI</dd></div>
+          <div><dt>Impact</dt><dd>Wire repo-scoped agents into terminal review and fix-up loops under your Copilot plan.</dd></div>
+          <div><dt>Next</dt><dd>Third-party agents keep expanding to Pro+ and Enterprise seats.</dd></div>
         </dl>
-        <a class="hot-src" href="https://www.digit.in/news/general/apple-to-allow-alternative-app-stores-and-payments-on-iphones-in-brazil-after-antitrust-ruling.html" target="_blank" rel="noopener">Source →</a>
+        <a class="hot-src" href="https://windowsreport.com/github-launches-agent-hq-to-streamline-ai-development-across-its-platform/" target="_blank" rel="noopener">Source →</a>
       </div>
     </details>
 
@@ -396,29 +393,24 @@ h1,.sec-title,.fa-head h2,.fa-title,.row-title{text-wrap:balance}
   <div class="sec"><div class="sec-head"><span class="sec-title">On watch</span><span class="sec-line"></span></div></div>
   <div class="watchlist">
     <ul>
-      <li><strong>US state app-store age laws</strong> — Texas's Act keeps enforcing after the Supreme Court declined to block it in July; Alabama's law takes effect soon, and Utah and Louisiana have similar regimes. <a class="watch-src" href="https://www.aljazeera.com/amp/news/2026/7/6/us-supreme-court-clears-path-for-texas-to-enforce-app-age-verification-law" target="_blank" rel="noopener">Source · Al Jazeera</a></li>
-      <li><strong>UK CMA strategic market status</strong> — Apple and Google hold SMS since Oct 2025 and made voluntary commitments, but the CMA has not yet imposed formal conduct requirements on their app stores. <a class="watch-src" href="https://www.gov.uk/guidance/the-cmas-programme-of-work-across-mobile-platforms" target="_blank" rel="noopener">Source · CMA</a></li>
-      <li><strong>India CCI v. Apple</strong> — Apple is fighting a potential App Store fine it estimates could reach $38B, and disclosed India revenue to cap the exposure base. <a class="watch-src" href="https://www.grcreport.com/post/apple-pushes-back-as-indias-antitrust-fight-takes-center-stage" target="_blank" rel="noopener">Source · GRC Report</a></li>
-      <li><strong>EU DMA enforcement</strong> — the Commission is still reviewing Apple's Oct 1 terms after 18 groups filed non-compliance complaints; a fresh decision would reset EU fee math. <a class="watch-src" href="https://appfairness.org/dma-health-check-one-year-after-landmark-decision-apples-non-compliance-continues/" target="_blank" rel="noopener">Source · Coalition for App Fairness</a></li>
+      <li><strong>OpenAI's GPT-6.2 Astra</strong> — the Polymarket "Nov 2–8" release window passed with no launch; the id still only surfaces in Codex analytics, and GPT-6.1 Astra was reportedly cancelled on safety grounds. <a class="watch-src" href="https://qcode.cc/en/gpt-6-2-release-date" target="_blank" rel="noopener">Source · qcode</a></li>
+      <li><strong>Anthropic's Claude Fable 5.2</strong> — still in short partner-only testing with no model id or announcement; Fable 5.1 (Sep 1) remains the newest Fable model you can actually use. <a class="watch-src" href="https://www.testingcatalog.com/anthropic-tests-fable-5-2-and-opus-5-5-ahead-of-the-release/" target="_blank" rel="noopener">Source · TestingCatalog</a></li>
+      <li><strong>Cursor's in-house flagship after SpaceX</strong> — Composer 2.5 is the fallback once OpenAI access ends tomorrow; a from-scratch flagship trained with xAI on Colossus 2 is still teased and undated. <a class="watch-src" href="https://news.bloombergtax.com/esg/ai-coding-startup-cursor-plans-new-model-to-rival-anthropic" target="_blank" rel="noopener">Source · Bloomberg</a></li>
     </ul>
   </div>
 
   <!-- FOOTER -->
   <div class="footer">
-    Generated 2026-10-31T00:00:00Z · Aptoide Connect daily regulatory brief
+    Generated 2026-11-11T00:00:00Z · Aptoide Connect daily AI tools brief
     <div class="legend">
-      <span class="chip android">Android</span>
-      <span class="chip ios">iOS</span>
-      <span class="chip law-eu">Law · EU</span>
-      <span class="chip law-uk">Law · UK</span>
-      <span class="chip law-br">Law · BR</span>
-      <span class="chip law-us">Law · US</span>
-      <span class="chip law-asia">Law · Asia</span>
-      <span class="chip dma">DMA</span>
-      <span class="chip dsa">DSA</span>
-      <span class="chip age">Age</span>
-      <span class="chip billing">Billing</span>
-      <span class="chip competitor">Competitor</span>
+      <span class="chip model">Model</span>
+      <span class="chip coding-agent">Coding agent</span>
+      <span class="chip mcp">MCP</span>
+      <span class="chip pm-tool">PM tool</span>
+      <span class="chip writing">Writing</span>
+      <span class="chip research-tools">Research</span>
+      <span class="chip pricing">Pricing</span>
+      <span class="chip security">Security</span>
     </div>
   </div>
 
