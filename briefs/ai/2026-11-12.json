@@ -1,0 +1,141 @@
+{
+  "date": "2026-11-12",
+  "generatedAt": "2026-11-12T06:00:00Z",
+  "summary": [
+    {
+      "target": "f01",
+      "status": "live",
+      "title": "Claude Fable 5.2 ships, leads coding benchmarks",
+      "gloss": "Anthropic's new top model for demanding coding and research.",
+      "when": "New"
+    },
+    {
+      "target": "f02",
+      "status": "imminent",
+      "title": "Cursor loses OpenAI models today",
+      "gloss": "GPT drops from Cursor; Claude, Gemini, Grok, Composer stay.",
+      "when": "Today"
+    },
+    {
+      "target": "h01",
+      "status": "live",
+      "title": "Anthropic's revised usage policy in force today",
+      "gloss": "Reselling, proxying and model abuse now barred, API included.",
+      "when": "Today"
+    },
+    {
+      "target": "h02",
+      "status": "active",
+      "title": "Claude Code drops Opus 4.8 fast mode",
+      "gloss": "Opus 5.5 keeps the speedup after the Nov 30 cutoff.",
+      "when": "Nov 30"
+    },
+    {
+      "target": "h03",
+      "status": "active",
+      "title": "Gemini 4 Argon intro pricing ends, doubles",
+      "gloss": "$2/$10 per MTok now, $4/$20 from Dec 1.",
+      "when": "Nov 30"
+    }
+  ],
+  "focus": [
+    {
+      "id": "f01",
+      "status": "live",
+      "deadline": null,
+      "title": "Claude Fable 5.2 ships as Anthropic's top coding model",
+      "callout": "For the hardest coding and research runs; leads FrontierSWE at $8/$40, live now on the API — worth trying this week.",
+      "what": "Anthropic shipped Fable 5.2 and vetted-tier Mythos 5.2 on Nov 9; Fable leads agentic-coding benchmark FrontierSWE v2 at 69.9%.",
+      "where": "Anthropic · API + Claude Code",
+      "now": "Priced $8/$40, down from 5.1's $10/$50; Anthropic still names Opus 5.5 the daily driver.",
+      "next": "Independent benchmark numbers still pending after launch.",
+      "source": {
+        "url": "https://www.anthropic.com/news/claude-fable-and-mythos-5-2",
+        "publisher": "Anthropic"
+      }
+    },
+    {
+      "id": "f02",
+      "status": "imminent",
+      "deadline": "2026-11-12",
+      "title": "Cursor loses OpenAI models today after SpaceX takeover",
+      "callout": "GPT drops out of Cursor's picker today; Claude, Gemini, Grok and Composer 2.5 stay; BYOK keeps GPT but loses Tab.",
+      "what": "OpenAI ends Cursor's bundled access to GPT models on Nov 12 after SpaceX bought parent Anysphere; GPT ids stop resolving.",
+      "where": "OpenAI · Cursor IDE",
+      "now": "Claude, Gemini, Grok and Composer 2.5 remain Cursor's defaults; no reprieve surfaced before the cutoff.",
+      "next": "GPT stays in OpenAI's own Codex and API; none returns to Cursor.",
+      "source": {
+        "url": "https://www.tomsguide.com/ai/openai-is-leaving-cursor-in-november-here-are-your-3-options",
+        "publisher": "Tom's Guide"
+      }
+    }
+  ],
+  "news": [],
+  "hot": [
+    {
+      "id": "h01",
+      "status": "live",
+      "deadline": "2026-11-12",
+      "when": "In force today",
+      "title": "Anthropic's revised usage policy takes effect today",
+      "gloss": null,
+      "what": "The revised usage policy is effective Nov 12; it bars reselling or proxying Claude, and jailbreak or prompt-injection model abuse.",
+      "where": "Anthropic · usage policy",
+      "impact": "Any automated Claude pipeline the team runs falls under the new rules from today.",
+      "next": "Continued use on or after today counts as acceptance.",
+      "source": {
+        "url": "https://www.anthropic.com/legal/aup",
+        "publisher": "Anthropic"
+      }
+    },
+    {
+      "id": "h02",
+      "status": "active",
+      "deadline": "2026-11-30",
+      "when": "Nov 30 · 18d",
+      "title": "Claude Code drops Opus 4.8 fast mode Nov 30",
+      "gloss": null,
+      "what": "Fast mode for Opus 4.8, deprecated Oct 30, is removed Nov 30; fast-mode requests then error instead of falling back.",
+      "where": "Anthropic · Claude Code",
+      "now": "Current build is v2.1.322; fast mode still works on 4.8 until Nov 30.",
+      "next": "Opus 5.5 keeps the speedup and is the migration target.",
+      "source": {
+        "url": "https://code.claude.com/docs/en/changelog",
+        "publisher": "Claude Code changelog"
+      }
+    },
+    {
+      "id": "h03",
+      "status": "active",
+      "deadline": "2026-12-01",
+      "when": "Dec 1 · 19d",
+      "title": "Gemini 4 Argon intro pricing ends Nov 30, then doubles",
+      "gloss": null,
+      "what": "Argon's introductory API rate of $2/$10 per MTok runs through Nov 30, then doubles to $4/$20 on Dec 1.",
+      "where": "Google · Gemini API",
+      "impact": "Batch pricing $1/$5 and cached $0.10 also double; app tiers unaffected.",
+      "next": "Flash models' intro rates double Jan 1, 2027.",
+      "source": {
+        "url": "https://thenewstack.io/gemini-4-argon-live/",
+        "publisher": "The New Stack"
+      }
+    },
+    {
+      "id": "h04",
+      "status": "active",
+      "deadline": "2026-12-11",
+      "when": "Dec 11 · 29d",
+      "title": "OpenAI removes o3 and GPT-5 snapshots on Dec 11",
+      "gloss": null,
+      "what": "The gpt-5 and o3 snapshots (gpt-5-2025-08-07, o3-2025-04-16 and four others) are removed from the API Dec 11.",
+      "where": "OpenAI · API",
+      "impact": "Any backend pinning those ids will start erroring; replacements are current GPT-5.6 and 6.1 ids.",
+      "next": "Replacement ids differ across sources; the deprecations table is authoritative.",
+      "source": {
+        "url": "https://developers.openai.com/api/docs/deprecations.md",
+        "publisher": "OpenAI"
+      }
+    }
+  ],
+  "watch": []
+}

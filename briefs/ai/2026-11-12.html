@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Aptoide Connect — AI tools brief · 2026-11-12</title>
+  <meta name="theme-color" media="(prefers-color-scheme: light)" data-scheme="light" data-light="#ffffff" data-dark="#14163a" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" data-scheme="dark" data-light="#ffffff" data-dark="#14163a" content="#14163a">
+  <script>/* Inlined into the <head> of every shell and brief page, before any stylesheet,
+   so the stored theme is on <html> before first paint. "system" is the absence
+   of a stored choice: CSS then follows prefers-color-scheme on its own. */
+(function () {
+  var KEY = "brief:theme";
+  var root = document.documentElement;
+
+  function read() {
+    try {
+      var stored = localStorage.getItem(KEY);
+      return stored === "light" || stored === "dark" ? stored : "system";
+    } catch (err) {
+      return "system";
+    }
+  }
+
+  function apply(mode) {
+    var forced = mode === "light" || mode === "dark";
+    if (forced) root.setAttribute("data-theme", mode);
+    else root.removeAttribute("data-theme");
+    var metas = document.querySelectorAll('meta[name="theme-color"]');
+    for (var i = 0; i < metas.length; i++) {
+      var meta = metas[i];
+      meta.setAttribute("content", meta.getAttribute("data-" + (forced ? mode : meta.getAttribute("data-scheme"))));
+    }
+  }
+
+  function save(mode) {
+    try {
+      if (mode === "system") localStorage.removeItem(KEY);
+      else localStorage.setItem(KEY, mode);
+    } catch (err) { /* storage blocked: the choice lasts for this page only */ }
+    apply(mode);
+  }
+
+  apply(read());
+  window.briefTheme = { read: read, apply: apply, save: save };
+  // another tab or the shell changed it: follow along
+  window.addEventListener("storage", function (event) {
+    if (event.key === KEY || event.key === null) apply(read());
+  });
+})();</script>
+  <link rel="icon" type="image/png" href="../../favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/brief.css">
+</head>
+<body class="brief">
+  <header class="masthead">
+    <div class="mast-inner">
+      <div class="mast-text">
+        <p class="mast-kicker"><span class="pulse" aria-hidden="true"></span>Aptoide Connect · Daily AI tools brief</p>
+        <h1 class="mast-title">Tools worth trying <em class="accent">today</em>.</h1>
+      </div>
+      <p class="mast-date"><time datetime="2026-11-12"><span class="md-day">12</span><span class="md-rest"><span>Nov 2026</span><span>Thursday</span></span></time></p>
+    </div>
+  </header>
+
+  <main class="column">
+    <section class="tldr" id="summary" aria-labelledby="summary-h">
+      <h2 class="tldr-h" id="summary-h"><span class="pulse" aria-hidden="true"></span>Today in 30 seconds</h2>
+      <ol class="tl-list">
+      <li class="tl-line">
+        <div class="tl-meta"><span class="status tone s-live">Live</span><span class="tl-when">New</span></div>
+        <div class="tl-main">
+          <a class="tl-title" href="#f01">Claude Fable 5.2 ships, leads coding benchmarks</a>
+          <p class="tl-gloss">Anthropic's new top model for demanding coding and research.</p>
+          <span class="sum-links"><a class="jump" href="#f01">↓ Full item</a><a class="src" href="https://www.anthropic.com/news/claude-fable-and-mythos-5-2" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Anthropic</span><span class="src-arrow" aria-hidden="true">↗</span></a></span>
+        </div>
+      </li>
+      <li class="tl-line">
+        <div class="tl-meta"><span class="status tone s-imminent">Imminent</span><span class="tl-when">Today</span></div>
+        <div class="tl-main">
+          <a class="tl-title" href="#f02">Cursor loses OpenAI models today</a>
+          <p class="tl-gloss">GPT drops from Cursor; Claude, Gemini, Grok, Composer stay.</p>
+          <span class="sum-links"><a class="jump" href="#f02">↓ Full item</a><a class="src" href="https://www.tomsguide.com/ai/openai-is-leaving-cursor-in-november-here-are-your-3-options" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Tom's Guide</span><span class="src-arrow" aria-hidden="true">↗</span></a></span>
+        </div>
+      </li>
+      <li class="tl-line">
+        <div class="tl-meta"><span class="status tone s-live">Live</span><span class="tl-when">Today</span></div>
+        <div class="tl-main">
+          <a class="tl-title" href="#h01">Anthropic's revised usage policy in force today</a>
+          <p class="tl-gloss">Reselling, proxying and model abuse now barred, API included.</p>
+          <span class="sum-links"><a class="jump" href="#h01">↓ Full item</a><a class="src" href="https://www.anthropic.com/legal/aup" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Anthropic</span><span class="src-arrow" aria-hidden="true">↗</span></a></span>
+        </div>
+      </li>
+      <li class="tl-line">
+        <div class="tl-meta"><span class="status tone s-active">Active</span><span class="tl-when">Nov 30</span></div>
+        <div class="tl-main">
+          <a class="tl-title" href="#h02">Claude Code drops Opus 4.8 fast mode</a>
+          <p class="tl-gloss">Opus 5.5 keeps the speedup after the Nov 30 cutoff.</p>
+          <span class="sum-links"><a class="jump" href="#h02">↓ Full item</a><a class="src" href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Claude Code changelog</span><span class="src-arrow" aria-hidden="true">↗</span></a></span>
+        </div>
+      </li>
+      <li class="tl-line">
+        <div class="tl-meta"><span class="status tone s-active">Active</span><span class="tl-when">Nov 30</span></div>
+        <div class="tl-main">
+          <a class="tl-title" href="#h03">Gemini 4 Argon intro pricing ends, doubles</a>
+          <p class="tl-gloss">$2/$10 per MTok now, $4/$20 from Dec 1.</p>
+          <span class="sum-links"><a class="jump" href="#h03">↓ Full item</a><a class="src" href="https://thenewstack.io/gemini-4-argon-live/" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">The New Stack</span><span class="src-arrow" aria-hidden="true">↗</span></a></span>
+        </div>
+      </li>
+      </ol>
+    </section>
+
+    <section class="sec sec--focus" id="focus" aria-labelledby="focus-h">
+      <header class="sec-head"><h2 id="focus-h"><span class="sec-main">Focus today</span><span class="sec-tail">do not scroll past</span></h2></header>
+      <div class="focus-list">
+    <article class="item item--focus tone s-imminent" id="f02">
+      <div class="item-meta"><span class="due tone s-imminent"><b class="due-n">Due</b><span class="due-u">today</span><span class="due-date">Thu 12 Nov</span></span><span class="status tone s-imminent">Imminent</span></div>
+      <h3 class="item-title">Cursor loses OpenAI models today after SpaceX takeover</h3>
+      <div class="action"><span class="action-l">Daily-use angle</span><p class="action-b">GPT drops out of Cursor's picker today; Claude, Gemini, Grok and Composer 2.5 stay; BYOK keeps GPT but loses Tab.</p></div>
+      <div class="item-foot"><p class="item-src"><a class="src" href="https://www.tomsguide.com/ai/openai-is-leaving-cursor-in-november-here-are-your-3-options" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Tom's Guide</span><span class="src-arrow" aria-hidden="true">↗</span></a></p><details class="more"><summary><span class="more-label">Details</span><span class="more-hint">What · Where · Now · Next</span></summary><div class="more-body"><dl class="facts"><div class="fact"><dt>What</dt><dd>OpenAI ends Cursor's bundled access to GPT models on Nov 12 after SpaceX bought parent Anysphere; GPT ids stop resolving.</dd></div><div class="fact"><dt>Where</dt><dd>OpenAI · Cursor IDE</dd></div><div class="fact"><dt>Now</dt><dd>Claude, Gemini, Grok and Composer 2.5 remain Cursor's defaults; no reprieve surfaced before the cutoff.</dd></div><div class="fact"><dt>Next</dt><dd>GPT stays in OpenAI's own Codex and API; none returns to Cursor.</dd></div></dl></div></details></div>
+    </article>
+    <article class="item item--focus tone s-live" id="f01">
+      <div class="item-meta"><span class="status tone s-live">Live</span></div>
+      <h3 class="item-title">Claude Fable 5.2 ships as Anthropic's top coding model</h3>
+      <div class="action"><span class="action-l">Daily-use angle</span><p class="action-b">For the hardest coding and research runs; leads FrontierSWE at $8/$40, live now on the API — worth trying this week.</p></div>
+      <div class="item-foot"><p class="item-src"><a class="src" href="https://www.anthropic.com/news/claude-fable-and-mythos-5-2" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Anthropic</span><span class="src-arrow" aria-hidden="true">↗</span></a></p><details class="more"><summary><span class="more-label">Details</span><span class="more-hint">What · Where · Now · Next</span></summary><div class="more-body"><dl class="facts"><div class="fact"><dt>What</dt><dd>Anthropic shipped Fable 5.2 and vetted-tier Mythos 5.2 on Nov 9; Fable leads agentic-coding benchmark FrontierSWE v2 at 69.9%.</dd></div><div class="fact"><dt>Where</dt><dd>Anthropic · API + Claude Code</dd></div><div class="fact"><dt>Now</dt><dd>Priced $8/$40, down from 5.1's $10/$50; Anthropic still names Opus 5.5 the daily driver.</dd></div><div class="fact"><dt>Next</dt><dd>Independent benchmark numbers still pending after launch.</dd></div></dl></div></details></div>
+    </article>
+      </div>
+    </section>
+
+    <section class="sec" id="hot" aria-labelledby="hot-h">
+      <header class="sec-head"><h2 id="hot-h"><span class="sec-main">Hot topics</span><span class="sec-tail">still in play</span></h2></header>
+      <div class="sheet sheet--hot">
+    <article class="item item--hot tone s-live" id="h01">
+      <div class="item-meta"><span class="due due--text tone s-live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="due-u">In force today</span></span><span class="status tone s-live">Live</span></div>
+      <h3 class="item-title">Anthropic's revised usage policy takes effect today</h3>
+      <div class="action"><span class="action-l">Impact</span><p class="action-b">Any automated Claude pipeline the team runs falls under the new rules from today.</p></div>
+      <div class="item-foot"><p class="item-src"><a class="src" href="https://www.anthropic.com/legal/aup" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Anthropic</span><span class="src-arrow" aria-hidden="true">↗</span></a></p><details class="more"><summary><span class="more-label">Details</span><span class="more-hint">What · Where · Next</span></summary><div class="more-body"><dl class="facts"><div class="fact"><dt>What</dt><dd>The revised usage policy is effective Nov 12; it bars reselling or proxying Claude, and jailbreak or prompt-injection model abuse.</dd></div><div class="fact"><dt>Where</dt><dd>Anthropic · usage policy</dd></div><div class="fact"><dt>Next</dt><dd>Continued use on or after today counts as acceptance.</dd></div></dl></div></details></div>
+    </article>
+    <article class="item item--hot tone s-active" id="h02">
+      <div class="item-meta"><span class="due due--text tone s-active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="due-u">Nov 30 · 18d</span></span><span class="status tone s-active">Active</span></div>
+      <h3 class="item-title">Claude Code drops Opus 4.8 fast mode Nov 30</h3>
+      <div class="action"><span class="action-l">Now</span><p class="action-b">Current build is v2.1.322; fast mode still works on 4.8 until Nov 30.</p></div>
+      <div class="item-foot"><p class="item-src"><a class="src" href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Claude Code changelog</span><span class="src-arrow" aria-hidden="true">↗</span></a></p><details class="more"><summary><span class="more-label">Details</span><span class="more-hint">What · Where · Next</span></summary><div class="more-body"><dl class="facts"><div class="fact"><dt>What</dt><dd>Fast mode for Opus 4.8, deprecated Oct 30, is removed Nov 30; fast-mode requests then error instead of falling back.</dd></div><div class="fact"><dt>Where</dt><dd>Anthropic · Claude Code</dd></div><div class="fact"><dt>Next</dt><dd>Opus 5.5 keeps the speedup and is the migration target.</dd></div></dl></div></details></div>
+    </article>
+    <article class="item item--hot tone s-active" id="h03">
+      <div class="item-meta"><span class="due due--text tone s-active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="due-u">Dec 1 · 19d</span></span><span class="status tone s-active">Active</span></div>
+      <h3 class="item-title">Gemini 4 Argon intro pricing ends Nov 30, then doubles</h3>
+      <div class="action"><span class="action-l">Impact</span><p class="action-b">Batch pricing $1/$5 and cached $0.10 also double; app tiers unaffected.</p></div>
+      <div class="item-foot"><p class="item-src"><a class="src" href="https://thenewstack.io/gemini-4-argon-live/" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">The New Stack</span><span class="src-arrow" aria-hidden="true">↗</span></a></p><details class="more"><summary><span class="more-label">Details</span><span class="more-hint">What · Where · Next</span></summary><div class="more-body"><dl class="facts"><div class="fact"><dt>What</dt><dd>Argon's introductory API rate of $2/$10 per MTok runs through Nov 30, then doubles to $4/$20 on Dec 1.</dd></div><div class="fact"><dt>Where</dt><dd>Google · Gemini API</dd></div><div class="fact"><dt>Next</dt><dd>Flash models' intro rates double Jan 1, 2027.</dd></div></dl></div></details></div>
+    </article>
+    <article class="item item--hot tone s-active" id="h04">
+      <div class="item-meta"><span class="due due--text tone s-active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="due-u">Dec 11 · 29d</span></span><span class="status tone s-active">Active</span></div>
+      <h3 class="item-title">OpenAI removes o3 and GPT-5 snapshots on Dec 11</h3>
+      <div class="action"><span class="action-l">Impact</span><p class="action-b">Any backend pinning those ids will start erroring; replacements are current GPT-5.6 and 6.1 ids.</p></div>
+      <div class="item-foot"><p class="item-src"><a class="src" href="https://developers.openai.com/api/docs/deprecations.md" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">OpenAI</span><span class="src-arrow" aria-hidden="true">↗</span></a></p><details class="more"><summary><span class="more-label">Details</span><span class="more-hint">What · Where · Next</span></summary><div class="more-body"><dl class="facts"><div class="fact"><dt>What</dt><dd>The gpt-5 and o3 snapshots (gpt-5-2025-08-07, o3-2025-04-16 and four others) are removed from the API Dec 11.</dd></div><div class="fact"><dt>Where</dt><dd>OpenAI · API</dd></div><div class="fact"><dt>Next</dt><dd>Replacement ids differ across sources; the deprecations table is authoritative.</dd></div></dl></div></details></div>
+    </article>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p>Generated 2026-11-12T06:00:00Z · Aptoide Connect · Daily AI tools brief</p>
+      <div class="legend"><span class="chip tone cat-1">Model</span><span class="chip tone cat-2">Coding agent</span><span class="chip tone cat-3">MCP</span><span class="chip tone cat-4">PM tool</span><span class="chip tone cat-5">Writing</span><span class="chip tone cat-6">Research</span><span class="chip tone cat-7">Pricing</span><span class="chip tone cat-8">Security</span></div>
+    </footer>
+  </main>
+  <script>(function () {
+  var closed = [];
+  addEventListener("beforeprint", function () {
+    closed = Array.prototype.filter.call(document.querySelectorAll("details.more"), function (d) { return !d.open; });
+    closed.forEach(function (d) { d.open = true; });
+  });
+  addEventListener("afterprint", function () { closed.forEach(function (d) { d.open = false; }); });
+})();</script>
+</body>
+</html>
