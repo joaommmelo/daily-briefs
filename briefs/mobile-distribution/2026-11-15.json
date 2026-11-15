@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-15",
+  "generatedAt": "2026-11-15T05:35:00Z",
+  "summary": [
+    {
+      "target": "h01",
+      "status": "pending",
+      "title": "Australia's iOS opening firms up for 2027",
+      "gloss": "Potential fourth iOS region for an Aptoide store.",
+      "when": "Dec 16"
+    }
+  ],
+  "focus": [],
+  "news": [],
+  "hot": [
+    {
+      "id": "h01",
+      "status": "pending",
+      "deadline": "2026-12-16",
+      "when": "Dec 16",
+      "title": "Australia's iOS opening firms up for March 2027",
+      "gloss": "A potential fourth iOS region for an Aptoide store.",
+      "what": "The Federal Court ordered iOS in Australia open to rival stores and payments from March 2027; Apple seeks a stay.",
+      "where": "Australia · iOS",
+      "now": "No change since Nov 14; a fourth iOS region after the EU, Brazil and Japan.",
+      "next": "Dec 16 stay hearing decides whether the March 2027 date holds.",
+      "source": {
+        "url": "https://www.mlex.com/mlex/articles/2541610",
+        "publisher": "MLex"
+      }
+    }
+  ],
+  "watch": []
+}

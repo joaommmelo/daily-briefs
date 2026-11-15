@@ -1,0 +1,134 @@
+{
+  "date": "2026-11-15",
+  "generatedAt": "2026-11-15T06:00:00Z",
+  "summary": [
+    {
+      "target": "h01",
+      "status": "active",
+      "title": "Claude Sonnet 4.5 retires from the API",
+      "gloss": "Pinned Sonnet 4.5 calls migrate to Sonnet 5.5.",
+      "when": "Nov 30"
+    },
+    {
+      "target": "h02",
+      "status": "active",
+      "title": "Claude Code drops Opus 4.8 fast mode",
+      "gloss": "Opus 5.5 keeps the speedup after the cutoff.",
+      "when": "Nov 30"
+    },
+    {
+      "target": "h03",
+      "status": "live",
+      "title": "Gemini 4 Carbon undercuts Claude on price",
+      "gloss": "Google's frontier model, $2/$10 until Nov 30.",
+      "when": "Dec 1"
+    },
+    {
+      "target": "h04",
+      "status": "active",
+      "title": "OpenAI removes o3 and GPT-5 snapshots",
+      "gloss": "Repoint any backend pinning those model ids.",
+      "when": "Dec 11"
+    },
+    {
+      "target": "h05",
+      "status": "live",
+      "title": "Claude Fable 5.2 leads coding benchmarks",
+      "gloss": "Anthropic's top coding model at $8/$40."
+    }
+  ],
+  "focus": [],
+  "news": [],
+  "hot": [
+    {
+      "id": "h01",
+      "status": "active",
+      "deadline": "2026-11-30",
+      "when": "Nov 30 · 15d",
+      "title": "Claude Sonnet 4.5 retires from the Claude API",
+      "gloss": null,
+      "what": "Claude Sonnet 4.5 (`claude-sonnet-4-5-20250929`) retires from the Claude API on Nov 30; Anthropic recommends migrating to Sonnet 5.5.",
+      "where": "Anthropic · Claude API",
+      "now": "No change since Nov 14; still callable until Nov 30, Sonnet 5.5 the target.",
+      "next": "Opus 4.8 fast mode is removed the same day.",
+      "source": {
+        "url": "https://platform.claude.com/docs/en/release-notes/overview",
+        "publisher": "Claude Platform release notes"
+      }
+    },
+    {
+      "id": "h02",
+      "status": "active",
+      "deadline": "2026-11-30",
+      "when": "Nov 30 · 15d",
+      "title": "Claude Code drops Opus 4.8 fast mode",
+      "gloss": null,
+      "what": "Fast mode for Opus 4.8, deprecated Oct 30, is removed Nov 30; `speed: \"fast\"` requests then return an error.",
+      "where": "Anthropic · Claude Code",
+      "now": "No change since Nov 14; build 2.1.325 still runs fast mode on 4.8.",
+      "next": "Opus 5.5 keeps the speedup and is the migration target.",
+      "source": {
+        "url": "https://code.claude.com/docs/en/changelog",
+        "publisher": "Claude Code changelog"
+      }
+    },
+    {
+      "id": "h03",
+      "status": "live",
+      "deadline": "2026-12-01",
+      "when": "Dec 1 · 16d",
+      "title": "Gemini 4 Carbon is Google's new frontier model",
+      "gloss": null,
+      "what": "Google made Gemini 4 Carbon (`gemini-4-carbon`) generally available Nov 10 for demanding coding and research at $2/$10 per MTok.",
+      "where": "Google · Gemini API + AI Studio",
+      "impact": "No change since Nov 14; intro $2/$10 undercuts Claude Fable's $8/$40, Ultra-only in app.",
+      "next": "Intro pricing ends Nov 30; rates double to $4/$20 on Dec 1.",
+      "source": {
+        "url": "https://www.digitaltrends.com/computing/google-gemini-4-carbon-is-now-available-for-complex-ai-tasks/",
+        "publisher": "Digital Trends"
+      }
+    },
+    {
+      "id": "h04",
+      "status": "active",
+      "deadline": "2026-12-11",
+      "when": "Dec 11 · 26d",
+      "title": "OpenAI removes o3 and GPT-5 API snapshots",
+      "gloss": null,
+      "what": "The gpt-5 and o3 snapshots (`gpt-5-2025-08-07`, `o3-2025-04-16` and four others) are removed from the API Dec 11.",
+      "where": "OpenAI · API",
+      "now": "No change since Nov 14; backends pinning those ids will error; GPT-5.6 ids replace them.",
+      "next": "GPT-4o and GPT-4.1 retire Jan 14.",
+      "source": {
+        "url": "https://developers.openai.com/api/docs/deprecations.md",
+        "publisher": "OpenAI"
+      }
+    },
+    {
+      "id": "h05",
+      "status": "live",
+      "deadline": null,
+      "when": null,
+      "title": "Claude Fable 5.2 leads coding benchmarks at $8/$40",
+      "gloss": null,
+      "what": "Anthropic shipped Fable 5.2 and vetted-tier Mythos 5.2 on Nov 9; Fable leads agentic-coding benchmark FrontierSWE v2 at 69.9%.",
+      "where": "Anthropic · API + Claude Code",
+      "impact": "No change since Nov 14; $8/$40, fast mode $16/$80, default Fable in Claude Code.",
+      "next": "Independent benchmark numbers still pending after launch.",
+      "source": {
+        "url": "https://platform.claude.com/docs/en/release-notes/overview",
+        "publisher": "Claude Platform release notes"
+      }
+    }
+  ],
+  "watch": [
+    {
+      "topic": "Google's Gemini 4 Hydrogen (Flash tier)",
+      "text": "Unconfirmed: a leaked codename for a fast Gemini 4 Flash tier; no model id, price or Google announcement yet.",
+      "source": {
+        "url": "https://officechai.com/ai/gemini-4-hydrogen/",
+        "publisher": "OfficeChai"
+      }
+    }
+  ]
+}
