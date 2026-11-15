@@ -116,12 +116,12 @@ they don't cover:
 - Anthropic news: https://www.anthropic.com/news
 - OpenAI API changelog: https://developers.openai.com/api/docs/changelog
 - OpenAI API deprecations: https://developers.openai.com/api/docs/deprecations
-- Gemini API changelog: https://ai.google.dev/gemini-api/docs/changelog
+- Gemini API changelog: https://aistudio.google.com/docs/changelog
 - GitHub changelog (Copilot): https://github.blog/changelog/
 - Cursor changelog: https://cursor.com/changelog
 - Codex changelog: https://learn.chatgpt.com/docs/changelog
 
-If a page has moved, follow the redirect. If one won't load, search the vendor's own domain for the same release
+If a page has moved, follow the redirect, even to another domain (shared rules §3). If one won't load, search the vendor's own domain for the same release
 (`site:anthropic.com`, `site:developers.openai.com`). Pricing pages are the primary for a price, and model pages are the
 primary for a model's availability.
 
@@ -137,6 +137,8 @@ learned the news, find the primary, as the shared rules require (§3).
 **Unreleased models and features go in On watch, nowhere else.** That covers "next model" speculation, leaked names and
 rumoured dates. Each such bullet comes from trade press with its own reporting and starts with "Unconfirmed:". A carried
 rumour is checked against the primary pages every day. Once the model ships, it is a Tier-1 release, not a watch bullet.
+A shipped model never goes back to On watch on the strength of a search result: shared rules §3 says what it takes to
+contradict a carried release.
 
 ## 3. Priority, and the Tier-1 floor
 

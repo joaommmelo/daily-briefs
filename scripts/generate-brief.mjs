@@ -58,7 +58,7 @@ function carriedLines(briefs, today) {
   const { start } = newsWindow(today);
   return briefs
     .filter((brief) => brief.date >= start)
-    .flatMap(({ date, data }) => [...data.focus, ...data.news, ...data.hot, ...data.watch]
+    .flatMap(({ date, data }) => [...data.focus, ...data.news, ...data.hot, ...(data.upcoming ?? []), ...data.watch]
       .map((item) => `- ${date} · ${item.title ?? item.topic} · ${item.source.url}`));
 }
 

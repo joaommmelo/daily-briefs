@@ -17,7 +17,7 @@ Most mornings the reader opens the brief, but not every morning. The brief keeps
 
 **The previous brief is your baseline.** You are given the most recent earlier brief for this beat, and what the other
 briefs of the last 7 days carried. Before you search
-afresh, list the threads it carried (Focus, Hot, Watch, every `next` milestone and every `deadline`) and check each one
+afresh, list the threads it carried (Focus, Hot, Coming up, Watch, every `next` milestone and every `deadline`) and check each one
 for movement. Check each one at a page you open today, not from the previous brief's wording. The previous brief can be
 wrong: past briefs kept a released model listed as a rumour, and carried a deal that no one had confirmed for a week.
 Checking a thread does not mean keeping it: it stays on the page only under the rules in §2.
@@ -39,34 +39,43 @@ restates known facts is not a development.
 |---|---|---|
 | `focus`: Focus today | 0–3 | an item that moved, or whose deadline is within 7 days |
 | `news`: New | no fixed size | a development new to the reader, on a topic the previous brief did not carry |
-| `hot`: Hot topics | 0–5 | a carried thread that moved, or any thread with a deadline inside the horizon |
+| `hot`: Hot topics | 0–5 | a carried thread that moved, a deadline's first brief inside the horizon, or a beat floor item |
+| `upcoming`: Coming up | no fixed size | a deadline inside the horizon whose thread did not move since the previous brief |
 | `watch`: On watch | 0–3 | a thread worth monitoring that has no Connect mechanism or date yet |
 | `summary`: Today in 30 seconds | 1–5 lines | Focus first, then Hot deadlines inside the horizon, then New, then the rest of Hot |
 
-**One home per item.** Each item appears in exactly one of Focus, New, Hot or Watch. The summary points at items; it is
-not a section.
+**One home per item.** Each item appears in exactly one of Focus, New, Hot, Coming up or Watch. The summary points at
+items; it is not a section.
 
 **New** lists each development once, in the first brief that has it. A development on a thread the previous brief
 carried, in any section, does not go here. It advances that thread's card in Hot (or in Focus).
 
-**Hot topics** has no minimum. An empty Hot is correct on a quiet day. If more than five items qualify, fill the slots
-in this order:
+**Hot topics** holds the cards worth reading today: a carried thread that moved, a thread on the first brief that has
+its deadline inside the horizon, and any floor your beat prompt defines. It has no minimum. An empty Hot is correct on
+a quiet day. If more than five items qualify, fill the slots in this order:
 
-1. Deadlines inside the horizon, nearest first. Only Hot can keep a deadline on the page.
+1. Deadlines inside the horizon, nearest first.
 2. Any floor your beat prompt defines.
 3. Moved threads, ranked by the beat's priority. A moved thread that matters can still reach Focus.
 
 A "deadline inside the horizon" is one no more than the horizon's number of days from today.
 
-**Focus today** takes items out of New and Hot (a Focus item appears nowhere else on the page). An item can be taken only
+**Coming up** keeps a deadline on the page on the days its thread doesn't move. A thread whose only reason to be on the
+page is a deadline inside the horizon, and that did not move since the previous brief, gets a row here instead of a
+card: its date, who does what on that date, and the page that sets the date. A thread that a beat floor keeps in Hot
+stays there. The day the thread moves, it gets its card back in Hot or Focus. A deadline inside the horizon is always
+on the page, as a card or as a row, until it passes.
+
+**Focus today** takes items out of New, Hot and Coming up (a Focus item appears nowhere else on the page). An item can be taken only
 if it passes the Focus gate: it moved (§1), or its deadline is within 7 days. A late catch passes the gate on the day
 it first appears. Among the items that pass, the beat's mandatory triggers decide first and its priority ranking decides
 the rest. Two moving items are better than three with a stale one. An empty Focus is correct on a quiet day.
 
 **A carried card is rewritten, not copied.** This applies to Focus and Hot. Keep its `title` recognisable, so a daily
 reader can skip it at a glance. Open `now` (or `impact`) with what changed since the previous brief. When only the clock
-moved, open with "No change since" and the previous brief's date ("No change since Nov 10"). When a deadline passes,
-the card either reports what happened at the deadline or leaves the page.
+moved on a deadline's card, the thread moves to Coming up. When only the clock moved on a card a beat floor keeps, open
+with "No change since" and the previous brief's date ("No change since Nov 10"). When a deadline passes, the card or
+row either becomes a Hot card that reports what happened at the deadline, or leaves the page.
 
 **On watch** stays the same size or shrinks: a bullet carries over only if its thread moved. A thread that gains a
 Connect mechanism or a date moves to Hot or Focus.
@@ -80,9 +89,11 @@ page has an item. Some mornings it is the only part read, so each line stands al
 ```
 
 `target` is the id of the item the line summarises, and `status` is that item's status. `when` is the distance (`New`,
-`3 days`, `Nov 30`). Leave it out when it would only repeat the status word.
+`3 days`, `Nov 30`). Leave it out when it would only repeat the status word. Coming up rows take no summary line: the
+page lists them under the summary lines.
 
-**A quiet day can leave the page empty.** When nothing moved and no deadline falls inside the horizon, write every list
+**A quiet day can leave the page empty.** When nothing moved, Focus, New, Hot and Watch stay empty (bar a beat floor),
+and Coming up lists the deadlines inside the horizon. When no deadline falls inside the horizon either, every list is
 empty. Never pad. The page then says that nothing in scope moved since the previous brief.
 
 ## 3. Sources
@@ -113,6 +124,14 @@ so: "Reported, not confirmed: …", or "Unconfirmed: …". An unreleased model o
 
 **When you carry an item, re-check its source.** If the previous brief cited a weak source, replace it with the primary
 or drop the item.
+
+**A redirect is not a dead page.** When a page answers with a redirect, even to another domain, open the address it
+gives. Only a page that fails at its final address counts as one that won't load.
+
+**A carried fact stands until its own source changes.** The previous brief can be wrong (§1), but a weaker page never
+proves it. Before you contradict a carried item (a release back to a rumour, a date undone, a deal unsigned), reopen the
+page it cited, at its final address. If that page still says it, the item stands. A page dated before the event cannot
+contradict it: a leak from Nov 5 says nothing about a release on Nov 12.
 
 **Check the page's own date, including the year.** Search resurfaces old stories as if they were new. A past brief
 carried a 2025 announcement as that week's news.
@@ -148,6 +167,7 @@ two things: keep the one that changes what the reader decides today, and let the
 | `now` / `impact` | **15 words** | **what is happening**: the state today, and for a carried card what changed |
 | `next` | **12 words** | **what happens next**: the next milestone, in one clause |
 | `whyYou` (New) | **18 words** | one concrete tie to the reader's work |
+| upcoming `title` | **10 words** | who does what on that date, readable on its own |
 | watch `text` | **20 words** | why it is on the radar, not what it is |
 
 These habits make the caps achievable:
@@ -203,6 +223,7 @@ Write one JSON object with exactly these keys:
   "focus": [],
   "news": [],
   "hot": [],
+  "upcoming": [],
   "watch": []
 }
 ```
@@ -212,9 +233,9 @@ Write one JSON object with exactly these keys:
 - Text fields are plain sentences within the caps in §4. Wrap an identifier the reader would type (a model id, a flag,
   a command) in backticks (`` `gpt-6.1-terra` ``). Nothing else is formatted.
 - Dates are ISO `YYYY-MM-DD`.
-- Ids are `f01`, `f02`… for Focus, `n01`… for New and `h01`… for Hot. Watch bullets have none.
+- Ids are `f01`, `f02`… for Focus, `n01`… for New and `h01`… for Hot. Coming up rows and Watch bullets have none.
 - `status` is one of the words in §5.
-- **Every Focus, New, Hot and Watch item carries `"source": { "url": "…", "publisher": "…" }`**, chosen under §3. An
+- **Every Focus, New, Hot, Coming up and Watch item carries `"source": { "url": "…", "publisher": "…" }`**, chosen under §3. An
   item without a source fails the build.
 - A section with nothing worth publishing is an empty list, and the page leaves it out.
 
@@ -254,6 +275,16 @@ Use `impact` when the item is already live and `now` otherwise, never both. `dea
 `when` is the pill: a date or a distance, ≤4 words. Leave it out when it would only repeat the status word (`Live` next
 to LIVE). `gloss` is optional here.
 
+**`upcoming`**
+
+```json
+{ "deadline": "YYYY-MM-DD", "title": "…", "source": { "url": "https://…", "publisher": "…" } }
+```
+
+`deadline` is required and inside the horizon. The page computes the countdown from it and orders the rows by it. The
+`title` says who does what on that date ("Claude Sonnet 4.5 retires from the Claude API"), because the row has no other
+text. The source is the page that sets the date.
+
 **`watch`**
 
 ```json
@@ -283,7 +314,7 @@ Apply these in order. A rule higher on the list wins over every rule below it.
    mandatory Focus triggers, beat safety nets ("always worth a row") and continuity choose among items that passed a
    gate. They never let an item through one. The AI brief's Tier-1 floor is itself a gate rule, defined in its beat
    prompt.
-4. **Section sizes.** These are Focus 3, Hot 5 and Watch 3. When more items qualify, the order in §2 decides, and an
+4. **Section sizes.** These are Focus 3, Hot 5 and Watch 3; Coming up has none. When more items qualify, the order in §2 decides, and an
    item that doesn't fit stays off the page. In Hot, a deadline inside the horizon outranks the AI Tier-1 floor, and
    the floor outranks a moved thread.
 5. **Mandatory content inside a field**, such as reversal context or the unconfirmed label. It displaces another fact

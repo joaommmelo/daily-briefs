@@ -1,6 +1,7 @@
 /**
  * A day's brief page (briefs/<kind>/<date>.html). One reading column: gradient
- * masthead, "Today in 30 seconds", then Focus, New, Hot and Watch. Each topic
+ * masthead, "Today in 30 seconds" with its Coming up deadlines, then Focus, New,
+ * Hot and Watch. Each topic
  * shows only what matters — headline, deadline/status, the line on what it means
  * for Connect, source — and keeps the rest (gloss, What / Where / Now / Next)
  * one click away under "Details". Printing opens every Details.
@@ -72,16 +73,38 @@ function summaryLine(line) {
 /** On a day with nothing to report, one line says so — an empty page reads like a failed run. */
 function quietLine(model) {
   const since = model.previous === null ? "in the last 7 days" : `since ${model.previous}`;
-  return `<p class="tl-quiet">Nothing in scope has moved ${since}, and no deadline is coming up.</p>`;
+  const deadlines = model.upcoming.length === 0 ? ", and no deadline is coming up" : "";
+  return `<p class="tl-quiet">Nothing in scope has moved ${since}${deadlines}.</p>`;
+}
+
+function upcomingRow(row) {
+  return `<li class="up-row">
+          <div class="up-due">${dueLine(row)}</div>
+          <div class="up-main"><p class="up-title">${text(row.title)}</p>${sourceLink(row.source)}</div>
+        </li>`;
+}
+
+/** Deadlines whose thread did not move: a dated row each, so they stay on the page without a "no change" card. */
+function upcomingBlock(model) {
+  if (model.upcoming.length === 0) {
+    return "";
+  }
+  const tail = model.previous === null ? "" : `<span class="up-tail">No change since ${esc(model.previous)}</span>`;
+  return `<div class="upcoming">
+        <h3 class="up-h">Coming up${tail}</h3>
+        <ul class="up-list">
+        ${model.upcoming.map(upcomingRow).join("\n        ")}
+        </ul>
+      </div>`;
 }
 
 function summaryBody(model) {
-  if (model.quiet) {
-    return quietLine(model);
-  }
-  return `<ol class="tl-list">
+  const lines = model.quiet
+    ? quietLine(model)
+    : `<ol class="tl-list">
       ${model.summary.map(summaryLine).join("\n      ")}
       </ol>`;
+  return `${lines}${upcomingBlock(model)}`;
 }
 
 function section(id, title, body) {

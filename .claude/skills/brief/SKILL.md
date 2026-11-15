@@ -49,7 +49,7 @@ Spawn **one subagent per kind**, all in the same message so they run in parallel
 > 4. **Run `npm run check -- briefs/<kind>/<date>.json`.** Fix every problem it reports and run it again, until it prints `ok`. The check enforces the contract, the word caps, the New window, and no repeat of an earlier brief's New item.
 > 5. **Reply in under 150 words** with:
 >    - the number of searches run and pages opened
->    - item counts for Focus, New, Hot and Watch
+>    - item counts for Focus, New, Hot, Coming up and Watch
 >    - 3–5 one-line highlights
 >    - each thread from the previous brief that you dropped, with the reason in one line
 

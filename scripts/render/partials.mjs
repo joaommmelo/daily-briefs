@@ -69,12 +69,13 @@ export function actionLine(action) {
 }
 
 /**
- * The deadline line of an item. Focus items get the countdown, computed from the
- * deadline; Hot items keep the brief's own wording ("Effective Nov 12"), or the
- * date when it wrote none. The status word is printed beside it, never colour alone.
+ * The deadline line of an item. Focus items and Coming up rows get the countdown,
+ * computed from the deadline; Hot items keep the brief's own wording ("Effective
+ * Nov 12"), or the date when it wrote none. A card prints its status word beside
+ * it, never colour alone.
  */
 export function dueLine(item) {
-  if (item.section === "focus" && item.deadline !== null) {
+  if (["focus", "upcoming"].includes(item.section) && item.deadline !== null) {
     const { days, date } = item.deadline;
     const count = days === 0 ? "Due" : days;
     const unit = days === 0 ? "today" : days === 1 ? "day left" : "days left";

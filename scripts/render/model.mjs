@@ -12,6 +12,7 @@
  *   focus[]      { id, status, deadline: "YYYY-MM-DD"|null, title, callout, what, where, now, next, source }
  *   news[]       { id, date, chips: [key], title, gloss, what, whyYou, source }
  *   hot[]        { id, status, deadline|null, when|null, title, gloss?, what, where, impact | now, next, source }
+ *   upcoming[]   { deadline: "YYYY-MM-DD", title, source } — briefs before 2026-11-15 have no such list
  *   watch[]      { topic, text, source }
  *   source       { url, publisher }
  *
@@ -33,11 +34,15 @@ const DAILY_RULES_FROM = "2026-11-12";
 // brief carried — usually what happened since the previous brief, sometimes a late catch.
 const WINDOW_DAYS = 7;
 
+// A deadline this close is imminent (prompts/shared-rules.md §5); a Coming up row takes its tone from it.
+const IMMINENT_DAYS = 14;
+
 // The caps the prompts give the writer (prompts/shared-rules.md §4), per section and field.
 const WORD_CAPS = {
   focus: { title: 10, callout: 20, what: 20, where: 6, now: 15, next: 12 },
   news: { title: 10, gloss: 12, what: 20, whyYou: 18 },
   hot: { title: 10, gloss: 12, what: 20, where: 6, when: 4, now: 15, impact: 15, next: 12 },
+  upcoming: { title: 10 },
   watch: { text: 20 },
   summary: { title: 8, gloss: 10 },
 };
@@ -136,6 +141,16 @@ class Problems {
     }
     if (daysBetween(briefDate, item.deadline) < 0) {
       this.add(`${path}.deadline`, `${item.deadline} has already passed — use null, or move the item on`);
+    }
+  }
+
+  upcomingDeadline(row, briefDate, path) {
+    if (!isIsoDate(row.deadline)) {
+      this.add(`${path}.deadline`, `"${row.deadline}" is not a YYYY-MM-DD date — a Coming up row is a dated deadline`);
+      return;
+    }
+    if (daysBetween(briefDate, row.deadline) < 0) {
+      this.add(`${path}.deadline`, `${row.deadline} has already passed — report what happened in a Hot card, or drop the row`);
     }
   }
 
@@ -251,6 +266,13 @@ function contractProblems(kind, fileDate, data) {
     problems.source(item, path);
   });
 
+  upcomingRows(data, problems).forEach((row, index) => {
+    const path = `upcoming[${index}]`;
+    problems.text(row, "title", path);
+    problems.upcomingDeadline(row, fileDate, path);
+    problems.source(row, path);
+  });
+
   problems.items(data.watch, "watch").forEach((item, index) => {
     const path = `watch[${index}]`;
     ["topic", "text"].forEach((field) => problems.text(item, field, path));
@@ -273,6 +295,14 @@ function contractProblems(kind, fileDate, data) {
   });
 
   return problems.list;
+}
+
+/** The Coming up rows, which briefs written before the list existed (2026-11-15) leave out. */
+function upcomingRows(data, problems) {
+  if (data.upcoming === undefined) {
+    return [];
+  }
+  return problems.items(data.upcoming, "upcoming");
 }
 
 function toDeadline(iso, briefDate) {
@@ -362,6 +392,18 @@ export function buildModel(kind, data, previousDate) {
     source: entry.source,
   })));
 
+  // a deadline whose thread did not move: one dated row under the summary, never a card
+  const upcoming = byDeadline(listOf(data.upcoming).map((entry) => {
+    const deadline = toDeadline(entry.deadline, data.date);
+    return {
+      section: "upcoming",
+      title: entry.title,
+      status: deadline.days <= IMMINENT_DAYS ? "imminent" : "active",
+      deadline,
+      source: entry.source,
+    };
+  }));
+
   const watch = data.watch.map((entry, index) => item({
     section: "watch",
     id: `w${String(index + 1).padStart(2, "0")}`,
@@ -390,6 +432,7 @@ export function buildModel(kind, data, previousDate) {
     focus,
     news,
     hot,
+    upcoming,
     watch,
     legend: config.chips.map((chip, index) => ({ label: chip.label, slot: index + 1 })),
   };
