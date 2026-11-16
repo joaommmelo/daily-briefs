@@ -1,12 +1,20 @@
 {
   "date": "2026-11-16",
-  "generatedAt": "2026-11-16T06:30:00Z",
+  "generatedAt": "2026-11-16T09:55:00Z",
   "summary": [
     {
       "target": "f01",
       "status": "live",
-      "title": "Apple's dating 18+ declarations now live",
-      "gloss": "Dating and companion apps forced to 18+ minimum."
+      "title": "Apple's dating 18+ declarations go live today",
+      "gloss": "Every iOS update now needs the new age declarations.",
+      "when": "Today"
+    },
+    {
+      "target": "h01",
+      "status": "launching",
+      "title": "Google's Registered App Stores launch Dec 1",
+      "gloss": "Vetted rival stores get one-tap installs outside the US.",
+      "when": "15 days"
     }
   ],
   "focus": [
@@ -15,11 +23,11 @@
       "status": "live",
       "deadline": "2027-01-12",
       "title": "Apple's dating and companion 18+ declarations go live today",
-      "callout": "From Nov 16, Developer Console submissions without Apple's dating and location declarations are rejected downstream in App Store Connect.",
-      "what": "Apple's App Store Connect added dating, virtual-companion and shared-location declarations today, forcing a minimum 18+ rating on dating apps.",
+      "callout": "From Nov 16, App Store Connect requires dating and shared-location declarations on every iOS update, including Developer Console submissions.",
+      "what": "Apple added dating and shared-location age-rating descriptors; apps declaring dating or romantic companions get an 18+ minimum.",
       "where": "Apple · App Store Connect",
-      "now": "Declarations went live today; app updates now require them, or the submission is blocked.",
-      "next": "All apps must complete the declarations by January 12, 2027.",
+      "now": "The declarations start today; any app update or age-rating change now requires them.",
+      "next": "Every app must complete the declarations by January 12, 2027.",
       "source": {
         "url": "https://developer.apple.com/news/?id=yxkh08us",
         "publisher": "Apple Developer"
@@ -27,11 +35,28 @@
     }
   ],
   "news": [],
-  "hot": [],
+  "hot": [
+    {
+      "id": "h01",
+      "status": "launching",
+      "deadline": "2026-12-01",
+      "when": "Dec 1 · 15d",
+      "title": "Google's Registered App Stores get one-tap installs from Dec 1",
+      "gloss": "Google's opt-in program giving vetted third-party stores system-level install rights.",
+      "what": "Registered stores skip Android's install-permission and per-app confirmation screens and update apps in the background, outside the US.",
+      "where": "Google · Android 17 QPR2",
+      "now": "Enrollment opened Oct 27; stores that don't register keep manual permission and per-install prompts.",
+      "next": "Features go live Dec 1; the US follows only after court approval.",
+      "source": {
+        "url": "https://developer.android.com/registered-app-stores/overview",
+        "publisher": "Android Developers"
+      }
+    }
+  ],
   "upcoming": [
     {
       "deadline": "2026-12-01",
-      "title": "India's Supreme Court resumes the Play billing opt-out hearing",
+      "title": "India's Supreme Court resumes developers' Play billing opt-out case",
       "source": {
         "url": "https://www.business-standard.com/s/2gAhxOM",
         "publisher": "Business Standard"
@@ -39,34 +64,89 @@
     },
     {
       "deadline": "2026-12-16",
-      "title": "Federal Court hears Apple's stay bid on iOS-opening orders",
+      "title": "Federal Court hears Apple's bid to pause Australia's iOS-opening orders",
       "source": {
-        "url": "https://www.mlex.com/mlex/antitrust/articles/2541610",
+        "url": "https://www.mlex.com/mlex/articles/2541610",
         "publisher": "MLex"
       }
     },
     {
       "deadline": "2026-12-31",
-      "title": "Google's external-payment rollout for South Korea is due",
+      "title": "Google's new Play fees reach Korea and Japan",
       "source": {
-        "url": "https://www.koreaherald.com/article/10918101",
-        "publisher": "Korea Herald"
+        "url": "https://android-developers.googleblog.com/2026/03/a-new-era-for-choice-and-openness.html",
+        "publisher": "Android Developers Blog"
       }
     },
     {
       "deadline": "2026-12-31",
-      "title": "EU member states should each offer an age-verification app",
+      "title": "EU member states should each offer the age-verification app",
       "source": {
         "url": "https://digital-strategy.ec.europa.eu/en/news/commission-urges-member-states-rollout-eu-age-verification-app",
         "publisher": "European Commission"
       }
     },
     {
-      "deadline": "2027-01-11",
-      "title": "Supreme Court hears Apple's App Store contempt appeal",
+      "deadline": "2027-01-01",
+      "title": "California's age-signal law starts; apps must request users' age brackets",
       "source": {
-        "url": "https://news.bloomberglaw.com/us-law-week/supreme-court-to-hear-apple-appeal-over-epic-app-store-fees",
-        "publisher": "Bloomberg Law"
+        "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1043",
+        "publisher": "California Legislative Information"
+      }
+    },
+    {
+      "deadline": "2027-01-11",
+      "title": "Supreme Court hears Apple's contempt appeal; Apple replies Dec 14",
+      "source": {
+        "url": "https://9to5mac.com/2026/11/13/epic-formally-asks-scotus-to-uphold-contempt-ruling-against-apple/",
+        "publisher": "9to5Mac"
+      }
+    }
+  ],
+  "ongoing": [
+    {
+      "status": "active",
+      "title": "Android developer verification: enforced in four markets, global from 2027",
+      "lastMoved": "2026-09-30",
+      "source": {
+        "url": "https://developer.android.com/developer-verification",
+        "publisher": "Android Developers"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "Korea's in-app payment order: fines issued, written decisions pending",
+      "lastMoved": "2026-10-28",
+      "source": {
+        "url": "https://www.koreaherald.com/article/10918101",
+        "publisher": "Korea Herald"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "CMA steering and NFC conduct requirements: proposed, none imposed yet",
+      "lastMoved": "2026-10-20",
+      "source": {
+        "url": "https://www.gov.uk/guidance/the-cmas-programme-of-work-across-mobile-platforms",
+        "publisher": "GOV.UK"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "CCIA's suit to block Alabama's app-store age law awaits ruling",
+      "lastMoved": "2026-10-28",
+      "source": {
+        "url": "https://www.mlex.com/mlex/articles/2543760",
+        "publisher": "MLex"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "Google's bid to dismiss foreign developers' Play-fee claims awaits ruling",
+      "lastMoved": "2026-11-05",
+      "source": {
+        "url": "https://www.mlex.com/mlex/articles/2546862",
+        "publisher": "MLex"
       }
     }
   ],

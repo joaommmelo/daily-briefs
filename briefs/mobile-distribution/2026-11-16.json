@@ -1,17 +1,58 @@
 {
   "date": "2026-11-16",
-  "generatedAt": "2026-11-16T06:12:00Z",
-  "summary": [],
-  "focus": [],
-  "news": [],
-  "hot": [],
-  "upcoming": [
+  "generatedAt": "2026-11-16T09:55:00Z",
+  "summary": [
     {
-      "deadline": "2026-12-16",
-      "title": "Federal Court hears Apple stay bid on Australia iOS opening",
+      "target": "n01",
+      "status": "new",
+      "title": "Liftoff's AI-driven ad revenue grows 33%",
+      "gloss": "Ad network where studios buy installs and monetize ads."
+    }
+  ],
+  "focus": [],
+  "news": [
+    {
+      "id": "n01",
+      "date": "2026-11-12",
+      "chips": ["ad-network"],
+      "title": "Liftoff's AI-driven ad revenue grows 33% to $237M",
+      "gloss": "A mobile ad network where studios buy installs and monetize ads.",
+      "what": "Q3 core advertising revenue, mostly from its Cortex AI demand platform, came in above guidance.",
+      "whyYou": "Rising ad demand at Liftoff signals UA budgets still growing among the studios the Developer Console courts.",
       "source": {
-        "url": "https://www.mlex.com/mlex/articles/2541610",
-        "publisher": "MLex"
+        "url": "https://www.sec.gov/Archives/edgar/data/0001850351/000162828026073379/fy26q3earningsrelease.htm",
+        "publisher": "Liftoff Mobile"
+      }
+    }
+  ],
+  "hot": [],
+  "upcoming": [],
+  "ongoing": [
+    {
+      "status": "active",
+      "title": "Google Play's Game Finder: rolling out in US English first",
+      "lastMoved": "2026-10-13",
+      "source": {
+        "url": "https://mobilegamer.biz/google-play-is-adding-a-raft-of-new-discovery-curation-and-ai-features/",
+        "publisher": "Mobilegamer.biz"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "Reported, not confirmed: EA's buyers in Unity talks, nothing signed",
+      "lastMoved": "2026-11-05",
+      "source": {
+        "url": "https://mobilegamer.biz/the-saudi-led-consortium-that-bought-ea-is-in-talks-to-acquire-unity-says-reuters/",
+        "publisher": "Mobilegamer.biz"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "AppLovin's ad-data case against Unity: restraining order denied, arbitration pending",
+      "lastMoved": "2026-10-01",
+      "source": {
+        "url": "https://www.emarketer.com/content/applovin-unity-fight-over-tight-mobile-game-ad-market",
+        "publisher": "EMARKETER"
       }
     }
   ],

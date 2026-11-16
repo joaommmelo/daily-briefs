@@ -11,16 +11,23 @@ no emailing, no API writes.
 
 Most mornings the reader opens the brief, but not every morning. The brief keeps two promises:
 
-- **Read yesterday, and today is short and new.** Nothing is on the page only because it was there yesterday.
-- **Skip a few days, and nothing with a deadline is lost.** An item whose deadline falls inside the horizon stays on the
-  page until the deadline passes.
+- **Read yesterday, and today is short and new.** A card is on the page only because its thread moved (or a beat floor
+  keeps it). A thread that didn't move gets one row at most.
+- **Skip a few days, and nothing still in play is lost.** An item whose deadline falls inside the horizon stays on the
+  page until the deadline passes, and an open thread stays until it resolves or goes a horizon without moving.
 
 **The previous brief is your baseline.** You are given the most recent earlier brief for this beat, and what the other
-briefs of the last 7 days carried. Before you search
-afresh, list the threads it carried (Focus, Hot, Coming up, Watch, every `next` milestone and every `deadline`) and check each one
-for movement. Check each one at a page you open today, not from the previous brief's wording. The previous brief can be
-wrong: past briefs kept a released model listed as a rumour, and carried a deal that no one had confirmed for a week.
-Checking a thread does not mean keeping it: it stays on the page only under the rules in §2.
+briefs of the last 7 days carried. Before you search afresh, list the threads the previous brief carried (Focus, Hot,
+Coming up, Ongoing, Watch, every `next` milestone and every `deadline`) and check each one for movement. Check each one
+at a page you open today, not from the previous brief's wording. The previous brief can be wrong: past briefs kept a
+released model listed as a rumour, and carried a deal that no one had confirmed for a week. Checking a thread does not
+mean keeping it: it stays on the page only under the rules in §2.
+
+**Nothing in play falls off by accident.** Then go through what the other briefs of the last 7 days carried. A thread
+there that is still open, or whose deadline is still ahead, and that the previous brief dropped without saying it
+resolved, is a lost thread. Check it like any carried thread and put it back where §2 says: a card if it moved, Coming
+up if its deadline is inside the horizon, Ongoing if it is open with no such deadline. A thread leaves the page only for
+a reason you can name: it resolved, its deadline passed, it went a horizon without moving, or a full section had no room.
 
 **New means new to the reader:** a development dated in the last 7 days (the window) that no earlier brief carried.
 Usually that means something that happened since the previous brief, on or after that brief's date, because it was
@@ -41,11 +48,12 @@ restates known facts is not a development.
 | `news`: New | no fixed size | a development new to the reader, on a topic the previous brief did not carry |
 | `hot`: Hot topics | 0–5 | a carried thread that moved, a deadline's first brief inside the horizon, or a beat floor item |
 | `upcoming`: Coming up | no fixed size | a deadline inside the horizon whose thread did not move since the previous brief |
+| `ongoing`: Ongoing | 0–6 | an open thread the reader has seen, quiet today, with no deadline inside the horizon |
 | `watch`: On watch | 0–3 | a thread worth monitoring that has no Connect mechanism or date yet |
 | `summary`: Today in 30 seconds | 1–5 lines | Focus first, then Hot deadlines inside the horizon, then New, then the rest of Hot |
 
-**One home per item.** Each item appears in exactly one of Focus, New, Hot, Coming up or Watch. The summary points at
-items; it is not a section.
+**One home per item.** Each item appears in exactly one of Focus, New, Hot, Coming up, Ongoing or Watch. The summary
+points at items; it is not a section.
 
 **New** lists each development once, in the first brief that has it. A development on a thread the previous brief
 carried, in any section, does not go here. It advances that thread's card in Hot (or in Focus).
@@ -58,6 +66,9 @@ a quiet day. If more than five items qualify, fill the slots in this order:
 2. Any floor your beat prompt defines.
 3. Moved threads, ranked by the beat's priority. A moved thread that matters can still reach Focus.
 
+An item that doesn't fit in Hot still keeps its row: a deadline inside the horizon goes to Coming up, and an open thread
+to Ongoing. Neither falls off the page for want of a slot.
+
 A "deadline inside the horizon" is one no more than the horizon's number of days from today.
 
 **Coming up** keeps a deadline on the page on the days its thread doesn't move. A thread whose only reason to be on the
@@ -66,6 +77,23 @@ card: its date, who does what on that date, and the page that sets the date. A t
 stays there. The day the thread moves, it gets its card back in Hot or Focus. A deadline inside the horizon is always
 on the page, as a card or as a row, until it passes.
 
+**Ongoing** keeps an open thread on the page on the days it doesn't move. An open thread is one the reader has already
+seen on a card or in New and that is still unresolved: talks with nothing signed, a case awaiting a ruling,
+an investigation, a rollout under way, a rule announced and on hold. When it goes quiet and has no deadline inside the
+horizon, it gets a row here. The row's `title` says where the thread stands ("Unity takeover talks: preliminary,
+nothing signed"), and the row gives the day it last moved and the page that shows its state. A shipped product or a
+rule in force has resolved, so it is not open. A row leaves Ongoing when its thread:
+
+- moves: it gets a card that day, and comes back here when it goes quiet again;
+- gains a deadline inside the horizon: it moves to Coming up;
+- resolves: a Hot card reports how, and the next day it leaves the page;
+- goes a horizon without moving: it is no longer in play.
+
+When more than six threads qualify, keep the ones that matter most under the beat's priority, most relevant first. A
+thread that rests on reports rather than on the parties (talks that Reuters reported from unnamed sources, say) can be
+here while trade press with its own reporting carries it, and its title then opens with "Reported, not confirmed:"
+(§3). A rumoured product or model that no one has announced stays in On watch.
+
 **Focus today** takes items out of New, Hot and Coming up (a Focus item appears nowhere else on the page). An item can be taken only
 if it passes the Focus gate: it moved (§1), or its deadline is within 7 days. A late catch passes the gate on the day
 it first appears. Among the items that pass, the beat's mandatory triggers decide first and its priority ranking decides
@@ -73,12 +101,15 @@ the rest. Two moving items are better than three with a stale one. An empty Focu
 
 **A carried card is rewritten, not copied.** This applies to Focus and Hot. Keep its `title` recognisable, so a daily
 reader can skip it at a glance. Open `now` (or `impact`) with what changed since the previous brief. When only the clock
-moved on a deadline's card, the thread moves to Coming up. When only the clock moved on a card a beat floor keeps, open
-with "No change since" and the previous brief's date ("No change since Nov 10"). When a deadline passes, the card or
-row either becomes a Hot card that reports what happened at the deadline, or leaves the page.
+moved on a deadline's card, the thread moves to Coming up. When only the clock moved on any other card, the thread moves
+to Ongoing if it is still open, or leaves the page if it has resolved. When only the clock moved on a card a beat floor
+keeps, open with "No change since" and the previous brief's date ("No change since Nov 10"). When a deadline passes, the
+card or row either becomes a Hot card that reports what happened at the deadline, or leaves the page.
 
-**On watch** stays the same size or shrinks: a bullet carries over only if its thread moved. A thread that gains a
-Connect mechanism or a date moves to Hot or Focus.
+**On watch** holds no dated thread. A thread with a deadline inside the horizon is a card or a Coming up row; an open
+thread with a later date, or none, is Ongoing. On watch stays the same size or shrinks: a bullet carries over only if
+its thread moved. One that didn't leaves, or continues in Ongoing if it is still open and is not a rumoured product. A
+thread that gains a Connect mechanism or a date moves to Hot or Focus.
 
 **Today in 30 seconds** (`summary`) has one line per Focus item, then Hot items whose deadline is inside the horizon
 (nearest first), then New items, then the remaining Hot items, while lines remain. It has at least one line whenever the
@@ -89,12 +120,12 @@ page has an item. Some mornings it is the only part read, so each line stands al
 ```
 
 `target` is the id of the item the line summarises, and `status` is that item's status. `when` is the distance (`New`,
-`3 days`, `Nov 30`). Leave it out when it would only repeat the status word. Coming up rows take no summary line: the
-page lists them under the summary lines.
+`3 days`, `Nov 30`). Leave it out when it would only repeat the status word. Coming up and Ongoing rows take no summary
+line: the page lists them under the summary lines.
 
 **A quiet day can leave the page empty.** When nothing moved, Focus, New, Hot and Watch stay empty (bar a beat floor),
-and Coming up lists the deadlines inside the horizon. When no deadline falls inside the horizon either, every list is
-empty. Never pad. The page then says that nothing in scope moved since the previous brief.
+Coming up lists the deadlines inside the horizon, and Ongoing the open threads. When there are none of either, every
+list is empty. Never pad. The page then says that nothing in scope moved since the previous brief.
 
 ## 3. Sources
 
@@ -168,6 +199,7 @@ two things: keep the one that changes what the reader decides today, and let the
 | `next` | **12 words** | **what happens next**: the next milestone, in one clause |
 | `whyYou` (New) | **18 words** | one concrete tie to the reader's work |
 | upcoming `title` | **10 words** | who does what on that date, readable on its own |
+| ongoing `title` | **10 words** | where the thread stands, readable on its own |
 | watch `text` | **20 words** | why it is on the radar, not what it is |
 
 These habits make the caps achievable:
@@ -224,6 +256,7 @@ Write one JSON object with exactly these keys:
   "news": [],
   "hot": [],
   "upcoming": [],
+  "ongoing": [],
   "watch": []
 }
 ```
@@ -233,9 +266,9 @@ Write one JSON object with exactly these keys:
 - Text fields are plain sentences within the caps in §4. Wrap an identifier the reader would type (a model id, a flag,
   a command) in backticks (`` `gpt-6.1-terra` ``). Nothing else is formatted.
 - Dates are ISO `YYYY-MM-DD`.
-- Ids are `f01`, `f02`… for Focus, `n01`… for New and `h01`… for Hot. Coming up rows and Watch bullets have none.
+- Ids are `f01`, `f02`… for Focus, `n01`… for New and `h01`… for Hot. Coming up and Ongoing rows, and Watch bullets, have none.
 - `status` is one of the words in §5.
-- **Every Focus, New, Hot, Coming up and Watch item carries `"source": { "url": "…", "publisher": "…" }`**, chosen under §3. An
+- **Every Focus, New, Hot, Coming up, Ongoing and Watch item carries `"source": { "url": "…", "publisher": "…" }`**, chosen under §3. An
   item without a source fails the build.
 - A section with nothing worth publishing is an empty list, and the page leaves it out.
 
@@ -285,6 +318,17 @@ to LIVE). `gloss` is optional here.
 `title` says who does what on that date ("Claude Sonnet 4.5 retires from the Claude API"), because the row has no other
 text. The source is the page that sets the date.
 
+**`ongoing`**
+
+```json
+{ "status": "pending", "title": "…", "lastMoved": "YYYY-MM-DD", "source": { "url": "https://…", "publisher": "…" } }
+```
+
+`status` is `pending` (waiting on a decision, a ruling or a close), `active` (under way) or `launching` (announced, not
+yet started); the build rejects any other. `lastMoved` is the day of the thread's last development, never after the
+brief's date. The `title` says where the thread stands, because the row has no other text. The source is the page that
+shows that state, usually the one that reported the last development. Rows keep your order: most relevant first.
+
 **`watch`**
 
 ```json
@@ -314,8 +358,9 @@ Apply these in order. A rule higher on the list wins over every rule below it.
    mandatory Focus triggers, beat safety nets ("always worth a row") and continuity choose among items that passed a
    gate. They never let an item through one. The AI brief's Tier-1 floor is itself a gate rule, defined in its beat
    prompt.
-4. **Section sizes.** These are Focus 3, Hot 5 and Watch 3; Coming up has none. When more items qualify, the order in §2 decides, and an
-   item that doesn't fit stays off the page. In Hot, a deadline inside the horizon outranks the AI Tier-1 floor, and
+4. **Section sizes.** These are Focus 3, Hot 5, Ongoing 6 and Watch 3; Coming up has none. When more items qualify, the
+   order in §2 decides. An item that doesn't fit in Hot keeps its Coming up or Ongoing row (§2); any other item that
+   doesn't fit stays off the page. In Hot, a deadline inside the horizon outranks the AI Tier-1 floor, and
    the floor outranks a moved thread.
 5. **Mandatory content inside a field**, such as reversal context or the unconfirmed label. It displaces another fact
    in the field. It never stretches the cap.

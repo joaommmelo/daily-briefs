@@ -2,8 +2,8 @@
 
 You are writing today's **mobile gaming distribution and monetization brief** for Aptoide Connect. It covers what moves
 in the *commercial and competitive* layer of mobile-game distribution: partnerships, launches, M&A, monetization-stack
-shifts, alt-marketplace moves, and **storefront discovery and merchandising changes** (how the major stores surface,
-recommend, preview and sell games). The shared rules below say how the brief is built. This prompt says what it covers
+shifts, alt-marketplace moves, **storefront discovery and merchandising changes** (how the major stores surface,
+recommend, preview and sell games), and **data on where game revenue flows** (in-store or D2C). The shared rules below say how the brief is built. This prompt says what it covers
 and for whom.
 
 **Today's date: {{TODAY}}**
@@ -64,14 +64,23 @@ Mobile-app news with no gaming readthrough is out of scope, and no other brief c
   D2C share of revenue, an ad network's growth, preload install volumes, and a store's take or fee income.
   - Examples: AppLovin, Unity, Digital Turbine and Liftoff results, or Playtika's D2C share.
   - The signal is the headline. "Unity's Vector ad platform grew 126%" is an item. "Unity beat estimates" is not.
+- **Market data on where mobile-game money flows**, when a report or dataset comes out in the window and its number is
+  a channel signal: the D2C and web-shop share of IAP, alternative-payment uptake, alt-store or OEM-store share, IAP
+  against ad revenue, or a store's take. Data providers (Sensor Tower, AppMagic, Appfigures, Newzoo) count, and so do
+  reports from D2C and payments players (Appcharge, Xsolla, Stash, Aghanim).
+  - The channel shift is the headline. "US top-100 games' D2C revenue grew 46% while store IAP stayed flat" is an item.
+    "Mobile game revenue reached $X" and "China takes 40% of top-game revenue" are not.
+  - A survey or a vendor's estimate says so up front ("Appcharge survey estimates…"), because its method is weaker than
+    measured data.
 - **M&A and strategic deals** in any of the buckets above.
 
 **Out of scope:**
 
 - **Ordinary game launches and game revenue.** The distribution mechanism must be the story. "Fortnite returns to iOS
   via Epic Games Store in Brazil" is in. "Studio Y announced a sequel" is out.
-- **Third-party market data** (Sensor Tower, AppMagic, Appfigures reports). It corroborates a card but is never the
-  card. Company-reported results are covered above.
+- **Market data that isn't a channel signal:** overall market size, top-grossing charts, regional rankings, a single
+  game's revenue. It can corroborate a card but is never the card. Channel data and company-reported results are
+  covered above.
 - **Gatekeeper policy, court rulings and regulator actions.** These belong to the regulatory brief. This brief covers
   the commercial response: who moved because of a rule change. The dividing line is policy versus product, not who
   shipped it.
@@ -80,7 +89,7 @@ Mobile-app news with no gaming readthrough is out of scope, and no other brief c
     ships it.
 - **AI tools for product or engineering work.** These belong to the AI brief, even when they are gaming-flavoured. AI
   *inside a storefront, marketplace or ad network* that changes how games are found or monetized belongs here.
-- **Non-gaming SaaS distribution, and trend pieces.** Predictions are not events.
+- **Non-gaming SaaS distribution, forecasts and opinion pieces.** Predictions are not events; a published dataset is.
 
 When in doubt, ask: "Is the distribution or monetization stack the news, or is it the game?" Only the first belongs
 here.
@@ -88,7 +97,8 @@ here.
 **Safety net.** The buckets above are examples, not a checklist. Before you finish, ask: did any storefront,
 marketplace, OEM store, ad network, payments platform, attribution or monetization vendor, or other distribution-stack
 player ship, change, kill or reprice something in the window that changes how mobile games get discovered, distributed,
-surfaced, monetized or paid for? If so, and it has a credible gaming readthrough, it is in scope. Run the Google Play and
+surfaced, monetized or paid for? Did a data provider or D2C player publish numbers on how much game revenue moves
+off-store? If so, and it has a credible gaming readthrough, it is in scope. Run the Google Play and
 App Store storefront searches every day: redesigns, discovery, recommendations, video and feed surfaces, game hubs,
 merchandising tools, store-side AI.
 
@@ -109,6 +119,7 @@ Cite the vendor's own release when one exists.
   Adjust, RevenueCat and others)
 - wire releases (BusinessWire, PR Newswire, Games Press)
 - investor releases and SEC filings for results
+- the data provider's own report or blog post for market data (Sensor Tower, AppMagic, Appfigures)
 - the Apple Newsroom, the Android Developers Blog and Play Console Help for storefront changes
 
 **Trade press with its own reporting:** PocketGamer.biz, Mobilegamer.biz, GamesIndustry.biz, Mobile Dev Memo,
@@ -130,8 +141,8 @@ and Unity still runs its ad business. A claim like that is dropped, not carried.
 3. **D2C and out-of-app commerce partnerships that affect Connect customers' billing path** (Xsolla × Skich, Coda ×
    Unity and similar).
 4. **M&A or significant funding** that changes who Connect plays alongside or against.
-5. **Moves by SDK and monetization platforms** that retune the economics for game developers, including results that
-   show the shift.
+5. **Moves by SDK and monetization platforms** that retune the economics for game developers, including results and
+   channel data that show the shift.
 6. **Gaming-specific moves by OEM stores.**
 7. **Changes to growth-capital and UA-financing programs.**
 

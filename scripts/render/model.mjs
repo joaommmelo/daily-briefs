@@ -13,6 +13,7 @@
  *   news[]       { id, date, chips: [key], title, gloss, what, whyYou, source }
  *   hot[]        { id, status, deadline|null, when|null, title, gloss?, what, where, impact | now, next, source }
  *   upcoming[]   { deadline: "YYYY-MM-DD", title, source } — briefs before 2026-11-15 have no such list
+ *   ongoing[]    { status: active|pending|launching, title, lastMoved: "YYYY-MM-DD", source } — none before 2026-11-16
  *   watch[]      { topic, text, source }
  *   source       { url, publisher }
  *
@@ -37,12 +38,16 @@ const WINDOW_DAYS = 7;
 // A deadline this close is imminent (prompts/shared-rules.md §5); a Coming up row takes its tone from it.
 const IMMINENT_DAYS = 14;
 
+// An Ongoing thread is open and quiet: in progress, awaiting a decision, or announced and not yet started.
+const ONGOING_STATUSES = ["active", "pending", "launching"];
+
 // The caps the prompts give the writer (prompts/shared-rules.md §4), per section and field.
 const WORD_CAPS = {
   focus: { title: 10, callout: 20, what: 20, where: 6, now: 15, next: 12 },
   news: { title: 10, gloss: 12, what: 20, whyYou: 18 },
   hot: { title: 10, gloss: 12, what: 20, where: 6, when: 4, now: 15, impact: 15, next: 12 },
   upcoming: { title: 10 },
+  ongoing: { title: 10 },
   watch: { text: 20 },
   summary: { title: 8, gloss: 10 },
 };
@@ -151,6 +156,22 @@ class Problems {
     }
     if (daysBetween(briefDate, row.deadline) < 0) {
       this.add(`${path}.deadline`, `${row.deadline} has already passed — report what happened in a Hot card, or drop the row`);
+    }
+  }
+
+  ongoingStatus(row, path) {
+    if (!ONGOING_STATUSES.includes(row.status)) {
+      this.add(`${path}.status`, `"${row.status}" is not one of ${ONGOING_STATUSES.join(", ")} — an Ongoing thread is open and quiet`);
+    }
+  }
+
+  lastMoved(row, briefDate, path) {
+    if (!isIsoDate(row.lastMoved)) {
+      this.add(`${path}.lastMoved`, `"${row.lastMoved}" is not a YYYY-MM-DD date — the day of the thread's last development`);
+      return;
+    }
+    if (row.lastMoved > briefDate) {
+      this.add(`${path}.lastMoved`, `${row.lastMoved} is after the brief's date — it is the last development, not the next`);
     }
   }
 
@@ -266,10 +287,18 @@ function contractProblems(kind, fileDate, data) {
     problems.source(item, path);
   });
 
-  upcomingRows(data, problems).forEach((row, index) => {
+  addedList(data, "upcoming", problems).forEach((row, index) => {
     const path = `upcoming[${index}]`;
     problems.text(row, "title", path);
     problems.upcomingDeadline(row, fileDate, path);
+    problems.source(row, path);
+  });
+
+  addedList(data, "ongoing", problems).forEach((row, index) => {
+    const path = `ongoing[${index}]`;
+    problems.text(row, "title", path);
+    problems.ongoingStatus(row, path);
+    problems.lastMoved(row, fileDate, path);
     problems.source(row, path);
   });
 
@@ -297,12 +326,12 @@ function contractProblems(kind, fileDate, data) {
   return problems.list;
 }
 
-/** The Coming up rows, which briefs written before the list existed (2026-11-15) leave out. */
-function upcomingRows(data, problems) {
-  if (data.upcoming === undefined) {
+/** A list the contract gained after the first briefs (upcoming, ongoing): a brief written before it leaves it out. */
+function addedList(data, key, problems) {
+  if (data[key] === undefined) {
     return [];
   }
-  return problems.items(data.upcoming, "upcoming");
+  return problems.items(data[key], key);
 }
 
 function toDeadline(iso, briefDate) {
@@ -404,6 +433,15 @@ export function buildModel(kind, data, previousDate) {
     };
   }));
 
+  // an open thread that did not move and has no date inside the horizon: one row, in the writer's order of relevance
+  const ongoing = listOf(data.ongoing).map((entry) => ({
+    section: "ongoing",
+    title: entry.title,
+    status: entry.status,
+    lastMoved: shortDate(entry.lastMoved),
+    source: entry.source,
+  }));
+
   const watch = data.watch.map((entry, index) => item({
     section: "watch",
     id: `w${String(index + 1).padStart(2, "0")}`,
@@ -433,6 +471,7 @@ export function buildModel(kind, data, previousDate) {
     news,
     hot,
     upcoming,
+    ongoing,
     watch,
     legend: config.chips.map((chip, index) => ({ label: chip.label, slot: index + 1 })),
   };

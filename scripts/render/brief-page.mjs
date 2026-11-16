@@ -1,7 +1,7 @@
 /**
  * A day's brief page (briefs/<kind>/<date>.html). One reading column: gradient
- * masthead, "Today in 30 seconds" with its Coming up deadlines, then Focus, New,
- * Hot and Watch. Each topic
+ * masthead, "Today in 30 seconds" with its Coming up and Ongoing rows, then Focus,
+ * New, Hot and Watch. Each topic
  * shows only what matters — headline, deadline/status, the line on what it means
  * for Connect, source — and keeps the rest (gloss, What / Where / Now / Next)
  * one click away under "Details". Printing opens every Details.
@@ -77,23 +77,33 @@ function quietLine(model) {
   return `<p class="tl-quiet">Nothing in scope has moved ${since}${deadlines}.</p>`;
 }
 
-function upcomingRow(row) {
-  return `<li class="up-row">
-          <div class="up-due">${dueLine(row)}</div>
-          <div class="up-main"><p class="up-title">${text(row.title)}</p>${sourceLink(row.source)}</div>
+function compactRow(meta, row) {
+  return `<li class="tl-row">
+          <div class="tl-row-meta">${meta}</div>
+          <div class="tl-row-main"><p class="tl-row-title">${text(row.title)}</p>${sourceLink(row.source)}</div>
         </li>`;
 }
 
-/** Deadlines whose thread did not move: a dated row each, so they stay on the page without a "no change" card. */
-function upcomingBlock(model) {
-  if (model.upcoming.length === 0) {
+function upcomingRow(row) {
+  return compactRow(dueLine(row), row);
+}
+
+function ongoingRow(row) {
+  return compactRow(`${statusChip(row.status)}<span class="tl-when">Last moved ${esc(row.lastMoved)}</span>`, row);
+}
+
+/**
+ * Threads that did not move keep one row each under the summary, never a "no change"
+ * card: Coming up for a deadline inside the horizon, Ongoing for an open thread with none.
+ */
+function compactList(title, tail, rows, rowMarkup) {
+  if (rows.length === 0) {
     return "";
   }
-  const tail = model.previous === null ? "" : `<span class="up-tail">No change since ${esc(model.previous)}</span>`;
-  return `<div class="upcoming">
-        <h3 class="up-h">Coming up${tail}</h3>
-        <ul class="up-list">
-        ${model.upcoming.map(upcomingRow).join("\n        ")}
+  return `<div class="tl-rows">
+        <h3 class="tl-rows-h">${title}<span class="tl-rows-tail">${esc(tail)}</span></h3>
+        <ul>
+        ${rows.map(rowMarkup).join("\n        ")}
         </ul>
       </div>`;
 }
@@ -104,7 +114,8 @@ function summaryBody(model) {
     : `<ol class="tl-list">
       ${model.summary.map(summaryLine).join("\n      ")}
       </ol>`;
-  return `${lines}${upcomingBlock(model)}`;
+  const unchanged = model.previous === null ? "No change" : `No change since ${model.previous}`;
+  return `${lines}${compactList("Coming up", unchanged, model.upcoming, upcomingRow)}${compactList("Ongoing", "Still open", model.ongoing, ongoingRow)}`;
 }
 
 function section(id, title, body) {

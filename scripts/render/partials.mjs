@@ -69,7 +69,7 @@ export function actionLine(action) {
 }
 
 /**
- * The deadline line of an item. Focus items and Coming up rows get the countdown,
+ * The deadline line of an item. Focus cards and Coming up rows get the countdown,
  * computed from the deadline; Hot items keep the brief's own wording ("Effective
  * Nov 12"), or the date when it wrote none. A card prints its status word beside
  * it, never colour alone.

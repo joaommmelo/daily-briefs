@@ -64,17 +64,20 @@ body.brief {
 .sum-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin-top: 8px; }
 .jump { font-size: var(--fs-small); font-weight: 600; color: var(--ink-2); text-decoration: none; }
 .jump:hover { color: var(--ink); text-decoration: underline; }
-.upcoming { margin-top: 4px; padding: 16px 0 6px; border-top: 1px solid var(--line-strong); }
-.up-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; color: var(--ink); font-size: var(--fs-meta); font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; }
-.up-tail { color: var(--ink-3); font-weight: 700; letter-spacing: 0.12em; }
-.up-list { margin-top: 4px; }
-.up-row { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 16px; padding: 12px 0; }
-.up-row + .up-row { border-top: 1px solid var(--line); }
-.up-due .due { flex-wrap: wrap; gap: 2px 6px; }
-.up-due .due-n { font-size: 1.35rem; }
-.up-due .due-date { margin-left: 0; padding-left: 0; border-left: 0; flex-basis: 100%; }
-.up-title { color: var(--ink); font-weight: 600; line-height: 1.4; }
-.up-main .src { margin-top: 4px; }
+/* Coming up and Ongoing: one compact row per quiet thread, under the summary lines */
+.tl-rows { margin-top: 4px; padding: 16px 0 6px; border-top: 1px solid var(--line-strong); }
+.tl-rows-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; color: var(--ink); font-size: var(--fs-meta); font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; }
+.tl-rows-tail { color: var(--ink-3); font-weight: 700; letter-spacing: 0.12em; }
+.tl-rows ul { margin-top: 4px; }
+.tl-row { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 16px; padding: 12px 0; }
+.tl-row + .tl-row { border-top: 1px solid var(--line); }
+.tl-row-meta { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding-top: 2px; }
+.tl-row-meta .status { padding: 5px 8px; border-radius: 6px; }
+.tl-row-meta .due { flex-wrap: wrap; gap: 2px 6px; }
+.tl-row-meta .due-n { font-size: 1.35rem; }
+.tl-row-meta .due-date { margin-left: 0; padding-left: 0; border-left: 0; flex-basis: 100%; }
+.tl-row-title { color: var(--ink); font-weight: 600; line-height: 1.4; }
+.tl-row-main .src { margin-top: 4px; }
 
 /* ---------- sections ---------- */
 .sec { margin-top: 56px; scroll-margin-top: 16px; }
@@ -170,8 +173,9 @@ details.more > summary:hover { color: var(--ink); }
   .tldr { padding: 18px 16px 6px; border-radius: 18px; }
   .tl-line { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .tl-meta { flex-direction: row; align-items: center; gap: 10px; padding-top: 0; }
-  .up-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
-  .up-due .due-date { flex-basis: auto; margin-left: 4px; padding-left: 10px; border-left: 1px solid var(--line-strong); }
+  .tl-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .tl-row-meta { flex-direction: row; align-items: center; gap: 10px; padding-top: 0; }
+  .tl-row-meta .due-date { flex-basis: auto; margin-left: 4px; padding-left: 10px; border-left: 1px solid var(--line-strong); }
   .facts { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .item--focus { padding: 18px 16px; border-radius: 16px; }
   .sheet > .item, .watch-item { padding: 18px 16px; }
@@ -185,5 +189,5 @@ details.more > summary:hover { color: var(--ink); }
   .masthead { padding-bottom: 32px; }
   .column { margin-top: 16px; }
   .item--focus { animation: none; }
-  .item, .tl-line, .up-row { break-inside: avoid; }
+  .item, .tl-line, .tl-row { break-inside: avoid; }
 }

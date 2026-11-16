@@ -58,7 +58,7 @@ function carriedLines(briefs, today) {
   const { start } = newsWindow(today);
   return briefs
     .filter((brief) => brief.date >= start)
-    .flatMap(({ date, data }) => [...data.focus, ...data.news, ...data.hot, ...(data.upcoming ?? []), ...data.watch]
+    .flatMap(({ date, data }) => [...data.focus, ...data.news, ...data.hot, ...(data.upcoming ?? []), ...(data.ongoing ?? []), ...data.watch]
       .map((item) => `- ${date} · ${item.title ?? item.topic} · ${item.source.url}`));
 }
 
@@ -75,7 +75,7 @@ async function composePrompt(kind, today, earlier) {
   const carried = carriedLines(earlier.slice(1), today);
   const recent = carried.length === 0
     ? []
-    : [`## Also carried by the other briefs of the last 7 days\n\nA late catch is none of these.\n\n${carried.join("\n")}`];
+    : [`## Also carried by the other briefs of the last 7 days\n\nA late catch is none of these. A thread here that is still open, or whose deadline is still ahead, and that the previous brief dropped without saying it resolved, goes back on the page (shared rules §1).\n\n${carried.join("\n")}`];
   return [
     ...rules.map((text) => text.replaceAll("{{TODAY}}", today)),
     baseline,

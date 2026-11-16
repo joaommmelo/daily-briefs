@@ -41,7 +41,7 @@ Spawn **one subagent per kind**, all in the same message so they run in parallel
 >    - `<beat prompt>`: what to cover and for whom, the horizon, and the research budget.
 >    - `prompts/shared-rules.md`: how every brief is built, the sources rules, the word caps and the JSON format.
 >    - The previous brief, `briefs/<kind>/<previous date>.json`. It is your baseline (shared rules §1). If there is no previous brief, say so.
->    - The other briefs of the last 7 days, in `briefs/<kind>/`. Check them before you list a late catch, so it isn't a repeat.
+>    - The other briefs of the last 7 days, in `briefs/<kind>/`. Check them before you list a late catch, so it isn't a repeat, and to bring back any open thread or future deadline that fell off the page (shared rules §1).
 >
 >    Read `{{TODAY}}` as <date> wherever it appears.
 > 2. **Research within the beat's budget.** Open the beat's primary pages first with WebFetch, then search with WebSearch. Count your searches.
@@ -49,7 +49,7 @@ Spawn **one subagent per kind**, all in the same message so they run in parallel
 > 4. **Run `npm run check -- briefs/<kind>/<date>.json`.** Fix every problem it reports and run it again, until it prints `ok`. The check enforces the contract, the word caps, the New window, and no repeat of an earlier brief's New item.
 > 5. **Reply in under 150 words** with:
 >    - the number of searches run and pages opened
->    - item counts for Focus, New, Hot, Coming up and Watch
+>    - item counts for Focus, New, Hot, Coming up, Ongoing and Watch
 >    - 3–5 one-line highlights
 >    - each thread from the previous brief that you dropped, with the reason in one line
 
