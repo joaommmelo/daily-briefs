@@ -1,0 +1,134 @@
+{
+  "date": "2026-11-16",
+  "generatedAt": "2026-11-16T06:00:00Z",
+  "summary": [
+    {
+      "target": "h01",
+      "status": "live",
+      "title": "Gemini 4 Carbon undercuts Claude on price",
+      "gloss": "Google's frontier model, $2/$10 until Nov 30.",
+      "when": "Dec 1"
+    },
+    {
+      "target": "h02",
+      "status": "live",
+      "title": "Gemini 4 Hydrogen is Google's free fast tier",
+      "gloss": "GA since Nov 12 at $1.50/$7.50 per MTok."
+    },
+    {
+      "target": "h03",
+      "status": "live",
+      "title": "Claude Meetings takes notes in Google Meet",
+      "gloss": "Beta for Team and Enterprise since Nov 12."
+    },
+    {
+      "target": "h04",
+      "status": "live",
+      "title": "Claude Fable 5.2 leads coding benchmarks",
+      "gloss": "Anthropic's top coding model at $8/$40."
+    }
+  ],
+  "focus": [],
+  "news": [],
+  "hot": [
+    {
+      "id": "h01",
+      "status": "live",
+      "deadline": "2026-12-01",
+      "when": "Dec 1 · 15d",
+      "title": "Gemini 4 Carbon is Google's new frontier model",
+      "gloss": null,
+      "what": "Google made Gemini 4 Carbon (`gemini-4-carbon`) generally available Nov 10 for demanding coding and research at $2/$10 per MTok.",
+      "where": "Google · Gemini API + AI Studio",
+      "impact": "No change since Nov 15; intro $2/$10 undercuts Claude Fable's $8/$40, Ultra-only in app.",
+      "next": "Intro pricing ends Nov 30; rates double to $4/$20 on Dec 1.",
+      "source": {
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/",
+        "publisher": "Google"
+      }
+    },
+    {
+      "id": "h02",
+      "status": "live",
+      "deadline": null,
+      "when": null,
+      "title": "Gemini 4 Hydrogen is Google's free fast tier",
+      "gloss": null,
+      "what": "Google made Gemini 4 Hydrogen (`gemini-4-hydrogen`) generally available Nov 12 at $1.50/$7.50 per MTok, with 1M context.",
+      "where": "Google · Gemini API + app",
+      "impact": "No change since Nov 15; reaches free users via auto selection and Search.",
+      "next": "No price change or wider rollout announced yet.",
+      "source": {
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/",
+        "publisher": "Google"
+      }
+    },
+    {
+      "id": "h03",
+      "status": "live",
+      "deadline": null,
+      "when": null,
+      "title": "Claude Meetings takes notes in Google Meet calls",
+      "gloss": null,
+      "what": "Anthropic launched Claude Meetings beta Nov 12; Claude joins Google Meet, takes notes and builds docs, whiteboards and slides.",
+      "where": "Anthropic · Claude + Desktop",
+      "impact": "No change since Nov 15; beta on Team and Enterprise, Google Meet only.",
+      "next": "No wider rollout or Pro-tier date announced yet.",
+      "source": {
+        "url": "https://support.claude.com/en/articles/12138966-release-notes",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "id": "h04",
+      "status": "live",
+      "deadline": null,
+      "when": null,
+      "title": "Claude Fable 5.2 leads coding benchmarks at $8/$40",
+      "gloss": null,
+      "what": "Anthropic shipped Fable 5.2 and vetted-tier Mythos 5.2 on Nov 9; Fable leads agentic-coding benchmark FrontierSWE v2 at 69.9%.",
+      "where": "Anthropic · API + Claude Code",
+      "impact": "No change since Nov 15; $8/$40, fast mode $16/$80, default Fable in Claude Code.",
+      "next": "Independent benchmark numbers still pending after launch.",
+      "source": {
+        "url": "https://www.anthropic.com/news/claude-fable-and-mythos-5-2",
+        "publisher": "Anthropic"
+      }
+    }
+  ],
+  "upcoming": [
+    {
+      "deadline": "2026-11-30",
+      "title": "Claude Sonnet 4.5 retires from the Claude API",
+      "source": {
+        "url": "https://platform.claude.com/docs/en/release-notes/overview",
+        "publisher": "Claude Platform release notes"
+      }
+    },
+    {
+      "deadline": "2026-11-30",
+      "title": "Claude Code drops Opus 4.8 fast mode",
+      "source": {
+        "url": "https://code.claude.com/docs/en/changelog",
+        "publisher": "Claude Code changelog"
+      }
+    },
+    {
+      "deadline": "2026-12-11",
+      "title": "OpenAI removes o3 and GPT-5 API snapshots",
+      "source": {
+        "url": "https://developers.openai.com/api/docs/deprecations.md",
+        "publisher": "OpenAI"
+      }
+    },
+    {
+      "deadline": "2026-12-14",
+      "title": "GitHub Copilot retires six models across all surfaces",
+      "source": {
+        "url": "https://github.blog/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december/",
+        "publisher": "GitHub Changelog"
+      }
+    }
+  ],
+  "watch": []
+}

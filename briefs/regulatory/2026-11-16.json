@@ -1,0 +1,74 @@
+{
+  "date": "2026-11-16",
+  "generatedAt": "2026-11-16T06:30:00Z",
+  "summary": [
+    {
+      "target": "f01",
+      "status": "live",
+      "title": "Apple's dating 18+ declarations now live",
+      "gloss": "Dating and companion apps forced to 18+ minimum."
+    }
+  ],
+  "focus": [
+    {
+      "id": "f01",
+      "status": "live",
+      "deadline": "2027-01-12",
+      "title": "Apple's dating and companion 18+ declarations go live today",
+      "callout": "From Nov 16, Developer Console submissions without Apple's dating and location declarations are rejected downstream in App Store Connect.",
+      "what": "Apple's App Store Connect added dating, virtual-companion and shared-location declarations today, forcing a minimum 18+ rating on dating apps.",
+      "where": "Apple · App Store Connect",
+      "now": "Declarations went live today; app updates now require them, or the submission is blocked.",
+      "next": "All apps must complete the declarations by January 12, 2027.",
+      "source": {
+        "url": "https://developer.apple.com/news/?id=yxkh08us",
+        "publisher": "Apple Developer"
+      }
+    }
+  ],
+  "news": [],
+  "hot": [],
+  "upcoming": [
+    {
+      "deadline": "2026-12-01",
+      "title": "India's Supreme Court resumes the Play billing opt-out hearing",
+      "source": {
+        "url": "https://www.business-standard.com/s/2gAhxOM",
+        "publisher": "Business Standard"
+      }
+    },
+    {
+      "deadline": "2026-12-16",
+      "title": "Federal Court hears Apple's stay bid on iOS-opening orders",
+      "source": {
+        "url": "https://www.mlex.com/mlex/antitrust/articles/2541610",
+        "publisher": "MLex"
+      }
+    },
+    {
+      "deadline": "2026-12-31",
+      "title": "Google's external-payment rollout for South Korea is due",
+      "source": {
+        "url": "https://www.koreaherald.com/article/10918101",
+        "publisher": "Korea Herald"
+      }
+    },
+    {
+      "deadline": "2026-12-31",
+      "title": "EU member states should each offer an age-verification app",
+      "source": {
+        "url": "https://digital-strategy.ec.europa.eu/en/news/commission-urges-member-states-rollout-eu-age-verification-app",
+        "publisher": "European Commission"
+      }
+    },
+    {
+      "deadline": "2027-01-11",
+      "title": "Supreme Court hears Apple's App Store contempt appeal",
+      "source": {
+        "url": "https://news.bloomberglaw.com/us-law-week/supreme-court-to-hear-apple-appeal-over-epic-app-store-fees",
+        "publisher": "Bloomberg Law"
+      }
+    }
+  ],
+  "watch": []
+}
