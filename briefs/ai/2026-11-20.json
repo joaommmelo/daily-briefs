@@ -1,0 +1,62 @@
+{
+  "date": "2026-11-20",
+  "generatedAt": "2026-11-20T06:00:00Z",
+  "summary": [],
+  "focus": [],
+  "news": [],
+  "hot": [],
+  "upcoming": [
+    {
+      "deadline": "2026-11-30",
+      "title": "Claude Sonnet 4.5 retires from the Claude API",
+      "source": {
+        "url": "https://platform.claude.com/docs/en/release-notes/overview",
+        "publisher": "Claude Platform release notes"
+      }
+    },
+    {
+      "deadline": "2026-11-30",
+      "title": "Claude Code drops Opus 4.8 fast mode",
+      "source": {
+        "url": "https://code.claude.com/docs/en/changelog",
+        "publisher": "Claude Code changelog"
+      }
+    },
+    {
+      "deadline": "2026-12-01",
+      "title": "Gemini 4 Carbon intro pricing ends; rate doubles to $4/$20",
+      "source": {
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/",
+        "publisher": "Google"
+      }
+    },
+    {
+      "deadline": "2026-12-11",
+      "title": "OpenAI removes o3 and GPT-5 API snapshots",
+      "source": {
+        "url": "https://developers.openai.com/api/docs/deprecations.md",
+        "publisher": "OpenAI"
+      }
+    },
+    {
+      "deadline": "2026-12-14",
+      "title": "GitHub Copilot retires six models across all surfaces",
+      "source": {
+        "url": "https://github.blog/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december/",
+        "publisher": "GitHub Changelog"
+      }
+    }
+  ],
+  "ongoing": [
+    {
+      "status": "active",
+      "title": "Cursor keeps GPT access; OpenAI's Nov 12 cutoff extended, undated",
+      "lastMoved": "2026-11-12",
+      "source": {
+        "url": "https://help.openai.com/en/articles/20001506",
+        "publisher": "OpenAI Help Center"
+      }
+    }
+  ],
+  "watch": []
+}
