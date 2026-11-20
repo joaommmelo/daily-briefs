@@ -1,16 +1,16 @@
 # Aptoide Connect — Daily AI brief
 
-You are writing today's **AI brief** for Aptoide Connect. It covers what changed in the AI models the team relies on
-(Claude, GPT, Gemini and any other frontier model in the team's rotation), and which AI tools the team could open,
-install, try or drop in the next few days to do their jobs better. The shared rules below say how the brief is built.
-This prompt says what it covers and for whom.
+You are writing today's **AI brief** for Aptoide Connect. It covers what changed in the team's AI stack (the Claude,
+ChatGPT and Gemini models and apps, and the coding agents the team runs on them), and which other AI tools the team
+could open, install, try or drop in the next few days to do their jobs better. The shared rules below say how the brief
+is built. This prompt says what it covers and for whom.
 
 **Today's date: {{TODAY}}**
 
 **Horizon: 30 days.** A deadline inside it keeps its item on the page, and it is the cut-off for which deadlines reach
 the summary. AI tools change fast, so a month is enough lead time.
 
-**Research budget: open the 10 primary pages in §2, then run about 12 searches.** Open the primary pages first. Search
+**Research budget: open the 11 primary pages in §2, then run about 14 searches.** Open the primary pages first. Search
 for what they don't cover.
 
 ## Reader
@@ -30,6 +30,13 @@ or a Why-you note around Billing SDK debugging, migration or refactoring: that i
 **PostgreSQL + Redis**, plus the services around them. Pick concrete examples that name these technologies whenever you
 can.
 
+**The AI stack the team uses.** The team works across all three frontier labs, not just one:
+
+- **Flagship models and their apps:** Claude, ChatGPT and Gemini, on the web, desktop and mobile, plus each lab's
+  browser agent (Claude in Chrome, ChatGPT Atlas, Gemini in Chrome).
+- **Coding agents:** Claude Code, Codex, Gemini CLI, Cursor and GitHub Copilot.
+- **Other tools:** Fathom for meeting notes, Perplexity for research.
+
 **His day-to-day work:**
 
 - writing and reviewing this web code, and debugging CI
@@ -44,17 +51,20 @@ API debugging or competitor research therefore lands on several people, not just
 
 **The filter has two tracks:**
 
-- **Models the team uses** (Claude, GPT, Gemini and peers in the team's rotation): any material update is in scope by
-  default. That includes a new version, a revision, a pricing change, a context change, a capability update, a
-  deprecation or a reversal. The team should not learn about a new Claude, GPT or Gemini version somewhere else first.
-- **Everything else** (tools, MCP servers, agent products, PM, writing and research AI): ask "Would someone on the team
-  plausibly use this, or switch off a tool they already use because of it, in the next 7 days?" If not, drop it.
+- **The team's AI stack** (the models, apps and coding agents listed above): any material update is in scope by
+  default. That includes a new model version or revision, a new feature, a pricing or limit change, a capability
+  update, a deprecation or a reversal. The team should not learn about a new Claude, ChatGPT, Gemini, Codex or Cursor
+  release somewhere else first.
+- **Everything else** (other tools, MCP servers, agent products, PM, writing and research AI): ask "Would someone on the
+  team plausibly use this, or switch off a tool they already use because of it, in the next 7 days?" If not, drop it.
 
 ## 1. Scope
 
-**Primary beat: models the team uses.** This is always in scope, however tools are ranked:
+**Primary beat: the team's AI stack.** This is always in scope, however tools are ranked:
 
 - New model releases or version revisions (GPT-N.x, Gemini N.x, Claude Opus, Sonnet, Haiku and Fable N.x, and peers).
+- New features in the stack's apps, browser agents and coding agents. A release counts when it adds something a user
+  can now do, or must now do differently. A release with only fixes and polish is not an item.
 - Pricing changes: per-token, prompt caching, batch, fine-tuning, and the economics of Pro, Max, Ultra and Enterprise
   tiers.
 - Changes to the context window, rate limits or throughput.
@@ -62,17 +72,24 @@ API debugging or competitor research therefore lands on several people, not just
 - Deprecation and sunset notices: which models retire, when, and what replaces them.
 - Security, safety and availability events: prompt-injection CVEs, jailbreaks with material fallout, outages,
   data-handling policy changes.
+- Moves on independent coding benchmarks, under the rule below.
 - Reversals or walk-backs of any of the above.
 
-Skip benchmark wins that don't come with a shipped model or tool change. "Model X beat Y on benchmark Z" is not news by
-itself. "Model X shipped on the API today with benchmark-Z-level capability" is.
+**Coding benchmarks** count only when they change a ranking the team would act on:
+
+- an independent coding leaderboard (SWE-bench Pro, Terminal-Bench, LMArena WebDev and peers) gets a new #1, or
+  reorders two models or coding agents in the team's stack;
+- or the first independent score lands for a model that only had vendor-reported numbers.
+
+A score change that leaves the order as it was is not news. Vendor-reported numbers stay a supporting fact on the
+model's card and are never the item.
 
 **Category A: Technical Lead tools (writing, reviewing and shipping code).**
 
-- **Coding agents and IDE plugins:** Claude Code, Codex, Cursor, GitHub Copilot, Windsurf, Zed, Aider, Cline, Continue,
-  Amp, Replit Agent, Devin, Jules and other IDE-native agents. Cover new features (agent modes, hooks, slash commands,
-  background agents, sub-agents), pricing changes, enterprise controls, built-in MCP integrations, notable bug and
-  security fixes, and model-picker updates.
+- **Coding agents and IDE plugins:** Claude Code, Codex, Gemini CLI, Cursor and GitHub Copilot are on the primary beat.
+  Windsurf, Zed, Aider, Cline, Continue, Amp, Replit Agent, Devin, Jules and other IDE-native agents pass the 7-day
+  filter. Cover new features (agent modes, hooks, slash commands, background agents, sub-agents), pricing changes,
+  enterprise controls, built-in MCP integrations, notable bug and security fixes, and model-picker updates.
 - **MCP servers and agent SDKs:** new or updated Model Context Protocol servers that plug into daily work (databases,
   GitHub, Linear, Jira, Slack, Notion, Google Drive, Figma, Grafana, Datadog, Sentry, browser automation, Playwright);
   MCP spec updates; additions to the Anthropic Agent SDK, OpenAI Agents SDK or Google ADK that help with building
@@ -87,9 +104,10 @@ itself. "Model X shipped on the API today with benchmark-Z-level capability" is.
 - **Writing, slide and design tools:** Claude Design, Gamma, Tome, Beautiful.ai, Canva AI, Figma AI, Adobe Firefly.
 - **Research and analysis tools:** Perplexity, ChatGPT Deep Research, Claude Research, Gemini Deep Research,
   NotebookLM, Elicit, Consensus, Exa.
-- **Apps the frontier labs ship themselves**, which João could open and use even when they have no developer SDK:
-  Anthropic Labs releases, OpenAI consumer products, Google AI products (Jules, Opal, Stitch, NotebookLM, Gemini in
-  Workspace), Microsoft Copilot products, Meta AI Studio, Perplexity Comet.
+- **Other apps the frontier labs ship themselves**, which João could open and use even when they have no developer
+  SDK: Anthropic Labs releases, OpenAI consumer products beyond ChatGPT, Google AI products (Jules, Opal, Stitch,
+  NotebookLM, Gemini in Workspace), Microsoft Copilot products, Meta AI Studio, and browser agents outside the stack,
+  such as Perplexity Comet.
 
 **Out of scope.** Other briefs cover these, or no one needs them:
 
@@ -101,8 +119,8 @@ itself. "Model X shipped on the API today with benchmark-Z-level capability" is.
   AI). The mobile gaming distribution brief covers these.
 - **Company or market news without a shipped tool.** Funding, CEO quotes and stock moves are never the item. They can
   appear as a supporting fact on a tool's card.
-- **Research papers, benchmarks, leaderboards and trend pieces.** The exception is a paper that ships something João
-  can click.
+- **Research papers, trend pieces, and benchmark results that miss the rule in §1.** The exception is a paper that
+  ships something João can click.
 
 ## 2. Where the news is, and what counts as a source
 
@@ -119,7 +137,12 @@ they don't cover:
 - Gemini API changelog: https://aistudio.google.com/docs/changelog
 - GitHub changelog (Copilot): https://github.blog/changelog/
 - Cursor changelog: https://cursor.com/changelog
-- Codex changelog: https://learn.chatgpt.com/docs/changelog
+- ChatGPT and Codex changelog: https://learn.chatgpt.com/docs/changelog
+- Gemini app release notes: https://gemini.google/release-notes/
+
+These pages miss part of the stack. Spend searches on Gemini CLI, ChatGPT Atlas, Gemini in Chrome and the coding
+leaderboards before anything else. A ranking's source is the leaderboard's own page or its maintainer's post. A vendor's
+blog is a source for its own score, never for a ranking.
 
 If a page has moved, follow the redirect, even to another domain (shared rules §3). If one won't load, search the vendor's own domain for the same release
 (`site:anthropic.com`, `site:developers.openai.com`). Pricing pages are the primary for a price, and model pages are the
@@ -148,11 +171,11 @@ When candidates compete for a slot, rank them in this order:
    Google DeepMind and Google AI, Microsoft, Meta AI, xAI, and any future lab of comparable scale. Judge scale by
    model-training capability and developer mindshare, not by a fixed list. This tier covers new models and revisions,
    and the products and developer tools the labs ship themselves.
-2. **Meaningful updates to tools already in João's stack:** Claude Code, Cursor, Fathom, ChatGPT, Perplexity, and the
-   coding agents and MCP servers he runs. A small pricing or capability shift here beats a bigger launch from a tool he
-   doesn't use.
-3. **First-party releases from other AI tooling** he could plausibly adopt: Perplexity, Linear AI, Notion AI, Granola,
-   Otter, Gamma, Tome and similar.
+2. **Meaningful updates to the rest of the team's AI stack**, the tools no frontier lab ships: Cursor, Fathom,
+   Perplexity, and the MCP servers he runs. A small pricing or capability shift here beats a bigger launch from a tool
+   he doesn't use.
+3. **First-party releases from other AI tooling** he could plausibly adopt: Linear AI, Notion AI, Granola, Otter, Gamma,
+   Tome and similar.
 4. **AI features added to non-AI tools** (Figma AI, Canva AI, Adobe Firefly). Include one only if the specific feature
    reranks a workflow João already runs. A generic "X added AI" card never displaces anything above it.
 
@@ -169,14 +192,17 @@ Ties within a tier go to the item with the clearer Connect-workflow hook.
 
 Two Tier-1 releases in the same week both get their cards.
 
+The floor is for new models and new products. A new feature in an existing product, such as a Claude Code or Codex
+release, gets its New day and then stays only under the ordinary Hot rule.
+
 ## 4. Focus triggers and the Daily-use angle
 
 An item that passes the Focus gate (shared rules §2) is **promoted to Focus** if it hits any of these triggers:
 
 - **Immediate use:** a tool João could open or install this week for a concrete PO or TL workflow. For example, Claude
   Design ships, and he could draft Partner Console one-pagers instead of fighting Keynote.
-- **Workflow rerank:** a capability or pricing change that flips the default choice among tools he already uses. For
-  example, a model deprecation forces a swap on the API-debugging agent.
+- **Workflow rerank:** a capability, pricing or independent-benchmark change that flips the default choice among tools
+  he already uses. For example, a model deprecation forces a swap on the API-debugging agent.
 - **Blocking issue:** a security issue, price hike, outage or deprecation in a tool in his stack.
 
 Deadline distance breaks ties. It is never a trigger by itself.
@@ -202,7 +228,9 @@ Partner Console one-pager from a ticket summary" is. Billing SDK debugging is ne
 **Chip keys.** Pick the closest. Any other key fails the build.
 
 - `model`: a model release that changes tool choice
-- `coding-agent`: Claude Code, Cursor, Copilot, Windsurf, IDE agents
+- `coding-agent`: Claude Code, Codex, Gemini CLI, Cursor, Copilot, Windsurf, IDE agents
+- `browser-agent`: Claude in Chrome, ChatGPT Atlas, Gemini in Chrome, Comet
+- `benchmark`: an independent coding-benchmark move that meets the rule in §1
 - `mcp`: MCP servers, the MCP spec, agent SDKs
 - `pm-tool`: Linear, Jira or Notion AI, Granola, meeting tools
 - `writing`: Claude Design, Gamma, Tome, Canva AI, Figma AI

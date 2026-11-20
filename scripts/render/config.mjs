@@ -71,6 +71,8 @@ export const KINDS = {
       { key: "research-tools", label: "Research" },
       { key: "pricing", label: "Pricing" },
       { key: "security", label: "Security" },
+      { key: "browser-agent", label: "Browser agent" },
+      { key: "benchmark", label: "Benchmark" },
     ],
   },
   "mobile-distribution": {
