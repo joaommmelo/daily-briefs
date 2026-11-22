@@ -1,0 +1,109 @@
+{
+  "date": "2026-11-22",
+  "generatedAt": "2026-11-22T06:00:00Z",
+  "summary": [
+    {
+      "target": "f01",
+      "status": "new",
+      "title": "OpenAI ships GPT-6.2 Astra and Sol",
+      "gloss": "Frontier and efficient models, live in Codex.",
+      "when": "New"
+    },
+    {
+      "target": "h01",
+      "status": "active",
+      "title": "Claude computer use in beta",
+      "gloss": "Operate desktop apps; beta for Team, Enterprise."
+    }
+  ],
+  "focus": [
+    {
+      "id": "f01",
+      "status": "new",
+      "deadline": null,
+      "title": "OpenAI ships GPT-6.2 Astra and Sol in ChatGPT, Codex",
+      "callout": "New frontier coding model for your hardest tasks, live in Codex and the API; worth retrying Codex this week.",
+      "what": "OpenAI released GPT-6.2 Astra and Sol on Nov 17 in ChatGPT Work, Codex and the API.",
+      "where": "OpenAI · ChatGPT, Codex, API",
+      "now": "Astra costs $8/$40 per MTok, Sol $2/$10; both on paid ChatGPT and Codex tiers.",
+      "next": "Independent coding-benchmark scores not yet published.",
+      "source": {
+        "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol",
+        "publisher": "OpenAI"
+      }
+    }
+  ],
+  "news": [],
+  "hot": [
+    {
+      "id": "h01",
+      "status": "active",
+      "deadline": null,
+      "when": null,
+      "title": "Claude computer use in beta for Team, Enterprise",
+      "gloss": null,
+      "what": "Anthropic launched computer use in beta Nov 20; Claude sees your screen and works in desktop apps you allow.",
+      "where": "Anthropic · Claude Desktop, web, mobile",
+      "impact": "No change since Nov 21; beta on Team and Enterprise, rolling out gradually.",
+      "next": "No Pro, Max or consumer rollout date announced yet.",
+      "source": {
+        "url": "https://support.claude.com/en/articles/12138966-release-notes",
+        "publisher": "Claude apps release notes"
+      }
+    }
+  ],
+  "upcoming": [
+    {
+      "deadline": "2026-11-30",
+      "title": "Claude Sonnet 4.5 retires from the Claude API",
+      "source": {
+        "url": "https://platform.claude.com/docs/en/release-notes/overview",
+        "publisher": "Claude Platform release notes"
+      }
+    },
+    {
+      "deadline": "2026-11-30",
+      "title": "Opus 4.8 fast mode removed from the Claude API",
+      "source": {
+        "url": "https://platform.claude.com/docs/en/release-notes/overview",
+        "publisher": "Claude Platform release notes"
+      }
+    },
+    {
+      "deadline": "2026-12-01",
+      "title": "Gemini 4 Carbon intro pricing ends; rate doubles to $4/$20",
+      "source": {
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/",
+        "publisher": "Google"
+      }
+    },
+    {
+      "deadline": "2026-12-11",
+      "title": "OpenAI removes o3 and GPT-5 API snapshots",
+      "source": {
+        "url": "https://developers.openai.com/api/docs/deprecations.md",
+        "publisher": "OpenAI"
+      }
+    },
+    {
+      "deadline": "2026-12-14",
+      "title": "GitHub Copilot retires six models across all surfaces",
+      "source": {
+        "url": "https://github.blog/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december/",
+        "publisher": "GitHub Changelog"
+      }
+    }
+  ],
+  "ongoing": [
+    {
+      "status": "active",
+      "title": "Cursor keeps GPT access; OpenAI's Nov 12 cutoff extended, undated",
+      "lastMoved": "2026-11-12",
+      "source": {
+        "url": "https://help.openai.com/en/articles/20001506",
+        "publisher": "OpenAI Help Center"
+      }
+    }
+  ],
+  "watch": []
+}
