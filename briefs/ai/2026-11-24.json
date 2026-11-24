@@ -1,0 +1,139 @@
+{
+  "date": "2026-11-24",
+  "generatedAt": "2026-11-24T06:00:00Z",
+  "summary": [
+    {
+      "target": "f01",
+      "status": "new",
+      "title": "Google launches Gemini 4 Neon",
+      "gloss": "Cheaper fast coding model, $3/$15 per MTok.",
+      "when": "New"
+    },
+    {
+      "target": "n01",
+      "status": "new",
+      "title": "Claude Opus 4.5 deprecated",
+      "gloss": "Retires from Claude API January 22.",
+      "when": "New"
+    },
+    {
+      "target": "h01",
+      "status": "live",
+      "title": "GPT-6.2 Astra and Sol live",
+      "gloss": "Frontier and efficient models on paid tiers."
+    }
+  ],
+  "focus": [
+    {
+      "id": "f01",
+      "status": "new",
+      "deadline": null,
+      "title": "Google launches Gemini 4 Neon, cheaper coding model",
+      "callout": "A fast, cheaper coding model at $3/$15 per MTok, in the Gemini app and Copilot; worth trying this week.",
+      "what": "Google released Gemini 4 Neon on Nov 18 at $3/$15 per MTok, roughly three times faster than Gemini 4 Carbon.",
+      "where": "Google · Gemini app, API, Copilot",
+      "now": "Rolling out to Gemini AI Pro and Ultra, the paid Gemini API, and Copilot.",
+      "next": "Carbon stays Google's pick for the hardest architecture and debugging work.",
+      "source": {
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+        "publisher": "Google"
+      }
+    }
+  ],
+  "news": [
+    {
+      "id": "n01",
+      "date": "2026-11-23",
+      "chips": ["model"],
+      "title": "Anthropic deprecates Claude Opus 4.5, retiring January 22",
+      "gloss": "Older Claude flagship scheduled to leave the Claude API.",
+      "what": "Anthropic marked Claude Opus 4.5 deprecated on Nov 23; it retires from the Claude API on January 22, 2027.",
+      "whyYou": "Node/Express services calling Opus 4.5 on the Claude API must move to Opus 5.5 by January.",
+      "source": {
+        "url": "https://platform.claude.com/docs/en/release-notes/overview",
+        "publisher": "Claude Platform release notes"
+      }
+    }
+  ],
+  "hot": [
+    {
+      "id": "h01",
+      "status": "live",
+      "deadline": null,
+      "when": null,
+      "title": "OpenAI's GPT-6.2 Astra and Sol live in Codex, API",
+      "gloss": null,
+      "what": "OpenAI released GPT-6.2 Astra and Sol on Nov 17 in ChatGPT Work, Codex and the API.",
+      "where": "OpenAI · ChatGPT, Codex, API",
+      "impact": "No change since Nov 23; Astra $8/$40 per MTok, Sol $2/$10, on paid tiers.",
+      "next": "No independent coding-benchmark ranking change yet.",
+      "source": {
+        "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol",
+        "publisher": "OpenAI"
+      }
+    }
+  ],
+  "upcoming": [
+    {
+      "deadline": "2026-11-30",
+      "title": "Claude Sonnet 4.5 retires from the Claude API",
+      "source": {
+        "url": "https://platform.claude.com/docs/en/release-notes/overview",
+        "publisher": "Claude Platform release notes"
+      }
+    },
+    {
+      "deadline": "2026-11-30",
+      "title": "Opus 4.8 fast mode removed from the Claude API",
+      "source": {
+        "url": "https://platform.claude.com/docs/en/release-notes/overview",
+        "publisher": "Claude Platform release notes"
+      }
+    },
+    {
+      "deadline": "2026-12-01",
+      "title": "Gemini 4 Carbon intro pricing ends; rate doubles to $4/$20",
+      "source": {
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/",
+        "publisher": "Google"
+      }
+    },
+    {
+      "deadline": "2026-12-11",
+      "title": "OpenAI removes o3 and GPT-5 API snapshots",
+      "source": {
+        "url": "https://developers.openai.com/api/docs/deprecations.md",
+        "publisher": "OpenAI"
+      }
+    },
+    {
+      "deadline": "2026-12-14",
+      "title": "GitHub Copilot retires six models across all surfaces",
+      "source": {
+        "url": "https://github.blog/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december/",
+        "publisher": "GitHub Changelog"
+      }
+    }
+  ],
+  "ongoing": [
+    {
+      "status": "active",
+      "title": "Claude computer use beta rolling out to Team, Enterprise",
+      "lastMoved": "2026-11-20",
+      "source": {
+        "url": "https://support.claude.com/en/articles/12138966-release-notes",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Cursor keeps GPT access; OpenAI's Nov 12 cutoff extended, undated",
+      "lastMoved": "2026-11-12",
+      "source": {
+        "url": "https://help.openai.com/en/articles/20001506",
+        "publisher": "OpenAI Help Center"
+      }
+    }
+  ],
+  "watch": []
+}
