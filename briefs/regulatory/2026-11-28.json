@@ -1,19 +1,35 @@
 {
-  "date": "2026-11-17",
-  "generatedAt": "2026-11-17T06:30:00Z",
-  "summary": [],
-  "focus": [],
-  "news": [],
-  "hot": [],
-  "upcoming": [
+  "date": "2026-11-28",
+  "generatedAt": "2026-11-28T07:30:00Z",
+  "summary": [
     {
+      "target": "f01",
+      "status": "imminent",
+      "title": "Registered app stores get one-tap installs",
+      "gloss": "Approved stores install apps outside US frictionlessly",
+      "when": "Dec 1"
+    }
+  ],
+  "focus": [
+    {
+      "id": "f01",
+      "status": "imminent",
       "deadline": "2026-12-01",
-      "title": "Google's Registered App Stores get one-tap installs outside the US",
+      "title": "Google's Registered App Stores get one-tap installs outside US",
+      "callout": "From December 1, registered app stores install apps outside US in one tap; unregistered Partner Console feeds keep sideload prompts.",
+      "what": "Google's Registered App Stores program gives approved third-party stores one-tap installs and automatic background updates outside the US.",
+      "where": "Android · registered app stores",
+      "now": "Enrollment is open; one-tap installs require Android 17 QPR2, still in beta.",
+      "next": "US availability follows later, subject to court approval.",
       "source": {
         "url": "https://developer.android.com/registered-app-stores/overview",
         "publisher": "Android Developers"
       }
-    },
+    }
+  ],
+  "news": [],
+  "hot": [],
+  "upcoming": [
     {
       "deadline": "2026-12-01",
       "title": "India's Supreme Court resumes developers' Play billing opt-out case",
@@ -32,7 +48,7 @@
     },
     {
       "deadline": "2026-12-31",
-      "title": "Google's new Play fee structure reaches Korea and Japan",
+      "title": "Google's new Play fee structure takes effect in South Korea",
       "source": {
         "url": "https://android-developers.googleblog.com/2026/03/a-new-era-for-choice-and-openness.html",
         "publisher": "Android Developers Blog"
@@ -48,10 +64,26 @@
     },
     {
       "deadline": "2027-01-01",
+      "title": "Alabama's app-store age-verification law takes effect, pending AG rules",
+      "source": {
+        "url": "https://www.fox10tv.com/2026/11/19/alabama-ag-asks-input-app-store-age-verification-rules-amid-lawsuit/",
+        "publisher": "Fox10 News"
+      }
+    },
+    {
+      "deadline": "2027-01-01",
       "title": "California's age-signal law starts; apps must request age brackets",
       "source": {
         "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1043",
         "publisher": "California Legislative Information"
+      }
+    },
+    {
+      "deadline": "2027-01-01",
+      "title": "Apple applies California sales tax to dating and SaaS apps",
+      "source": {
+        "url": "https://developer.apple.com/news/?id=4o5ie73a",
+        "publisher": "Apple Developer"
       }
     },
     {
@@ -97,15 +129,6 @@
       "source": {
         "url": "https://www.gov.uk/guidance/the-cmas-programme-of-work-across-mobile-platforms",
         "publisher": "GOV.UK"
-      }
-    },
-    {
-      "status": "pending",
-      "title": "CCIA's suit to block Alabama's app-store age law awaits ruling",
-      "lastMoved": "2026-10-28",
-      "source": {
-        "url": "https://www.mlex.com/mlex/articles/2543760",
-        "publisher": "MLex"
       }
     },
     {
