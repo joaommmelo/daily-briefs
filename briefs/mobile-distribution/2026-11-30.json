@@ -1,31 +1,9 @@
 {
-  "date": "2026-11-19",
-  "generatedAt": "2026-11-19T06:10:00Z",
-  "summary": [
-    {
-      "target": "n01",
-      "status": "new",
-      "title": "Coda and Visa sign Southeast Asia gaming deal",
-      "gloss": "Visa payments come to Coda's Codashop D2C game storefront.",
-      "when": "New"
-    }
-  ],
+  "date": "2026-11-30",
+  "generatedAt": "2026-11-30T06:35:00Z",
+  "summary": [],
   "focus": [],
-  "news": [
-    {
-      "id": "n01",
-      "date": "2026-11-17",
-      "chips": ["d2c", "mor"],
-      "title": "Coda and Visa sign five-year Southeast Asia gaming commerce deal",
-      "gloss": "Visa payments come to Coda's Codashop direct-to-consumer game storefront.",
-      "what": "Gamers across Southeast Asia can now use Visa to buy games and in-game currency through Coda's Codashop.",
-      "whyYou": "Visa rails on Codashop strengthen the out-of-app D2C channel Connect pitches its customers against store billing.",
-      "source": {
-        "url": "https://www.manilatimes.net/2026/11/17/tmt-newswire/pr-newswire/coda-and-visa-partner-to-deliver-seamless-and-trusted-gaming-commerce-across-southeast-asia/2471949",
-        "publisher": "PR Newswire"
-      }
-    }
-  ],
+  "news": [],
   "hot": [],
   "upcoming": [
     {
