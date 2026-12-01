@@ -1,19 +1,35 @@
 {
-  "date": "2026-11-20",
-  "generatedAt": "2026-11-20T06:40:00Z",
-  "summary": [],
-  "focus": [],
-  "news": [],
-  "hot": [],
-  "upcoming": [
+  "date": "2026-12-01",
+  "generatedAt": "2026-12-01T07:50:00Z",
+  "summary": [
     {
-      "deadline": "2026-12-01",
-      "title": "Google's Registered App Stores get one-tap installs outside the US",
+      "target": "f01",
+      "status": "live",
+      "title": "Registered app stores get one-tap installs",
+      "gloss": "Approved stores install apps outside US frictionlessly",
+      "when": "Dec 1"
+    }
+  ],
+  "focus": [
+    {
+      "id": "f01",
+      "status": "live",
+      "deadline": null,
+      "title": "Google's Registered App Stores get one-tap installs outside US",
+      "callout": "From December 1, registered stores get one-tap installs outside the US; unregistered Partner Console feeds keep sideload prompts.",
+      "what": "Google's Registered App Stores program activated, giving approved third-party stores one-tap installs and automatic background updates outside the US.",
+      "where": "Android · registered app stores",
+      "now": "Live since December 1, but one-tap installs still need Android 17 QPR2, in beta.",
+      "next": "US availability follows later, subject to court approval.",
       "source": {
         "url": "https://developer.android.com/registered-app-stores/overview",
         "publisher": "Android Developers"
       }
-    },
+    }
+  ],
+  "news": [],
+  "hot": [],
+  "upcoming": [
     {
       "deadline": "2026-12-01",
       "title": "India's Supreme Court resumes developers' Play billing opt-out case",
@@ -32,7 +48,7 @@
     },
     {
       "deadline": "2026-12-31",
-      "title": "Google's new Play fee structure reaches Korea and Japan",
+      "title": "Google's new Play fee structure takes effect in South Korea",
       "source": {
         "url": "https://android-developers.googleblog.com/2026/03/a-new-era-for-choice-and-openness.html",
         "publisher": "Android Developers Blog"
@@ -44,6 +60,14 @@
       "source": {
         "url": "https://digital-strategy.ec.europa.eu/en/news/commission-urges-member-states-rollout-eu-age-verification-app",
         "publisher": "European Commission"
+      }
+    },
+    {
+      "deadline": "2027-01-01",
+      "title": "Alabama's app-store age-verification law takes effect, pending AG rules",
+      "source": {
+        "url": "https://www.fox10tv.com/2026/11/19/alabama-ag-asks-input-app-store-age-verification-rules-amid-lawsuit/",
+        "publisher": "Fox10 News"
       }
     },
     {
@@ -82,11 +106,11 @@
   "ongoing": [
     {
       "status": "active",
-      "title": "Android developer verification: enforced in four markets, global 2027",
-      "lastMoved": "2026-09-30",
+      "title": "Android developer verification goes global January 2027 across seven stores",
+      "lastMoved": "2026-11-19",
       "source": {
-        "url": "https://developer.android.com/developer-verification",
-        "publisher": "Android Developers"
+        "url": "https://developer.android.com/blog/posts/android-developer-verification-2027",
+        "publisher": "Android Developers Blog"
       }
     },
     {
@@ -100,6 +124,24 @@
     },
     {
       "status": "pending",
+      "title": "Google's bid to dismiss foreign developers' Play-fee claims awaits ruling",
+      "lastMoved": "2026-11-05",
+      "source": {
+        "url": "https://www.mlex.com/mlex/articles/2546862",
+        "publisher": "MLex"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "Chile's FNE seeks $80M Apple fine, sideloading and payment remedies",
+      "lastMoved": "2026-11-27",
+      "source": {
+        "url": "https://9to5mac.com/2026/11/27/apple-faces-potential-80-million-fine-and-app-store-overhaul-in-chile/",
+        "publisher": "9to5Mac"
+      }
+    },
+    {
+      "status": "pending",
       "title": "CMA steering and NFC conduct requirements: proposed, none imposed",
       "lastMoved": "2026-10-20",
       "source": {
@@ -109,20 +151,11 @@
     },
     {
       "status": "pending",
-      "title": "CCIA's suit to block Alabama's app-store age law awaits ruling",
-      "lastMoved": "2026-10-28",
+      "title": "Epic seeks sanctions over Apple's withheld US link-out-fee documents",
+      "lastMoved": "2026-11-24",
       "source": {
-        "url": "https://www.mlex.com/mlex/articles/2543760",
-        "publisher": "MLex"
-      }
-    },
-    {
-      "status": "pending",
-      "title": "Google's bid to dismiss foreign developers' Play-fee claims awaits ruling",
-      "lastMoved": "2026-11-05",
-      "source": {
-        "url": "https://www.mlex.com/mlex/articles/2546862",
-        "publisher": "MLex"
+        "url": "https://appleinsider.com/articles/26/11/24/apple-hands-epic-less-than-1-of-required-documents-in-its-app-store-fee-fight",
+        "publisher": "AppleInsider"
       }
     }
   ],
