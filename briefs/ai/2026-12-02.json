@@ -1,0 +1,115 @@
+{
+  "date": "2026-12-02",
+  "generatedAt": "2026-12-02T06:30:00Z",
+  "summary": [
+    {
+      "target": "n01",
+      "status": "new",
+      "title": "Claude Code 2.1.334 adds scheduled tasks",
+      "gloss": "Cloud scheduled tasks, `/model` search, folder-level review.",
+      "when": "New"
+    },
+    {
+      "target": "n02",
+      "status": "new",
+      "title": "Claude Managed Agents launch on Amazon Bedrock",
+      "gloss": "AWS-run Claude agents in beta, billed via AWS.",
+      "when": "New"
+    }
+  ],
+  "focus": [],
+  "news": [
+    {
+      "id": "n01",
+      "date": "2026-12-01",
+      "chips": ["coding-agent"],
+      "title": "Claude Code 2.1.334 adds cloud scheduled tasks, `/model` search",
+      "gloss": "The coding agent's latest release, with folder-level review rules and search.",
+      "what": "Claude Code 2.1.334, on Dec 1, adds one-time and custom-frequency cloud scheduled tasks, `/model` search, and folder-level `REVIEW.md` for `/code-review`.",
+      "whyYou": "Folder-level `REVIEW.md` lets `/code-review` apply different standards to your Angular and Next.js subfolders in one repo.",
+      "source": {
+        "url": "https://code.claude.com/docs/en/changelog",
+        "publisher": "Claude Code changelog"
+      }
+    },
+    {
+      "id": "n02",
+      "date": "2026-12-01",
+      "chips": ["mcp"],
+      "title": "Claude Managed Agents launch on Amazon Bedrock in beta",
+      "gloss": "AWS-run Claude agents, billed and access-controlled through your own AWS account.",
+      "what": "Anthropic launched Claude Managed Agents for Amazon Bedrock beta Dec 1; AWS runs the service and controls access via IAM.",
+      "whyYou": "Run Claude coding or ops agents as an AWS-managed service, billed through your AWS account instead of Anthropic.",
+      "source": {
+        "url": "https://platform.claude.com/docs/en/release-notes/overview",
+        "publisher": "Claude Platform release notes"
+      }
+    }
+  ],
+  "hot": [],
+  "upcoming": [
+    {
+      "deadline": "2026-12-09",
+      "title": "Eligible Team orgs auto-enable new Claude Projects beta",
+      "source": {
+        "url": "https://support.claude.com/en/articles/12138966-release-notes",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "deadline": "2026-12-11",
+      "title": "OpenAI removes o3 and GPT-5 API snapshots",
+      "source": {
+        "url": "https://developers.openai.com/api/docs/deprecations.md",
+        "publisher": "OpenAI"
+      }
+    },
+    {
+      "deadline": "2026-12-14",
+      "title": "GitHub Copilot retires six models across all surfaces",
+      "source": {
+        "url": "https://github.blog/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december/",
+        "publisher": "GitHub Changelog"
+      }
+    }
+  ],
+  "ongoing": [
+    {
+      "status": "active",
+      "title": "Claude computer use beta rolling out to Team, Enterprise",
+      "lastMoved": "2026-11-20",
+      "source": {
+        "url": "https://support.claude.com/en/articles/12138966-release-notes",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Claude Opus 4.5 deprecated, retires from Claude API Jan 22",
+      "lastMoved": "2026-11-23",
+      "source": {
+        "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+        "publisher": "Claude model deprecations"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Claude Meetings beta takes notes in Google Meet calls",
+      "lastMoved": "2026-11-12",
+      "source": {
+        "url": "https://support.claude.com/en/articles/12138966-release-notes",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Cursor keeps GPT access; OpenAI's Nov 12 cutoff extended, undated",
+      "lastMoved": "2026-11-12",
+      "source": {
+        "url": "https://help.openai.com/en/articles/20001506",
+        "publisher": "OpenAI Help Center"
+      }
+    }
+  ],
+  "watch": []
+}
