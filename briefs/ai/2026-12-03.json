@@ -1,0 +1,134 @@
+{
+  "date": "2026-12-03",
+  "generatedAt": "2026-12-03T06:30:00Z",
+  "summary": [
+    {
+      "target": "f01",
+      "status": "imminent",
+      "title": "New Projects beta auto-enables for Team orgs",
+      "gloss": "Shared-context workspace for chats, files, research.",
+      "when": "Dec 9"
+    },
+    {
+      "target": "n01",
+      "status": "new",
+      "title": "Claude Code 2.1.335 adds MCP connectors",
+      "gloss": "Remote MCP connectors and old-model harness audit.",
+      "when": "New"
+    },
+    {
+      "target": "h01",
+      "status": "live",
+      "title": "Claude Managed Agents on Amazon Bedrock",
+      "gloss": "AWS-run Claude agents, billed via AWS.",
+      "when": "Dec 1"
+    }
+  ],
+  "focus": [
+    {
+      "id": "f01",
+      "status": "imminent",
+      "deadline": "2026-12-09",
+      "title": "Claude's new Projects beta auto-enables for Team orgs Dec 9",
+      "callout": "Groups related chats, files and research into one shared-context workspace; auto-enabled for Team orgs Dec 9, worth trying this week.",
+      "what": "New Projects beta groups related chats, files and knowledge; eligible Team orgs auto-enable Dec 9 unless owners opt out.",
+      "where": "Anthropic · Claude Team, Enterprise",
+      "now": "Owners can enable it now in settings; otherwise Team orgs default on Dec 9.",
+      "next": "Enterprise owners enable manually; no default-on date set for them.",
+      "source": {
+        "url": "https://support.claude.com/en/articles/12138966-release-notes",
+        "publisher": "Claude apps release notes"
+      }
+    }
+  ],
+  "news": [
+    {
+      "id": "n01",
+      "date": "2026-12-03",
+      "chips": ["coding-agent", "mcp"],
+      "title": "Claude Code 2.1.335 adds remote-MCP connectors and harness audit",
+      "gloss": "The coding agent's latest release, with new MCP and migration commands.",
+      "what": "Claude Code 2.1.335, Dec 3, adds remote MCP servers as claude.ai connectors and a `harness-audit` fixer for old agent code.",
+      "whyYou": "`harness-audit` finds and fixes agent code written for retired models like Sonnet 4.5 across your Node services.",
+      "source": {
+        "url": "https://code.claude.com/docs/en/changelog",
+        "publisher": "Claude Code changelog"
+      }
+    }
+  ],
+  "hot": [
+    {
+      "id": "h01",
+      "status": "live",
+      "deadline": null,
+      "when": "Beta since Dec 1",
+      "title": "Claude Managed Agents run on Amazon Bedrock in beta",
+      "gloss": "AWS-run Claude agents, billed and access-controlled via your AWS account.",
+      "what": "Anthropic launched Claude Managed Agents for Amazon Bedrock in beta Dec 1; AWS operates the service and controls access.",
+      "where": "Anthropic · Amazon Bedrock",
+      "impact": "No change since Dec 1; AWS bills usage and IAM controls access.",
+      "next": "Beta; general availability and pricing not yet announced.",
+      "source": {
+        "url": "https://platform.claude.com/docs/en/release-notes/overview",
+        "publisher": "Claude Platform release notes"
+      }
+    }
+  ],
+  "upcoming": [
+    {
+      "deadline": "2026-12-11",
+      "title": "OpenAI removes o3 and GPT-5 API snapshots",
+      "source": {
+        "url": "https://developers.openai.com/api/docs/deprecations.md",
+        "publisher": "OpenAI"
+      }
+    },
+    {
+      "deadline": "2026-12-14",
+      "title": "GitHub Copilot retires six models across all surfaces",
+      "source": {
+        "url": "https://github.blog/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december/",
+        "publisher": "GitHub Changelog"
+      }
+    }
+  ],
+  "ongoing": [
+    {
+      "status": "active",
+      "title": "Claude computer use beta rolling out to Team, Enterprise",
+      "lastMoved": "2026-11-20",
+      "source": {
+        "url": "https://support.claude.com/en/articles/12138966-release-notes",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Claude Opus 4.5 deprecated, retires from Claude API Jan 22",
+      "lastMoved": "2026-11-23",
+      "source": {
+        "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+        "publisher": "Claude model deprecations"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Claude Meetings beta takes notes in Google Meet calls",
+      "lastMoved": "2026-11-12",
+      "source": {
+        "url": "https://support.claude.com/en/articles/12138966-release-notes",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Cursor keeps GPT access; OpenAI's Nov 12 cutoff extended, undated",
+      "lastMoved": "2026-11-12",
+      "source": {
+        "url": "https://help.openai.com/en/articles/20001506",
+        "publisher": "OpenAI Help Center"
+      }
+    }
+  ],
+  "watch": []
+}
