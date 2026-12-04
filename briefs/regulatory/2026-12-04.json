@@ -1,0 +1,139 @@
+{
+  "date": "2026-12-04",
+  "generatedAt": "2026-12-04T06:00:00Z",
+  "summary": [],
+  "focus": [],
+  "news": [],
+  "hot": [],
+  "upcoming": [
+    {
+      "deadline": "2026-12-08",
+      "title": "Apple must produce withheld link-out-fee documents to Epic",
+      "source": {
+        "url": "https://9to5mac.com/2026/11/26/judge-orders-apple-to-produce-3200-documents-in-epic-games-dispute/",
+        "publisher": "9to5Mac"
+      }
+    },
+    {
+      "deadline": "2026-12-16",
+      "title": "Federal Court hears Apple's bid to pause Australia's iOS-opening orders",
+      "source": {
+        "url": "https://www.mlex.com/mlex/articles/2541610",
+        "publisher": "MLex"
+      }
+    },
+    {
+      "deadline": "2026-12-31",
+      "title": "Google's new Play fee structure takes effect in South Korea",
+      "source": {
+        "url": "https://android-developers.googleblog.com/2026/03/a-new-era-for-choice-and-openness.html",
+        "publisher": "Android Developers Blog"
+      }
+    },
+    {
+      "deadline": "2026-12-31",
+      "title": "EU member states should each offer the age-verification app",
+      "source": {
+        "url": "https://digital-strategy.ec.europa.eu/en/news/commission-urges-member-states-rollout-eu-age-verification-app",
+        "publisher": "European Commission"
+      }
+    },
+    {
+      "deadline": "2027-01-01",
+      "title": "Alabama's app-store age-verification law takes effect, pending AG rules",
+      "source": {
+        "url": "https://www.fox10tv.com/2026/11/19/alabama-ag-asks-input-app-store-age-verification-rules-amid-lawsuit/",
+        "publisher": "Fox10 News"
+      }
+    },
+    {
+      "deadline": "2027-01-01",
+      "title": "California's age-signal law starts; apps must request age brackets",
+      "source": {
+        "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1043",
+        "publisher": "California Legislative Information"
+      }
+    },
+    {
+      "deadline": "2027-01-01",
+      "title": "Apple applies California sales tax to dating and SaaS apps",
+      "source": {
+        "url": "https://developer.apple.com/news/?id=4o5ie73a",
+        "publisher": "Apple Developer"
+      }
+    },
+    {
+      "deadline": "2027-01-11",
+      "title": "Supreme Court hears oral arguments in Apple's Epic contempt appeal",
+      "source": {
+        "url": "https://9to5mac.com/2026/11/02/scotus-sets-hearing-date-for-apples-appeal-in-epic-games-case/",
+        "publisher": "9to5Mac"
+      }
+    },
+    {
+      "deadline": "2027-01-12",
+      "title": "Every iOS app must complete Apple's new age-rating declarations",
+      "source": {
+        "url": "https://developer.apple.com/news/?id=yxkh08us",
+        "publisher": "Apple Developer"
+      }
+    }
+  ],
+  "ongoing": [
+    {
+      "status": "active",
+      "title": "Registered App Stores live outside US; US awaits court approval",
+      "lastMoved": "2026-12-01",
+      "source": {
+        "url": "https://developer.android.com/registered-app-stores/overview",
+        "publisher": "Android Developers"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Android developer verification goes global January 2027 across seven stores",
+      "lastMoved": "2026-11-19",
+      "source": {
+        "url": "https://developer.android.com/blog/posts/android-developer-verification-2027",
+        "publisher": "Android Developers Blog"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "Chile's FNE seeks $80M Apple fine, sideloading and payment remedies",
+      "lastMoved": "2026-11-27",
+      "source": {
+        "url": "https://9to5mac.com/2026/11/27/apple-faces-potential-80-million-fine-and-app-store-overhaul-in-chile/",
+        "publisher": "9to5Mac"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "Korea's in-app payment order: fines issued, written decisions pending",
+      "lastMoved": "2026-10-28",
+      "source": {
+        "url": "https://www.koreaherald.com/article/10918101",
+        "publisher": "Korea Herald"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "India's Supreme Court weighs developers' Play-billing opt-out, no ruling",
+      "lastMoved": "2026-11-03",
+      "source": {
+        "url": "https://www.business-standard.com/s/2gAhxOM",
+        "publisher": "Business Standard"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "CMA steering and NFC conduct requirements: proposed, none imposed",
+      "lastMoved": "2026-10-20",
+      "source": {
+        "url": "https://www.gov.uk/guidance/the-cmas-programme-of-work-across-mobile-platforms",
+        "publisher": "GOV.UK"
+      }
+    }
+  ],
+  "watch": []
+}

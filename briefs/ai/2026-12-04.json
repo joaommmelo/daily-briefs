@@ -1,0 +1,150 @@
+{
+  "date": "2026-12-04",
+  "generatedAt": "2026-12-04T06:30:00Z",
+  "summary": [
+    {
+      "target": "f01",
+      "status": "live",
+      "title": "Claude Design moves into Claude",
+      "gloss": "Draft slides and one-pagers inside Claude.",
+      "when": "Dec 14"
+    },
+    {
+      "target": "n01",
+      "status": "new",
+      "title": "Claude Science moves into Claude",
+      "gloss": "Research and analysis tool, now in-app.",
+      "when": "New"
+    },
+    {
+      "target": "h01",
+      "status": "live",
+      "title": "Claude Managed Agents on Amazon Bedrock",
+      "gloss": "AWS-run Claude agents, billed via AWS.",
+      "when": "Dec 1"
+    }
+  ],
+  "focus": [
+    {
+      "id": "f01",
+      "status": "live",
+      "deadline": "2026-12-14",
+      "title": "Claude Design moves into the main Claude app",
+      "callout": "Draft slides and one-pagers inside Claude instead of Keynote; now built in, standalone site closes Dec 14, worth trying.",
+      "what": "Anthropic moved Claude Design into the Claude app on Dec 1; the standalone Design site closes Dec 14.",
+      "where": "Anthropic · Claude app",
+      "now": "Design is live inside Claude now; export standalone projects before the site closes.",
+      "next": "Standalone Design site closes Dec 14; move projects before then.",
+      "source": {
+        "url": "https://claude.com/changelog",
+        "publisher": "Claude apps release notes"
+      }
+    }
+  ],
+  "news": [
+    {
+      "id": "n01",
+      "date": "2026-12-02",
+      "chips": ["research-tools"],
+      "title": "Claude Science moves into Claude; standalone app closing",
+      "gloss": "Claude's research and analysis tool, now inside the main app.",
+      "what": "Anthropic is rolling out Claude Science beta inside Claude on web and desktop; the standalone Science app closes.",
+      "whyYou": "Run literature and data analysis for competitor research inside the Claude app your team already uses.",
+      "source": {
+        "url": "https://claude.com/changelog",
+        "publisher": "Claude apps release notes"
+      }
+    }
+  ],
+  "hot": [
+    {
+      "id": "h01",
+      "status": "live",
+      "deadline": null,
+      "when": "Beta since Dec 1",
+      "title": "Claude Managed Agents run on Amazon Bedrock in beta",
+      "gloss": "AWS-run Claude agents, billed and access-controlled via your AWS account.",
+      "what": "Anthropic launched Claude Managed Agents for Amazon Bedrock in beta Dec 1; AWS operates and bills the service.",
+      "where": "Anthropic · Amazon Bedrock",
+      "impact": "No change since Dec 1; AWS bills usage and IAM controls access.",
+      "next": "Still beta; general availability and pricing not yet announced.",
+      "source": {
+        "url": "https://platform.claude.com/docs/en/release-notes/overview",
+        "publisher": "Claude Platform release notes"
+      }
+    }
+  ],
+  "upcoming": [
+    {
+      "deadline": "2026-12-08",
+      "title": "Claude Sonnet 4.6 leaves the Claude app model selector",
+      "source": {
+        "url": "https://claude.com/changelog",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "deadline": "2026-12-09",
+      "title": "Eligible Team orgs auto-enable the new Claude Projects beta",
+      "source": {
+        "url": "https://claude.com/changelog",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "deadline": "2026-12-11",
+      "title": "OpenAI removes o3 and GPT-5 API snapshots",
+      "source": {
+        "url": "https://developers.openai.com/api/docs/deprecations.md",
+        "publisher": "OpenAI"
+      }
+    },
+    {
+      "deadline": "2026-12-14",
+      "title": "GitHub Copilot retires six models across all surfaces",
+      "source": {
+        "url": "https://github.blog/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december/",
+        "publisher": "GitHub Changelog"
+      }
+    }
+  ],
+  "ongoing": [
+    {
+      "status": "active",
+      "title": "Claude computer use beta rolling out to Team, Enterprise",
+      "lastMoved": "2026-11-20",
+      "source": {
+        "url": "https://claude.com/changelog",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Claude Opus 4.5 deprecated, retires from Claude API Jan 22",
+      "lastMoved": "2026-11-23",
+      "source": {
+        "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+        "publisher": "Claude model deprecations"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Claude Meetings beta takes notes in Google Meet calls",
+      "lastMoved": "2026-11-12",
+      "source": {
+        "url": "https://claude.com/changelog",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Cursor keeps GPT access; OpenAI's Nov 12 cutoff extended, undated",
+      "lastMoved": "2026-11-12",
+      "source": {
+        "url": "https://help.openai.com/en/articles/20001506",
+        "publisher": "OpenAI Help Center"
+      }
+    }
+  ],
+  "watch": []
+}
