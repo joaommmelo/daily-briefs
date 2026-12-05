@@ -1,25 +1,41 @@
 {
-  "date": "2026-11-24",
-  "generatedAt": "2026-11-24T07:15:00Z",
-  "summary": [],
-  "focus": [],
+  "date": "2026-12-05",
+  "generatedAt": "2026-12-05T06:00:00Z",
+  "summary": [
+    {
+      "target": "f01",
+      "status": "active",
+      "title": "Google to comply with Korea payment orders",
+      "gloss": "External payment links and lower Play fees from December 31",
+      "when": "Dec 31"
+    }
+  ],
+  "focus": [
+    {
+      "id": "f01",
+      "status": "active",
+      "deadline": "2026-12-31",
+      "title": "Google pledges to comply with Korea's app-store payment orders",
+      "callout": "From December 31, Google allows external payment links in Korea, changing the billing path Connect's customers integrate with there.",
+      "what": "Google pledged to comply with Korea's corrective orders, allowing external payment links and applying its revised Play fee structure.",
+      "where": "Google · South Korea",
+      "now": "Google accepted the orders; the regulator says the changes could later go global.",
+      "next": "Revised Play fees and external links take effect December 31.",
+      "source": {
+        "url": "https://mlex.com/mlex/antitrust/articles/2562263",
+        "publisher": "MLex"
+      }
+    }
+  ],
   "news": [],
   "hot": [],
   "upcoming": [
     {
-      "deadline": "2026-12-01",
-      "title": "Google's Registered App Stores get one-tap installs outside the US",
+      "deadline": "2026-12-08",
+      "title": "Apple must produce withheld link-out-fee documents to Epic",
       "source": {
-        "url": "https://developer.android.com/registered-app-stores/overview",
-        "publisher": "Android Developers"
-      }
-    },
-    {
-      "deadline": "2026-12-01",
-      "title": "India's Supreme Court resumes developers' Play billing opt-out case",
-      "source": {
-        "url": "https://www.business-standard.com/s/2gAhxOM",
-        "publisher": "Business Standard"
+        "url": "https://9to5mac.com/2026/11/26/judge-orders-apple-to-produce-3200-documents-in-epic-games-dispute/",
+        "publisher": "9to5Mac"
       }
     },
     {
@@ -28,14 +44,6 @@
       "source": {
         "url": "https://www.mlex.com/mlex/articles/2541610",
         "publisher": "MLex"
-      }
-    },
-    {
-      "deadline": "2026-12-31",
-      "title": "Google's new Play fee structure reaches Korea and Japan",
-      "source": {
-        "url": "https://android-developers.googleblog.com/2026/03/a-new-era-for-choice-and-openness.html",
-        "publisher": "Android Developers Blog"
       }
     },
     {
@@ -90,20 +98,38 @@
   "ongoing": [
     {
       "status": "active",
-      "title": "Android developer verification: enforced in four markets, global 2027",
-      "lastMoved": "2026-09-30",
+      "title": "Registered App Stores live outside US; US awaits court approval",
+      "lastMoved": "2026-12-01",
       "source": {
-        "url": "https://developer.android.com/developer-verification",
+        "url": "https://developer.android.com/registered-app-stores/overview",
         "publisher": "Android Developers"
       }
     },
     {
-      "status": "pending",
-      "title": "Korea's in-app payment order: fines issued, written decisions pending",
-      "lastMoved": "2026-10-28",
+      "status": "active",
+      "title": "Android developer verification goes global January 2027 across seven stores",
+      "lastMoved": "2026-11-19",
       "source": {
-        "url": "https://www.koreaherald.com/article/10918101",
-        "publisher": "Korea Herald"
+        "url": "https://developer.android.com/blog/posts/android-developer-verification-2027",
+        "publisher": "Android Developers Blog"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "Chile's FNE seeks $80M Apple fine, sideloading and payment remedies",
+      "lastMoved": "2026-11-27",
+      "source": {
+        "url": "https://9to5mac.com/2026/11/27/apple-faces-potential-80-million-fine-and-app-store-overhaul-in-chile/",
+        "publisher": "9to5Mac"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "India's Supreme Court weighs developers' Play-billing opt-out, no ruling",
+      "lastMoved": "2026-11-03",
+      "source": {
+        "url": "https://www.business-standard.com/s/2gAhxOM",
+        "publisher": "Business Standard"
       }
     },
     {

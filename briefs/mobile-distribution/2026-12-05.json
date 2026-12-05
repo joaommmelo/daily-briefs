@@ -1,6 +1,6 @@
 {
-  "date": "2026-11-24",
-  "generatedAt": "2026-11-24T06:10:00Z",
+  "date": "2026-12-05",
+  "generatedAt": "2026-12-05T06:00:00Z",
   "summary": [],
   "focus": [],
   "news": [],
@@ -17,12 +17,12 @@
   ],
   "ongoing": [
     {
-      "status": "pending",
-      "title": "Reported, not confirmed: EA's buyers in Unity talks, nothing signed",
-      "lastMoved": "2026-11-05",
+      "status": "active",
+      "title": "Google's Registered App Stores program live; no store activated yet",
+      "lastMoved": "2026-12-01",
       "source": {
-        "url": "https://pocketgamer.biz/silver-lake-and-pif-explore-25bn-deal-to-acquire-unity",
-        "publisher": "PocketGamer.biz"
+        "url": "https://developer.android.com/registered-app-stores/overview",
+        "publisher": "Android Developers"
       }
     },
     {
@@ -36,11 +36,11 @@
     },
     {
       "status": "pending",
-      "title": "AppLovin's ad-data case against Unity: restraining order denied, arbitration pending",
-      "lastMoved": "2026-10-01",
+      "title": "Reported, not confirmed: EA's buyers in Unity talks, nothing signed",
+      "lastMoved": "2026-11-05",
       "source": {
-        "url": "https://www.emarketer.com/content/applovin-unity-fight-over-tight-mobile-game-ad-market",
-        "publisher": "EMARKETER"
+        "url": "https://pocketgamer.biz/silver-lake-and-pif-explore-25bn-deal-to-acquire-unity",
+        "publisher": "PocketGamer.biz"
       }
     }
   ],
