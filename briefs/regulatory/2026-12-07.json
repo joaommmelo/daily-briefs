@@ -1,41 +1,17 @@
 {
-  "date": "2026-11-26",
-  "generatedAt": "2026-11-26T07:15:00Z",
-  "summary": [
-    {
-      "target": "f01",
-      "status": "imminent",
-      "title": "Registered app stores get one-tap installs",
-      "gloss": "Approved stores install apps outside US frictionlessly",
-      "when": "Dec 1"
-    }
-  ],
-  "focus": [
-    {
-      "id": "f01",
-      "status": "imminent",
-      "deadline": "2026-12-01",
-      "title": "Google's Registered App Stores get one-tap installs outside US",
-      "callout": "From December 1, registered app stores install apps outside US in one tap; unregistered Partner Console feeds keep sideload prompts.",
-      "what": "Google's Registered App Stores program gives approved third-party stores one-tap installs and automatic background updates outside the US.",
-      "where": "Android · registered app stores",
-      "now": "Enrollment is open; one-tap installs require Android 17 QPR2, still in beta.",
-      "next": "US availability follows later, subject to court approval.",
-      "source": {
-        "url": "https://developer.android.com/registered-app-stores/overview",
-        "publisher": "Android Developers"
-      }
-    }
-  ],
+  "date": "2026-12-07",
+  "generatedAt": "2026-12-07T06:00:00Z",
+  "summary": [],
+  "focus": [],
   "news": [],
   "hot": [],
   "upcoming": [
     {
-      "deadline": "2026-12-01",
-      "title": "India's Supreme Court resumes developers' Play billing opt-out case",
+      "deadline": "2026-12-08",
+      "title": "Apple must produce withheld link-out-fee documents to Epic",
       "source": {
-        "url": "https://www.business-standard.com/s/2gAhxOM",
-        "publisher": "Business Standard"
+        "url": "https://9to5mac.com/2026/11/26/judge-orders-apple-to-produce-3200-documents-in-epic-games-dispute/",
+        "publisher": "9to5Mac"
       }
     },
     {
@@ -48,10 +24,10 @@
     },
     {
       "deadline": "2026-12-31",
-      "title": "Google's new Play fee structure reaches Korea and Japan",
+      "title": "Google allows external payment links, revises Play fees in Korea",
       "source": {
-        "url": "https://android-developers.googleblog.com/2026/03/a-new-era-for-choice-and-openness.html",
-        "publisher": "Android Developers Blog"
+        "url": "https://mlex.com/mlex/antitrust/articles/2562263",
+        "publisher": "MLex"
       }
     },
     {
@@ -106,29 +82,20 @@
   "ongoing": [
     {
       "status": "active",
-      "title": "Android developer verification: enforced in four markets, global 2027",
-      "lastMoved": "2026-09-30",
+      "title": "Registered App Stores live outside US; US awaits court approval",
+      "lastMoved": "2026-12-01",
       "source": {
-        "url": "https://developer.android.com/developer-verification",
+        "url": "https://developer.android.com/registered-app-stores/overview",
         "publisher": "Android Developers"
       }
     },
     {
-      "status": "pending",
-      "title": "Korea's in-app payment order: fines issued, written decisions pending",
-      "lastMoved": "2026-10-28",
+      "status": "active",
+      "title": "Android developer verification goes global January 2027 across seven stores",
+      "lastMoved": "2026-11-19",
       "source": {
-        "url": "https://www.koreaherald.com/article/10918101",
-        "publisher": "Korea Herald"
-      }
-    },
-    {
-      "status": "pending",
-      "title": "CMA steering and NFC conduct requirements: proposed, none imposed",
-      "lastMoved": "2026-10-20",
-      "source": {
-        "url": "https://www.gov.uk/guidance/the-cmas-programme-of-work-across-mobile-platforms",
-        "publisher": "GOV.UK"
+        "url": "https://developer.android.com/blog/posts/android-developer-verification-2027",
+        "publisher": "Android Developers Blog"
       }
     },
     {
@@ -138,6 +105,33 @@
       "source": {
         "url": "https://www.mlex.com/mlex/articles/2546862",
         "publisher": "MLex"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "Chile's FNE seeks $80M Apple fine, sideloading and payment remedies",
+      "lastMoved": "2026-11-27",
+      "source": {
+        "url": "https://9to5mac.com/2026/11/27/apple-faces-potential-80-million-fine-and-app-store-overhaul-in-chile/",
+        "publisher": "9to5Mac"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "India's Supreme Court weighs developers' Play-billing opt-out, no ruling",
+      "lastMoved": "2026-11-03",
+      "source": {
+        "url": "https://www.business-standard.com/s/2gAhxOM",
+        "publisher": "Business Standard"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "CMA steering and NFC conduct requirements: proposed, none imposed",
+      "lastMoved": "2026-10-20",
+      "source": {
+        "url": "https://www.gov.uk/guidance/the-cmas-programme-of-work-across-mobile-platforms",
+        "publisher": "GOV.UK"
       }
     }
   ],
