@@ -1,0 +1,182 @@
+{
+  "date": "2026-12-08",
+  "generatedAt": "2026-12-08T06:30:00Z",
+  "summary": [
+    {
+      "target": "f01",
+      "status": "live",
+      "title": "Sonnet 4.6 leaves the app model picker",
+      "gloss": "Sonnet 5.5 replaces it for new chats.",
+      "when": "Today"
+    },
+    {
+      "target": "n01",
+      "status": "new",
+      "title": "Claude Code 2.1.339 adds Haiku 5.5",
+      "gloss": "Haiku 5.5 on Bedrock, Vertex; Remote Control opt-in.",
+      "when": "New"
+    },
+    {
+      "target": "h01",
+      "status": "live",
+      "title": "Claude Managed Agents on Amazon Bedrock",
+      "gloss": "AWS-run Claude agents, billed via AWS.",
+      "when": "Dec 1"
+    },
+    {
+      "target": "h02",
+      "status": "live",
+      "title": "Gemini 4 Live and Live Translate launch",
+      "gloss": "Faster voice replies, real-time speech translation.",
+      "when": "Dec 2"
+    }
+  ],
+  "focus": [
+    {
+      "id": "f01",
+      "status": "live",
+      "deadline": "2026-12-08",
+      "title": "Claude Sonnet 4.6 leaves the Claude app model selector",
+      "callout": "Picking Sonnet 4.6 for chats stops today on Free, Pro, Max and Ultra; Sonnet 5.5 replaces it.",
+      "what": "Anthropic removes Claude Sonnet 4.6 from the model selector on Free, Pro, Max and Ultra plans today.",
+      "where": "Anthropic · Claude apps",
+      "now": "Live today; Sonnet 5.5 is the recommended replacement for existing Sonnet 4.6 chats.",
+      "next": "Users on these plans default to Sonnet 5.5 for new chats.",
+      "source": {
+        "url": "https://claude.com/changelog",
+        "publisher": "Claude apps release notes"
+      }
+    }
+  ],
+  "news": [
+    {
+      "id": "n01",
+      "date": "2026-12-07",
+      "chips": ["coding-agent"],
+      "title": "Claude Code 2.1.339 adds Haiku 5.5 on Bedrock, Vertex",
+      "gloss": "The coding agent's latest release, with Remote Control now opt-in.",
+      "what": "Claude Code 2.1.339, Dec 7, adds Haiku 5.5 to `/model` on Bedrock, Vertex and Foundry, and makes Remote Control opt-in.",
+      "whyYou": "If your team runs Claude Code through Bedrock or Vertex, Haiku 5.5 is now selectable for cheaper runs.",
+      "source": {
+        "url": "https://code.claude.com/docs/en/changelog",
+        "publisher": "Claude Code changelog"
+      }
+    }
+  ],
+  "hot": [
+    {
+      "id": "h01",
+      "status": "live",
+      "deadline": null,
+      "when": "Beta since Dec 1",
+      "title": "Claude Managed Agents run on Amazon Bedrock in beta",
+      "gloss": "AWS-run Claude agents, billed and access-controlled via your AWS account.",
+      "what": "Anthropic launched Claude Managed Agents for Amazon Bedrock in beta Dec 1; AWS operates the service and controls IAM access.",
+      "where": "Anthropic · Amazon Bedrock",
+      "impact": "No change since Dec 7; a Dec 3 Terraform provider manages Bedrock agents as code.",
+      "next": "Still beta; general availability and pricing not yet announced.",
+      "source": {
+        "url": "https://platform.claude.com/docs/en/release-notes/overview",
+        "publisher": "Claude Platform release notes"
+      }
+    },
+    {
+      "id": "h02",
+      "status": "live",
+      "deadline": null,
+      "when": "Live since Dec 2",
+      "title": "Google's Gemini 4 Live and Live Translate voice models launch",
+      "gloss": "Real-time voice models with faster spoken replies, live speech translation.",
+      "what": "Google launched Gemini 4 Live and Live Translate Dec 2, in the Gemini app, AI Studio and the Live API.",
+      "where": "Google · Gemini app, API",
+      "impact": "No change since Dec 7; Live Translate does real-time speech translation in Google Meet.",
+      "next": "Rolling out across the Gemini app and Live API.",
+      "source": {
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+        "publisher": "Google"
+      }
+    }
+  ],
+  "upcoming": [
+    {
+      "deadline": "2026-12-09",
+      "title": "Eligible Team orgs auto-enable the new Claude Projects beta",
+      "source": {
+        "url": "https://claude.com/changelog",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "deadline": "2026-12-11",
+      "title": "OpenAI removes o3 and GPT-5 Pro API snapshots",
+      "source": {
+        "url": "https://developers.openai.com/api/docs/deprecations",
+        "publisher": "OpenAI"
+      }
+    },
+    {
+      "deadline": "2026-12-14",
+      "title": "Claude Design standalone site at claude.ai/design closes",
+      "source": {
+        "url": "https://claude.com/changelog",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "deadline": "2026-12-14",
+      "title": "GitHub Copilot retires six models across all surfaces",
+      "source": {
+        "url": "https://github.blog/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december/",
+        "publisher": "GitHub Changelog"
+      }
+    }
+  ],
+  "ongoing": [
+    {
+      "status": "active",
+      "title": "Claude Opus 4.5 deprecated, retires from Claude API Jan 22",
+      "lastMoved": "2026-11-23",
+      "source": {
+        "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+        "publisher": "Claude model deprecations"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Claude Science moving into Claude app, standalone access closing",
+      "lastMoved": "2026-12-02",
+      "source": {
+        "url": "https://claude.com/changelog",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Claude computer use beta rolling out to Team, Enterprise",
+      "lastMoved": "2026-11-20",
+      "source": {
+        "url": "https://claude.com/changelog",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Claude Meetings beta takes notes in Google Meet calls",
+      "lastMoved": "2026-11-12",
+      "source": {
+        "url": "https://claude.com/changelog",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Cursor keeps GPT access; OpenAI's Nov 12 cutoff extended, undated",
+      "lastMoved": "2026-11-12",
+      "source": {
+        "url": "https://help.openai.com/en/articles/20001506",
+        "publisher": "OpenAI Help Center"
+      }
+    }
+  ],
+  "watch": []
+}
