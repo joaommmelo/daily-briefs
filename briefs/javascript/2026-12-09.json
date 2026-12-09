@@ -1,41 +1,41 @@
 {
   "date": "2026-12-09",
-  "generatedAt": "2026-12-09T18:05:00Z",
+  "generatedAt": "2026-12-09T18:40:00Z",
   "summary": [
     {
       "target": "f01",
       "status": "live",
-      "title": "Node security releases for 22, 24, 26",
-      "gloss": "17 fixes, four High; Node 20 stays unpatched.",
+      "title": "Node 24 and 26 security releases out",
+      "gloss": "17 fixes, four High; Node 20 gets none.",
       "when": "Today"
     },
     {
       "target": "f02",
       "status": "imminent",
-      "title": "Next.js security release on Dec 15",
-      "gloss": "Eight High fixes; Next.js 16 patches only on 16.5.x.",
+      "title": "Next.js security release lands December 15",
+      "gloss": "Eight High fixes; Next.js 16 patches ship on 16.5.x.",
       "when": "6 days"
     },
     {
       "target": "h01",
       "status": "active",
       "title": "Next.js 15 security support ends Jan 31",
-      "gloss": "Previous Next.js major; 16.x is the Active LTS.",
+      "gloss": "Previous Next.js major; 16.x is Active LTS.",
       "when": "Jan 31"
     },
     {
       "target": "n01",
       "status": "new",
       "title": "TypeScript 7.1 RC ships",
-      "gloss": "Final due within two weeks; stricter conditional types.",
+      "gloss": "Stable due within two weeks; stricter conditional types.",
       "when": "New"
     },
     {
-      "target": "h02",
-      "status": "active",
-      "title": "Node.js 27 becomes Current April 22",
-      "gloss": "First major under the one-release-a-year schedule.",
-      "when": "Apr 22"
+      "target": "n02",
+      "status": "new",
+      "title": "Import Text reaches TC39 Stage 4",
+      "gloss": "Import a file as a string, natively.",
+      "when": "New"
     }
   ],
   "focus": [
@@ -47,8 +47,8 @@
       "callout": "Node 24 and 26 services get the fixes in 24.24.0 and 26.15.0; CI jobs pinned to Node 20 get none.",
       "what": "The Dec 9 releases 22.24.0, 24.24.0 and 26.15.0 fix 17 vulnerabilities, four rated High.",
       "where": "Node.js · LTS release lines",
-      "now": "Out today; end-of-life lines such as Node 20 are affected and stay unpatched.",
-      "next": "Node's CVE authority, OpenJS, pauses security work Dec 18 to Jan 4.",
+      "now": "Out today; TLS fixes tighten SNI client-certificate trust and IPv6 certificate matching.",
+      "next": "The next scheduled Node security release, not yet dated.",
       "source": {
         "url": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
         "publisher": "Node.js"
@@ -59,11 +59,11 @@
       "status": "imminent",
       "deadline": "2026-12-15",
       "title": "Next.js schedules a security release for December 15",
-      "callout": "From Dec 15, fixes for the Next.js 16 consoles ship only on 16.5.x, released Dec 2.",
-      "what": "Vercel announced Dec 1 a release fixing eight High, one Medium and one Low Next.js vulnerabilities.",
+      "callout": "On Dec 15, fixes for the Next.js 16 consoles ship only on 16.5.x, released Dec 2.",
+      "what": "Vercel's Dec 15 release fixes eight High, one Medium and one Low Next.js vulnerabilities.",
       "where": "Vercel · Next.js",
       "now": "Next.js 16.5 shipped Dec 2 with faster Turbopack builds, two weeks before the patch.",
-      "next": "Dec 15: advisories name affected versions, including any Next.js 15 patches.",
+      "next": "Dec 15: advisories name the affected versions, including any Next.js 15.",
       "source": {
         "url": "https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026",
         "publisher": "Next.js"
@@ -75,13 +75,26 @@
       "id": "n01",
       "date": "2026-12-04",
       "chips": ["typescript"],
-      "title": "TypeScript 7.1 RC ships; final release due within two weeks",
-      "gloss": "The next minor of the native TypeScript compiler.",
-      "what": "7.1 RC adds `--target es2026` and a new compiler API, and makes distributive conditional types stricter.",
-      "whyYou": "The `tsc` CommonJS backends sit on 5.9; 7.1 is the line they would jump to, with stricter checks.",
+      "title": "TypeScript 7.1 RC ships; stable release due within two weeks",
+      "gloss": "The next minor of the native Go-based TypeScript compiler.",
+      "what": "7.1 RC stabilises `--target es2026`, adds new compiler API entry points and checks distributive conditional types more strictly.",
+      "whyYou": "The `tsc` CommonJS backends sit on 5.9; any 7.x jump now meets the stricter conditional-type checks.",
       "source": {
         "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-rc/",
         "publisher": "TypeScript blog"
+      }
+    },
+    {
+      "id": "n02",
+      "date": "2026-12-03",
+      "chips": ["language", "node"],
+      "title": "Import Text reaches Stage 4 at the TC39 plenary",
+      "gloss": "A standard way to import a file's contents as a string.",
+      "what": "The Nov 30 to Dec 3 TC39 meeting finished Import Text, `import x from \"./a.txt\" with { type: \"text\" }`.",
+      "whyYou": "Node 27 alphas unflag it; the backends could load SQL and template files without `fs` reads.",
+      "source": {
+        "url": "https://github.com/tc39/proposals/blob/main/finished-proposals.md",
+        "publisher": "TC39"
       }
     }
   ],
@@ -93,7 +106,7 @@
       "when": "Jan 31 · 53d",
       "title": "Next.js 15 security releases end January 31, 2027",
       "gloss": "Vercel's support window for the previous Next.js major line.",
-      "what": "Vercel extended Next.js 15 Maintenance LTS past Oct 21, 2026; security releases continue through Jan 31, 2027.",
+      "what": "Vercel extended Next.js 15 Maintenance LTS past Oct 21, 2026, to security releases through Jan 31, 2027.",
       "where": "Vercel · Next.js support policy",
       "now": "Next.js 15 consoles still get security fixes; 16.x is the Active LTS line.",
       "next": "After Jan 31, Next.js 15 gets no further security releases.",
@@ -109,10 +122,10 @@
       "when": "Apr 22 · 134d",
       "title": "Node.js 27 becomes the Current line on April 22, 2027",
       "gloss": "The first Node major under the one-release-a-year schedule.",
-      "what": "From Node 27, one major ships a year, after six months of Alpha; 27 goes LTS in October 2027.",
+      "what": "From Node 27, one major ships a year after an Alpha phase, with 30 months of Active LTS.",
       "where": "Node.js · Release schedule",
-      "now": "Alpha builds are out; the 26.x line stays Active LTS until October 2027.",
-      "next": "More alpha builds land before the semver-major Current release.",
+      "now": "27.0.0 alpha builds are out; 26.x stays Active LTS until October 2027.",
+      "next": "Node 27 enters LTS on October 20, 2027.",
       "source": {
         "url": "https://github.com/nodejs/Release",
         "publisher": "Node.js Release Working Group"
@@ -124,9 +137,9 @@
   "watch": [
     {
       "topic": "Express 4 end-of-life date",
-      "text": "Express 4 is still ongoing with no end date; setting one would put a clock on the Express 4 backends.",
+      "text": "Express lists 4.x support as ongoing, undated; an end date would put a clock on the Express 4 backends.",
       "source": {
-        "url": "https://expressjs.com/en/support/",
+        "url": "https://expressjs.com/en/support",
         "publisher": "Express"
       }
     }

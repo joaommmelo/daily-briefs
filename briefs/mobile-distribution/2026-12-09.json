@@ -1,6 +1,6 @@
 {
   "date": "2026-12-09",
-  "generatedAt": "2026-12-09T18:20:00Z",
+  "generatedAt": "2026-12-09T18:40:00Z",
   "summary": [
     {
       "target": "n01",
@@ -14,14 +14,17 @@
     {
       "id": "n01",
       "date": "2026-12-03",
-      "chips": ["mor", "partnership"],
+      "chips": [
+        "mor",
+        "partnership"
+      ],
       "title": "EA adds 25 Coda local payment methods to EA App",
       "gloss": "Coda acts as merchant of record for EA's PC storefront",
-      "what": "EA's single Codapay integration adds wallets and bank transfers like UPI and PayNow across nine Asian and Middle East markets.",
-      "whyYou": "Coda's one-integration MoR pitch, now proven with EA, is the benchmark Connect's D2C web-shop pitch meets in Asia.",
+      "what": "EA App adds 25 local wallets and bank transfers, like UPI and PayNow, in nine Asian and Middle East markets.",
+      "whyYou": "Coda's single-integration MoR across nine markets is the benchmark Connect's D2C web-shop pitch faces in Asia.",
       "source": {
-        "url": "https://www.koreaherald.com/article/10957681",
-        "publisher": "PR Newswire"
+        "url": "https://www.ea.com/news/coda-partnership",
+        "publisher": "Electronic Arts"
       }
     }
   ],

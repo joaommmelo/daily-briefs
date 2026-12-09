@@ -1,6 +1,6 @@
 {
   "date": "2026-12-09",
-  "generatedAt": "2026-12-09T18:20:00Z",
+  "generatedAt": "2026-12-09T18:45:00Z",
   "summary": [
     {
       "target": "f01",
@@ -12,29 +12,29 @@
     {
       "target": "f02",
       "status": "live",
-      "title": "Cursor keeps OpenAI's GPT models after deal",
-      "gloss": "OpenAI dropped the cutoff; GPT use bills as credits.",
+      "title": "OpenAI keeps GPT models in Cursor",
+      "gloss": "Dec 2 deal with SpaceX ends the planned cutoff.",
       "when": "Dec 2"
+    },
+    {
+      "target": "h01",
+      "status": "imminent",
+      "title": "Gemini 4 Argon calls reroute to Carbon",
+      "gloss": "Argon requests bill at Carbon rates from Dec 15.",
+      "when": "6 days"
     },
     {
       "target": "n01",
       "status": "new",
-      "title": "Cursor agents join Slack threads and PRs",
-      "gloss": "Teammates steer one running cloud agent together.",
+      "title": "Codex retires GPT-5.6 Sol and Terra",
+      "gloss": "Old threads switch to GPT-6 models on Dec 23.",
       "when": "New"
     },
     {
       "target": "n02",
       "status": "new",
-      "title": "Claude Tag in Slack is GA",
-      "gloss": "Tag Claude in Slack channels on Team, Enterprise.",
-      "when": "New"
-    },
-    {
-      "target": "n03",
-      "status": "new",
-      "title": "Codex CLI 0.175 drops `codex cloud`",
-      "gloss": "Cloud tasks now run through `codex exec --cloud`.",
+      "title": "Cursor agents join Slack threads and PRs",
+      "gloss": "Teammates steer one running cloud agent together.",
       "when": "New"
     }
   ],
@@ -44,7 +44,7 @@
       "status": "imminent",
       "deadline": "2026-12-11",
       "title": "OpenAI shuts down GPT-5, o3 and their Pro API models",
-      "callout": "API calls still pinned to GPT-5 or o3 stop working Thursday; GPT-6.2 Sol is OpenAI's named replacement.",
+      "callout": "API calls still pinned to GPT-5 or o3 stop working Friday; GPT-6.2 Sol is OpenAI's named replacement.",
       "what": "OpenAI's deprecation schedule ends GPT-5, its mini, nano and Pro versions, o3 and o3-pro on Dec 11.",
       "where": "OpenAI · API",
       "now": "No change to the date; Pro modes move to GPT-6.2 Sol's pro reasoning setting.",
@@ -59,25 +59,38 @@
       "status": "live",
       "deadline": null,
       "title": "OpenAI drops Cursor cutoff; GPT models stay in Grok Build",
-      "callout": "GPT models stay available inside Cursor for coding, but paid as credits beyond the subscription; no switch forced.",
-      "what": "OpenAI and SpaceX agreed Dec 2 to keep GPT-6 models in Grok Build, formerly Cursor, ending the planned cutoff.",
+      "callout": "GPT models stay available inside Cursor, now Grok Build, for coding; no forced switch of coding agent.",
+      "what": "OpenAI and SpaceX agreed Dec 2 to keep OpenAI models in Grok Build, formerly Cursor, ending the planned cutoff.",
       "where": "OpenAI · Cursor (Grok Build)",
-      "now": "Reversal of the Nov 12 cutoff; GPT, Claude and Gemini use bills as extra credits.",
-      "next": "Deal length and terms not disclosed; OpenAI's help page not yet updated.",
+      "now": "Reverses the Nov 12 cutoff OpenAI announced in August; stricter usage terms apply.",
+      "next": "Deal length and financial terms not disclosed.",
       "source": {
-        "url": "https://thenewstack.io/openai-spacex-grok-build/",
-        "publisher": "The New Stack"
+        "url": "https://openai.com/index/our-decision-on-cursor-following-its-acquisition-by-spacex/",
+        "publisher": "OpenAI"
       }
     }
   ],
   "news": [
     {
       "id": "n01",
+      "date": "2026-12-02",
+      "chips": ["coding-agent", "model"],
+      "title": "Codex retires GPT-5.6 Sol and Terra from its model picker",
+      "gloss": "OpenAI's coding agent, moving users onto the GPT-6 family.",
+      "what": "From Dec 23, existing Codex threads on GPT-5.6 Sol or Terra switch to GPT-6.2 Sol or GPT-6.1 Terra.",
+      "whyYou": "Long-running Codex threads on Angular or Express work change model mid-task after Dec 23.",
+      "source": {
+        "url": "https://learn.chatgpt.com/docs/changelog",
+        "publisher": "ChatGPT and Codex changelog"
+      }
+    },
+    {
+      "id": "n02",
       "date": "2026-12-07",
       "chips": ["coding-agent"],
       "title": "Cursor cloud agents become multiplayer in Slack, Teams and PRs",
       "gloss": "Shared cloud coding agents that several teammates can steer.",
-      "what": "Teammates mention @cursor on GitHub PRs or in Slack to join a running agent; it runs under team service accounts.",
+      "what": "Teammates steer a running agent from its thread; agents on shared surfaces run under team service accounts.",
       "whyYou": "Reviewers can steer one agent fixing a Next.js or Express PR from the review thread itself.",
       "source": {
         "url": "https://cursor.com/changelog",
@@ -85,11 +98,11 @@
       }
     },
     {
-      "id": "n02",
+      "id": "n03",
       "date": "2026-12-08",
       "chips": ["pm-tool"],
       "title": "Claude Tag in Slack reaches general availability",
-      "gloss": "Claude answering in Slack channels it has been added to.",
+      "gloss": "Claude answering and taking work in Slack channels.",
       "what": "Team and Enterprise users can tag Claude in Slack channels; since Dec 7 admins can grant it read-only GitHub access.",
       "whyYou": "Answers questions about the Developer Console repo in the team channel without granting Claude write access.",
       "source": {
@@ -98,7 +111,7 @@
       }
     },
     {
-      "id": "n03",
+      "id": "n04",
       "date": "2026-12-09",
       "chips": ["coding-agent"],
       "title": "Codex CLI 0.175.0 removes `codex cloud` and `codex apply`",
@@ -111,12 +124,12 @@
       }
     },
     {
-      "id": "n04",
+      "id": "n05",
       "date": "2026-12-08",
       "chips": ["model", "writing"],
       "title": "Google's Nano Banana 3 image model is generally available",
       "gloss": "Gemini's image generation and editing model.",
-      "what": "Nano Banana 3 is GA on the Gemini API paid tier, adding transparent PNGs, layered SVG output and 8K upsampling.",
+      "what": "Nano Banana 3 is GA on the Gemini API paid tier, adding transparent PNGs, layered SVG output and 8K output.",
       "whyYou": "Transparent PNGs and layered SVGs drop straight into Partner Console one-pagers and leadership slides.",
       "source": {
         "url": "https://aistudio.google.com/docs/changelog",
@@ -124,7 +137,7 @@
       }
     },
     {
-      "id": "n05",
+      "id": "n06",
       "date": "2026-12-03",
       "chips": ["coding-agent", "security"],
       "title": "Copilot code review adds dependency vulnerability and license scans",
@@ -132,12 +145,12 @@
       "what": "Copilot code review now flags vulnerable dependencies and license compliance problems in pull requests.",
       "whyYou": "Catches risky npm packages in Angular or Node/Express PRs during review, not after merge.",
       "source": {
-        "url": "https://blog.github.com/changelog/",
+        "url": "https://blog.github.com/changelog/2026-12-03-copilot-code-review-dependency-scans/",
         "publisher": "GitHub Changelog"
       }
     },
     {
-      "id": "n06",
+      "id": "n07",
       "date": "2026-12-08",
       "chips": ["coding-agent"],
       "title": "Claude Code 2.1.340 lets admins lock the effort level",
@@ -153,6 +166,54 @@
   "hot": [
     {
       "id": "h01",
+      "status": "imminent",
+      "deadline": "2026-12-15",
+      "when": "Dec 15 · 6d",
+      "title": "Gemini API reroutes Gemini 4 Argon calls to Carbon",
+      "gloss": "Google's frontier Gemini 4 models on the developer API.",
+      "what": "Argon is deprecated; from Dec 15 it leaves AI Studio and API requests route to Gemini 4 Carbon.",
+      "where": "Google · Gemini API, AI Studio",
+      "now": "Rerouted calls bill at Carbon rates and may use more thinking tokens.",
+      "next": "Dec 15: Argon no longer selectable in AI Studio.",
+      "source": {
+        "url": "https://aistudio.google.com/docs/changelog",
+        "publisher": "Gemini API changelog"
+      }
+    },
+    {
+      "id": "h02",
+      "status": "imminent",
+      "deadline": "2026-12-15",
+      "when": "Dec 15 · 6d",
+      "title": "OpenAI ends self-serve fine-tuning job creation",
+      "gloss": "Customising OpenAI models on your own data through the API.",
+      "what": "OpenAI's deprecation schedule stops new self-serve fine-tuning jobs on Dec 15, with no replacement listed.",
+      "where": "OpenAI · API",
+      "now": "Jobs can still be created until Dec 15.",
+      "next": "Dec 15: new self-serve fine-tuning jobs are refused.",
+      "source": {
+        "url": "https://developers.openai.com/api/docs/deprecations",
+        "publisher": "OpenAI API deprecations"
+      }
+    },
+    {
+      "id": "h03",
+      "status": "launching",
+      "deadline": "2027-01-06",
+      "when": "Jan 6 · 28d",
+      "title": "OpenAI shuts down its older text-to-speech API models",
+      "gloss": "OpenAI's text-to-speech models on the API.",
+      "what": "`tts-1`, `tts-1-hd` and `gpt-4o-mini-tts` shut down Jan 6; `gpt-realtime-2.1-mini` replaces them.",
+      "where": "OpenAI · API",
+      "now": "Still served; calls fail after the shutdown date.",
+      "next": "Jan 6: requests to these models return errors.",
+      "source": {
+        "url": "https://developers.openai.com/api/docs/deprecations",
+        "publisher": "OpenAI API deprecations"
+      }
+    },
+    {
+      "id": "h04",
       "status": "live",
       "deadline": null,
       "when": "Live since Dec 2",
@@ -163,8 +224,8 @@
       "impact": "No change since Dec 8; Live Translate covers more than 70 languages.",
       "next": "Rolling out across the Gemini app and Live API.",
       "source": {
-        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
-        "publisher": "Google"
+        "url": "https://aistudio.google.com/docs/changelog",
+        "publisher": "Gemini API changelog"
       }
     }
   ],
@@ -173,8 +234,8 @@
       "deadline": "2026-12-09",
       "title": "Eligible Team orgs auto-enable the new Claude Projects beta",
       "source": {
-        "url": "https://claude.com/changelog",
-        "publisher": "Claude apps release notes"
+        "url": "https://claude.com/blog/projects-redesigned",
+        "publisher": "Claude"
       }
     },
     {
@@ -192,26 +253,9 @@
         "url": "https://blog.github.com/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december/",
         "publisher": "GitHub Changelog"
       }
-    },
-    {
-      "deadline": "2026-12-15",
-      "title": "Gemini API reroutes Gemini 4 Argon calls to Carbon",
-      "source": {
-        "url": "https://aistudio.google.com/docs/changelog",
-        "publisher": "Gemini API changelog"
-      }
     }
   ],
   "ongoing": [
-    {
-      "status": "active",
-      "title": "Claude Opus 4.5 deprecated, retires from Claude API Jan 22",
-      "lastMoved": "2026-11-23",
-      "source": {
-        "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
-        "publisher": "Claude model deprecations"
-      }
-    },
     {
       "status": "active",
       "title": "Claude Managed Agents on Bedrock in beta; GA, pricing undated",
@@ -219,6 +263,15 @@
       "source": {
         "url": "https://platform.claude.com/docs/en/release-notes/overview",
         "publisher": "Claude Platform release notes"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Claude Opus 4.5 deprecated, retires from Claude API Jan 22",
+      "lastMoved": "2026-11-23",
+      "source": {
+        "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+        "publisher": "Claude model deprecations"
       }
     },
     {

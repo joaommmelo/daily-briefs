@@ -1,7 +1,14 @@
 {
   "date": "2026-12-09",
-  "generatedAt": "2026-12-09T18:15:00Z",
+  "generatedAt": "2026-12-09T18:40:00Z",
   "summary": [
+    {
+      "target": "h02",
+      "status": "launching",
+      "title": "Play policy deadlines land January 27",
+      "gloss": "Contacts, location and subscription-disclosure rules for Play apps",
+      "when": "Jan 27"
+    },
     {
       "target": "n01",
       "status": "new",
@@ -36,6 +43,22 @@
     }
   ],
   "hot": [
+    {
+      "id": "h02",
+      "status": "launching",
+      "deadline": "2027-01-27",
+      "when": "Jan 27 · 49d",
+      "title": "Google Play's January 27 policy deadlines hit permissions and subscriptions",
+      "gloss": "Play policy changes announced for enforcement on January 27, 2027",
+      "what": "Apps must use the Contact Picker unless they justify broad contacts access, and discounted subscriptions must disclose eligibility terms.",
+      "where": "Google Play · Developer policy",
+      "now": "Policies are published; non-compliant Play updates face rejection from January 27.",
+      "next": "Location-button and call-log permission changes take effect the same day.",
+      "source": {
+        "url": "https://developer.android.com/distribute/play-policies",
+        "publisher": "Android Developers"
+      }
+    },
     {
       "id": "h01",
       "status": "pending",
