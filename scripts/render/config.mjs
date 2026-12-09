@@ -4,7 +4,7 @@
  * The generator (prompts) and the renderer both read it from here.
  */
 
-export const SITE_URL = "https://catappult.github.io/connect-daily-brief";
+export const SITE_URL = "https://joaommmelo.github.io/daily-briefs";
 
 // How many days the archive rail shows (the /brief skill prunes briefs older than 10 days).
 export const MAX_ARCHIVE_DAYS = 10;
