@@ -1,85 +1,152 @@
 {
   "date": "2026-12-09",
-  "generatedAt": "2026-12-09T06:30:00Z",
+  "generatedAt": "2026-12-09T18:20:00Z",
   "summary": [
     {
       "target": "f01",
+      "status": "imminent",
+      "title": "OpenAI shuts down GPT-5 and o3 APIs",
+      "gloss": "Requests to these models fail from Dec 11.",
+      "when": "2 days"
+    },
+    {
+      "target": "f02",
       "status": "live",
-      "title": "Projects defaults on for Team orgs",
-      "gloss": "Shared-context workspace for chats, files, research.",
-      "when": "Today"
+      "title": "Cursor keeps OpenAI's GPT models after deal",
+      "gloss": "OpenAI dropped the cutoff; GPT use bills as credits.",
+      "when": "Dec 2"
     },
     {
       "target": "n01",
       "status": "new",
-      "title": "Claude Code 2.1.340 locks effort level",
-      "gloss": "Admin effort lock, Vertex AI Google sign-in.",
+      "title": "Cursor agents join Slack threads and PRs",
+      "gloss": "Teammates steer one running cloud agent together.",
       "when": "New"
     },
     {
       "target": "n02",
       "status": "new",
-      "title": "Claude Tag in Slack hits GA",
-      "gloss": "Tag Claude in channels; read-only GitHub access.",
+      "title": "Claude Tag in Slack is GA",
+      "gloss": "Tag Claude in Slack channels on Team, Enterprise.",
       "when": "New"
     },
     {
-      "target": "h01",
-      "status": "live",
-      "title": "Gemini 4 Live and Live Translate",
-      "gloss": "Real-time voice models, live speech translation.",
-      "when": "Dec 2"
-    },
-    {
-      "target": "h02",
-      "status": "live",
-      "title": "Claude Managed Agents on Amazon Bedrock",
-      "gloss": "AWS-run Claude agents; workload auth grants added.",
-      "when": "Dec 1"
+      "target": "n03",
+      "status": "new",
+      "title": "Codex CLI 0.175 drops `codex cloud`",
+      "gloss": "Cloud tasks now run through `codex exec --cloud`.",
+      "when": "New"
     }
   ],
   "focus": [
     {
       "id": "f01",
-      "status": "live",
-      "deadline": "2026-12-09",
-      "title": "Claude's new Projects beta defaults on for Team orgs today",
-      "callout": "Groups related chats, files and research into one shared workspace; default-on for Team orgs today, worth trying.",
-      "what": "Anthropic's new Projects beta defaults on for eligible Team orgs today unless an owner keeps it disabled.",
-      "where": "Anthropic · Claude Team, Enterprise",
-      "now": "Default-on for Team today; Enterprise stays off until an owner enables it.",
-      "next": "Enterprise owners enable manually; no default-on date set.",
+      "status": "imminent",
+      "deadline": "2026-12-11",
+      "title": "OpenAI shuts down GPT-5, o3 and their Pro API models",
+      "callout": "API calls still pinned to GPT-5 or o3 stop working Thursday; GPT-6.2 Sol is OpenAI's named replacement.",
+      "what": "OpenAI's deprecation schedule ends GPT-5, its mini, nano and Pro versions, o3 and o3-pro on Dec 11.",
+      "where": "OpenAI · API",
+      "now": "No change to the date; Pro modes move to GPT-6.2 Sol's pro reasoning setting.",
+      "next": "Dec 11: requests to these model IDs return errors.",
       "source": {
-        "url": "https://claude.com/changelog",
-        "publisher": "Claude apps release notes"
+        "url": "https://developers.openai.com/api/docs/deprecations",
+        "publisher": "OpenAI API deprecations"
+      }
+    },
+    {
+      "id": "f02",
+      "status": "live",
+      "deadline": null,
+      "title": "OpenAI drops Cursor cutoff; GPT models stay in Grok Build",
+      "callout": "GPT models stay available inside Cursor for coding, but paid as credits beyond the subscription; no switch forced.",
+      "what": "OpenAI and SpaceX agreed Dec 2 to keep GPT-6 models in Grok Build, formerly Cursor, ending the planned cutoff.",
+      "where": "OpenAI · Cursor (Grok Build)",
+      "now": "Reversal of the Nov 12 cutoff; GPT, Claude and Gemini use bills as extra credits.",
+      "next": "Deal length and terms not disclosed; OpenAI's help page not yet updated.",
+      "source": {
+        "url": "https://thenewstack.io/openai-spacex-grok-build/",
+        "publisher": "The New Stack"
       }
     }
   ],
   "news": [
     {
       "id": "n01",
-      "date": "2026-12-08",
+      "date": "2026-12-07",
       "chips": ["coding-agent"],
-      "title": "Claude Code 2.1.340 locks effort level, adds Vertex sign-in",
-      "gloss": "The coding agent's latest release, with new enterprise and auto-mode controls.",
-      "what": "Claude Code 2.1.340, Dec 8, adds `lockedEffortLevel` for admins and Google sign-in for Vertex AI organizations in `/login`.",
-      "whyYou": "Admins can lock the effort level across the team's Claude Code runs; Vertex AI orgs get Google sign-in.",
+      "title": "Cursor cloud agents become multiplayer in Slack, Teams and PRs",
+      "gloss": "Shared cloud coding agents that several teammates can steer.",
+      "what": "Teammates mention @cursor on GitHub PRs or in Slack to join a running agent; it runs under team service accounts.",
+      "whyYou": "Reviewers can steer one agent fixing a Next.js or Express PR from the review thread itself.",
       "source": {
-        "url": "https://code.claude.com/docs/en/changelog",
-        "publisher": "Claude Code changelog"
+        "url": "https://cursor.com/changelog",
+        "publisher": "Cursor changelog"
       }
     },
     {
       "id": "n02",
       "date": "2026-12-08",
       "chips": ["pm-tool"],
-      "title": "Claude Tag in Slack hits GA on Team, Enterprise",
-      "gloss": "Tag Claude in a Slack channel to assign it work.",
-      "what": "Claude Tag in Slack reached GA Dec 8; Dec 7 added read-only GitHub access to ask about a repo.",
-      "whyYou": "Ask Claude about the Connect repo from Slack without it changing code, or assign it tasks in-channel.",
+      "title": "Claude Tag in Slack reaches general availability",
+      "gloss": "Claude answering in Slack channels it has been added to.",
+      "what": "Team and Enterprise users can tag Claude in Slack channels; since Dec 7 admins can grant it read-only GitHub access.",
+      "whyYou": "Answers questions about the Developer Console repo in the team channel without granting Claude write access.",
       "source": {
         "url": "https://claude.com/changelog",
         "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "id": "n03",
+      "date": "2026-12-09",
+      "chips": ["coding-agent"],
+      "title": "Codex CLI 0.175.0 removes `codex cloud` and `codex apply`",
+      "gloss": "OpenAI's terminal coding agent, latest release.",
+      "what": "Codex CLI 0.175.0 adds `codex exec --cloud` for scripted cloud tasks and a worktree-wide `/diff`, and drops two legacy commands.",
+      "whyYou": "CI scripts or aliases calling `codex cloud` or `codex apply` break after upgrading.",
+      "source": {
+        "url": "https://learn.chatgpt.com/docs/changelog",
+        "publisher": "ChatGPT and Codex changelog"
+      }
+    },
+    {
+      "id": "n04",
+      "date": "2026-12-08",
+      "chips": ["model", "writing"],
+      "title": "Google's Nano Banana 3 image model is generally available",
+      "gloss": "Gemini's image generation and editing model.",
+      "what": "Nano Banana 3 is GA on the Gemini API paid tier, adding transparent PNGs, layered SVG output and 8K upsampling.",
+      "whyYou": "Transparent PNGs and layered SVGs drop straight into Partner Console one-pagers and leadership slides.",
+      "source": {
+        "url": "https://aistudio.google.com/docs/changelog",
+        "publisher": "Gemini API changelog"
+      }
+    },
+    {
+      "id": "n05",
+      "date": "2026-12-03",
+      "chips": ["coding-agent", "security"],
+      "title": "Copilot code review adds dependency vulnerability and license scans",
+      "gloss": "GitHub Copilot's automated pull request reviewer.",
+      "what": "Copilot code review now flags vulnerable dependencies and license compliance problems in pull requests.",
+      "whyYou": "Catches risky npm packages in Angular or Node/Express PRs during review, not after merge.",
+      "source": {
+        "url": "https://blog.github.com/changelog/",
+        "publisher": "GitHub Changelog"
+      }
+    },
+    {
+      "id": "n06",
+      "date": "2026-12-08",
+      "chips": ["coding-agent"],
+      "title": "Claude Code 2.1.340 lets admins lock the effort level",
+      "gloss": "Anthropic's terminal coding agent, latest release.",
+      "what": "Claude Code 2.1.340 adds a `lockedEffortLevel` managed setting and Google sign-in for Vertex organizations.",
+      "whyYou": "Lets the team cap effort, and cost, on shared Claude Code setups for web code work.",
+      "source": {
+        "url": "https://code.claude.com/docs/en/changelog",
+        "publisher": "Claude Code changelog"
       }
     }
   ],
@@ -90,40 +157,24 @@
       "deadline": null,
       "when": "Live since Dec 2",
       "title": "Google's Gemini 4 Live and Live Translate voice models launch",
-      "gloss": "Real-time voice models with faster spoken replies and live translation.",
-      "what": "Google launched Gemini 4 Live and Live Translate Dec 2 in the Gemini app, AI Studio and Live API.",
+      "gloss": "Real-time voice models with faster spoken replies, live speech translation.",
+      "what": "Google launched Gemini 4 Live and Live Translate Dec 2, in the Gemini app, AI Studio and the Live API.",
       "where": "Google · Gemini app, API",
-      "impact": "No change since Dec 8; Live Translate does real-time speech translation in Google Meet.",
+      "impact": "No change since Dec 8; Live Translate covers more than 70 languages.",
       "next": "Rolling out across the Gemini app and Live API.",
       "source": {
         "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
         "publisher": "Google"
       }
-    },
-    {
-      "id": "h02",
-      "status": "live",
-      "deadline": null,
-      "when": "Beta since Dec 1",
-      "title": "Claude Managed Agents run on Amazon Bedrock in beta",
-      "gloss": "AWS-run Claude agents, billed and access-controlled via your AWS account.",
-      "what": "Anthropic launched Claude Managed Agents for Amazon Bedrock in beta Dec 1; AWS operates and bills the service.",
-      "where": "Anthropic · Amazon Bedrock",
-      "impact": "Dec 8 added workload authorization grants: agents call OAuth-protected MCP servers without stored secrets.",
-      "next": "Still beta; general availability and pricing not yet announced.",
-      "source": {
-        "url": "https://platform.claude.com/docs/en/release-notes/overview",
-        "publisher": "Claude Platform release notes"
-      }
     }
   ],
   "upcoming": [
     {
-      "deadline": "2026-12-11",
-      "title": "OpenAI removes o3 and GPT-5 Pro API snapshots",
+      "deadline": "2026-12-09",
+      "title": "Eligible Team orgs auto-enable the new Claude Projects beta",
       "source": {
-        "url": "https://developers.openai.com/api/docs/deprecations",
-        "publisher": "OpenAI"
+        "url": "https://claude.com/changelog",
+        "publisher": "Claude apps release notes"
       }
     },
     {
@@ -136,10 +187,18 @@
     },
     {
       "deadline": "2026-12-14",
-      "title": "GitHub Copilot retires six models across all surfaces",
+      "title": "GitHub Copilot retires six models, including Claude Haiku 4.5",
       "source": {
-        "url": "https://github.blog/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december",
+        "url": "https://blog.github.com/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december/",
         "publisher": "GitHub Changelog"
+      }
+    },
+    {
+      "deadline": "2026-12-15",
+      "title": "Gemini API reroutes Gemini 4 Argon calls to Carbon",
+      "source": {
+        "url": "https://aistudio.google.com/docs/changelog",
+        "publisher": "Gemini API changelog"
       }
     }
   ],
@@ -151,6 +210,15 @@
       "source": {
         "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
         "publisher": "Claude model deprecations"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Claude Managed Agents on Bedrock in beta; GA, pricing undated",
+      "lastMoved": "2026-12-03",
+      "source": {
+        "url": "https://platform.claude.com/docs/en/release-notes/overview",
+        "publisher": "Claude Platform release notes"
       }
     },
     {
@@ -178,15 +246,6 @@
       "source": {
         "url": "https://claude.com/changelog",
         "publisher": "Claude apps release notes"
-      }
-    },
-    {
-      "status": "active",
-      "title": "Cursor keeps GPT access; OpenAI's Nov 12 cutoff extended, undated",
-      "lastMoved": "2026-11-12",
-      "source": {
-        "url": "https://help.openai.com/en/articles/20001506",
-        "publisher": "OpenAI Help Center"
       }
     }
   ],

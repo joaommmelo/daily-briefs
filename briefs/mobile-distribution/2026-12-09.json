@@ -1,9 +1,30 @@
 {
   "date": "2026-12-09",
-  "generatedAt": "2026-12-09T06:05:00Z",
-  "summary": [],
+  "generatedAt": "2026-12-09T18:20:00Z",
+  "summary": [
+    {
+      "target": "n01",
+      "status": "new",
+      "title": "EA adds 25 Coda payment methods",
+      "gloss": "Coda is merchant of record for EA's PC store"
+    }
+  ],
   "focus": [],
-  "news": [],
+  "news": [
+    {
+      "id": "n01",
+      "date": "2026-12-03",
+      "chips": ["mor", "partnership"],
+      "title": "EA adds 25 Coda local payment methods to EA App",
+      "gloss": "Coda acts as merchant of record for EA's PC storefront",
+      "what": "EA's single Codapay integration adds wallets and bank transfers like UPI and PayNow across nine Asian and Middle East markets.",
+      "whyYou": "Coda's one-integration MoR pitch, now proven with EA, is the benchmark Connect's D2C web-shop pitch meets in Asia.",
+      "source": {
+        "url": "https://www.koreaherald.com/article/10957681",
+        "publisher": "PR Newswire"
+      }
+    }
+  ],
   "hot": [],
   "upcoming": [
     {
@@ -30,7 +51,7 @@
       "title": "Google Play's Game Finder: rolling out in US English first",
       "lastMoved": "2026-10-13",
       "source": {
-        "url": "https://android-developers.googleblog.com/2026/05/io-2026-whats-new-in-google-play.html",
+        "url": "https://android-developers.googleblog.com/2026/10/new-tools-for-discovery-and-engagement.html",
         "publisher": "Android Developers"
       }
     },

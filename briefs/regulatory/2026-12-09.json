@@ -1,29 +1,52 @@
 {
   "date": "2026-12-09",
-  "generatedAt": "2026-12-09T06:30:00Z",
+  "generatedAt": "2026-12-09T18:15:00Z",
   "summary": [
+    {
+      "target": "n01",
+      "status": "new",
+      "title": "Apple fights €1.84 billion EU fine in court",
+      "gloss": "Appeal of the Spotify-case anti-steering penalty"
+    },
     {
       "target": "h01",
       "status": "pending",
       "title": "India SC reserves verdict on suing Google",
-      "gloss": "Whether developers can sue Google or only CCI",
-      "when": "New"
+      "gloss": "Whether developers can sue over Play billing in court",
+      "when": "Dec 4"
     }
   ],
   "focus": [],
-  "news": [],
+  "news": [
+    {
+      "id": "n01",
+      "date": "2026-12-09",
+      "chips": [
+        "law-eu",
+        "billing"
+      ],
+      "title": "Apple fights €1.84 billion EU anti-steering fine in General Court",
+      "gloss": "Apple's appeal of the 2024 Spotify-complaint music-streaming fine",
+      "what": "At a two-day hearing, Apple called the deterrent lump sum unprecedented and denied any consumer harm.",
+      "whyYou": "The ruling sets how hard the EU can punish anti-steering, shaping external-link terms in Connect customers' billing path.",
+      "source": {
+        "url": "https://9to5mac.com/2026/12/09/apple-says-eu-stretched-antitrust-law-beyond-breaking-point-in-2b-spotify-case/",
+        "publisher": "9to5Mac"
+      }
+    }
+  ],
   "hot": [
     {
       "id": "h01",
       "status": "pending",
       "deadline": null,
-      "when": "Dec 4",
+      "when": "Reserved Dec 4",
       "title": "India's Supreme Court reserves verdict on developers suing Google",
-      "gloss": "Whether app developers can sue Google in civil court or only CCI",
-      "what": "India's Supreme Court heard arguments on whether developers may sue Google in civil court or only before the CCI.",
+      "gloss": "Whether developers can sue Google over Play billing in civil courts",
+      "what": "A two-judge bench heard developers' appeals against a Madras High Court ruling that barred their civil Play-billing suits.",
       "where": "India Supreme Court · Play billing",
-      "now": "Verdict reserved December 4; a ruling could reinstate developers' civil fee suits against Google.",
-      "next": "The court delivers its reserved judgment; no date set.",
+      "now": "Verdict reserved on December 4; developers' civil suits over Play fees stay dismissed meanwhile.",
+      "next": "The bench delivers its judgment; no date set.",
       "source": {
         "url": "https://www.medianama.com/2026/12/223-supreme-court-google-play-billing-policy/",
         "publisher": "MediaNama"
@@ -143,20 +166,20 @@
     },
     {
       "status": "pending",
-      "title": "Korea's in-app payment order: Apple compliance, written decisions pending",
-      "lastMoved": "2026-10-28",
-      "source": {
-        "url": "https://www.koreaherald.com/article/10918101",
-        "publisher": "Korea Herald"
-      }
-    },
-    {
-      "status": "pending",
       "title": "CMA steering and NFC conduct requirements: proposed, none imposed",
       "lastMoved": "2026-10-20",
       "source": {
         "url": "https://www.gov.uk/guidance/the-cmas-programme-of-work-across-mobile-platforms",
         "publisher": "GOV.UK"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "Korea's in-app payment order: Apple disputes it, no appeal reported",
+      "lastMoved": "2026-10-28",
+      "source": {
+        "url": "https://9to5mac.com/2026/10/28/apple-fined-15-5-million-as-south-korea-orders-changes-to-app-store-rules/",
+        "publisher": "9to5Mac"
       }
     }
   ],
