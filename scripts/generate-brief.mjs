@@ -154,15 +154,18 @@ async function main() {
     throw new Error(`Invalid date "${today}" — expected YYYY-MM-DD`);
   }
 
-  const kindArg = (process.env.KIND || "both").trim().toLowerCase();
+  const kindArg = (process.env.KIND || "all").trim().toLowerCase();
   const allKinds = Object.keys(KINDS);
   let kinds;
-  if (kindArg === "both" || kindArg === "") {
+  if (kindArg === "all" || kindArg === "") {
     kinds = allKinds;
+  } else if (kindArg === "both") {
+    // Legacy alias kept for old dispatches: the original pair of briefs.
+    kinds = ["ai", "regulatory"];
   } else if (allKinds.includes(kindArg)) {
     kinds = [kindArg];
   } else {
-    throw new Error(`Invalid KIND "${kindArg}" — expected one of: ${allKinds.join(", ")}, both`);
+    throw new Error(`Invalid KIND "${kindArg}" — expected one of: ${allKinds.join(", ")}, all, both`);
   }
   console.log(`generating: ${kinds.join(" + ")} for ${today}`);
   const results = await Promise.allSettled(

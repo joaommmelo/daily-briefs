@@ -18,7 +18,7 @@
   <script>
     // Land on whichever section you read last, not always the AI brief.
     (function(){
-      var sections = ['ai','regulatory','mobile-distribution'];
+      var sections = ['ai','regulatory','mobile-distribution','security','javascript'];
       var last;
       try { last = localStorage.getItem('brief:lastSection'); } catch (err) {}
       location.replace('./' + (sections.indexOf(last) > -1 ? last : 'ai') + '/');

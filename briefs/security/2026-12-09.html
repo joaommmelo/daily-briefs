@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Daily Briefs — Security · 2026-12-09</title>
+  <meta name="theme-color" media="(prefers-color-scheme: light)" data-scheme="light" data-light="#ffffff" data-dark="#14163a" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" data-scheme="dark" data-light="#ffffff" data-dark="#14163a" content="#14163a">
+  <script>/* Inlined into the <head> of every shell and brief page, before any stylesheet,
+   so the stored theme is on <html> before first paint. "system" is the absence
+   of a stored choice: CSS then follows prefers-color-scheme on its own. */
+(function () {
+  var KEY = "brief:theme";
+  var root = document.documentElement;
+
+  function read() {
+    try {
+      var stored = localStorage.getItem(KEY);
+      return stored === "light" || stored === "dark" ? stored : "system";
+    } catch (err) {
+      return "system";
+    }
+  }
+
+  function apply(mode) {
+    var forced = mode === "light" || mode === "dark";
+    if (forced) root.setAttribute("data-theme", mode);
+    else root.removeAttribute("data-theme");
+    var metas = document.querySelectorAll('meta[name="theme-color"]');
+    for (var i = 0; i < metas.length; i++) {
+      var meta = metas[i];
+      meta.setAttribute("content", meta.getAttribute("data-" + (forced ? mode : meta.getAttribute("data-scheme"))));
+    }
+  }
+
+  function save(mode) {
+    try {
+      if (mode === "system") localStorage.removeItem(KEY);
+      else localStorage.setItem(KEY, mode);
+    } catch (err) { /* storage blocked: the choice lasts for this page only */ }
+    apply(mode);
+  }
+
+  apply(read());
+  window.briefTheme = { read: read, apply: apply, save: save };
+  // another tab or the shell changed it: follow along
+  window.addEventListener("storage", function (event) {
+    if (event.key === KEY || event.key === null) apply(read());
+  });
+})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/brief.css">
+</head>
+<body class="brief">
+  <header class="masthead">
+    <div class="mast-inner">
+      <div class="mast-text">
+        <p class="mast-kicker"><span class="pulse" aria-hidden="true"></span>Daily Briefs · Security</p>
+        <h1 class="mast-title">What's exposed <em class="accent">today</em>.</h1>
+      </div>
+      <p class="mast-date"><time datetime="2026-12-09"><span class="md-day">9</span><span class="md-rest"><span>Dec 2026</span><span>Wednesday</span></span></time></p>
+    </div>
+  </header>
+
+  <main class="column">
+    <section class="tldr" id="summary" aria-labelledby="summary-h">
+      <h2 class="tldr-h" id="summary-h"><span class="pulse" aria-hidden="true"></span>Today in 30 seconds</h2>
+      <ol class="tl-list">
+      <li class="tl-line">
+        <div class="tl-meta"><span class="status tone s-live">Live</span><span class="tl-when">Today</span></div>
+        <div class="tl-main">
+          <a class="tl-title" href="#f01">Node 24.24.0, 26.15.0 fix High CVEs</a>
+          <p class="tl-gloss">HTTP/2 crash and TLS identity bypass fixes.</p>
+          <span class="sum-links"><a class="jump" href="#f01">↓ Full item</a><a class="src" href="https://nodejs.org/en/blog/vulnerability/december-2026-security-releases" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Node.js</span><span class="src-arrow" aria-hidden="true">↗</span></a></span>
+        </div>
+      </li>
+      <li class="tl-line">
+        <div class="tl-meta"><span class="status tone s-launching">Launching</span><span class="tl-when">Mar 15</span></div>
+        <div class="tl-main">
+          <a class="tl-title" href="#f02">Chrome to distrust P-256 CA chains</a>
+          <p class="tl-gloss">Sites chained to P-256 CAs get full-page warnings.</p>
+          <span class="sum-links"><a class="jump" href="#f02">↓ Full item</a><a class="src" href="https://blog.google/security/keeping-https-connections-safe-in-chrome/" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Google</span><span class="src-arrow" aria-hidden="true">↗</span></a></span>
+        </div>
+      </li>
+      <li class="tl-line">
+        <div class="tl-meta"><span class="status tone s-new">New</span></div>
+        <div class="tl-main">
+          <a class="tl-title" href="#n01">kube-apiserver code execution via CRDs fixed</a>
+          <p class="tl-gloss">High-rated flaw needing CRD create rights.</p>
+          <span class="sum-links"><a class="jump" href="#n01">↓ Full item</a><a class="src" href="https://github.com/kubernetes/kubernetes/issues/144789" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Kubernetes</span><span class="src-arrow" aria-hidden="true">↗</span></a></span>
+        </div>
+      </li>
+      <li class="tl-line">
+        <div class="tl-meta"><span class="status tone s-new">New</span></div>
+        <div class="tl-main">
+          <a class="tl-title" href="#n02">HashiCorp bot accounts hijacked for CI secrets</a>
+          <p class="tl-gloss">Twelve repos hit; release-signing keys possibly exposed.</p>
+          <span class="sum-links"><a class="jump" href="#n02">↓ Full item</a><a class="src" href="https://bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">BleepingComputer</span><span class="src-arrow" aria-hidden="true">↗</span></a></span>
+        </div>
+      </li>
+      <li class="tl-line">
+        <div class="tl-meta"><span class="status tone s-new">New</span></div>
+        <div class="tl-main">
+          <a class="tl-title" href="#n03">pull_request_target blocked by default publicly</a>
+          <p class="tl-gloss">Public repos need an event policy to run it.</p>
+          <span class="sum-links"><a class="jump" href="#n03">↓ Full item</a><a class="src" href="https://blog.github.com/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">GitHub Changelog</span><span class="src-arrow" aria-hidden="true">↗</span></a></span>
+        </div>
+      </li>
+      </ol>
+    </section>
+
+    <section class="sec sec--focus" id="focus" aria-labelledby="focus-h">
+      <header class="sec-head"><h2 id="focus-h"><span class="sec-main">Focus today</span><span class="sec-tail">do not scroll past</span></h2></header>
+      <div class="focus-list">
+    <article class="item item--focus tone s-launching" id="f02">
+      <div class="item-meta"><span class="due tone s-launching"><b class="due-n">96</b><span class="due-u">days left</span><span class="due-date">Mon 15 Mar</span></span><span class="status tone s-launching">Launching</span></div>
+      <h3 class="item-title">Chrome will distrust P-256 certificate authorities from March 15</h3>
+      <div class="action"><span class="action-l">Exposure for the stack</span><p class="action-b">Cloudflare-fronted hosts are exposed when their chain includes a P-256 CA key; a certificate from a non-P-256 CA fixes it.</p></div>
+      <div class="item-foot"><p class="item-src"><a class="src" href="https://blog.google/security/keeping-https-connections-safe-in-chrome/" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Google</span><span class="src-arrow" aria-hidden="true">↗</span></a></p><details class="more"><summary><span class="more-label">Details</span><span class="more-hint">What · Where · Now · Next</span></summary><div class="more-body"><dl class="facts"><div class="fact"><dt>What</dt><dd>Google said Dec 3 Chrome will show a full-page warning for sites whose certificates chain to an ECDSA P-256 CA.</dd></div><div class="fact"><dt>Where</dt><dd>Google · Chrome TLS trust</dd></div><div class="fact"><dt>Now</dt><dd>Let's Encrypt says its ECDSA roots and intermediates already use 384-bit keys.</dd></div><div class="fact"><dt>Next</dt><dd>Chrome distrusts P-256 CA chains on March 15, 2027.</dd></div></dl></div></details></div>
+    </article>
+    <article class="item item--focus tone s-live" id="f01">
+      <div class="item-meta"><span class="status tone s-live">Live</span></div>
+      <h3 class="item-title">Node.js 24.24.0 and 26.15.0 fix four High CVEs</h3>
+      <div class="action"><span class="action-l">Exposure for the stack</span><p class="action-b">Services that terminate HTTP/2 or verify client certificates in Node are exposed; 24.24.0 and 26.15.0 fix it.</p></div>
+      <div class="item-foot"><p class="item-src"><a class="src" href="https://nodejs.org/en/blog/vulnerability/december-2026-security-releases" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Node.js</span><span class="src-arrow" aria-hidden="true">↗</span></a></p><details class="more"><summary><span class="more-label">Details</span><span class="more-hint">What · Where · Now · Next</span></summary><div class="more-body"><dl class="facts"><div class="fact"><dt>What</dt><dd>Today's Node.js security releases fix four High CVEs, including an HTTP/2 use-after-free crash and a TLS renegotiation identity bypass.</dd></div><div class="fact"><dt>Where</dt><dd>Node.js · 22, 24, 26 lines</dd></div><div class="fact"><dt>Now</dt><dd>Fixed in 22.24.0, 24.24.0 and 26.15.0, out today; OpenSSL and undici also updated.</dd></div><div class="fact"><dt>Next</dt><dd>No exploitation reported; end-of-life Node lines remain affected and unpatched.</dd></div></dl></div></details></div>
+    </article>
+      </div>
+    </section>
+
+    <section class="sec" id="new" aria-labelledby="new-h">
+      <header class="sec-head"><h2 id="new-h"><span class="sec-main">New this week</span></h2></header>
+      <div class="sheet">
+    <article class="item item--news tone s-new" id="n01">
+      <div class="item-meta"><span class="happened">Tue 8 Dec</span><span class="chip tone cat-6">Cloud &amp; infra</span></div>
+      <h3 class="item-title">Kubernetes fixes kube-apiserver code execution via CRD JSONPath data race</h3>
+      <div class="action"><span class="action-l">Why you</span><p class="action-b">The OKD clusters' API servers are exposed only where non-admin accounts can create or update CRDs.</p></div>
+      <div class="item-foot"><p class="item-src"><a class="src" href="https://github.com/kubernetes/kubernetes/issues/144789" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Kubernetes</span><span class="src-arrow" aria-hidden="true">↗</span></a></p><details class="more"><summary><span class="more-label">Details</span><span class="more-hint">What</span></summary><div class="more-body"><p class="item-gloss">A High-rated flaw in the API server's custom-resource column rendering.</p><dl class="facts facts--single"><div class="fact"><dt>What</dt><dd>CVE-2026-124275, rated High (8.0), lets users who can create CRDs run code as kube-apiserver; fixed in 1.37.4, 1.36.8, 1.35.12.</dd></div></dl></div></details></div>
+    </article>
+    <article class="item item--news tone s-new" id="n02">
+      <div class="item-meta"><span class="happened">Sat 5 Dec</span><span class="chip tone cat-7">CI/CD</span><span class="chip tone cat-10">Breach</span></div>
+      <h3 class="item-title">Hijacked HashiCorp bot accounts steal CI secrets from 12 repos</h3>
+      <div class="action"><span class="action-l">Why you</span><p class="action-b">Bot and service-account tokens with push rights on the team's repos can run workflows with repository secrets.</p></div>
+      <div class="item-foot"><p class="item-src"><a class="src" href="https://bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">BleepingComputer</span><span class="src-arrow" aria-hidden="true">↗</span></a></p><details class="more"><summary><span class="more-label">Details</span><span class="more-hint">What</span></summary><div class="more-body"><p class="item-gloss">A GitHub Actions compromise that may have exposed release-signing credentials.</p><dl class="facts facts--single"><div class="fact"><dt>What</dt><dd>Two compromised bot accounts pushed secret-stealing workflows Dec 5, encoding stolen secrets in public job logs to dodge masking.</dd></div></dl></div></details></div>
+    </article>
+    <article class="item item--news tone s-new" id="n03">
+      <div class="item-meta"><span class="happened">Wed 2 Dec</span><span class="chip tone cat-7">CI/CD</span></div>
+      <h3 class="item-title">GitHub Actions now blocks pull_request_target by default in public repos</h3>
+      <div class="action"><span class="action-l">Why you</span><p class="action-b">Any public repo the team maintains can see blocked workflow runs; private and internal repos are unaffected.</p></div>
+      <div class="item-foot"><p class="item-src"><a class="src" href="https://blog.github.com/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">GitHub Changelog</span><span class="src-arrow" aria-hidden="true">↗</span></a></p><details class="more"><summary><span class="more-label">Details</span><span class="more-hint">What</span></summary><div class="more-body"><p class="item-gloss">A default that stops fork pull requests reaching repository secrets.</p><dl class="facts facts--single"><div class="fact"><dt>What</dt><dd>From Dec 2, <code>pull_request_target</code> workflows in affected public repos run only if an event policy explicitly allows them.</dd></div></dl></div></details></div>
+    </article>
+      </div>
+    </section>
+
+    <section class="sec" id="watch" aria-labelledby="watch-h">
+      <header class="sec-head"><h2 id="watch-h"><span class="sec-main">On watch</span></h2></header>
+      <ul class="sheet watch-list">
+    <li class="watch-item" id="w01">
+      <h3 class="watch-topic">Unnamed weaknesses in classical cryptography</h3>
+      <p class="watch-body">Anthropic and OpenAI found unnamed weaknesses in internet cryptography; a named algorithm would set which TLS and SSH keys change.</p>
+      <p class="item-src"><a class="src" href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Anthropic</span><span class="src-arrow" aria-hidden="true">↗</span></a></p>
+    </li>
+      </ul>
+    </section>
+
+    <footer class="foot">
+      <p>Generated 2026-12-09T07:10:00Z · Daily Briefs · Security</p>
+      <div class="legend"><span class="chip tone cat-1">Exploited</span><span class="chip tone cat-2">Supply chain</span><span class="chip tone cat-3">Node</span><span class="chip tone cat-4">Framework</span><span class="chip tone cat-5">Database</span><span class="chip tone cat-6">Cloud &amp; infra</span><span class="chip tone cat-7">CI/CD</span><span class="chip tone cat-8">Observability</span><span class="chip tone cat-9">Mobile</span><span class="chip tone cat-10">Breach</span></div>
+    </footer>
+  </main>
+  <script>(function () {
+  var closed = [];
+  addEventListener("beforeprint", function () {
+    closed = Array.prototype.filter.call(document.querySelectorAll("details.more"), function (d) { return !d.open; });
+    closed.forEach(function (d) { d.open = true; });
+  });
+  addEventListener("afterprint", function () { closed.forEach(function (d) { d.open = false; }); });
+})();</script>
+</body>
+</html>

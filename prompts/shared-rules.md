@@ -1,6 +1,6 @@
 # Rules every brief follows
 
-These rules are shared by the three briefs. The beat prompt above says what to cover, for whom, and the beat's own
+These rules are shared by every brief. The beat prompt above says what to cover, for whom, and the beat's own
 settings: its **horizon**, its **search budget**, its callout, its Focus triggers, its sources and its chips. Where two
 rules collide, §8 says which one wins.
 

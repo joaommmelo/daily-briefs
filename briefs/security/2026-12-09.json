@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-09",
+  "generatedAt": "2026-12-09T07:10:00Z",
+  "summary": [
+    { "target": "f01", "status": "live", "title": "Node 24.24.0, 26.15.0 fix High CVEs", "gloss": "HTTP/2 crash and TLS identity bypass fixes.", "when": "Today" },
+    { "target": "f02", "status": "launching", "title": "Chrome to distrust P-256 CA chains", "gloss": "Sites chained to P-256 CAs get full-page warnings.", "when": "Mar 15" },
+    { "target": "n01", "status": "new", "title": "kube-apiserver code execution via CRDs fixed", "gloss": "High-rated flaw needing CRD create rights." },
+    { "target": "n02", "status": "new", "title": "HashiCorp bot accounts hijacked for CI secrets", "gloss": "Twelve repos hit; release-signing keys possibly exposed." },
+    { "target": "n03", "status": "new", "title": "pull_request_target blocked by default publicly", "gloss": "Public repos need an event policy to run it." }
+  ],
+  "focus": [
+    {
+      "id": "f01",
+      "status": "live",
+      "deadline": null,
+      "title": "Node.js 24.24.0 and 26.15.0 fix four High CVEs",
+      "callout": "Services that terminate HTTP/2 or verify client certificates in Node are exposed; 24.24.0 and 26.15.0 fix it.",
+      "what": "Today's Node.js security releases fix four High CVEs, including an HTTP/2 use-after-free crash and a TLS renegotiation identity bypass.",
+      "where": "Node.js · 22, 24, 26 lines",
+      "now": "Fixed in 22.24.0, 24.24.0 and 26.15.0, out today; OpenSSL and undici also updated.",
+      "next": "No exploitation reported; end-of-life Node lines remain affected and unpatched.",
+      "source": { "url": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases", "publisher": "Node.js" }
+    },
+    {
+      "id": "f02",
+      "status": "launching",
+      "deadline": "2027-03-15",
+      "title": "Chrome will distrust P-256 certificate authorities from March 15",
+      "callout": "Cloudflare-fronted hosts are exposed when their chain includes a P-256 CA key; a certificate from a non-P-256 CA fixes it.",
+      "what": "Google said Dec 3 Chrome will show a full-page warning for sites whose certificates chain to an ECDSA P-256 CA.",
+      "where": "Google · Chrome TLS trust",
+      "now": "Let's Encrypt says its ECDSA roots and intermediates already use 384-bit keys.",
+      "next": "Chrome distrusts P-256 CA chains on March 15, 2027.",
+      "source": { "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/", "publisher": "Google" }
+    }
+  ],
+  "news": [
+    {
+      "id": "n01",
+      "date": "2026-12-08",
+      "chips": ["cloud-infra"],
+      "title": "Kubernetes fixes kube-apiserver code execution via CRD JSONPath data race",
+      "gloss": "A High-rated flaw in the API server's custom-resource column rendering.",
+      "what": "CVE-2026-124275, rated High (8.0), lets users who can create CRDs run code as kube-apiserver; fixed in 1.37.4, 1.36.8, 1.35.12.",
+      "whyYou": "The OKD clusters' API servers are exposed only where non-admin accounts can create or update CRDs.",
+      "source": { "url": "https://github.com/kubernetes/kubernetes/issues/144789", "publisher": "Kubernetes" }
+    },
+    {
+      "id": "n02",
+      "date": "2026-12-05",
+      "chips": ["ci-cd", "breach"],
+      "title": "Hijacked HashiCorp bot accounts steal CI secrets from 12 repos",
+      "gloss": "A GitHub Actions compromise that may have exposed release-signing credentials.",
+      "what": "Two compromised bot accounts pushed secret-stealing workflows Dec 5, encoding stolen secrets in public job logs to dodge masking.",
+      "whyYou": "Bot and service-account tokens with push rights on the team's repos can run workflows with repository secrets.",
+      "source": { "url": "https://bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software", "publisher": "BleepingComputer" }
+    },
+    {
+      "id": "n03",
+      "date": "2026-12-02",
+      "chips": ["ci-cd"],
+      "title": "GitHub Actions now blocks pull_request_target by default in public repos",
+      "gloss": "A default that stops fork pull requests reaching repository secrets.",
+      "what": "From Dec 2, `pull_request_target` workflows in affected public repos run only if an event policy explicitly allows them.",
+      "whyYou": "Any public repo the team maintains can see blocked workflow runs; private and internal repos are unaffected.",
+      "source": { "url": "https://blog.github.com/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/", "publisher": "GitHub Changelog" }
+    }
+  ],
+  "hot": [],
+  "upcoming": [],
+  "ongoing": [],
+  "watch": [
+    {
+      "topic": "Unnamed weaknesses in classical cryptography",
+      "text": "Anthropic and OpenAI found unnamed weaknesses in internet cryptography; a named algorithm would set which TLS and SSH keys change.",
+      "source": { "url": "https://www.anthropic.com/news/joint-statement-cryptography", "publisher": "Anthropic" }
+    }
+  ]
+}

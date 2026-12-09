@@ -186,7 +186,7 @@
     if (event.key === "t") { go(latest); return; }
     if (event.key === "o" || event.key === "O") { window.open(briefUrl(current), "_blank", "noopener"); return; }
 
-    var slot = { "1": 0, "2": 1, "3": 2 }[event.key];
+    var slot = /^[1-9]$/.test(event.key) ? Number(event.key) - 1 : undefined;
     if (slot !== undefined) {
       var chip = document.querySelectorAll(".sec-chip")[slot];
       if (chip) location.href = chip.href;
@@ -195,6 +195,8 @@
 
   /* ---------- wiring ---------- */
   paintChipLabels();
+  var activeSection = document.querySelector(".sec-chip.active");
+  if (activeSection) activeSection.scrollIntoView({ block: "nearest", inline: "center" });
   paintFreshness();
   try { localStorage.setItem("brief:lastSection", data.kind); } catch (err) { /* private mode */ }
 

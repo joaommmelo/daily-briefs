@@ -1,6 +1,6 @@
 ---
 name: brief
-description: Generate the Aptoide Connect daily brief(s) directly in chat — no API key, no GitHub Action. One subagent writes each brief in a clean context; this conversation checks, builds, prunes and publishes. Args: "[ai|regulatory|mobile-distribution|all] [YYYY-MM-DD]". Defaults to "all" for today (UTC).
+description: Generate the Aptoide Connect daily brief(s) directly in chat — no API key, no GitHub Action. One subagent writes each brief in a clean context; this conversation checks, builds, prunes and publishes. Args: "[ai|regulatory|mobile-distribution|security|javascript|all] [YYYY-MM-DD]". Defaults to "all" for today (UTC).
 ---
 
 # Generate Aptoide Connect daily brief(s) in chat
@@ -13,7 +13,7 @@ All paths below are relative to the repository root. Run every command from ther
 
 The user invokes `/brief [kind] [date]`. Both arguments are optional.
 
-- **kind:** `ai`, `regulatory`, `mobile-distribution` or `all`. The default is `all`. `both` is a legacy alias for `ai` + `regulatory`. Keep it working, but don't suggest it.
+- **kind:** `ai`, `regulatory`, `mobile-distribution`, `security`, `javascript` or `all`. The default is `all`. `both` is a legacy alias for `ai` + `regulatory`. Keep it working, but don't suggest it.
 - **date:** `YYYY-MM-DD`. The default is today's date in UTC.
 
 If `$ARGUMENTS` contains anything that is neither a kind nor a `YYYY-MM-DD` date, ask the user to clarify rather than guessing.
@@ -34,6 +34,8 @@ Spawn **one subagent per kind**, all in the same message so they run in parallel
 | `ai` | `prompts/ai-digest.md` |
 | `regulatory` | `prompts/regulatory-digest.md` |
 | `mobile-distribution` | `prompts/mobile-distribution-digest.md` |
+| `security` | `prompts/security-digest.md` |
+| `javascript` | `prompts/javascript-digest.md` |
 
 > You are writing the Aptoide Connect **<kind>** brief for **<date>**. Work on this one brief only. Never touch another brief's files, never run `npm run build`, and never commit.
 >
@@ -53,7 +55,7 @@ Spawn **one subagent per kind**, all in the same message so they run in parallel
 >    - 3–5 one-line highlights
 >    - each thread from the previous brief that you dropped, with the reason in one line
 
-**If the Agent tool isn't available** (for example, in a routine whose allowed tools don't include it), do the same work yourself, one kind at a time, in the order AI, regulatory, mobile-distribution. Follow the same brief, and report after each kind before you start the next.
+**If the Agent tool isn't available** (for example, in a routine whose allowed tools don't include it), do the same work yourself, one kind at a time, in the order AI, regulatory, mobile-distribution, security, javascript. Follow the same brief, and report after each kind before you start the next.
 
 When the subagents return, run `npm run check -- briefs/<kind>/<date>.json` yourself for each kind. Don't trust a report that says "ok" without checking. If a check fails, fix the JSON yourself, following the shared rules, and run the check again.
 
@@ -65,7 +67,7 @@ When the subagents return, run `npm run check -- briefs/<kind>/<date>.json` your
 today="<resolved-date>"   # the same date used for this run
 cutoff=$(python3 -c "from datetime import date,timedelta; d=date.fromisoformat('${today}')-timedelta(days=10); print(d.isoformat())")
 echo "Pruning briefs dated before ${cutoff}"
-for dir in briefs/ai briefs/regulatory briefs/mobile-distribution; do
+for dir in briefs/ai briefs/regulatory briefs/mobile-distribution briefs/security briefs/javascript; do
   [ -d "$dir" ] || continue
   for f in "$dir"/*.json "$dir"/*.html; do
     [ -f "$f" ] || continue
@@ -86,7 +88,7 @@ Python does the date math because macOS's BSD `date` doesn't support `-d`.
 **Commit and push automatically.** João has authorised this step durably through this skill, so don't stop to ask. Stage only the paths this skill owns, and run the three commands one after another, not in parallel, so a failure at any step is visible:
 
 ```bash
-git add briefs/ regulatory/ ai/ mobile-distribution/
+git add briefs/ regulatory/ ai/ mobile-distribution/ security/ javascript/
 git commit -m "brief: <resolved-date>"
 git push
 ```

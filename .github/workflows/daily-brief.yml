@@ -19,6 +19,8 @@ on:
           - ai
           - regulatory
           - mobile-distribution
+          - security
+          - javascript
       force_date:
         description: "Override date (YYYY-MM-DD). Leave blank for today (UTC)."
         required: false
@@ -69,8 +71,10 @@ jobs:
             ai)                  needed=("briefs/ai/${stamp}.json") ;;
             regulatory)          needed=("briefs/regulatory/${stamp}.json") ;;
             mobile-distribution) needed=("briefs/mobile-distribution/${stamp}.json") ;;
+            security)            needed=("briefs/security/${stamp}.json") ;;
+            javascript)          needed=("briefs/javascript/${stamp}.json") ;;
             both)                needed=("briefs/ai/${stamp}.json" "briefs/regulatory/${stamp}.json") ;;
-            all|"")              needed=("briefs/ai/${stamp}.json" "briefs/regulatory/${stamp}.json" "briefs/mobile-distribution/${stamp}.json") ;;
+            all|"")              needed=("briefs/ai/${stamp}.json" "briefs/regulatory/${stamp}.json" "briefs/mobile-distribution/${stamp}.json" "briefs/security/${stamp}.json" "briefs/javascript/${stamp}.json") ;;
           esac
           missing=0
           for f in "${needed[@]}"; do
@@ -101,7 +105,7 @@ jobs:
         run: |
           git config user.name "aptoide-connect-brief-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add briefs/ regulatory/ ai/ mobile-distribution/ index.html
+          git add briefs/ regulatory/ ai/ mobile-distribution/ security/ javascript/ index.html
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0
