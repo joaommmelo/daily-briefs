@@ -52,7 +52,7 @@ function topbar(kind, actions, archive) {
   return `<header class="topbar">
     <div class="progress" id="progress"></div>
     <div class="bar bar-top">
-      <div class="brand"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name"><span class="org">Aptoide Connect </span><span class="accent">Daily Briefs</span></span></div>
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name"><span class="org">JM </span><span class="accent">Daily Brief</span></span></div>
       <nav class="sections" aria-label="Brief sections">
         ${tabs}
       </nav>
