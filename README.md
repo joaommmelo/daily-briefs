@@ -1,4 +1,4 @@
-# JM Daily Brief
+# Daily Briefs
 
 Daily briefs for **Aptoide Connect** — regulatory (app-store distribution, alt-stores, billing, developer policy, children/age safety), AI tools, and mobile gaming distribution. Claude researches and writes each brief as JSON every morning (the `/brief` skill, run by a scheduled routine); `npm run build` renders it into the site, served via GitHub Pages.
 

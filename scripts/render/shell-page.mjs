@@ -34,7 +34,6 @@ function head(config, chrome) {
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/png" href="../favicon.png">
   ${FONT_LINKS}
   <link rel="stylesheet" href="../assets/tokens.css">
   <link rel="stylesheet" href="../assets/base.css">
@@ -52,7 +51,7 @@ function topbar(kind, actions, archive) {
   return `<header class="topbar">
     <div class="progress" id="progress"></div>
     <div class="bar bar-top">
-      <div class="brand"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name"><span class="org">JM </span><span class="accent">Daily Brief</span></span></div>
+      <div class="brand"><span class="brand-name"><span class="accent">Daily Briefs</span></span></div>
       <nav class="sections" aria-label="Brief sections">
         ${tabs}
       </nav>

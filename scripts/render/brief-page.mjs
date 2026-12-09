@@ -142,7 +142,6 @@ export function renderBriefPage(model, chrome) {
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>${esc(config.pageTitle)} · ${model.date}</title>
   ${themeHead(chrome)}
-  <link rel="icon" type="image/png" href="../../favicon.png">
   ${FONT_LINKS}
   <link rel="stylesheet" href="../../assets/tokens.css">
   <link rel="stylesheet" href="../../assets/base.css">
