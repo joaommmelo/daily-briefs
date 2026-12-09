@@ -1,41 +1,42 @@
 {
-  "date": "2026-11-28",
-  "generatedAt": "2026-11-28T07:30:00Z",
+  "date": "2026-12-09",
+  "generatedAt": "2026-12-09T06:30:00Z",
   "summary": [
     {
-      "target": "f01",
-      "status": "imminent",
-      "title": "Registered app stores get one-tap installs",
-      "gloss": "Approved stores install apps outside US frictionlessly",
-      "when": "Dec 1"
+      "target": "h01",
+      "status": "pending",
+      "title": "India SC reserves verdict on suing Google",
+      "gloss": "Whether developers can sue Google or only CCI",
+      "when": "New"
     }
   ],
-  "focus": [
+  "focus": [],
+  "news": [],
+  "hot": [
     {
-      "id": "f01",
-      "status": "imminent",
-      "deadline": "2026-12-01",
-      "title": "Google's Registered App Stores get one-tap installs outside US",
-      "callout": "From December 1, registered app stores install apps outside US in one tap; unregistered Partner Console feeds keep sideload prompts.",
-      "what": "Google's Registered App Stores program gives approved third-party stores one-tap installs and automatic background updates outside the US.",
-      "where": "Android · registered app stores",
-      "now": "Enrollment is open; one-tap installs require Android 17 QPR2, still in beta.",
-      "next": "US availability follows later, subject to court approval.",
+      "id": "h01",
+      "status": "pending",
+      "deadline": null,
+      "when": "Dec 4",
+      "title": "India's Supreme Court reserves verdict on developers suing Google",
+      "gloss": "Whether app developers can sue Google in civil court or only CCI",
+      "what": "India's Supreme Court heard arguments on whether developers may sue Google in civil court or only before the CCI.",
+      "where": "India Supreme Court · Play billing",
+      "now": "Verdict reserved December 4; a ruling could reinstate developers' civil fee suits against Google.",
+      "next": "The court delivers its reserved judgment; no date set.",
       "source": {
-        "url": "https://developer.android.com/registered-app-stores/overview",
-        "publisher": "Android Developers"
+        "url": "https://www.medianama.com/2026/12/223-supreme-court-google-play-billing-policy/",
+        "publisher": "MediaNama"
       }
     }
   ],
-  "news": [],
-  "hot": [],
   "upcoming": [
     {
-      "deadline": "2026-12-01",
-      "title": "India's Supreme Court resumes developers' Play billing opt-out case",
+      "deadline": "2026-12-15",
+      "title": "Epic files objections to Apple's court-ordered document production",
       "source": {
-        "url": "https://www.business-standard.com/s/2gAhxOM",
-        "publisher": "Business Standard"
+        "url": "https://9to5mac.com/2026/11/26/judge-orders-apple-to-produce-3200-documents-in-epic-games-dispute/",
+        "publisher": "9to5Mac"
       }
     },
     {
@@ -48,10 +49,10 @@
     },
     {
       "deadline": "2026-12-31",
-      "title": "Google's new Play fee structure takes effect in South Korea",
+      "title": "Google allows external payment links, revises Play fees in Korea",
       "source": {
-        "url": "https://android-developers.googleblog.com/2026/03/a-new-era-for-choice-and-openness.html",
-        "publisher": "Android Developers Blog"
+        "url": "https://mlex.com/mlex/antitrust/articles/2562263",
+        "publisher": "MLex"
       }
     },
     {
@@ -106,16 +107,43 @@
   "ongoing": [
     {
       "status": "active",
-      "title": "Android developer verification: enforced in four markets, global 2027",
-      "lastMoved": "2026-09-30",
+      "title": "Registered App Stores live outside US; US awaits court approval",
+      "lastMoved": "2026-12-01",
       "source": {
-        "url": "https://developer.android.com/developer-verification",
+        "url": "https://developer.android.com/registered-app-stores/overview",
         "publisher": "Android Developers"
       }
     },
     {
+      "status": "active",
+      "title": "Android developer verification goes global January 2027 across seven stores",
+      "lastMoved": "2026-11-19",
+      "source": {
+        "url": "https://developer.android.com/blog/posts/android-developer-verification-2027",
+        "publisher": "Android Developers Blog"
+      }
+    },
+    {
       "status": "pending",
-      "title": "Korea's in-app payment order: fines issued, written decisions pending",
+      "title": "Google's bid to dismiss foreign developers' Play-fee claims awaits ruling",
+      "lastMoved": "2026-11-05",
+      "source": {
+        "url": "https://www.mlex.com/mlex/articles/2546862",
+        "publisher": "MLex"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "Chile's FNE seeks $80M Apple fine, sideloading and payment remedies",
+      "lastMoved": "2026-11-27",
+      "source": {
+        "url": "https://9to5mac.com/2026/11/27/apple-faces-potential-80-million-fine-and-app-store-overhaul-in-chile/",
+        "publisher": "9to5Mac"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "Korea's in-app payment order: Apple compliance, written decisions pending",
       "lastMoved": "2026-10-28",
       "source": {
         "url": "https://www.koreaherald.com/article/10918101",
@@ -129,15 +157,6 @@
       "source": {
         "url": "https://www.gov.uk/guidance/the-cmas-programme-of-work-across-mobile-platforms",
         "publisher": "GOV.UK"
-      }
-    },
-    {
-      "status": "pending",
-      "title": "Google's bid to dismiss foreign developers' Play-fee claims awaits ruling",
-      "lastMoved": "2026-11-05",
-      "source": {
-        "url": "https://www.mlex.com/mlex/articles/2546862",
-        "publisher": "MLex"
       }
     }
   ],

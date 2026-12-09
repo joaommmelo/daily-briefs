@@ -1,0 +1,194 @@
+{
+  "date": "2026-12-09",
+  "generatedAt": "2026-12-09T06:30:00Z",
+  "summary": [
+    {
+      "target": "f01",
+      "status": "live",
+      "title": "Projects defaults on for Team orgs",
+      "gloss": "Shared-context workspace for chats, files, research.",
+      "when": "Today"
+    },
+    {
+      "target": "n01",
+      "status": "new",
+      "title": "Claude Code 2.1.340 locks effort level",
+      "gloss": "Admin effort lock, Vertex AI Google sign-in.",
+      "when": "New"
+    },
+    {
+      "target": "n02",
+      "status": "new",
+      "title": "Claude Tag in Slack hits GA",
+      "gloss": "Tag Claude in channels; read-only GitHub access.",
+      "when": "New"
+    },
+    {
+      "target": "h01",
+      "status": "live",
+      "title": "Gemini 4 Live and Live Translate",
+      "gloss": "Real-time voice models, live speech translation.",
+      "when": "Dec 2"
+    },
+    {
+      "target": "h02",
+      "status": "live",
+      "title": "Claude Managed Agents on Amazon Bedrock",
+      "gloss": "AWS-run Claude agents; workload auth grants added.",
+      "when": "Dec 1"
+    }
+  ],
+  "focus": [
+    {
+      "id": "f01",
+      "status": "live",
+      "deadline": "2026-12-09",
+      "title": "Claude's new Projects beta defaults on for Team orgs today",
+      "callout": "Groups related chats, files and research into one shared workspace; default-on for Team orgs today, worth trying.",
+      "what": "Anthropic's new Projects beta defaults on for eligible Team orgs today unless an owner keeps it disabled.",
+      "where": "Anthropic · Claude Team, Enterprise",
+      "now": "Default-on for Team today; Enterprise stays off until an owner enables it.",
+      "next": "Enterprise owners enable manually; no default-on date set.",
+      "source": {
+        "url": "https://claude.com/changelog",
+        "publisher": "Claude apps release notes"
+      }
+    }
+  ],
+  "news": [
+    {
+      "id": "n01",
+      "date": "2026-12-08",
+      "chips": ["coding-agent"],
+      "title": "Claude Code 2.1.340 locks effort level, adds Vertex sign-in",
+      "gloss": "The coding agent's latest release, with new enterprise and auto-mode controls.",
+      "what": "Claude Code 2.1.340, Dec 8, adds `lockedEffortLevel` for admins and Google sign-in for Vertex AI organizations in `/login`.",
+      "whyYou": "Admins can lock the effort level across the team's Claude Code runs; Vertex AI orgs get Google sign-in.",
+      "source": {
+        "url": "https://code.claude.com/docs/en/changelog",
+        "publisher": "Claude Code changelog"
+      }
+    },
+    {
+      "id": "n02",
+      "date": "2026-12-08",
+      "chips": ["pm-tool"],
+      "title": "Claude Tag in Slack hits GA on Team, Enterprise",
+      "gloss": "Tag Claude in a Slack channel to assign it work.",
+      "what": "Claude Tag in Slack reached GA Dec 8; Dec 7 added read-only GitHub access to ask about a repo.",
+      "whyYou": "Ask Claude about the Connect repo from Slack without it changing code, or assign it tasks in-channel.",
+      "source": {
+        "url": "https://claude.com/changelog",
+        "publisher": "Claude apps release notes"
+      }
+    }
+  ],
+  "hot": [
+    {
+      "id": "h01",
+      "status": "live",
+      "deadline": null,
+      "when": "Live since Dec 2",
+      "title": "Google's Gemini 4 Live and Live Translate voice models launch",
+      "gloss": "Real-time voice models with faster spoken replies and live translation.",
+      "what": "Google launched Gemini 4 Live and Live Translate Dec 2 in the Gemini app, AI Studio and Live API.",
+      "where": "Google · Gemini app, API",
+      "impact": "No change since Dec 8; Live Translate does real-time speech translation in Google Meet.",
+      "next": "Rolling out across the Gemini app and Live API.",
+      "source": {
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+        "publisher": "Google"
+      }
+    },
+    {
+      "id": "h02",
+      "status": "live",
+      "deadline": null,
+      "when": "Beta since Dec 1",
+      "title": "Claude Managed Agents run on Amazon Bedrock in beta",
+      "gloss": "AWS-run Claude agents, billed and access-controlled via your AWS account.",
+      "what": "Anthropic launched Claude Managed Agents for Amazon Bedrock in beta Dec 1; AWS operates and bills the service.",
+      "where": "Anthropic · Amazon Bedrock",
+      "impact": "Dec 8 added workload authorization grants: agents call OAuth-protected MCP servers without stored secrets.",
+      "next": "Still beta; general availability and pricing not yet announced.",
+      "source": {
+        "url": "https://platform.claude.com/docs/en/release-notes/overview",
+        "publisher": "Claude Platform release notes"
+      }
+    }
+  ],
+  "upcoming": [
+    {
+      "deadline": "2026-12-11",
+      "title": "OpenAI removes o3 and GPT-5 Pro API snapshots",
+      "source": {
+        "url": "https://developers.openai.com/api/docs/deprecations",
+        "publisher": "OpenAI"
+      }
+    },
+    {
+      "deadline": "2026-12-14",
+      "title": "Claude Design standalone site at claude.ai/design closes",
+      "source": {
+        "url": "https://claude.com/changelog",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "deadline": "2026-12-14",
+      "title": "GitHub Copilot retires six models across all surfaces",
+      "source": {
+        "url": "https://github.blog/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december",
+        "publisher": "GitHub Changelog"
+      }
+    }
+  ],
+  "ongoing": [
+    {
+      "status": "active",
+      "title": "Claude Opus 4.5 deprecated, retires from Claude API Jan 22",
+      "lastMoved": "2026-11-23",
+      "source": {
+        "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+        "publisher": "Claude model deprecations"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Claude Science moving into Claude app, standalone access closing",
+      "lastMoved": "2026-12-02",
+      "source": {
+        "url": "https://claude.com/changelog",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Claude computer use beta rolling out to Team, Enterprise",
+      "lastMoved": "2026-11-20",
+      "source": {
+        "url": "https://claude.com/changelog",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Claude Meetings beta takes notes in Google Meet calls",
+      "lastMoved": "2026-11-12",
+      "source": {
+        "url": "https://claude.com/changelog",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Cursor keeps GPT access; OpenAI's Nov 12 cutoff extended, undated",
+      "lastMoved": "2026-11-12",
+      "source": {
+        "url": "https://help.openai.com/en/articles/20001506",
+        "publisher": "OpenAI Help Center"
+      }
+    }
+  ],
+  "watch": []
+}
