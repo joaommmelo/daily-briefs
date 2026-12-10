@@ -1,0 +1,147 @@
+{
+  "date": "2026-12-10",
+  "generatedAt": "2026-12-10T06:10:00Z",
+  "summary": [],
+  "focus": [],
+  "news": [],
+  "hot": [],
+  "upcoming": [
+    {
+      "deadline": "2026-12-15",
+      "title": "Epic files objections to Apple's court-ordered document production",
+      "source": {
+        "url": "https://9to5mac.com/2026/11/26/judge-orders-apple-to-produce-3200-documents-in-epic-games-dispute/",
+        "publisher": "9to5Mac"
+      }
+    },
+    {
+      "deadline": "2026-12-16",
+      "title": "Federal Court hears Apple's bid to pause Australia's iOS-opening orders",
+      "source": {
+        "url": "https://www.mlex.com/mlex/articles/2541610",
+        "publisher": "MLex"
+      }
+    },
+    {
+      "deadline": "2026-12-31",
+      "title": "Google allows external payment links, revises Play fees in Korea",
+      "source": {
+        "url": "https://mlex.com/mlex/antitrust/articles/2562263",
+        "publisher": "MLex"
+      }
+    },
+    {
+      "deadline": "2026-12-31",
+      "title": "EU member states should each offer the age-verification app",
+      "source": {
+        "url": "https://digital-strategy.ec.europa.eu/en/news/commission-urges-member-states-rollout-eu-age-verification-app",
+        "publisher": "European Commission"
+      }
+    },
+    {
+      "deadline": "2027-01-01",
+      "title": "Alabama's app-store age-verification law takes effect, pending AG rules",
+      "source": {
+        "url": "https://www.fox10tv.com/2026/11/19/alabama-ag-asks-input-app-store-age-verification-rules-amid-lawsuit/",
+        "publisher": "Fox10 News"
+      }
+    },
+    {
+      "deadline": "2027-01-01",
+      "title": "California's age-signal law starts; apps must request age brackets",
+      "source": {
+        "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1043",
+        "publisher": "California Legislative Information"
+      }
+    },
+    {
+      "deadline": "2027-01-01",
+      "title": "Apple applies California sales tax to dating and SaaS apps",
+      "source": {
+        "url": "https://developer.apple.com/news/?id=4o5ie73a",
+        "publisher": "Apple Developer"
+      }
+    },
+    {
+      "deadline": "2027-01-11",
+      "title": "Supreme Court hears oral arguments in Apple's Epic contempt appeal",
+      "source": {
+        "url": "https://news.bloomberglaw.com/us-law-week/supreme-court-to-hear-apple-appeal-over-epic-app-store-fees",
+        "publisher": "Bloomberg Law"
+      }
+    },
+    {
+      "deadline": "2027-01-12",
+      "title": "Every iOS app must complete Apple's new age-rating declarations",
+      "source": {
+        "url": "https://developer.apple.com/news/?id=yxkh08us",
+        "publisher": "Apple Developer"
+      }
+    },
+    {
+      "deadline": "2027-01-27",
+      "title": "Google Play enforces contacts, location and subscription-disclosure policies",
+      "source": {
+        "url": "https://developer.android.com/distribute/play-policies",
+        "publisher": "Android Developers"
+      }
+    }
+  ],
+  "ongoing": [
+    {
+      "status": "active",
+      "title": "Registered App Stores live outside US; US awaits court approval",
+      "lastMoved": "2026-12-01",
+      "source": {
+        "url": "https://developer.android.com/registered-app-stores/overview",
+        "publisher": "Android Developers"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Android developer verification goes global January 2027 across seven stores",
+      "lastMoved": "2026-11-19",
+      "source": {
+        "url": "https://developer.android.com/blog/posts/android-developer-verification-2027",
+        "publisher": "Android Developers Blog"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "India Supreme Court reserves verdict on developers suing Google",
+      "lastMoved": "2026-12-04",
+      "source": {
+        "url": "https://www.medianama.com/2026/12/223-supreme-court-google-play-billing-policy/",
+        "publisher": "MediaNama"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "Apple's €1.84 billion EU fine appeal heard, ruling pending",
+      "lastMoved": "2026-12-09",
+      "source": {
+        "url": "https://9to5mac.com/2026/12/09/apple-says-eu-stretched-antitrust-law-beyond-breaking-point-in-2b-spotify-case/",
+        "publisher": "9to5Mac"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "CMA steering and NFC conduct requirements: proposed, none imposed",
+      "lastMoved": "2026-10-20",
+      "source": {
+        "url": "https://www.gov.uk/guidance/the-cmas-programme-of-work-across-mobile-platforms",
+        "publisher": "GOV.UK"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "Chile's FNE seeks $80M Apple fine, sideloading and payment remedies",
+      "lastMoved": "2026-11-27",
+      "source": {
+        "url": "https://9to5mac.com/2026/11/27/apple-faces-potential-80-million-fine-and-app-store-overhaul-in-chile/",
+        "publisher": "9to5Mac"
+      }
+    }
+  ],
+  "watch": []
+}

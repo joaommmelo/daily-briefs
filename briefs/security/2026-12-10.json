@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-10",
+  "generatedAt": "2026-12-10T06:10:00Z",
+  "summary": [
+    { "target": "f01", "status": "new", "title": "CISA lists exploited Linux kernel BPF flaw", "gloss": "Local root and container escape on unpatched nodes." },
+    { "target": "n01", "status": "new", "title": "Fivetran provider hit by secret-stealing payloads", "gloss": "Write-access accounts pushed six CI secret dumps." },
+    { "target": "n02", "status": "new", "title": "Secret scanning now covers Actions logs", "gloss": "Enterprise Cloud only, and off by default." },
+    { "target": "h01", "status": "active", "title": "HashiCorp breach reaches HCP Terraform", "gloss": "Service suspended; published releases verified clean.", "when": "Dec 9" }
+  ],
+  "focus": [
+    {
+      "id": "f01",
+      "status": "new",
+      "deadline": null,
+      "title": "CISA adds exploited Linux kernel BPF reuseport flaw to catalog",
+      "callout": "OKD nodes are exposed when a container can attach cBPF to reuseport sockets; kernels with commit 08264d5 fix it.",
+      "what": "CISA added CVE-2026-52910, a BPF reuseport use-after-free giving local attackers root, to its exploited catalog Dec 9.",
+      "where": "Linux kernel · container hosts",
+      "now": "Fixed in stable kernels; a public container-escape exploit is linked from Red Hat's bug entry.",
+      "next": "US federal agencies must patch by Dec 12.",
+      "source": { "url": "https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog", "publisher": "CISA" }
+    }
+  ],
+  "news": [
+    {
+      "id": "n01",
+      "date": "2026-12-09",
+      "chips": ["ci-cd", "breach"],
+      "title": "Three write-access accounts push secret-stealing payloads to Fivetran's Terraform provider",
+      "gloss": "A second GitHub Actions secret theft through trusted accounts this week.",
+      "what": "Six payloads left encrypted secrets, likely including a release-signing key, in public commits, artifacts and job logs.",
+      "whyYou": "Any account with write access can push a workflow that dumps every repository secret the team's CI holds.",
+      "source": { "url": "https://www.stepsecurity.io/blog/fivetran-ci-secret-theft-timeline", "publisher": "StepSecurity" }
+    },
+    {
+      "id": "n02",
+      "date": "2026-12-08",
+      "chips": ["ci-cd"],
+      "title": "GitHub secret scanning flags credentials left in Actions workflow logs",
+      "gloss": "Detection for known-provider secrets that slip past Actions log masking.",
+      "what": "Generally available Dec 8 for Enterprise Cloud with Secret Protection; enterprise owners must turn it on.",
+      "whyYou": "Public job logs leaked the HashiCorp secrets; this covers the team's workflow logs only on Enterprise Cloud.",
+      "source": { "url": "https://blog.github.com/changelog/2026-12-08-secret-scanning-alerts-for-github-actions-workflow-logs/", "publisher": "GitHub Changelog" }
+    }
+  ],
+  "hot": [
+    {
+      "id": "h01",
+      "status": "active",
+      "deadline": null,
+      "when": "Dec 9",
+      "title": "HashiCorp CI breach reaches HCP Terraform, now suspended",
+      "gloss": "Hijacked HashiCorp bot accounts stole CI secrets on Dec 5.",
+      "what": "HashiCorp found unauthorized access to HCP Terraform on Dec 9 and suspended the service to contain it.",
+      "where": "HashiCorp · HCP Terraform, CI",
+      "now": "Published releases and HashiCorp-maintained providers verified clean; no customer rotation guidance yet.",
+      "next": "HashiCorp will notify customers if their data was affected.",
+      "source": { "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844", "publisher": "HashiCorp" }
+    }
+  ],
+  "upcoming": [],
+  "ongoing": [
+    {
+      "status": "launching",
+      "title": "Chrome stops trusting P-256 CA keys on March 15, 2027",
+      "lastMoved": "2026-12-03",
+      "source": { "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/", "publisher": "Google" }
+    },
+    {
+      "status": "pending",
+      "title": "Anthropic and OpenAI cryptography findings: algorithm still undisclosed",
+      "lastMoved": "2026-12-05",
+      "source": { "url": "https://www.anthropic.com/news/joint-statement-cryptography", "publisher": "Anthropic" }
+    }
+  ],
+  "watch": []
+}

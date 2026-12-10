@@ -1,0 +1,222 @@
+{
+  "date": "2026-12-10",
+  "generatedAt": "2026-12-10T05:10:00Z",
+  "summary": [
+    {
+      "target": "f01",
+      "status": "imminent",
+      "title": "OpenAI shuts down GPT-5 and o3 APIs",
+      "gloss": "Requests to these models fail from Dec 11.",
+      "when": "1 day"
+    },
+    {
+      "target": "f02",
+      "status": "new",
+      "title": "Claude Code sandbox blocks saved credentials",
+      "gloss": "SSH and cloud logins now need an explicit allow.",
+      "when": "Dec 9"
+    },
+    {
+      "target": "n01",
+      "status": "new",
+      "title": "Claude API adds async tools",
+      "gloss": "Slow tool calls can return their results later.",
+      "when": "New"
+    },
+    {
+      "target": "n02",
+      "status": "new",
+      "title": "Copilot code review adds severity filters",
+      "gloss": "Repos can hide low-severity review comments.",
+      "when": "New"
+    },
+    {
+      "target": "n03",
+      "status": "new",
+      "title": "Claude Explore surfaces coworkers' shared artifacts",
+      "gloss": "Beta for finding and reusing teammates' artifacts.",
+      "when": "New"
+    }
+  ],
+  "focus": [
+    {
+      "id": "f01",
+      "status": "imminent",
+      "deadline": "2026-12-11",
+      "title": "OpenAI shuts down GPT-5, o3 and their Pro API models",
+      "callout": "API calls pinned to GPT-5 or o3 fail from tomorrow; GPT-6.2 Sol is the named replacement.",
+      "what": "OpenAI's deprecation schedule ends GPT-5, its mini, nano and Pro versions, o3 and o3-pro on Dec 11.",
+      "where": "OpenAI · API",
+      "now": "Date unchanged on the deprecations page; Pro modes map to GPT-6.2 Sol's pro reasoning.",
+      "next": "Dec 11: requests to these model IDs return errors.",
+      "source": {
+        "url": "https://developers.openai.com/api/docs/deprecations",
+        "publisher": "OpenAI API deprecations"
+      }
+    },
+    {
+      "id": "f02",
+      "status": "new",
+      "deadline": null,
+      "title": "Claude Code sandbox stops reading saved SSH and cloud logins",
+      "callout": "Sandboxed coding sessions lose default access to SSH and cloud logins from 2.1.341, so git pushes can fail.",
+      "what": "Claude Code 2.1.341, released Dec 9, blocks sandboxed commands from saved SSH, cloud and similar credentials by default.",
+      "where": "Anthropic · Claude Code",
+      "now": "`sandbox.filesystem.allowRead` reopens one credential; `sandbox.credentials.preset` set to none reopens all.",
+      "next": "Applies to every session on upgrade to 2.1.341.",
+      "source": {
+        "url": "https://code.claude.com/docs/en/changelog",
+        "publisher": "Claude Code changelog"
+      }
+    }
+  ],
+  "news": [
+    {
+      "id": "n01",
+      "date": "2026-12-09",
+      "chips": ["mcp"],
+      "title": "Claude Messages API adds async tools for slow tool calls",
+      "gloss": "Lets Claude keep working while a tool result is pending.",
+      "what": "Apps answer a slow tool call with a running status, then send the real result later.",
+      "whyYou": "Internal agents can kick off slow Postgres reports or CI runs without blocking the conversation.",
+      "source": {
+        "url": "https://platform.claude.com/docs/en/release-notes/overview",
+        "publisher": "Claude Platform release notes"
+      }
+    },
+    {
+      "id": "n02",
+      "date": "2026-12-09",
+      "chips": ["coding-agent"],
+      "title": "Copilot code review adds severity filters for its comments",
+      "gloss": "GitHub Copilot's automated pull request reviewer.",
+      "what": "A repository setting limits Copilot review comments to all, medium-and-high, or high-severity only; GA on all paid plans.",
+      "whyYou": "Cuts low-severity noise on busy Angular and Next.js PRs, so reviewers see the real issues.",
+      "source": {
+        "url": "https://blog.github.com/changelog/2026-12-09-filter-comments-by-severity-in-copilot-code-review-ga/",
+        "publisher": "GitHub Changelog"
+      }
+    },
+    {
+      "id": "n03",
+      "date": "2026-12-09",
+      "chips": ["writing"],
+      "title": "Claude Explore beta surfaces artifacts coworkers share",
+      "gloss": "A place in Claude to find and reuse teammates' artifacts.",
+      "what": "Web and desktop users can browse artifacts coworkers have shared and build on them.",
+      "whyYou": "Teammates can reuse a shared Partner Console one-pager or competitor table instead of redrafting it.",
+      "source": {
+        "url": "https://claude.com/changelog",
+        "publisher": "Claude apps release notes"
+      }
+    }
+  ],
+  "hot": [
+    {
+      "id": "h01",
+      "status": "live",
+      "deadline": null,
+      "when": "GA since Dec 8",
+      "title": "Google's Nano Banana 3 image model is generally available",
+      "gloss": "Gemini's image generation and editing model.",
+      "what": "Nano Banana 3 went GA Dec 8 on the Gemini API paid tier, with transparent PNGs and layered SVGs.",
+      "where": "Google · Gemini API, AI Studio",
+      "impact": "No change since Dec 9; Nano Banana 2.1 stays available alongside it.",
+      "next": "No further milestone announced by Google.",
+      "source": {
+        "url": "https://aistudio.google.com/docs/changelog",
+        "publisher": "Gemini API changelog"
+      }
+    }
+  ],
+  "upcoming": [
+    {
+      "deadline": "2026-12-14",
+      "title": "Claude Design standalone site at claude.ai/design closes",
+      "source": {
+        "url": "https://claude.com/changelog",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "deadline": "2026-12-14",
+      "title": "GitHub Copilot retires six models, including Claude Haiku 4.5",
+      "source": {
+        "url": "https://blog.github.com/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december/",
+        "publisher": "GitHub Changelog"
+      }
+    },
+    {
+      "deadline": "2026-12-15",
+      "title": "Gemini API reroutes Gemini 4 Argon calls to Carbon",
+      "source": {
+        "url": "https://aistudio.google.com/docs/changelog",
+        "publisher": "Gemini API changelog"
+      }
+    },
+    {
+      "deadline": "2026-12-15",
+      "title": "OpenAI stops accepting new self-serve fine-tuning jobs",
+      "source": {
+        "url": "https://developers.openai.com/api/docs/deprecations",
+        "publisher": "OpenAI API deprecations"
+      }
+    },
+    {
+      "deadline": "2027-01-06",
+      "title": "OpenAI shuts down its older text-to-speech API models",
+      "source": {
+        "url": "https://developers.openai.com/api/docs/deprecations",
+        "publisher": "OpenAI API deprecations"
+      }
+    }
+  ],
+  "ongoing": [
+    {
+      "status": "active",
+      "title": "Claude Managed Agents on Bedrock in beta; GA, pricing undated",
+      "lastMoved": "2026-12-03",
+      "source": {
+        "url": "https://platform.claude.com/docs/en/release-notes/overview",
+        "publisher": "Claude Platform release notes"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Claude Opus 4.5 deprecated, retires from Claude API Jan 22",
+      "lastMoved": "2026-11-23",
+      "source": {
+        "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+        "publisher": "Claude model deprecations"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Claude Science moving into Claude app, standalone access closing",
+      "lastMoved": "2026-12-02",
+      "source": {
+        "url": "https://claude.com/changelog",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Claude computer use beta rolling out to Team, Enterprise",
+      "lastMoved": "2026-11-20",
+      "source": {
+        "url": "https://claude.com/changelog",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Claude Meetings beta takes notes in Google Meet calls",
+      "lastMoved": "2026-11-12",
+      "source": {
+        "url": "https://claude.com/changelog",
+        "publisher": "Claude apps release notes"
+      }
+    }
+  ],
+  "watch": []
+}
