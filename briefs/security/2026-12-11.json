@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-11",
+  "generatedAt": "2026-12-11T06:20:00Z",
+  "summary": [
+    { "target": "n01", "status": "new", "title": "Dependabot alerts off on inactive repositories", "gloss": "Dormant repos stop getting vulnerability alerts after a year." },
+    { "target": "n02", "status": "new", "title": "npm shows organization access to packages", "gloss": "Maintainers can now revoke stale organization publish rights." }
+  ],
+  "focus": [],
+  "news": [
+    {
+      "id": "n01",
+      "date": "2026-12-08",
+      "chips": ["ci-cd"],
+      "title": "GitHub turns off Dependabot alerts on year-inactive repositories",
+      "gloss": "A changed default that silences vulnerability alerts on dormant repositories.",
+      "what": "Since Dec 8, repos with no push for a year lose Dependabot alerts; existing alerts are archived, not deleted.",
+      "whyYou": "Rarely touched service repos still deployed stop getting alerts unless an enforced security configuration keeps them on.",
+      "source": { "url": "https://blog.github.com/changelog/2026-12-08-dependabot-alerts-on-inactive-repos-on-github-com-move-to-cold-storage-ga/", "publisher": "GitHub Changelog" }
+    },
+    {
+      "id": "n02",
+      "date": "2026-12-10",
+      "chips": ["supply-chain"],
+      "title": "npm lets maintainers see and revoke organization access to packages",
+      "gloss": "A registry control against stale maintainer access, a common takeover path.",
+      "what": "Since Dec 10, package settings list every organization that can maintain a package, including ones whose teams are empty.",
+      "whyYou": "Packages the team publishes to npm may still grant publish rights to old organizations nobody reviews.",
+      "source": { "url": "https://blog.github.com/changelog/2026-12-10-view-and-remove-organization-access-to-your-npm-packages/", "publisher": "GitHub Changelog" }
+    }
+  ],
+  "hot": [],
+  "upcoming": [
+    {
+      "deadline": "2026-12-12",
+      "title": "US federal agencies must patch exploited kernel BPF flaw CVE-2026-52910",
+      "source": { "url": "https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog", "publisher": "CISA" }
+    }
+  ],
+  "ongoing": [
+    {
+      "status": "active",
+      "title": "HCP Terraform still suspended after breach; customer impact still unstated",
+      "lastMoved": "2026-12-09",
+      "source": { "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844", "publisher": "HashiCorp" }
+    },
+    {
+      "status": "active",
+      "title": "Fivetran Terraform provider secret theft: signing-key exposure still unconfirmed",
+      "lastMoved": "2026-12-09",
+      "source": { "url": "https://www.stepsecurity.io/blog/fivetran-ci-secret-theft-timeline", "publisher": "StepSecurity" }
+    },
+    {
+      "status": "launching",
+      "title": "Chrome stops trusting P-256 CA keys on March 15, 2027",
+      "lastMoved": "2026-12-03",
+      "source": { "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/", "publisher": "Google" }
+    },
+    {
+      "status": "pending",
+      "title": "Anthropic and OpenAI cryptography findings: algorithm still undisclosed",
+      "lastMoved": "2026-12-05",
+      "source": { "url": "https://www.anthropic.com/news/joint-statement-cryptography", "publisher": "Anthropic" }
+    }
+  ],
+  "watch": []
+}

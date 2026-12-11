@@ -1,0 +1,248 @@
+{
+  "date": "2026-12-11",
+  "generatedAt": "2026-12-11T05:20:00Z",
+  "summary": [
+    {
+      "target": "f01",
+      "status": "imminent",
+      "title": "OpenAI shuts down GPT-5 and o3 APIs",
+      "gloss": "Requests to these model IDs fail from today.",
+      "when": "Today"
+    },
+    {
+      "target": "f02",
+      "status": "new",
+      "title": "Claude Duet leaves research preview",
+      "gloss": "Proactive agent; turns on for Team plans Dec 17.",
+      "when": "Dec 17"
+    },
+    {
+      "target": "n01",
+      "status": "new",
+      "title": "Copilot adds programmatic tool calling",
+      "gloss": "Model scripts chained tool calls in one step.",
+      "when": "New"
+    },
+    {
+      "target": "n03",
+      "status": "new",
+      "title": "Copilot app edits Word, Excel, PowerPoint",
+      "gloss": "Office files open in a canvas beside chat.",
+      "when": "New"
+    },
+    {
+      "target": "n04",
+      "status": "new",
+      "title": "Claude Code resumes failed workflows",
+      "gloss": "Version 2.1.345 reruns only unfinished agents.",
+      "when": "New"
+    }
+  ],
+  "focus": [
+    {
+      "id": "f01",
+      "status": "imminent",
+      "deadline": "2026-12-11",
+      "title": "OpenAI shuts down GPT-5, o3 and their Pro API models",
+      "callout": "API debugging scripts still pinned to GPT-5 or o3 fail from today; GPT-6.2 Sol is the named replacement.",
+      "what": "OpenAI's deprecation schedule ends GPT-5, its mini, nano and Pro versions, o3 and o3-pro today.",
+      "where": "OpenAI · API",
+      "now": "Shutdown day; the deprecations page still lists Dec 11 with no extension.",
+      "next": "Dec 15: self-serve fine-tuning stops accepting new jobs.",
+      "source": {
+        "url": "https://developers.openai.com/api/docs/deprecations",
+        "publisher": "OpenAI API deprecations"
+      }
+    },
+    {
+      "id": "f02",
+      "status": "new",
+      "deadline": "2026-12-17",
+      "title": "Claude Duet proactive agent leaves research preview",
+      "callout": "Inbox and calendar follow-ups get picked up without prompting; on Pro, Max, Ultra and Team, worth trying this week.",
+      "what": "Duet, which watches connected email and calendar and takes on tasks unasked, went out of preview Dec 10.",
+      "where": "Anthropic · Claude apps",
+      "now": "No waitlist on web, Mac and mobile; not yet in the EEA, UK or Switzerland.",
+      "next": "Dec 17: Duet turns on for Team plans unless owners opt out.",
+      "source": {
+        "url": "https://claude.com/changelog/claude-duet-out-of-research-preview",
+        "publisher": "Claude apps release notes"
+      }
+    }
+  ],
+  "news": [
+    {
+      "id": "n01",
+      "date": "2026-12-10",
+      "chips": ["coding-agent", "mcp"],
+      "title": "GitHub Copilot adds programmatic tool calling in public preview",
+      "gloss": "Lets the model chain tool calls inside a short script.",
+      "what": "Copilot writes a JavaScript program that loops, filters and chains tool calls, returning only the result; opt-in.",
+      "whyYou": "Multi-step MCP lookups across Postgres and GitHub cost fewer tokens and round trips in VS Code.",
+      "source": {
+        "url": "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/",
+        "publisher": "GitHub Changelog"
+      }
+    },
+    {
+      "id": "n02",
+      "date": "2026-12-10",
+      "chips": ["coding-agent", "writing"],
+      "title": "Image generation in GitHub Copilot reaches general availability",
+      "gloss": "Copilot chat creates and edits image files in the project.",
+      "what": "GPT Image 2.5 Flare generates images in VS Code, the CLI and the Copilot app, billed to AI credits.",
+      "whyYou": "Placeholder icons and illustrations for Angular or Next.js screens land straight in the repo during a session.",
+      "source": {
+        "url": "https://blog.github.com/changelog/2026-12-10-image-generation-in-copilot-ga/",
+        "publisher": "GitHub Changelog"
+      }
+    },
+    {
+      "id": "n03",
+      "date": "2026-12-09",
+      "chips": ["writing"],
+      "title": "Copilot app creates and edits Word, Excel and PowerPoint files",
+      "gloss": "Office documents open in a canvas beside the Copilot chat.",
+      "what": "Public preview, on by default for individuals and off for Business and Enterprise; files save to OneDrive.",
+      "whyYou": "Turns a Developer Console release summary into a leadership slide or spreadsheet without leaving Copilot.",
+      "source": {
+        "url": "https://blog.github.com/changelog/2026-12-09-create-and-edit-word-excel-and-powerpoint-files-in-the-github-copilot-app/",
+        "publisher": "GitHub Changelog"
+      }
+    },
+    {
+      "id": "n04",
+      "date": "2026-12-10",
+      "chips": ["coding-agent"],
+      "title": "Claude Code 2.1.345 resumes failed or stopped workflows",
+      "gloss": "Claude Code's multi-agent workflows can pick up where they stopped.",
+      "what": "Pressing `p` in `/workflows` resumes a failed run without rerunning finished agents; auto mode now ignores hook approvals.",
+      "whyYou": "A long CI-fix workflow on the Node/Express backend no longer restarts from scratch after one agent fails.",
+      "source": {
+        "url": "https://code.claude.com/docs/en/changelog",
+        "publisher": "Claude Code changelog"
+      }
+    },
+    {
+      "id": "n05",
+      "date": "2026-12-10",
+      "chips": ["model", "pm-tool"],
+      "title": "Google releases Gemini Transcribe 1 speech-to-text models",
+      "gloss": "Gemini API models that turn recorded or live audio into text.",
+      "what": "Drop-in upgrade with diarization, word timestamps and custom vocabulary; paid-tier price 37% lower.",
+      "whyYou": "Cheaper speaker-labelled transcripts of team syncs and customer calls for internal meeting-notes tooling.",
+      "source": {
+        "url": "https://aistudio.google.com/docs/changelog",
+        "publisher": "Gemini API changelog"
+      }
+    }
+  ],
+  "hot": [
+    {
+      "id": "h01",
+      "status": "live",
+      "deadline": null,
+      "when": "GA since Dec 8",
+      "title": "Google's Nano Banana 3 image model is generally available",
+      "gloss": "Gemini's image generation and editing model.",
+      "what": "Nano Banana 3 went GA Dec 8 on the Gemini API paid tier, with transparent PNGs and layered SVGs.",
+      "where": "Google · Gemini API, AI Studio",
+      "impact": "No change since Dec 10; paid tier only, Nano Banana 2.1 still available.",
+      "next": "No further milestone announced by Google.",
+      "source": {
+        "url": "https://aistudio.google.com/docs/changelog",
+        "publisher": "Gemini API changelog"
+      }
+    }
+  ],
+  "upcoming": [
+    {
+      "deadline": "2026-12-14",
+      "title": "Claude Design standalone site at claude.ai/design closes",
+      "source": {
+        "url": "https://claude.com/changelog/claude-design-has-moved-into-claude",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "deadline": "2026-12-14",
+      "title": "GitHub Copilot retires six models, including Claude Haiku 4.5",
+      "source": {
+        "url": "https://blog.github.com/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december/",
+        "publisher": "GitHub Changelog"
+      }
+    },
+    {
+      "deadline": "2026-12-15",
+      "title": "Gemini API reroutes Gemini 4 Argon calls to Carbon",
+      "source": {
+        "url": "https://aistudio.google.com/docs/changelog",
+        "publisher": "Gemini API changelog"
+      }
+    },
+    {
+      "deadline": "2026-12-15",
+      "title": "OpenAI stops accepting new self-serve fine-tuning jobs",
+      "source": {
+        "url": "https://developers.openai.com/api/docs/deprecations",
+        "publisher": "OpenAI API deprecations"
+      }
+    },
+    {
+      "deadline": "2027-01-06",
+      "title": "OpenAI shuts down its older text-to-speech API models",
+      "source": {
+        "url": "https://developers.openai.com/api/docs/deprecations",
+        "publisher": "OpenAI API deprecations"
+      }
+    }
+  ],
+  "ongoing": [
+    {
+      "status": "active",
+      "title": "Claude Managed Agents on Bedrock in beta; GA, pricing undated",
+      "lastMoved": "2026-12-03",
+      "source": {
+        "url": "https://platform.claude.com/docs/en/release-notes/overview",
+        "publisher": "Claude Platform release notes"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Claude Opus 4.5 deprecated, retires from Claude API Jan 22",
+      "lastMoved": "2026-11-23",
+      "source": {
+        "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+        "publisher": "Claude model deprecations"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Claude Science moving into Claude app, standalone access closing",
+      "lastMoved": "2026-12-02",
+      "source": {
+        "url": "https://claude.com/changelog",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Claude computer use beta rolling out to Team, Enterprise",
+      "lastMoved": "2026-11-20",
+      "source": {
+        "url": "https://claude.com/changelog",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Claude Meetings beta takes notes in Google Meet calls",
+      "lastMoved": "2026-11-12",
+      "source": {
+        "url": "https://claude.com/changelog",
+        "publisher": "Claude apps release notes"
+      }
+    }
+  ],
+  "watch": []
+}

@@ -1,6 +1,6 @@
 {
-  "date": "2026-11-30",
-  "generatedAt": "2026-11-30T06:35:00Z",
+  "date": "2026-12-11",
+  "generatedAt": "2026-12-11T06:20:00Z",
   "summary": [],
   "focus": [],
   "news": [],
@@ -10,12 +10,21 @@
       "deadline": "2026-12-16",
       "title": "Federal Court hears Apple's stay bid on Australia's iOS opening",
       "source": {
-        "url": "https://www.mlex.com/mlex/articles/2541610",
+        "url": "https://www.mlex.com/mlex/antitrust/articles/2541610",
         "publisher": "MLex"
       }
     }
   ],
   "ongoing": [
+    {
+      "status": "active",
+      "title": "Google's Registered App Stores program live; no store activated yet",
+      "lastMoved": "2026-12-01",
+      "source": {
+        "url": "https://developer.android.com/registered-app-stores/overview",
+        "publisher": "Android Developers"
+      }
+    },
     {
       "status": "pending",
       "title": "Reported, not confirmed: EA's buyers in Unity talks, nothing signed",
@@ -30,17 +39,8 @@
       "title": "Google Play's Game Finder: rolling out in US English first",
       "lastMoved": "2026-10-13",
       "source": {
-        "url": "https://mobilegamer.biz/google-play-is-adding-a-raft-of-new-discovery-curation-and-ai-features/",
-        "publisher": "Mobilegamer.biz"
-      }
-    },
-    {
-      "status": "pending",
-      "title": "AppLovin's ad-data case against Unity: restraining order denied, arbitration pending",
-      "lastMoved": "2026-10-01",
-      "source": {
-        "url": "https://www.emarketer.com/content/applovin-unity-fight-over-tight-mobile-game-ad-market",
-        "publisher": "EMARKETER"
+        "url": "https://android-developers.googleblog.com/2026/10/new-tools-for-discovery-and-engagement.html",
+        "publisher": "Android Developers"
       }
     }
   ],
