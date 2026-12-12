@@ -1,0 +1,245 @@
+{
+  "date": "2026-12-12",
+  "generatedAt": "2026-12-12T05:30:00Z",
+  "summary": [
+    {
+      "target": "f01",
+      "status": "new",
+      "title": "OpenAI ships GPT-6.3 Astra",
+      "gloss": "New flagship with day-long persistent mode, same price.",
+      "when": "New"
+    },
+    {
+      "target": "f02",
+      "status": "imminent",
+      "title": "Claude Design standalone site closes",
+      "gloss": "Projects must move into Claude or download first.",
+      "when": "2 days"
+    },
+    {
+      "target": "h01",
+      "status": "active",
+      "title": "OpenAI ends EU fast, priority tiers",
+      "gloss": "Older GPT-5 models lose premium tiers in EU.",
+      "when": "Jan 11"
+    },
+    {
+      "target": "n01",
+      "status": "new",
+      "title": "Gemini 4 cache writes get pricier",
+      "gloss": "1.25x the input rate from January 12.",
+      "when": "New"
+    },
+    {
+      "target": "n02",
+      "status": "new",
+      "title": "Claude Cowork retires Dispatch",
+      "gloss": "Cloud Cowork replaces it; export open 30 days.",
+      "when": "New"
+    }
+  ],
+  "focus": [
+    {
+      "id": "f01",
+      "status": "new",
+      "deadline": null,
+      "title": "OpenAI releases GPT-6.3 Astra in ChatGPT, Codex and the API",
+      "callout": "Coding and frontend work gets a stronger model at unchanged prices; rolling out on paid plans, worth trying this week.",
+      "what": "Persistent mode lets it work on one request up to a day; vendor-reported Terminal-Bench 4.1 67.3% edges Opus 5.5's 65.8%.",
+      "where": "OpenAI · ChatGPT, Codex, API, Copilot",
+      "now": "Rolling out to Plus, Pro, Business and Enterprise; API $8/$40 per MTok, as GPT-6.2.",
+      "next": "First independent Terminal-Bench and SWE-bench Pro scores still pending.",
+      "source": {
+        "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+        "publisher": "OpenAI"
+      }
+    },
+    {
+      "id": "f02",
+      "status": "imminent",
+      "deadline": "2026-12-14",
+      "title": "Claude Design standalone site at claude.ai/design closes Sunday",
+      "callout": "Design projects not moved into Claude or downloaded as ZIP by Dec 14 are gone; chats and comments never transfer.",
+      "what": "Claude Design moved inside the Claude app; the standalone site shuts on Dec 14.",
+      "where": "Anthropic · Claude Design",
+      "now": "No change; Move to Claude is one-way and leaves the original read-only.",
+      "next": "Dec 14: claude.ai/design closes.",
+      "source": {
+        "url": "https://claude.com/changelog/claude-design-has-moved-into-claude",
+        "publisher": "Claude apps release notes"
+      }
+    }
+  ],
+  "news": [
+    {
+      "id": "n01",
+      "date": "2026-12-11",
+      "chips": ["pricing", "model"],
+      "title": "Gemini 4 cache writes cost 1.25x input from January 12",
+      "gloss": "Prompt caching pricing for Gemini 4 models in the Gemini API.",
+      "what": "From Jan 12, cache writes bill at 1.25x the base input rate, with a default 5-minute cache TTL.",
+      "whyYou": "Node/Express services sending long shared prompts to Gemini 4 pay more per cache write; cost estimates shift.",
+      "source": {
+        "url": "https://aistudio.google.com/docs/changelog",
+        "publisher": "Gemini API changelog"
+      }
+    },
+    {
+      "id": "n02",
+      "date": "2026-12-11",
+      "chips": ["pm-tool"],
+      "title": "Anthropic retires Dispatch in Claude Cowork; cloud tasks replace it",
+      "gloss": "Dispatch let you assign Cowork tasks remotely to your desktop.",
+      "what": "Dispatch messages stop and its scheduled tasks no longer run; data export stays open at least 30 days.",
+      "whyYou": "Scheduled Cowork jobs, like weekly competitor-research digests, need re-creating in cloud Cowork or Projects.",
+      "source": {
+        "url": "https://claude.com/changelog/dispatch-is-now-retired",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "id": "n03",
+      "date": "2026-12-10",
+      "chips": ["coding-agent"],
+      "title": "GitHub Desktop 4.0 lets Copilot split changes into commits",
+      "gloss": "GitHub's desktop Git client, now with Copilot-planned commits.",
+      "what": "Copilot plans how to split selected changes, creates separate commits and writes each message; all Copilot plans.",
+      "whyYou": "A mixed Angular and Express change set becomes focused, reviewable commits before the PR opens.",
+      "source": {
+        "url": "https://blog.github.com/changelog/2026-12-10-github-desktop-4-0-account-aware-authorship-and-copilot-assisted-commits-ga-ga/",
+        "publisher": "GitHub Changelog"
+      }
+    }
+  ],
+  "hot": [
+    {
+      "id": "h01",
+      "status": "active",
+      "deadline": "2027-01-11",
+      "when": "Jan 11 · 30d",
+      "title": "OpenAI ends fast and priority tiers for older EU-resident models",
+      "gloss": "Deprecation of premium service tiers under EU data residency.",
+      "what": "GPT-5.2, GPT-5.4 and GPT-5.4 mini lose fast and priority service tiers under EU data residency.",
+      "where": "OpenAI · API",
+      "now": "Announced Nov 18; enters the 30-day window today, no extension listed.",
+      "next": "Jan 11: these model and tier combinations shut down.",
+      "source": {
+        "url": "https://developers.openai.com/api/docs/deprecations",
+        "publisher": "OpenAI API deprecations"
+      }
+    },
+    {
+      "id": "h02",
+      "status": "live",
+      "deadline": null,
+      "when": "GA since Dec 8",
+      "title": "Google's Nano Banana 3 image model is generally available",
+      "gloss": "Gemini's image generation and editing model.",
+      "what": "Nano Banana 3 went GA Dec 8 on the Gemini API paid tier, with transparent PNGs and layered SVGs.",
+      "where": "Google · Gemini API, AI Studio",
+      "impact": "No change since Dec 11; paid tier only, Nano Banana 2.1 still available.",
+      "next": "No further milestone announced by Google.",
+      "source": {
+        "url": "https://aistudio.google.com/docs/changelog",
+        "publisher": "Gemini API changelog"
+      }
+    },
+    {
+      "id": "h03",
+      "status": "live",
+      "deadline": null,
+      "when": "Live since Dec 10",
+      "title": "Google's Gemini Transcribe 1 speech-to-text models are live",
+      "gloss": "Gemini API models that turn recorded or live audio into text.",
+      "what": "Transcribe 1 and Transcribe Live 1 launched Dec 10 with diarization, word timestamps and custom vocabulary.",
+      "where": "Google · Gemini API",
+      "impact": "No change since Dec 11; paid-tier price is 37% lower.",
+      "next": "No further milestone announced by Google.",
+      "source": {
+        "url": "https://aistudio.google.com/docs/changelog",
+        "publisher": "Gemini API changelog"
+      }
+    }
+  ],
+  "upcoming": [
+    {
+      "deadline": "2026-12-14",
+      "title": "GitHub Copilot retires six models, including Claude Haiku 4.5",
+      "source": {
+        "url": "https://blog.github.com/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december/",
+        "publisher": "GitHub Changelog"
+      }
+    },
+    {
+      "deadline": "2026-12-15",
+      "title": "Gemini API reroutes Gemini 4 Argon calls to Carbon",
+      "source": {
+        "url": "https://aistudio.google.com/docs/changelog",
+        "publisher": "Gemini API changelog"
+      }
+    },
+    {
+      "deadline": "2026-12-15",
+      "title": "OpenAI stops accepting new self-serve fine-tuning jobs",
+      "source": {
+        "url": "https://developers.openai.com/api/docs/deprecations",
+        "publisher": "OpenAI API deprecations"
+      }
+    },
+    {
+      "deadline": "2026-12-17",
+      "title": "Claude Duet switches on for Team plans by default",
+      "source": {
+        "url": "https://claude.com/changelog/claude-duet-out-of-research-preview",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "deadline": "2027-01-06",
+      "title": "OpenAI shuts down its older text-to-speech API models",
+      "source": {
+        "url": "https://developers.openai.com/api/docs/deprecations",
+        "publisher": "OpenAI API deprecations"
+      }
+    }
+  ],
+  "ongoing": [
+    {
+      "status": "active",
+      "title": "Claude Managed Agents on Bedrock in beta; GA, pricing undated",
+      "lastMoved": "2026-12-03",
+      "source": {
+        "url": "https://platform.claude.com/docs/en/release-notes/overview",
+        "publisher": "Claude Platform release notes"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Claude Opus 4.5 deprecated, retires from Claude API Jan 22",
+      "lastMoved": "2026-11-23",
+      "source": {
+        "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+        "publisher": "Claude model deprecations"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Claude Science moving into Claude app, standalone access closing",
+      "lastMoved": "2026-12-02",
+      "source": {
+        "url": "https://claude.com/changelog",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Claude computer use beta rolling out to Team, Enterprise",
+      "lastMoved": "2026-11-20",
+      "source": {
+        "url": "https://claude.com/changelog",
+        "publisher": "Claude apps release notes"
+      }
+    }
+  ],
+  "watch": []
+}

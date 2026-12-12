@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-12",
+  "generatedAt": "2026-12-12T06:00:00Z",
+  "summary": [
+    {
+      "target": "f01",
+      "status": "imminent",
+      "title": "Next.js security release lands December 15",
+      "gloss": "Eight High fixes; Next.js 16 patches ship on 16.5.x.",
+      "when": "3 days"
+    },
+    {
+      "target": "h01",
+      "status": "imminent",
+      "title": "Express security releases pause Dec 18",
+      "gloss": "OpenJS CNA end-of-year break runs to January 4.",
+      "when": "6 days"
+    },
+    {
+      "target": "n01",
+      "status": "new",
+      "title": "Unconfirmed: Node security releases break proxied HTTPS",
+      "gloss": "Reported regression hits axios calls through HTTPS_PROXY.",
+      "when": "New"
+    }
+  ],
+  "focus": [
+    {
+      "id": "f01",
+      "status": "imminent",
+      "deadline": "2026-12-15",
+      "title": "Next.js schedules a security release for December 15",
+      "callout": "On Dec 15, fixes for the Next.js 16 consoles ship only on 16.5.x, released Dec 2.",
+      "what": "Vercel's Dec 15 release fixes eight High, one Medium and one Low Next.js vulnerabilities.",
+      "where": "Vercel · Next.js",
+      "now": "No change since Dec 11; affected versions stay unpublished until the release.",
+      "next": "Dec 15: advisories name the affected versions, including any Next.js 15.",
+      "source": {
+        "url": "https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026",
+        "publisher": "Next.js"
+      }
+    }
+  ],
+  "news": [
+    {
+      "id": "n01",
+      "date": "2026-12-10",
+      "chips": ["node", "data-libs"],
+      "title": "Unconfirmed: Node 24.24 and 26.15 break HTTPS calls through proxies",
+      "gloss": "A user-reported regression in the Dec 9 Node security releases.",
+      "what": "A Dec 10 bug report traces \"socket hang up\" errors to a TLS change; 24.23.0 is unaffected.",
+      "whyYou": "axios 1.17 calls through `HTTPS_PROXY` fail on 26.15.0 per the report; Node collaborators have not confirmed it yet.",
+      "source": {
+        "url": "https://github.com/nodejs/node/issues/68144",
+        "publisher": "Node.js on GitHub"
+      }
+    }
+  ],
+  "hot": [
+    {
+      "id": "h01",
+      "status": "imminent",
+      "deadline": "2026-12-18",
+      "when": "Dec 18 · 6d",
+      "title": "Express pauses security releases from December 18 to January 4",
+      "gloss": "The OpenJS CNA's coordinated end-of-year break for security teams.",
+      "what": "Express joins the OpenJS CNA break; triage, CVE assignment and security releases stop Dec 18 to Jan 4.",
+      "where": "OpenJS Foundation · Express security",
+      "now": "Reports still accepted; only actively exploited issues get an urgent path via OpenJS Slack.",
+      "next": "The Express security team resumes work on January 5, 2027.",
+      "source": {
+        "url": "https://expressjs.com/en/blog/2026-11-20-joining-the-openjs-cna-end-of-year-break",
+        "publisher": "Express"
+      }
+    }
+  ],
+  "upcoming": [
+    {
+      "deadline": "2027-01-31",
+      "title": "Next.js 15 gets its last security releases through January 31",
+      "source": {
+        "url": "https://nextjs.org/support-policy",
+        "publisher": "Next.js"
+      }
+    },
+    {
+      "deadline": "2027-04-22",
+      "title": "Node.js 27 becomes the Current release line",
+      "source": {
+        "url": "https://github.com/nodejs/Release",
+        "publisher": "Node.js Release Working Group"
+      }
+    }
+  ],
+  "ongoing": [
+    {
+      "status": "pending",
+      "title": "TypeScript 7.1 RC out; stable release not yet shipped",
+      "lastMoved": "2026-12-04",
+      "source": {
+        "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-rc/",
+        "publisher": "TypeScript blog"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Express 4 still supported; no end-of-life date set",
+      "lastMoved": "2026-09-14",
+      "source": {
+        "url": "https://expressjs.com/en/support",
+        "publisher": "Express"
+      }
+    }
+  ],
+  "watch": []
+}

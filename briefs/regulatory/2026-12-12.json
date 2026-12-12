@@ -1,41 +1,17 @@
 {
-  "date": "2026-12-01",
-  "generatedAt": "2026-12-01T07:50:00Z",
-  "summary": [
-    {
-      "target": "f01",
-      "status": "live",
-      "title": "Registered app stores get one-tap installs",
-      "gloss": "Approved stores install apps outside US frictionlessly",
-      "when": "Dec 1"
-    }
-  ],
-  "focus": [
-    {
-      "id": "f01",
-      "status": "live",
-      "deadline": null,
-      "title": "Google's Registered App Stores get one-tap installs outside US",
-      "callout": "From December 1, registered stores get one-tap installs outside the US; unregistered Partner Console feeds keep sideload prompts.",
-      "what": "Google's Registered App Stores program activated, giving approved third-party stores one-tap installs and automatic background updates outside the US.",
-      "where": "Android · registered app stores",
-      "now": "Live since December 1, but one-tap installs still need Android 17 QPR2, in beta.",
-      "next": "US availability follows later, subject to court approval.",
-      "source": {
-        "url": "https://developer.android.com/registered-app-stores/overview",
-        "publisher": "Android Developers"
-      }
-    }
-  ],
+  "date": "2026-12-12",
+  "generatedAt": "2026-12-12T06:30:00Z",
+  "summary": [],
+  "focus": [],
   "news": [],
   "hot": [],
   "upcoming": [
     {
-      "deadline": "2026-12-01",
-      "title": "India's Supreme Court resumes developers' Play billing opt-out case",
+      "deadline": "2026-12-15",
+      "title": "Epic files objections to Apple's court-ordered document production",
       "source": {
-        "url": "https://www.business-standard.com/s/2gAhxOM",
-        "publisher": "Business Standard"
+        "url": "https://9to5mac.com/2026/11/26/judge-orders-apple-to-produce-3200-documents-in-epic-games-dispute/",
+        "publisher": "9to5Mac"
       }
     },
     {
@@ -48,10 +24,10 @@
     },
     {
       "deadline": "2026-12-31",
-      "title": "Google's new Play fee structure takes effect in South Korea",
+      "title": "Google allows external payment links, revises Play fees in Korea",
       "source": {
-        "url": "https://android-developers.googleblog.com/2026/03/a-new-era-for-choice-and-openness.html",
-        "publisher": "Android Developers Blog"
+        "url": "https://mlex.com/mlex/antitrust/articles/2562263",
+        "publisher": "MLex"
       }
     },
     {
@@ -101,9 +77,26 @@
         "url": "https://developer.apple.com/news/?id=yxkh08us",
         "publisher": "Apple Developer"
       }
+    },
+    {
+      "deadline": "2027-01-27",
+      "title": "Google Play enforces contacts, location and subscription-disclosure policies",
+      "source": {
+        "url": "https://developer.android.com/distribute/play-policies",
+        "publisher": "Android Developers"
+      }
     }
   ],
   "ongoing": [
+    {
+      "status": "active",
+      "title": "Registered App Stores live outside US; US awaits court approval",
+      "lastMoved": "2026-12-01",
+      "source": {
+        "url": "https://developer.android.com/registered-app-stores/overview",
+        "publisher": "Android Developers"
+      }
+    },
     {
       "status": "active",
       "title": "Android developer verification goes global January 2027 across seven stores",
@@ -114,30 +107,21 @@
       }
     },
     {
-      "status": "pending",
-      "title": "Korea's in-app payment order: fines issued, written decisions pending",
-      "lastMoved": "2026-10-28",
+      "status": "launching",
+      "title": "Play's December policy update announced; memory limits enforce February 15",
+      "lastMoved": "2026-12-09",
       "source": {
-        "url": "https://www.koreaherald.com/article/10918101",
-        "publisher": "Korea Herald"
+        "url": "https://support.google.com/googleplay/android-developer/answer/19029379",
+        "publisher": "Play Console Help"
       }
     },
     {
       "status": "pending",
-      "title": "Google's bid to dismiss foreign developers' Play-fee claims awaits ruling",
-      "lastMoved": "2026-11-05",
+      "title": "India Supreme Court reserves verdict on developers suing Google",
+      "lastMoved": "2026-12-04",
       "source": {
-        "url": "https://www.mlex.com/mlex/articles/2546862",
-        "publisher": "MLex"
-      }
-    },
-    {
-      "status": "pending",
-      "title": "Chile's FNE seeks $80M Apple fine, sideloading and payment remedies",
-      "lastMoved": "2026-11-27",
-      "source": {
-        "url": "https://9to5mac.com/2026/11/27/apple-faces-potential-80-million-fine-and-app-store-overhaul-in-chile/",
-        "publisher": "9to5Mac"
+        "url": "https://www.medianama.com/2026/12/223-supreme-court-google-play-billing-policy/",
+        "publisher": "MediaNama"
       }
     },
     {
@@ -151,11 +135,11 @@
     },
     {
       "status": "pending",
-      "title": "Epic seeks sanctions over Apple's withheld US link-out-fee documents",
-      "lastMoved": "2026-11-24",
+      "title": "Chile's FNE seeks $80M Apple fine, sideloading and payment remedies",
+      "lastMoved": "2026-11-27",
       "source": {
-        "url": "https://appleinsider.com/articles/26/11/24/apple-hands-epic-less-than-1-of-required-documents-in-its-app-store-fee-fight",
-        "publisher": "AppleInsider"
+        "url": "https://9to5mac.com/2026/11/27/apple-faces-potential-80-million-fine-and-app-store-overhaul-in-chile/",
+        "publisher": "9to5Mac"
       }
     }
   ],

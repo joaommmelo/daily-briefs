@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-12",
+  "generatedAt": "2026-12-12T06:15:00Z",
+  "summary": [
+    { "target": "f01", "status": "imminent", "title": "CISA flags exploited Vite dev-server RCE", "gloss": "Network-exposed Vite dev servers can run attacker code.", "when": "Dec 14" },
+    { "target": "n01", "status": "new", "title": "PostgreSQL moves to bimonthly minor releases", "gloss": "Security fixes arrive faster, from Feb 11, 2027." },
+    { "target": "h01", "status": "active", "title": "HCP Terraform breach hit some customers", "gloss": "Impacted customers notified; service still suspended." },
+    { "target": "h02", "status": "launching", "title": "Chrome narrows P-256 CA distrust", "gloss": "Private PKIs exempt; public chains distrusted from March 15.", "when": "Mar 15" }
+  ],
+  "focus": [
+    {
+      "id": "f01",
+      "status": "imminent",
+      "deadline": "2026-12-14",
+      "title": "CISA adds exploited Vite dev-server code execution flaw to catalog",
+      "callout": "Vite dev servers are exposed when bound to the network with --host; Vite 6.4.6, 7.3.8 and 8.3.7 fix it.",
+      "what": "A crafted module ID injects code into Vite's browser-external virtual module, reading files and running code on the server.",
+      "where": "Vite · dev server",
+      "now": "CISA added it Dec 11 citing active exploitation; Vite rates it Critical, 9.1.",
+      "next": "US federal agencies must patch by Dec 14.",
+      "source": { "url": "https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog", "publisher": "CISA" }
+    }
+  ],
+  "news": [
+    {
+      "id": "n01",
+      "date": "2026-12-11",
+      "chips": ["database"],
+      "title": "PostgreSQL moves to bimonthly minor releases after security report surge",
+      "gloss": "The release cadence that delivers PostgreSQL security fixes.",
+      "what": "From Feb 11, 2027, minor releases ship bimonthly; the last six months brought more security fixes than the prior decade.",
+      "whyYou": "The backends' PostgreSQL servers get patch windows every two months, starting Feb 11, instead of quarterly.",
+      "source": { "url": "https://www.postgresql.org/about/news/changes-to-the-postgresql-minor-release-schedule-3482/", "publisher": "PostgreSQL" }
+    }
+  ],
+  "hot": [
+    {
+      "id": "h01",
+      "status": "active",
+      "deadline": null,
+      "when": "Dec 11",
+      "title": "HashiCorp CI breach reaches HCP Terraform customers; service still suspended",
+      "gloss": "A CI compromise at HashiCorp that spread to its hosted Terraform.",
+      "what": "Attackers hijacked HashiCorp CI bot accounts on Dec 5, then gained unauthorized access to HCP Terraform.",
+      "where": "HashiCorp · HCP Terraform",
+      "now": "Since Dec 11, HashiCorp says a small subset of customers was impacted and notified directly.",
+      "next": "HashiCorp restores HCP Terraform after hardening; no date given.",
+      "source": { "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844", "publisher": "HashiCorp" }
+    },
+    {
+      "id": "h02",
+      "status": "launching",
+      "deadline": "2027-03-15",
+      "when": "Mar 15 · 93d",
+      "title": "Chrome narrows P-256 CA distrust to public Root Store chains",
+      "gloss": "Chrome's plan to stop trusting certificate authorities that use P-256 keys.",
+      "what": "From March 15, 2027, chains to a Chrome Root Store root with P-256 CA keys trigger a full-page warning.",
+      "where": "Google · Chrome Root Store",
+      "now": "A Dec 11 update says locally trusted private PKIs with P-256 CAs stay unaffected.",
+      "next": "Site certificates must chain to non-P-256 CA keys by March 15.",
+      "source": { "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/", "publisher": "Google" }
+    }
+  ],
+  "upcoming": [
+    {
+      "deadline": "2026-12-12",
+      "title": "US federal agencies must patch exploited kernel BPF flaw CVE-2026-52910",
+      "source": { "url": "https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog", "publisher": "CISA" }
+    }
+  ],
+  "ongoing": [
+    {
+      "status": "active",
+      "title": "Fivetran Terraform provider secret theft: signing-key exposure still unconfirmed",
+      "lastMoved": "2026-12-09",
+      "source": { "url": "https://www.stepsecurity.io/blog/fivetran-ci-secret-theft-timeline", "publisher": "StepSecurity" }
+    },
+    {
+      "status": "pending",
+      "title": "Anthropic and OpenAI cryptography findings: algorithm still undisclosed",
+      "lastMoved": "2026-12-05",
+      "source": { "url": "https://www.anthropic.com/news/joint-statement-cryptography", "publisher": "Anthropic" }
+    }
+  ],
+  "watch": []
+}
