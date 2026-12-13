@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-13",
+  "generatedAt": "2026-12-13T06:00:00Z",
+  "summary": [
+    {
+      "target": "f01",
+      "status": "active",
+      "title": "Express 4 end-of-life set for Dec 31, 2027",
+      "gloss": "Security fixes stop after 2027; Express 5 is current.",
+      "when": "Dec 31, 2027"
+    },
+    {
+      "target": "f02",
+      "status": "imminent",
+      "title": "Next.js security release lands December 15",
+      "gloss": "Eight High fixes; Next.js 16 patches ship on 16.5.x.",
+      "when": "2 days"
+    }
+  ],
+  "focus": [
+    {
+      "id": "f01",
+      "status": "active",
+      "deadline": "2027-12-31",
+      "title": "Express sets Express 4 end-of-life for December 31, 2027",
+      "callout": "Express 4 backends keep working; from January 1, 2028, Express 4 gets no security fixes.",
+      "what": "On Dec 11 the Express Technical Committee set Dec 31, 2027 as the 4.x end-of-life date.",
+      "where": "Express · Version support",
+      "now": "Previously undated; the support page calls Dec 2027 a goal that may be extended.",
+      "next": "January 1, 2028: Express 4 releases stop; existing versions stay on npm.",
+      "source": {
+        "url": "https://expressjs.com/en/blog/express-4-end-of-life",
+        "publisher": "Express"
+      }
+    },
+    {
+      "id": "f02",
+      "status": "imminent",
+      "deadline": "2026-12-15",
+      "title": "Next.js schedules a security release for December 15",
+      "callout": "On Dec 15, fixes for the Next.js 16 consoles ship only on 16.5.x, released Dec 2.",
+      "what": "Vercel's Dec 15 release fixes eight High, one Medium and one Low Next.js vulnerabilities.",
+      "where": "Vercel · Next.js",
+      "now": "No change since Dec 12; advisories and affected versions publish with the release.",
+      "next": "Dec 15: advisories name the affected versions, including any Next.js 15.",
+      "source": {
+        "url": "https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026",
+        "publisher": "Next.js"
+      }
+    }
+  ],
+  "news": [],
+  "hot": [],
+  "upcoming": [
+    {
+      "deadline": "2026-12-18",
+      "title": "Express pauses security triage and releases until January 4",
+      "source": {
+        "url": "https://expressjs.com/en/blog/2026-11-20-joining-the-openjs-cna-end-of-year-break",
+        "publisher": "Express"
+      }
+    },
+    {
+      "deadline": "2027-01-31",
+      "title": "Next.js 15 gets its last security releases through January 31",
+      "source": {
+        "url": "https://nextjs.org/support-policy",
+        "publisher": "Next.js"
+      }
+    },
+    {
+      "deadline": "2027-04-22",
+      "title": "Node.js 27 becomes the Current release line",
+      "source": {
+        "url": "https://github.com/nodejs/Release",
+        "publisher": "Node.js Release Working Group"
+      }
+    }
+  ],
+  "ongoing": [
+    {
+      "status": "pending",
+      "title": "Unconfirmed: Node 24.24 proxied HTTPS regression, no fix yet",
+      "lastMoved": "2026-12-10",
+      "source": {
+        "url": "https://github.com/nodejs/node/issues/68144",
+        "publisher": "Node.js on GitHub"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "TypeScript 7.1 RC out; stable release not yet shipped",
+      "lastMoved": "2026-12-04",
+      "source": {
+        "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-rc/",
+        "publisher": "TypeScript blog"
+      }
+    }
+  ],
+  "watch": []
+}
