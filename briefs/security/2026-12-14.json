@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-14",
+  "generatedAt": "2026-12-14T06:15:00Z",
+  "summary": [
+    { "target": "f01", "status": "imminent", "title": "Exploited Vite dev-server flaw: federal deadline today", "gloss": "Network-exposed Vite dev servers can run attacker code.", "when": "Today" }
+  ],
+  "focus": [
+    {
+      "id": "f01",
+      "status": "imminent",
+      "deadline": "2026-12-14",
+      "title": "CISA-listed Vite dev-server code execution flaw hits federal deadline today",
+      "callout": "Vite dev servers are exposed when bound to the network with --host; Vite 6.4.6, 7.3.8 and 8.3.7 fix it.",
+      "what": "A crafted module ID injects code into Vite's browser-external virtual module, letting attackers read files and run code.",
+      "where": "Vite · dev server",
+      "now": "Deadline day; no new advisory since Dec 11, and Vite still rates it Critical, 9.1.",
+      "next": "US federal agencies must patch by today, Dec 14.",
+      "source": { "url": "https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog", "publisher": "CISA" }
+    }
+  ],
+  "news": [],
+  "hot": [],
+  "upcoming": [],
+  "ongoing": [
+    {
+      "status": "active",
+      "title": "HCP Terraform still suspended; small subset of customers notified",
+      "lastMoved": "2026-12-11",
+      "source": { "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844", "publisher": "HashiCorp" }
+    },
+    {
+      "status": "active",
+      "title": "Fivetran Terraform provider secret theft: signing-key exposure still unconfirmed",
+      "lastMoved": "2026-12-09",
+      "source": { "url": "https://www.stepsecurity.io/blog/fivetran-ci-secret-theft-timeline", "publisher": "StepSecurity" }
+    },
+    {
+      "status": "launching",
+      "title": "Chrome distrusts public P-256 CA chains from March 15, 2027",
+      "lastMoved": "2026-12-11",
+      "source": { "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/", "publisher": "Google" }
+    },
+    {
+      "status": "launching",
+      "title": "PostgreSQL minor releases go bimonthly from Feb 11, 2027",
+      "lastMoved": "2026-12-11",
+      "source": { "url": "https://www.postgresql.org/about/news/changes-to-the-postgresql-minor-release-schedule-3482/", "publisher": "PostgreSQL" }
+    },
+    {
+      "status": "pending",
+      "title": "Anthropic and OpenAI cryptography findings: algorithm still undisclosed",
+      "lastMoved": "2026-12-05",
+      "source": { "url": "https://www.anthropic.com/news/joint-statement-cryptography", "publisher": "Anthropic" }
+    }
+  ],
+  "watch": []
+}

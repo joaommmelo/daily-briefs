@@ -1,36 +1,19 @@
 {
-  "date": "2026-12-03",
-  "generatedAt": "2026-12-03T06:10:00Z",
-  "summary": [
-    {
-      "target": "h01",
-      "status": "pending",
-      "title": "Apple ordered to produce withheld documents",
-      "gloss": "Epic's discovery fight over US link-out commissions",
-      "when": "5 days"
-    }
-  ],
+  "date": "2026-12-14",
+  "generatedAt": "2026-12-14T06:15:00Z",
+  "summary": [],
   "focus": [],
   "news": [],
-  "hot": [
+  "hot": [],
+  "upcoming": [
     {
-      "id": "h01",
-      "status": "pending",
-      "deadline": "2026-12-08",
-      "when": "Dec 8 · 5d",
-      "title": "Judge orders Apple to produce withheld link-out-fee documents",
-      "gloss": "Discovery fight over Apple's proposed US external-link commissions",
-      "what": "A magistrate judge ordered Apple to produce a 3,200-document sample after Epic alleged it withheld 122,000 commission-related files.",
-      "where": "US court · Epic v. Apple",
-      "now": "New order compels production; judge withheld the sanctions Epic sought.",
-      "next": "Apple must produce by December 8; Epic objects by December 15.",
+      "deadline": "2026-12-15",
+      "title": "Epic files objections to Apple's court-ordered document production",
       "source": {
         "url": "https://9to5mac.com/2026/11/26/judge-orders-apple-to-produce-3200-documents-in-epic-games-dispute/",
         "publisher": "9to5Mac"
       }
-    }
-  ],
-  "upcoming": [
+    },
     {
       "deadline": "2026-12-16",
       "title": "Federal Court hears Apple's bid to pause Australia's iOS-opening orders",
@@ -40,11 +23,19 @@
       }
     },
     {
-      "deadline": "2026-12-31",
-      "title": "Google's new Play fee structure takes effect in South Korea",
+      "deadline": "2026-12-22",
+      "title": "Apple responds to Epic's objections on its document production",
       "source": {
-        "url": "https://android-developers.googleblog.com/2026/03/a-new-era-for-choice-and-openness.html",
-        "publisher": "Android Developers Blog"
+        "url": "https://9to5mac.com/2026/11/26/judge-orders-apple-to-produce-3200-documents-in-epic-games-dispute/",
+        "publisher": "9to5Mac"
+      }
+    },
+    {
+      "deadline": "2026-12-31",
+      "title": "Google allows external payment links, revises Play fees in Korea",
+      "source": {
+        "url": "https://mlex.com/mlex/antitrust/articles/2562263",
+        "publisher": "MLex"
       }
     },
     {
@@ -81,10 +72,10 @@
     },
     {
       "deadline": "2027-01-11",
-      "title": "Supreme Court hears oral arguments in Apple's Epic contempt appeal",
+      "title": "Supreme Court hears Apple's Epic contempt appeal; US also argues",
       "source": {
-        "url": "https://news.bloomberglaw.com/us-law-week/supreme-court-to-hear-apple-appeal-over-epic-app-store-fees",
-        "publisher": "Bloomberg Law"
+        "url": "https://www.supremecourt.gov/docket/docketfiles/html/public/25-1311.html",
+        "publisher": "Supreme Court of the United States"
       }
     },
     {
@@ -94,18 +85,17 @@
         "url": "https://developer.apple.com/news/?id=yxkh08us",
         "publisher": "Apple Developer"
       }
+    },
+    {
+      "deadline": "2027-01-27",
+      "title": "Google Play enforces contacts, location and subscription-disclosure policies",
+      "source": {
+        "url": "https://developer.android.com/distribute/play-policies",
+        "publisher": "Android Developers"
+      }
     }
   ],
   "ongoing": [
-    {
-      "status": "active",
-      "title": "Registered App Stores live outside US; US awaits court approval",
-      "lastMoved": "2026-12-01",
-      "source": {
-        "url": "https://developer.android.com/registered-app-stores/overview",
-        "publisher": "Android Developers"
-      }
-    },
     {
       "status": "active",
       "title": "Android developer verification goes global January 2027 across seven stores",
@@ -116,39 +106,48 @@
       }
     },
     {
+      "status": "active",
+      "title": "Registered App Stores live outside US; US awaits court approval",
+      "lastMoved": "2026-12-01",
+      "source": {
+        "url": "https://developer.android.com/registered-app-stores/overview",
+        "publisher": "Android Developers"
+      }
+    },
+    {
+      "status": "launching",
+      "title": "Play's December policy update announced; memory limits enforce February 15",
+      "lastMoved": "2026-12-09",
+      "source": {
+        "url": "https://support.google.com/googleplay/android-developer/answer/19029379",
+        "publisher": "Play Console Help"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "CMA NFC and steering conduct requirements: consulted on, none imposed",
+      "lastMoved": "2026-12-02",
+      "source": {
+        "url": "https://www.gov.uk/cma-cases/apples-mobile-platform",
+        "publisher": "GOV.UK"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "Korea orders Apple to revise payment rules; no appeal reported",
+      "lastMoved": "2026-10-28",
+      "source": {
+        "url": "https://9to5mac.com/2026/10/28/apple-fined-15-5-million-as-south-korea-orders-changes-to-app-store-rules/",
+        "publisher": "9to5Mac"
+      }
+    },
+    {
       "status": "pending",
       "title": "Chile's FNE seeks $80M Apple fine, sideloading and payment remedies",
       "lastMoved": "2026-11-27",
       "source": {
         "url": "https://9to5mac.com/2026/11/27/apple-faces-potential-80-million-fine-and-app-store-overhaul-in-chile/",
         "publisher": "9to5Mac"
-      }
-    },
-    {
-      "status": "pending",
-      "title": "Google's bid to dismiss foreign developers' Play-fee claims awaits ruling",
-      "lastMoved": "2026-11-05",
-      "source": {
-        "url": "https://www.mlex.com/mlex/articles/2546862",
-        "publisher": "MLex"
-      }
-    },
-    {
-      "status": "pending",
-      "title": "Korea's in-app payment order: fines issued, written decisions pending",
-      "lastMoved": "2026-10-28",
-      "source": {
-        "url": "https://www.koreaherald.com/article/10918101",
-        "publisher": "Korea Herald"
-      }
-    },
-    {
-      "status": "pending",
-      "title": "CMA steering and NFC conduct requirements: proposed, none imposed",
-      "lastMoved": "2026-10-20",
-      "source": {
-        "url": "https://www.gov.uk/guidance/the-cmas-programme-of-work-across-mobile-platforms",
-        "publisher": "GOV.UK"
       }
     }
   ],

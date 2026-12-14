@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-03",
-  "generatedAt": "2026-12-03T06:45:00Z",
+  "date": "2026-12-14",
+  "generatedAt": "2026-12-14T06:20:00Z",
   "summary": [],
   "focus": [],
   "news": [],
@@ -10,7 +10,7 @@
       "deadline": "2026-12-16",
       "title": "Federal Court hears Apple's stay bid on Australia's iOS opening",
       "source": {
-        "url": "https://www.mlex.com/mlex/articles/2541610",
+        "url": "https://www.mlex.com/mlex/antitrust/articles/2541610",
         "publisher": "MLex"
       }
     }
@@ -23,15 +23,6 @@
       "source": {
         "url": "https://developer.android.com/registered-app-stores/overview",
         "publisher": "Android Developers"
-      }
-    },
-    {
-      "status": "active",
-      "title": "Google Play's Game Finder: rolling out in US English first",
-      "lastMoved": "2026-10-13",
-      "source": {
-        "url": "https://mobilegamer.biz/google-play-is-adding-a-raft-of-new-discovery-curation-and-ai-features/",
-        "publisher": "Mobilegamer.biz"
       }
     },
     {
