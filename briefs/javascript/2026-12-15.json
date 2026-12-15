@@ -1,0 +1,112 @@
+{
+  "date": "2026-12-15",
+  "generatedAt": "2026-12-15T06:00:00Z",
+  "summary": [
+    {
+      "target": "f01",
+      "status": "imminent",
+      "title": "Next.js security release lands today",
+      "gloss": "Eight High fixes; Next.js 16 patches ship on 16.5.x.",
+      "when": "Today"
+    },
+    {
+      "target": "h01",
+      "status": "launching",
+      "title": "npm ends bypass-2FA token publishing Feb 28",
+      "gloss": "Direct-publish tokens that skip 2FA expire automatically.",
+      "when": "Feb 28"
+    }
+  ],
+  "focus": [
+    {
+      "id": "f01",
+      "status": "imminent",
+      "deadline": "2026-12-15",
+      "title": "Next.js security release ships today, December 15",
+      "callout": "Today, fixes for the Next.js 16 consoles ship only on 16.5.x, released Dec 2.",
+      "what": "Vercel's Dec 15 release fixes eight High, one Medium and one Low Next.js vulnerabilities.",
+      "where": "Vercel · Next.js",
+      "now": "No change since Dec 14; advisories were not yet posted this morning.",
+      "next": "Today: advisories name the affected versions, including any Next.js 15.",
+      "source": {
+        "url": "https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026",
+        "publisher": "Next.js"
+      }
+    }
+  ],
+  "news": [],
+  "hot": [
+    {
+      "id": "h01",
+      "status": "launching",
+      "deadline": "2027-02-28",
+      "when": "Feb 28 · 75d",
+      "title": "npm ends bypass-2FA token publishing on February 28, 2027",
+      "gloss": "Granular access tokens that skip 2FA lose direct-publish rights.",
+      "what": "On Feb 28, 2027, npm expires every bypass-2FA granular access token with direct-publishing access.",
+      "where": "GitHub · npm registry",
+      "now": "Announced Dec 14; trusted publishing keeps direct publishing from CI without these tokens.",
+      "next": "Feb 28, 2027: bypass-2FA tokens with direct-publish access expire.",
+      "source": {
+        "url": "https://blog.github.com/changelog/2026-12-14-npm-ending-bypass-2fa-direct-publishing-feb-28-2027-whats-next-ga/",
+        "publisher": "GitHub Changelog"
+      }
+    }
+  ],
+  "upcoming": [
+    {
+      "deadline": "2026-12-18",
+      "title": "Express pauses security triage and releases until January 4",
+      "source": {
+        "url": "https://expressjs.com/en/blog/2026-11-20-joining-the-openjs-cna-end-of-year-break",
+        "publisher": "Express"
+      }
+    },
+    {
+      "deadline": "2027-01-31",
+      "title": "Next.js 15 gets its last security releases through January 31",
+      "source": {
+        "url": "https://nextjs.org/support-policy",
+        "publisher": "Next.js"
+      }
+    },
+    {
+      "deadline": "2027-04-22",
+      "title": "Node.js 27 becomes the Current release line",
+      "source": {
+        "url": "https://github.com/nodejs/Release",
+        "publisher": "Node.js Release Working Group"
+      }
+    }
+  ],
+  "ongoing": [
+    {
+      "status": "active",
+      "title": "Express 4 gets security fixes until December 31, 2027 end-of-life",
+      "lastMoved": "2026-12-11",
+      "source": {
+        "url": "https://expressjs.com/en/blog/express-4-end-of-life",
+        "publisher": "Express"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "Unconfirmed: Node 24.24 proxied HTTPS regression, no fix yet",
+      "lastMoved": "2026-12-10",
+      "source": {
+        "url": "https://github.com/nodejs/node/issues/68144",
+        "publisher": "Node.js on GitHub"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "TypeScript 7.1 RC out; stable release not yet shipped",
+      "lastMoved": "2026-12-04",
+      "source": {
+        "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-rc/",
+        "publisher": "TypeScript blog"
+      }
+    }
+  ],
+  "watch": []
+}

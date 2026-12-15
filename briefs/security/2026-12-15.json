@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-15",
+  "generatedAt": "2026-12-15T06:20:00Z",
+  "summary": [
+    { "target": "n01", "status": "new", "title": "npm ends bypass-2FA token publishing Feb 28", "gloss": "Registry defence against stolen CI publishing tokens." },
+    { "target": "h01", "status": "active", "title": "HCP Terraform return set after breach", "gloss": "Service suspended since Dec 9; tenants re-enable themselves.", "when": "Dec 14" }
+  ],
+  "focus": [],
+  "news": [
+    {
+      "id": "n01",
+      "date": "2026-12-14",
+      "chips": ["supply-chain", "ci-cd"],
+      "title": "npm will expire bypass-2FA publishing tokens on Feb 28, 2027",
+      "gloss": "A registry defence against stolen tokens publishing malicious package versions.",
+      "what": "Granular tokens that skip 2FA lose direct publishing; trusted publishing or 2FA-approved staged releases replace them.",
+      "whyYou": "Any CI workflow publishing the team's npm packages with a bypass-2FA token stops publishing on Feb 28.",
+      "source": { "url": "https://blog.github.com/changelog/2026-12-14-npm-ending-bypass-2fa-direct-publishing-feb-28-2027-whats-next-ga/", "publisher": "GitHub Changelog" }
+    }
+  ],
+  "hot": [
+    {
+      "id": "h01",
+      "status": "active",
+      "deadline": null,
+      "when": "Dec 14",
+      "title": "HashiCorp sets HCP Terraform return after CI breach suspension",
+      "gloss": "A CI compromise at HashiCorp that spread to its hosted Terraform.",
+      "what": "Attackers hijacked HashiCorp CI bot accounts on Dec 5, then reached HCP Terraform, suspended since Dec 9.",
+      "where": "HashiCorp · HCP Terraform",
+      "now": "A Dec 14 update expected service back that evening; customers must re-enable their own tenants.",
+      "next": "HashiCorp confirms restoration on its status page; no customer rotation guidance yet.",
+      "source": { "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844", "publisher": "HashiCorp" }
+    }
+  ],
+  "upcoming": [],
+  "ongoing": [
+    {
+      "status": "active",
+      "title": "Fivetran Terraform provider secret theft: signing-key exposure still unconfirmed",
+      "lastMoved": "2026-12-09",
+      "source": { "url": "https://www.stepsecurity.io/blog/fivetran-ci-secret-theft-timeline", "publisher": "StepSecurity" }
+    },
+    {
+      "status": "launching",
+      "title": "Chrome distrusts public P-256 CA chains from March 15, 2027",
+      "lastMoved": "2026-12-11",
+      "source": { "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/", "publisher": "Google" }
+    },
+    {
+      "status": "launching",
+      "title": "PostgreSQL minor releases go bimonthly from Feb 11, 2027",
+      "lastMoved": "2026-12-11",
+      "source": { "url": "https://www.postgresql.org/about/news/changes-to-the-postgresql-minor-release-schedule-3482/", "publisher": "PostgreSQL" }
+    },
+    {
+      "status": "pending",
+      "title": "Anthropic and OpenAI cryptography findings: algorithm still undisclosed",
+      "lastMoved": "2026-12-05",
+      "source": { "url": "https://www.anthropic.com/news/joint-statement-cryptography", "publisher": "Anthropic" }
+    }
+  ],
+  "watch": []
+}

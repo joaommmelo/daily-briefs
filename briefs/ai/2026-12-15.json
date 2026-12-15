@@ -1,0 +1,286 @@
+{
+  "date": "2026-12-15",
+  "generatedAt": "2026-12-15T05:40:00Z",
+  "summary": [
+    {
+      "target": "f01",
+      "status": "active",
+      "title": "ChatGPT and Codex now share one allowance",
+      "gloss": "Chat and Work merged into one ChatGPT conversation.",
+      "when": "Dec 14"
+    },
+    {
+      "target": "f02",
+      "status": "imminent",
+      "title": "Gemini 4 Argon calls reroute to Carbon",
+      "gloss": "Argon requests run on Carbon at Carbon rates.",
+      "when": "Today"
+    },
+    {
+      "target": "f03",
+      "status": "new",
+      "title": "Claude Code tests review rules on PRs",
+      "gloss": "New `/eval-builder` replays past pull requests.",
+      "when": "New"
+    },
+    {
+      "target": "h01",
+      "status": "active",
+      "title": "OpenAI shuts GPT-4o and GPT-4.1 API models",
+      "gloss": "GPT-6 Luna is the listed replacement.",
+      "when": "Jan 14"
+    },
+    {
+      "target": "n01",
+      "status": "new",
+      "title": "Google launches the Gemini agent",
+      "gloss": "One conversation that runs several tasks at once.",
+      "when": "New"
+    }
+  ],
+  "focus": [
+    {
+      "id": "f01",
+      "status": "active",
+      "deadline": null,
+      "title": "ChatGPT merges Chat and Work; Codex shares one usage allowance",
+      "callout": "Codex coding and ChatGPT work draw from one allowance on Plus, Pro and Business; a reason to reconsider the subscription.",
+      "what": "ChatGPT merged Chat and Work into one conversation that starts on Instant and escalates to deeper reasoning.",
+      "where": "OpenAI · ChatGPT, Codex",
+      "now": "Rolling out on web, desktop and mobile; Instant text replies don't count toward the allowance.",
+      "next": "OpenAI has announced no size for the shared allowance.",
+      "source": {
+        "url": "https://learn.chatgpt.com/docs/changelog",
+        "publisher": "ChatGPT and Codex changelog"
+      }
+    },
+    {
+      "id": "f02",
+      "status": "imminent",
+      "deadline": "2026-12-15",
+      "title": "Gemini API reroutes Gemini 4 Argon calls to Carbon today",
+      "callout": "API calls pinned to Gemini 4 Argon now run on Carbon, which may spend more thinking tokens and time.",
+      "what": "From Dec 15, `gemini-4-argon` leaves AI Studio and its requests route to `gemini-4-carbon`.",
+      "where": "Google · Gemini API, AI Studio",
+      "now": "No change since Dec 14; same schema and rate limits, Carbon pricing applies.",
+      "next": "Gemini 4 cache writes start billing at 1.25x input on Jan 12.",
+      "source": {
+        "url": "https://aistudio.google.com/docs/changelog",
+        "publisher": "Gemini API changelog"
+      }
+    },
+    {
+      "id": "f03",
+      "status": "new",
+      "deadline": null,
+      "title": "Claude Code 2.1.347 tests code review rules on past PRs",
+      "callout": "Code review: `/eval-builder` checks REVIEW.md edits against past pull requests; beta on paid plans, worth trying this week.",
+      "what": "Dec 14 release adds `/eval-builder`, auto-mode override prompts and a guard against `rm` on home or system folders.",
+      "where": "Anthropic · Claude Code CLI",
+      "now": "Breaking: `CLAUDE_CONFIG_DIR` no longer loads `~/.claude` instructions.",
+      "next": "No further milestone announced by Anthropic.",
+      "source": {
+        "url": "https://code.claude.com/docs/en/changelog",
+        "publisher": "Claude Code changelog"
+      }
+    }
+  ],
+  "news": [
+    {
+      "id": "n01",
+      "date": "2026-12-14",
+      "chips": [
+        "browser-agent"
+      ],
+      "title": "Google launches the Gemini agent in the Gemini app",
+      "gloss": "One continuous Gemini conversation that runs several tasks at once.",
+      "what": "Free agent takes several tasks at once, shows progress live and checks before acting in Gmail or Calendar.",
+      "whyYou": "Could run competitor research while you chat; personal accounts in US, Canada, Australia and South Korea only.",
+      "source": {
+        "url": "https://gemini.google/release-notes/",
+        "publisher": "Gemini Apps release notes"
+      }
+    }
+  ],
+  "hot": [
+    {
+      "id": "h01",
+      "status": "active",
+      "deadline": "2027-01-14",
+      "when": "Jan 14 · 30d",
+      "title": "OpenAI shuts down GPT-4o and GPT-4.1 API models Jan 14",
+      "gloss": "Retirement of OpenAI's older GPT-4-generation API models.",
+      "what": "GPT-4o, GPT-4.1 and their mini versions leave the API on Jan 14; GPT-6 Luna replaces them.",
+      "where": "OpenAI · API",
+      "now": "Deprecated since Oct 14; dated snapshots retire on the same day.",
+      "next": "Older realtime and audio models follow on Jan 20.",
+      "source": {
+        "url": "https://developers.openai.com/api/docs/deprecations",
+        "publisher": "OpenAI API deprecations"
+      }
+    },
+    {
+      "id": "h02",
+      "status": "live",
+      "deadline": null,
+      "when": "Since Dec 11",
+      "title": "OpenAI's GPT-6.3 Astra in ChatGPT, Codex, API and Copilot",
+      "gloss": "OpenAI's newest flagship model for coding, design and research.",
+      "what": "GPT-6.3 Astra shipped Dec 11; the API also takes audio directly and adds a video tool.",
+      "where": "OpenAI · ChatGPT, Codex, API",
+      "impact": "No change since Dec 14; $8/$40 per MTok, default model in Codex CLI.",
+      "next": "SWE-bench Pro score for Astra still pending.",
+      "source": {
+        "url": "https://developers.openai.com/api/docs/changelog",
+        "publisher": "OpenAI API changelog"
+      }
+    },
+    {
+      "id": "h03",
+      "status": "live",
+      "deadline": null,
+      "when": "Since Dec 10",
+      "title": "Google's Gemini Transcribe 1 speech-to-text models are live",
+      "gloss": "Gemini API models that turn recorded or live audio into text.",
+      "what": "Transcribe 1 and Transcribe Live 1 launched Dec 10 with diarization, word timestamps and custom vocabulary.",
+      "where": "Google · Gemini API",
+      "impact": "No change since Dec 14; paid tier costs $1.25 per million audio input tokens.",
+      "next": "No further milestone announced by Google.",
+      "source": {
+        "url": "https://aistudio.google.com/docs/changelog",
+        "publisher": "Gemini API changelog"
+      }
+    },
+    {
+      "id": "h04",
+      "status": "live",
+      "deadline": null,
+      "when": "GA since Dec 8",
+      "title": "Google's Nano Banana 3 image model is generally available",
+      "gloss": "Gemini's image generation and editing model.",
+      "what": "Nano Banana 3 went GA Dec 8 on the Gemini API paid tier, with transparent PNGs and layered SVGs.",
+      "where": "Google · Gemini API, AI Studio",
+      "impact": "No change since Dec 14; paid tier only, Nano Banana 2.1 has no shutdown date.",
+      "next": "No further milestone announced by Google.",
+      "source": {
+        "url": "https://aistudio.google.com/docs/changelog",
+        "publisher": "Gemini API changelog"
+      }
+    },
+    {
+      "id": "h05",
+      "status": "live",
+      "deadline": null,
+      "when": "Closed Dec 14",
+      "title": "Claude Design standalone site closed; design now built into Claude",
+      "gloss": "Anthropic's design and prototyping tool inside the Claude app.",
+      "what": "claude.ai/design closed Dec 14 and now opens Claude; designs start in any chat or Claude Code.",
+      "where": "Anthropic · Claude apps",
+      "impact": "Unmoved standalone projects face deletion; their old chats and comments can no longer be read.",
+      "next": "No further milestone announced by Anthropic.",
+      "source": {
+        "url": "https://claude.com/changelog/claude-design-built-into-claude",
+        "publisher": "Claude apps release notes"
+      }
+    }
+  ],
+  "upcoming": [
+    {
+      "deadline": "2026-12-15",
+      "title": "OpenAI stops accepting new self-serve fine-tuning jobs",
+      "source": {
+        "url": "https://developers.openai.com/api/docs/deprecations",
+        "publisher": "OpenAI API deprecations"
+      }
+    },
+    {
+      "deadline": "2026-12-17",
+      "title": "Claude Duet switches on for Team plans outside the EEA",
+      "source": {
+        "url": "https://claude.com/changelog/claude-duet-out-of-research-preview",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "deadline": "2027-01-06",
+      "title": "OpenAI shuts down its older text-to-speech API models",
+      "source": {
+        "url": "https://developers.openai.com/api/docs/deprecations",
+        "publisher": "OpenAI API deprecations"
+      }
+    },
+    {
+      "deadline": "2027-01-11",
+      "title": "OpenAI ends fast and priority tiers for older EU-resident models",
+      "source": {
+        "url": "https://developers.openai.com/api/docs/deprecations",
+        "publisher": "OpenAI API deprecations"
+      }
+    },
+    {
+      "deadline": "2027-01-12",
+      "title": "Gemini 4 cache writes start billing at 1.25x input",
+      "source": {
+        "url": "https://aistudio.google.com/docs/changelog",
+        "publisher": "Gemini API changelog"
+      }
+    }
+  ],
+  "ongoing": [
+    {
+      "status": "active",
+      "title": "Cowork Dispatch retired; data export open at least 30 days",
+      "lastMoved": "2026-12-11",
+      "source": {
+        "url": "https://claude.com/changelog/dispatch-is-now-retired",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Claude Microsoft 365 write tools turning on gradually, Always ask",
+      "lastMoved": "2026-12-09",
+      "source": {
+        "url": "https://claude.com/changelog/microsoft-365-write-tools-turning-on",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Claude Managed Agents on Bedrock in beta; GA, pricing undated",
+      "lastMoved": "2026-12-03",
+      "source": {
+        "url": "https://platform.claude.com/docs/en/release-notes/overview",
+        "publisher": "Claude Platform release notes"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Claude Opus 4.5 deprecated, retires from Claude API Jan 22",
+      "lastMoved": "2026-11-23",
+      "source": {
+        "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+        "publisher": "Claude model deprecations"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Claude Science moving into Claude app, standalone access closing",
+      "lastMoved": "2026-12-02",
+      "source": {
+        "url": "https://claude.com/changelog",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Claude computer use beta rolling out to Team, Enterprise",
+      "lastMoved": "2026-11-20",
+      "source": {
+        "url": "https://claude.com/changelog",
+        "publisher": "Claude apps release notes"
+      }
+    }
+  ],
+  "watch": []
+}

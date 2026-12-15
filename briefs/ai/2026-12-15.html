@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Daily Briefs — AI tools · 2026-12-15</title>
+  <meta name="theme-color" media="(prefers-color-scheme: light)" data-scheme="light" data-light="#ffffff" data-dark="#14163a" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" data-scheme="dark" data-light="#ffffff" data-dark="#14163a" content="#14163a">
+  <script>/* Inlined into the <head> of every shell and brief page, before any stylesheet,
+   so the stored theme is on <html> before first paint. "system" is the absence
+   of a stored choice: CSS then follows prefers-color-scheme on its own. */
+(function () {
+  var KEY = "brief:theme";
+  var root = document.documentElement;
+
+  function read() {
+    try {
+      var stored = localStorage.getItem(KEY);
+      return stored === "light" || stored === "dark" ? stored : "system";
+    } catch (err) {
+      return "system";
+    }
+  }
+
+  function apply(mode) {
+    var forced = mode === "light" || mode === "dark";
+    if (forced) root.setAttribute("data-theme", mode);
+    else root.removeAttribute("data-theme");
+    var metas = document.querySelectorAll('meta[name="theme-color"]');
+    for (var i = 0; i < metas.length; i++) {
+      var meta = metas[i];
+      meta.setAttribute("content", meta.getAttribute("data-" + (forced ? mode : meta.getAttribute("data-scheme"))));
+    }
+  }
+
+  function save(mode) {
+    try {
+      if (mode === "system") localStorage.removeItem(KEY);
+      else localStorage.setItem(KEY, mode);
+    } catch (err) { /* storage blocked: the choice lasts for this page only */ }
+    apply(mode);
+  }
+
+  apply(read());
+  window.briefTheme = { read: read, apply: apply, save: save };
+  // another tab or the shell changed it: follow along
+  window.addEventListener("storage", function (event) {
+    if (event.key === KEY || event.key === null) apply(read());
+  });
+})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/brief.css">
+</head>
+<body class="brief">
+  <header class="masthead">
+    <div class="mast-inner">
+      <div class="mast-text">
+        <p class="mast-kicker"><span class="pulse" aria-hidden="true"></span>Daily Briefs · AI tools</p>
+        <h1 class="mast-title">Tools worth trying <em class="accent">today</em>.</h1>
+      </div>
+      <p class="mast-date"><time datetime="2026-12-15"><span class="md-day">15</span><span class="md-rest"><span>Dec 2026</span><span>Tuesday</span></span></time></p>
+    </div>
+  </header>
+
+  <main class="column">
+    <section class="tldr" id="summary" aria-labelledby="summary-h">
+      <h2 class="tldr-h" id="summary-h"><span class="pulse" aria-hidden="true"></span>Today in 30 seconds</h2>
+      <ol class="tl-list">
+      <li class="tl-line">
+        <div class="tl-meta"><span class="status tone s-active">Active</span><span class="tl-when">Dec 14</span></div>
+        <div class="tl-main">
+          <a class="tl-title" href="#f01">ChatGPT and Codex now share one allowance</a>
+          <p class="tl-gloss">Chat and Work merged into one ChatGPT conversation.</p>
+          <span class="sum-links"><a class="jump" href="#f01">↓ Full item</a><a class="src" href="https://learn.chatgpt.com/docs/changelog" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">ChatGPT and Codex changelog</span><span class="src-arrow" aria-hidden="true">↗</span></a></span>
+        </div>
+      </li>
+      <li class="tl-line">
+        <div class="tl-meta"><span class="status tone s-imminent">Imminent</span><span class="tl-when">Today</span></div>
+        <div class="tl-main">
+          <a class="tl-title" href="#f02">Gemini 4 Argon calls reroute to Carbon</a>
+          <p class="tl-gloss">Argon requests run on Carbon at Carbon rates.</p>
+          <span class="sum-links"><a class="jump" href="#f02">↓ Full item</a><a class="src" href="https://aistudio.google.com/docs/changelog" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Gemini API changelog</span><span class="src-arrow" aria-hidden="true">↗</span></a></span>
+        </div>
+      </li>
+      <li class="tl-line">
+        <div class="tl-meta"><span class="status tone s-new">New</span></div>
+        <div class="tl-main">
+          <a class="tl-title" href="#f03">Claude Code tests review rules on PRs</a>
+          <p class="tl-gloss">New <code>/eval-builder</code> replays past pull requests.</p>
+          <span class="sum-links"><a class="jump" href="#f03">↓ Full item</a><a class="src" href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Claude Code changelog</span><span class="src-arrow" aria-hidden="true">↗</span></a></span>
+        </div>
+      </li>
+      <li class="tl-line">
+        <div class="tl-meta"><span class="status tone s-active">Active</span><span class="tl-when">Jan 14</span></div>
+        <div class="tl-main">
+          <a class="tl-title" href="#h01">OpenAI shuts GPT-4o and GPT-4.1 API models</a>
+          <p class="tl-gloss">GPT-6 Luna is the listed replacement.</p>
+          <span class="sum-links"><a class="jump" href="#h01">↓ Full item</a><a class="src" href="https://developers.openai.com/api/docs/deprecations" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">OpenAI API deprecations</span><span class="src-arrow" aria-hidden="true">↗</span></a></span>
+        </div>
+      </li>
+      <li class="tl-line">
+        <div class="tl-meta"><span class="status tone s-new">New</span></div>
+        <div class="tl-main">
+          <a class="tl-title" href="#n01">Google launches the Gemini agent</a>
+          <p class="tl-gloss">One conversation that runs several tasks at once.</p>
+          <span class="sum-links"><a class="jump" href="#n01">↓ Full item</a><a class="src" href="https://gemini.google/release-notes/" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Gemini Apps release notes</span><span class="src-arrow" aria-hidden="true">↗</span></a></span>
+        </div>
+      </li>
+      </ol><div class="tl-rows">
+        <h3 class="tl-rows-h">Coming up<span class="tl-rows-tail">No change since Mon 14 Dec</span></h3>
+        <ul>
+        <li class="tl-row">
+          <div class="tl-row-meta"><span class="due tone s-imminent"><b class="due-n">Due</b><span class="due-u">today</span><span class="due-date">Tue 15 Dec</span></span></div>
+          <div class="tl-row-main"><p class="tl-row-title">OpenAI stops accepting new self-serve fine-tuning jobs</p><a class="src" href="https://developers.openai.com/api/docs/deprecations" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">OpenAI API deprecations</span><span class="src-arrow" aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="tl-row">
+          <div class="tl-row-meta"><span class="due tone s-imminent"><b class="due-n">2</b><span class="due-u">days left</span><span class="due-date">Thu 17 Dec</span></span></div>
+          <div class="tl-row-main"><p class="tl-row-title">Claude Duet switches on for Team plans outside the EEA</p><a class="src" href="https://claude.com/changelog/claude-duet-out-of-research-preview" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Claude apps release notes</span><span class="src-arrow" aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="tl-row">
+          <div class="tl-row-meta"><span class="due tone s-active"><b class="due-n">22</b><span class="due-u">days left</span><span class="due-date">Wed 6 Jan</span></span></div>
+          <div class="tl-row-main"><p class="tl-row-title">OpenAI shuts down its older text-to-speech API models</p><a class="src" href="https://developers.openai.com/api/docs/deprecations" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">OpenAI API deprecations</span><span class="src-arrow" aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="tl-row">
+          <div class="tl-row-meta"><span class="due tone s-active"><b class="due-n">27</b><span class="due-u">days left</span><span class="due-date">Mon 11 Jan</span></span></div>
+          <div class="tl-row-main"><p class="tl-row-title">OpenAI ends fast and priority tiers for older EU-resident models</p><a class="src" href="https://developers.openai.com/api/docs/deprecations" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">OpenAI API deprecations</span><span class="src-arrow" aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="tl-row">
+          <div class="tl-row-meta"><span class="due tone s-active"><b class="due-n">28</b><span class="due-u">days left</span><span class="due-date">Tue 12 Jan</span></span></div>
+          <div class="tl-row-main"><p class="tl-row-title">Gemini 4 cache writes start billing at 1.25x input</p><a class="src" href="https://aistudio.google.com/docs/changelog" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Gemini API changelog</span><span class="src-arrow" aria-hidden="true">↗</span></a></div>
+        </li>
+        </ul>
+      </div><div class="tl-rows">
+        <h3 class="tl-rows-h">Ongoing<span class="tl-rows-tail">Still open</span></h3>
+        <ul>
+        <li class="tl-row">
+          <div class="tl-row-meta"><span class="status tone s-active">Active</span><span class="tl-when">Last moved Fri 11 Dec</span></div>
+          <div class="tl-row-main"><p class="tl-row-title">Cowork Dispatch retired; data export open at least 30 days</p><a class="src" href="https://claude.com/changelog/dispatch-is-now-retired" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Claude apps release notes</span><span class="src-arrow" aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="tl-row">
+          <div class="tl-row-meta"><span class="status tone s-active">Active</span><span class="tl-when">Last moved Wed 9 Dec</span></div>
+          <div class="tl-row-main"><p class="tl-row-title">Claude Microsoft 365 write tools turning on gradually, Always ask</p><a class="src" href="https://claude.com/changelog/microsoft-365-write-tools-turning-on" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Claude apps release notes</span><span class="src-arrow" aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="tl-row">
+          <div class="tl-row-meta"><span class="status tone s-active">Active</span><span class="tl-when">Last moved Thu 3 Dec</span></div>
+          <div class="tl-row-main"><p class="tl-row-title">Claude Managed Agents on Bedrock in beta; GA, pricing undated</p><a class="src" href="https://platform.claude.com/docs/en/release-notes/overview" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Claude Platform release notes</span><span class="src-arrow" aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="tl-row">
+          <div class="tl-row-meta"><span class="status tone s-active">Active</span><span class="tl-when">Last moved Mon 23 Nov</span></div>
+          <div class="tl-row-main"><p class="tl-row-title">Claude Opus 4.5 deprecated, retires from Claude API Jan 22</p><a class="src" href="https://platform.claude.com/docs/en/about-claude/model-deprecations" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Claude model deprecations</span><span class="src-arrow" aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="tl-row">
+          <div class="tl-row-meta"><span class="status tone s-active">Active</span><span class="tl-when">Last moved Wed 2 Dec</span></div>
+          <div class="tl-row-main"><p class="tl-row-title">Claude Science moving into Claude app, standalone access closing</p><a class="src" href="https://claude.com/changelog" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Claude apps release notes</span><span class="src-arrow" aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="tl-row">
+          <div class="tl-row-meta"><span class="status tone s-active">Active</span><span class="tl-when">Last moved Fri 20 Nov</span></div>
+          <div class="tl-row-main"><p class="tl-row-title">Claude computer use beta rolling out to Team, Enterprise</p><a class="src" href="https://claude.com/changelog" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Claude apps release notes</span><span class="src-arrow" aria-hidden="true">↗</span></a></div>
+        </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec sec--focus" id="focus" aria-labelledby="focus-h">
+      <header class="sec-head"><h2 id="focus-h"><span class="sec-main">Focus today</span><span class="sec-tail">do not scroll past</span></h2></header>
+      <div class="focus-list">
+    <article class="item item--focus tone s-imminent" id="f02">
+      <div class="item-meta"><span class="due tone s-imminent"><b class="due-n">Due</b><span class="due-u">today</span><span class="due-date">Tue 15 Dec</span></span><span class="status tone s-imminent">Imminent</span></div>
+      <h3 class="item-title">Gemini API reroutes Gemini 4 Argon calls to Carbon today</h3>
+      <div class="action"><span class="action-l">Daily-use angle</span><p class="action-b">API calls pinned to Gemini 4 Argon now run on Carbon, which may spend more thinking tokens and time.</p></div>
+      <div class="item-foot"><p class="item-src"><a class="src" href="https://aistudio.google.com/docs/changelog" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Gemini API changelog</span><span class="src-arrow" aria-hidden="true">↗</span></a></p><details class="more"><summary><span class="more-label">Details</span><span class="more-hint">What · Where · Now · Next</span></summary><div class="more-body"><dl class="facts"><div class="fact"><dt>What</dt><dd>From Dec 15, <code>gemini-4-argon</code> leaves AI Studio and its requests route to <code>gemini-4-carbon</code>.</dd></div><div class="fact"><dt>Where</dt><dd>Google · Gemini API, AI Studio</dd></div><div class="fact"><dt>Now</dt><dd>No change since Dec 14; same schema and rate limits, Carbon pricing applies.</dd></div><div class="fact"><dt>Next</dt><dd>Gemini 4 cache writes start billing at 1.25x input on Jan 12.</dd></div></dl></div></details></div>
+    </article>
+    <article class="item item--focus tone s-active" id="f01">
+      <div class="item-meta"><span class="status tone s-active">Active</span></div>
+      <h3 class="item-title">ChatGPT merges Chat and Work; Codex shares one usage allowance</h3>
+      <div class="action"><span class="action-l">Daily-use angle</span><p class="action-b">Codex coding and ChatGPT work draw from one allowance on Plus, Pro and Business; a reason to reconsider the subscription.</p></div>
+      <div class="item-foot"><p class="item-src"><a class="src" href="https://learn.chatgpt.com/docs/changelog" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">ChatGPT and Codex changelog</span><span class="src-arrow" aria-hidden="true">↗</span></a></p><details class="more"><summary><span class="more-label">Details</span><span class="more-hint">What · Where · Now · Next</span></summary><div class="more-body"><dl class="facts"><div class="fact"><dt>What</dt><dd>ChatGPT merged Chat and Work into one conversation that starts on Instant and escalates to deeper reasoning.</dd></div><div class="fact"><dt>Where</dt><dd>OpenAI · ChatGPT, Codex</dd></div><div class="fact"><dt>Now</dt><dd>Rolling out on web, desktop and mobile; Instant text replies don't count toward the allowance.</dd></div><div class="fact"><dt>Next</dt><dd>OpenAI has announced no size for the shared allowance.</dd></div></dl></div></details></div>
+    </article>
+    <article class="item item--focus tone s-new" id="f03">
+      <div class="item-meta"><span class="status tone s-new">New</span></div>
+      <h3 class="item-title">Claude Code 2.1.347 tests code review rules on past PRs</h3>
+      <div class="action"><span class="action-l">Daily-use angle</span><p class="action-b">Code review: <code>/eval-builder</code> checks REVIEW.md edits against past pull requests; beta on paid plans, worth trying this week.</p></div>
+      <div class="item-foot"><p class="item-src"><a class="src" href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Claude Code changelog</span><span class="src-arrow" aria-hidden="true">↗</span></a></p><details class="more"><summary><span class="more-label">Details</span><span class="more-hint">What · Where · Now · Next</span></summary><div class="more-body"><dl class="facts"><div class="fact"><dt>What</dt><dd>Dec 14 release adds <code>/eval-builder</code>, auto-mode override prompts and a guard against <code>rm</code> on home or system folders.</dd></div><div class="fact"><dt>Where</dt><dd>Anthropic · Claude Code CLI</dd></div><div class="fact"><dt>Now</dt><dd>Breaking: <code>CLAUDE_CONFIG_DIR</code> no longer loads <code>~/.claude</code> instructions.</dd></div><div class="fact"><dt>Next</dt><dd>No further milestone announced by Anthropic.</dd></div></dl></div></details></div>
+    </article>
+      </div>
+    </section>
+
+    <section class="sec" id="new" aria-labelledby="new-h">
+      <header class="sec-head"><h2 id="new-h"><span class="sec-main">New this week</span></h2></header>
+      <div class="sheet">
+    <article class="item item--news tone s-new" id="n01">
+      <div class="item-meta"><span class="happened">Mon 14 Dec</span><span class="chip tone cat-9">Browser agent</span></div>
+      <h3 class="item-title">Google launches the Gemini agent in the Gemini app</h3>
+      <div class="action"><span class="action-l">Why you</span><p class="action-b">Could run competitor research while you chat; personal accounts in US, Canada, Australia and South Korea only.</p></div>
+      <div class="item-foot"><p class="item-src"><a class="src" href="https://gemini.google/release-notes/" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Gemini Apps release notes</span><span class="src-arrow" aria-hidden="true">↗</span></a></p><details class="more"><summary><span class="more-label">Details</span><span class="more-hint">What</span></summary><div class="more-body"><p class="item-gloss">One continuous Gemini conversation that runs several tasks at once.</p><dl class="facts facts--single"><div class="fact"><dt>What</dt><dd>Free agent takes several tasks at once, shows progress live and checks before acting in Gmail or Calendar.</dd></div></dl></div></details></div>
+    </article>
+      </div>
+    </section>
+
+    <section class="sec" id="hot" aria-labelledby="hot-h">
+      <header class="sec-head"><h2 id="hot-h"><span class="sec-main">Hot topics</span><span class="sec-tail">still in play</span></h2></header>
+      <div class="sheet sheet--hot">
+    <article class="item item--hot tone s-active" id="h01">
+      <div class="item-meta"><span class="due due--text tone s-active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="due-u">Jan 14 · 30d</span></span><span class="status tone s-active">Active</span></div>
+      <h3 class="item-title">OpenAI shuts down GPT-4o and GPT-4.1 API models Jan 14</h3>
+      <div class="action"><span class="action-l">Now</span><p class="action-b">Deprecated since Oct 14; dated snapshots retire on the same day.</p></div>
+      <div class="item-foot"><p class="item-src"><a class="src" href="https://developers.openai.com/api/docs/deprecations" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">OpenAI API deprecations</span><span class="src-arrow" aria-hidden="true">↗</span></a></p><details class="more"><summary><span class="more-label">Details</span><span class="more-hint">What · Where · Next</span></summary><div class="more-body"><p class="item-gloss">Retirement of OpenAI's older GPT-4-generation API models.</p><dl class="facts"><div class="fact"><dt>What</dt><dd>GPT-4o, GPT-4.1 and their mini versions leave the API on Jan 14; GPT-6 Luna replaces them.</dd></div><div class="fact"><dt>Where</dt><dd>OpenAI · API</dd></div><div class="fact"><dt>Next</dt><dd>Older realtime and audio models follow on Jan 20.</dd></div></dl></div></details></div>
+    </article>
+    <article class="item item--hot tone s-live" id="h02">
+      <div class="item-meta"><span class="due due--text tone s-live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="due-u">Since Dec 11</span></span><span class="status tone s-live">Live</span></div>
+      <h3 class="item-title">OpenAI's GPT-6.3 Astra in ChatGPT, Codex, API and Copilot</h3>
+      <div class="action"><span class="action-l">Impact</span><p class="action-b">No change since Dec 14; $8/$40 per MTok, default model in Codex CLI.</p></div>
+      <div class="item-foot"><p class="item-src"><a class="src" href="https://developers.openai.com/api/docs/changelog" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">OpenAI API changelog</span><span class="src-arrow" aria-hidden="true">↗</span></a></p><details class="more"><summary><span class="more-label">Details</span><span class="more-hint">What · Where · Next</span></summary><div class="more-body"><p class="item-gloss">OpenAI's newest flagship model for coding, design and research.</p><dl class="facts"><div class="fact"><dt>What</dt><dd>GPT-6.3 Astra shipped Dec 11; the API also takes audio directly and adds a video tool.</dd></div><div class="fact"><dt>Where</dt><dd>OpenAI · ChatGPT, Codex, API</dd></div><div class="fact"><dt>Next</dt><dd>SWE-bench Pro score for Astra still pending.</dd></div></dl></div></details></div>
+    </article>
+    <article class="item item--hot tone s-live" id="h03">
+      <div class="item-meta"><span class="due due--text tone s-live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="due-u">Since Dec 10</span></span><span class="status tone s-live">Live</span></div>
+      <h3 class="item-title">Google's Gemini Transcribe 1 speech-to-text models are live</h3>
+      <div class="action"><span class="action-l">Impact</span><p class="action-b">No change since Dec 14; paid tier costs $1.25 per million audio input tokens.</p></div>
+      <div class="item-foot"><p class="item-src"><a class="src" href="https://aistudio.google.com/docs/changelog" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Gemini API changelog</span><span class="src-arrow" aria-hidden="true">↗</span></a></p><details class="more"><summary><span class="more-label">Details</span><span class="more-hint">What · Where · Next</span></summary><div class="more-body"><p class="item-gloss">Gemini API models that turn recorded or live audio into text.</p><dl class="facts"><div class="fact"><dt>What</dt><dd>Transcribe 1 and Transcribe Live 1 launched Dec 10 with diarization, word timestamps and custom vocabulary.</dd></div><div class="fact"><dt>Where</dt><dd>Google · Gemini API</dd></div><div class="fact"><dt>Next</dt><dd>No further milestone announced by Google.</dd></div></dl></div></details></div>
+    </article>
+    <article class="item item--hot tone s-live" id="h04">
+      <div class="item-meta"><span class="due due--text tone s-live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="due-u">GA since Dec 8</span></span><span class="status tone s-live">Live</span></div>
+      <h3 class="item-title">Google's Nano Banana 3 image model is generally available</h3>
+      <div class="action"><span class="action-l">Impact</span><p class="action-b">No change since Dec 14; paid tier only, Nano Banana 2.1 has no shutdown date.</p></div>
+      <div class="item-foot"><p class="item-src"><a class="src" href="https://aistudio.google.com/docs/changelog" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Gemini API changelog</span><span class="src-arrow" aria-hidden="true">↗</span></a></p><details class="more"><summary><span class="more-label">Details</span><span class="more-hint">What · Where · Next</span></summary><div class="more-body"><p class="item-gloss">Gemini's image generation and editing model.</p><dl class="facts"><div class="fact"><dt>What</dt><dd>Nano Banana 3 went GA Dec 8 on the Gemini API paid tier, with transparent PNGs and layered SVGs.</dd></div><div class="fact"><dt>Where</dt><dd>Google · Gemini API, AI Studio</dd></div><div class="fact"><dt>Next</dt><dd>No further milestone announced by Google.</dd></div></dl></div></details></div>
+    </article>
+    <article class="item item--hot tone s-live" id="h05">
+      <div class="item-meta"><span class="due due--text tone s-live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="due-u">Closed Dec 14</span></span><span class="status tone s-live">Live</span></div>
+      <h3 class="item-title">Claude Design standalone site closed; design now built into Claude</h3>
+      <div class="action"><span class="action-l">Impact</span><p class="action-b">Unmoved standalone projects face deletion; their old chats and comments can no longer be read.</p></div>
+      <div class="item-foot"><p class="item-src"><a class="src" href="https://claude.com/changelog/claude-design-built-into-claude" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Claude apps release notes</span><span class="src-arrow" aria-hidden="true">↗</span></a></p><details class="more"><summary><span class="more-label">Details</span><span class="more-hint">What · Where · Next</span></summary><div class="more-body"><p class="item-gloss">Anthropic's design and prototyping tool inside the Claude app.</p><dl class="facts"><div class="fact"><dt>What</dt><dd>claude.ai/design closed Dec 14 and now opens Claude; designs start in any chat or Claude Code.</dd></div><div class="fact"><dt>Where</dt><dd>Anthropic · Claude apps</dd></div><div class="fact"><dt>Next</dt><dd>No further milestone announced by Anthropic.</dd></div></dl></div></details></div>
+    </article>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p>Generated 2026-12-15T05:40:00Z · Daily Briefs · AI tools</p>
+      <div class="legend"><span class="chip tone cat-1">Model</span><span class="chip tone cat-2">Coding agent</span><span class="chip tone cat-3">MCP</span><span class="chip tone cat-4">PM tool</span><span class="chip tone cat-5">Writing</span><span class="chip tone cat-6">Research</span><span class="chip tone cat-7">Pricing</span><span class="chip tone cat-8">Security</span><span class="chip tone cat-9">Browser agent</span><span class="chip tone cat-10">Benchmark</span></div>
+    </footer>
+  </main>
+  <script>(function () {
+  var closed = [];
+  addEventListener("beforeprint", function () {
+    closed = Array.prototype.filter.call(document.querySelectorAll("details.more"), function (d) { return !d.open; });
+    closed.forEach(function (d) { d.open = true; });
+  });
+  addEventListener("afterprint", function () { closed.forEach(function (d) { d.open = false; }); });
+})();</script>
+</body>
+</html>
