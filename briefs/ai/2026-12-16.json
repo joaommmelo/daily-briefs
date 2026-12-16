@@ -1,0 +1,331 @@
+{
+  "date": "2026-12-16",
+  "generatedAt": "2026-12-16T05:10:00Z",
+  "summary": [
+    {
+      "target": "f01",
+      "status": "live",
+      "title": "Copilot code review Adaptive 30% off",
+      "gloss": "Review depth chosen per pull request; discount to Dec 31.",
+      "when": "Dec 31"
+    },
+    {
+      "target": "f02",
+      "status": "new",
+      "title": "MCP events can trigger Claude Code",
+      "gloss": "Claude acts when a server event arrives.",
+      "when": "New"
+    },
+    {
+      "target": "h01",
+      "status": "imminent",
+      "title": "Copilot drops Kimi K3 on Dec 18",
+      "gloss": "Model leaves the Copilot model picker.",
+      "when": "2 days"
+    },
+    {
+      "target": "n01",
+      "status": "new",
+      "title": "Copilot cloud sessions gain computer use",
+      "gloss": "Copilot runs and tests apps in a sandbox.",
+      "when": "New"
+    },
+    {
+      "target": "n02",
+      "status": "new",
+      "title": "Claude Code adds voice conversations",
+      "gloss": "Talk to Claude Code while it works.",
+      "when": "New"
+    }
+  ],
+  "focus": [
+    {
+      "id": "f01",
+      "status": "live",
+      "deadline": "2026-12-31",
+      "title": "Copilot code review GA for Max and Adaptive, 30% off",
+      "callout": "Code review: Adaptive picks review depth per pull request, 30% cheaper until Dec 31; worth trying this week.",
+      "what": "Max merges review passes from several providers' models; Adaptive chooses Lite, Balanced or Max per pull request.",
+      "where": "GitHub · Copilot code review",
+      "now": "Reviews cost about $0.25 Lite, $1.50 Balanced and $10 Max in AI credits.",
+      "next": "Adaptive becomes the default effort level on Jan 14.",
+      "source": {
+        "url": "https://blog.github.com/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/",
+        "publisher": "GitHub Changelog"
+      }
+    },
+    {
+      "id": "f02",
+      "status": "new",
+      "deadline": null,
+      "title": "Claude Code beta lets MCP server events trigger Claude",
+      "callout": "CI debugging: Claude acts when a build finishes, no checking back; opt-in beta on Pro, Max and Ultra, worth trying.",
+      "what": "Claude Code can subscribe to events from MCP servers that support them and act when one arrives.",
+      "where": "Anthropic · Claude Code CLI",
+      "now": "Needs v2.1.345 or later with `CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1` in a local terminal.",
+      "next": "Anthropic is gathering feedback; the beta may change.",
+      "source": {
+        "url": "https://claude.com/changelog/mcp-event-subscriptions-in-claude-code",
+        "publisher": "Claude apps release notes"
+      }
+    }
+  ],
+  "news": [
+    {
+      "id": "n01",
+      "date": "2026-12-15",
+      "chips": ["coding-agent"],
+      "title": "Copilot cloud sessions gain computer use and a browser",
+      "gloss": "Copilot runs, tests and debugs apps in a cloud sandbox.",
+      "what": "Copilot can run apps in its cloud sandbox, drive a browser and share screenshots or videos of results.",
+      "whyYou": "QA can watch Copilot click through a Next.js Developer Console change before review, without a local setup.",
+      "source": {
+        "url": "https://blog.github.com/changelog/2026-12-15-github-copilot-computer-use-available-on-linux-and-in-the-cloud-select-an-option/",
+        "publisher": "GitHub Changelog"
+      }
+    },
+    {
+      "id": "n02",
+      "date": "2026-12-15",
+      "chips": ["coding-agent"],
+      "title": "Claude Code adds voice conversations on web and desktop",
+      "gloss": "Spoken back-and-forth with Claude Code while it works.",
+      "what": "Selecting Talk to Claude starts a spoken conversation that continues while Claude Code carries out requests.",
+      "whyYou": "Talk through an Express API bug while Claude Code traces it; beta on Pro, Max, Ultra and Team.",
+      "source": {
+        "url": "https://claude.com/changelog/voice-conversations-in-claude-code",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "id": "n03",
+      "date": "2026-12-15",
+      "chips": ["coding-agent"],
+      "title": "Claude Desktop SSH sessions reach general availability",
+      "gloss": "Claude Code in the Desktop Code tab on a remote machine.",
+      "what": "The Desktop Code tab can now run Claude Code on a remote machine you manage, over SSH.",
+      "whyYou": "Debug Node services against a remote Postgres and Redis dev box from the desktop app.",
+      "source": {
+        "url": "https://claude.com/changelog/ssh-sessions-in-claude-desktop-are-generally-available",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "id": "n04",
+      "date": "2026-12-15",
+      "chips": ["browser-agent"],
+      "title": "Gemini app for Mac opens computer use to free accounts",
+      "gloss": "Gemini's desktop agent that operates apps on your Mac.",
+      "what": "Computer use on Mac now reaches free personal accounts; Windows gets an Alt+G mini chat over any app.",
+      "whyYou": "Free way to test desktop agents on competitor-research chores; US, India, Japan and Korea, English only.",
+      "source": {
+        "url": "https://gemini.google/release-notes/",
+        "publisher": "Gemini Apps release notes"
+      }
+    },
+    {
+      "id": "n05",
+      "date": "2026-12-14",
+      "chips": ["browser-agent"],
+      "title": "ChatGPT Mac app adds Skydive to control your computer",
+      "gloss": "ChatGPT desktop agent that operates a Mac by voice or text.",
+      "what": "Skydive lets ChatGPT for Mac control the computer by voice or text, and you can steer it mid-task.",
+      "whyYou": "Could take repetitive Partner Console QA clicks off a tester's plate; Mac desktop app only.",
+      "source": {
+        "url": "https://learn.chatgpt.com/docs/changelog",
+        "publisher": "ChatGPT and Codex changelog"
+      }
+    },
+    {
+      "id": "n06",
+      "date": "2026-12-14",
+      "chips": ["model"],
+      "title": "Claude Enterprise adds Auto model router in beta",
+      "gloss": "Picks the Claude model and effort level for each chat.",
+      "what": "Auto chooses Haiku 5.5, Sonnet 5.5 or Opus 5.5 plus effort from each new chat's first message.",
+      "whyYou": "Quick PRD questions could land on Haiku and repo reviews on Opus; eligible Enterprise admins only.",
+      "source": {
+        "url": "https://claude.com/changelog/auto-model-router-beta",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "id": "n07",
+      "date": "2026-12-15",
+      "chips": ["pm-tool"],
+      "title": "GitHub Noodles opens a technical preview waitlist",
+      "gloss": "Workspace where people and coding agents share notes, prototypes and decisions.",
+      "what": "Noodles keeps decision records, HTML prototypes, Markdown pages and checklists that become issues beside repositories.",
+      "whyYou": "Could hold Developer Console PRDs and decisions next to the code; invitation only, waitlist open.",
+      "source": {
+        "url": "https://blog.github.com/changelog/2026-12-15-github-noodles-in-technical-preview/",
+        "publisher": "GitHub Changelog"
+      }
+    }
+  ],
+  "hot": [
+    {
+      "id": "h01",
+      "status": "imminent",
+      "deadline": "2026-12-18",
+      "when": "Dec 18 · 2d",
+      "title": "GitHub Copilot deprecates the Kimi K3 model on December 18",
+      "gloss": "Retirement of a Moonshot AI model from Copilot's model picker.",
+      "what": "GitHub's Dec 15 notice confirmed five models retired Dec 14 and set Kimi K3's deprecation for Dec 18.",
+      "where": "GitHub · Copilot model picker",
+      "now": "Kimi K3.1 Pro joined Copilot on Dec 15; Haiku 4.5 stays for annual individual plans.",
+      "next": "Kimi K3 leaves Copilot on Dec 18.",
+      "source": {
+        "url": "https://blog.github.com/changelog/2026-12-15-github-copilot-models-deprecated-on-december-14-2026/",
+        "publisher": "GitHub Changelog"
+      }
+    },
+    {
+      "id": "h02",
+      "status": "live",
+      "deadline": null,
+      "when": "Since Dec 11",
+      "title": "OpenAI's GPT-6.3 Astra in ChatGPT, Codex, API and Copilot",
+      "gloss": "OpenAI's newest flagship model for coding, design and research.",
+      "what": "GPT-6.3 Astra shipped Dec 11; the API also takes audio directly and adds a video tool.",
+      "where": "OpenAI · ChatGPT, Codex, API",
+      "impact": "Codex CLI 0.178.0 on Dec 15 made Astra the default for new chats.",
+      "next": "No independent SWE-bench Pro score for Astra yet.",
+      "source": {
+        "url": "https://learn.chatgpt.com/docs/changelog",
+        "publisher": "ChatGPT and Codex changelog"
+      }
+    },
+    {
+      "id": "h03",
+      "status": "live",
+      "deadline": null,
+      "when": "Since Dec 10",
+      "title": "Google's Gemini Transcribe 1 speech-to-text models are live",
+      "gloss": "Gemini API models that turn recorded or live audio into text.",
+      "what": "Transcribe 1 and Transcribe Live 1 launched Dec 10 with diarization, word timestamps and custom vocabulary.",
+      "where": "Google · Gemini API",
+      "impact": "No change since Dec 15; paid tier costs $1.25 per million audio input tokens.",
+      "next": "No further milestone announced by Google.",
+      "source": {
+        "url": "https://aistudio.google.com/docs/changelog",
+        "publisher": "Gemini API changelog"
+      }
+    },
+    {
+      "id": "h04",
+      "status": "live",
+      "deadline": null,
+      "when": "Dec 15",
+      "title": "Claude Code 2.1.348 stops plan chats moving onto API keys",
+      "gloss": "The latest Claude Code CLI release.",
+      "what": "Dec 15 release passes prompt images and documents to `UserPromptSubmit` hooks and can restore a damaged config.",
+      "where": "Anthropic · Claude Code CLI",
+      "impact": "VS Code and `claude -p` halt before plan chats continue on Console keys.",
+      "next": "No further milestone announced by Anthropic.",
+      "source": {
+        "url": "https://code.claude.com/docs/en/changelog",
+        "publisher": "Claude Code changelog"
+      }
+    }
+  ],
+  "upcoming": [
+    {
+      "deadline": "2026-12-17",
+      "title": "Claude Duet switches on for Team plans outside the EEA",
+      "source": {
+        "url": "https://claude.com/changelog/claude-duet-out-of-research-preview",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "deadline": "2027-01-06",
+      "title": "OpenAI shuts down its older text-to-speech API models",
+      "source": {
+        "url": "https://developers.openai.com/api/docs/deprecations",
+        "publisher": "OpenAI API deprecations"
+      }
+    },
+    {
+      "deadline": "2027-01-11",
+      "title": "OpenAI ends fast and priority tiers for older EU-resident models",
+      "source": {
+        "url": "https://developers.openai.com/api/docs/deprecations",
+        "publisher": "OpenAI API deprecations"
+      }
+    },
+    {
+      "deadline": "2027-01-12",
+      "title": "Gemini 4 cache writes start billing at 1.25x input",
+      "source": {
+        "url": "https://aistudio.google.com/docs/changelog",
+        "publisher": "Gemini API changelog"
+      }
+    },
+    {
+      "deadline": "2027-01-14",
+      "title": "OpenAI shuts down GPT-4o and GPT-4.1 API models",
+      "source": {
+        "url": "https://developers.openai.com/api/docs/deprecations",
+        "publisher": "OpenAI API deprecations"
+      }
+    }
+  ],
+  "ongoing": [
+    {
+      "status": "active",
+      "title": "ChatGPT and Codex shared allowance rolling out; size unannounced",
+      "lastMoved": "2026-12-14",
+      "source": {
+        "url": "https://learn.chatgpt.com/docs/changelog",
+        "publisher": "ChatGPT and Codex changelog"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Claude Opus 4.5 deprecated, retires from Claude API Jan 22",
+      "lastMoved": "2026-11-23",
+      "source": {
+        "url": "https://platform.claude.com/docs/en/release-notes/overview",
+        "publisher": "Claude Platform release notes"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Claude Microsoft 365 write tools turning on gradually, Always ask",
+      "lastMoved": "2026-12-09",
+      "source": {
+        "url": "https://claude.com/changelog/microsoft-365-write-tools-turning-on",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Cowork Dispatch retired; data export open at least 30 days",
+      "lastMoved": "2026-12-11",
+      "source": {
+        "url": "https://claude.com/changelog/dispatch-is-now-retired",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Claude computer use beta rolling out to Team, Enterprise",
+      "lastMoved": "2026-11-20",
+      "source": {
+        "url": "https://claude.com/changelog",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Claude Science moving into Claude app, standalone access closing",
+      "lastMoved": "2026-12-02",
+      "source": {
+        "url": "https://claude.com/changelog",
+        "publisher": "Claude apps release notes"
+      }
+    }
+  ],
+  "watch": []
+}

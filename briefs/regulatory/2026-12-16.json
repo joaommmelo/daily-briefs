@@ -1,0 +1,167 @@
+{
+  "date": "2026-12-16",
+  "generatedAt": "2026-12-16T06:15:00Z",
+  "summary": [
+    {
+      "target": "h01",
+      "status": "pending",
+      "title": "Apple's Supreme Court reply defends 27% fee",
+      "gloss": "Epic contempt appeal over US link-out commissions",
+      "when": "Jan 11"
+    },
+    {
+      "target": "n01",
+      "status": "new",
+      "title": "CMA: Apple's UK commitments working",
+      "gloss": "First monitoring report flags slower App Review",
+      "when": "New"
+    }
+  ],
+  "focus": [],
+  "news": [
+    {
+      "id": "n01",
+      "date": "2026-12-15",
+      "chips": ["law-uk", "ios"],
+      "title": "CMA finds Apple's UK app-store commitments working, flags review delays",
+      "gloss": "UK monitoring of Apple and Google app-review and interoperability commitments",
+      "what": "First update report finds no substantial compliance concerns, but Apple missed 24-hour review targets amid AI-driven submission surges.",
+      "whyYou": "App-review timing for Connect customers' iOS submissions stays under voluntary commitments; the next CMA check is June 2027.",
+      "source": {
+        "url": "https://www.gov.uk/government/publications/apples-app-certainty-and-interoperability-commitments-update/apple-commitments-update-report",
+        "publisher": "GOV.UK"
+      }
+    }
+  ],
+  "hot": [
+    {
+      "id": "h01",
+      "status": "pending",
+      "deadline": "2027-01-11",
+      "when": "Jan 11 · 26d",
+      "title": "Apple files Supreme Court reply defending its 27% link-out fee",
+      "gloss": "Apple's appeal of the Epic contempt finding over US anti-steering",
+      "what": "Apple's Dec 14 reply argues the original injunction never barred commissions, so its 27% link-out fee cannot be contempt.",
+      "where": "Apple · US App Store link-outs",
+      "now": "Briefing is closed; the Solicitor General also argues on January 11.",
+      "next": "Oral argument at the Supreme Court on January 11.",
+      "source": {
+        "url": "https://www.supremecourt.gov/docket/docketfiles/html/public/25-1311.html",
+        "publisher": "Supreme Court of the United States"
+      }
+    }
+  ],
+  "upcoming": [
+    {
+      "deadline": "2026-12-16",
+      "title": "Federal Court hears Apple's bid to pause Australia's iOS-opening orders",
+      "source": { "url": "https://www.mlex.com/mlex/articles/2541610", "publisher": "MLex" }
+    },
+    {
+      "deadline": "2026-12-22",
+      "title": "Apple responds to Epic's objections on its document production",
+      "source": {
+        "url": "https://9to5mac.com/2026/11/26/judge-orders-apple-to-produce-3200-documents-in-epic-games-dispute/",
+        "publisher": "9to5Mac"
+      }
+    },
+    {
+      "deadline": "2026-12-31",
+      "title": "Google allows external payment links, revises Play fees in Korea",
+      "source": { "url": "https://mlex.com/mlex/antitrust/articles/2562263", "publisher": "MLex" }
+    },
+    {
+      "deadline": "2026-12-31",
+      "title": "EU member states should each offer the age-verification app",
+      "source": {
+        "url": "https://digital-strategy.ec.europa.eu/en/news/commission-urges-member-states-rollout-eu-age-verification-app",
+        "publisher": "European Commission"
+      }
+    },
+    {
+      "deadline": "2027-01-01",
+      "title": "Alabama's app-store age-verification law takes effect, pending AG rules",
+      "source": {
+        "url": "https://www.fox10tv.com/2026/11/19/alabama-ag-asks-input-app-store-age-verification-rules-amid-lawsuit/",
+        "publisher": "Fox10 News"
+      }
+    },
+    {
+      "deadline": "2027-01-01",
+      "title": "California's age-signal law starts; apps must request age brackets",
+      "source": {
+        "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1043",
+        "publisher": "California Legislative Information"
+      }
+    },
+    {
+      "deadline": "2027-01-01",
+      "title": "Apple applies California sales tax to dating and SaaS apps",
+      "source": { "url": "https://developer.apple.com/news/?id=4o5ie73a", "publisher": "Apple Developer" }
+    },
+    {
+      "deadline": "2027-01-12",
+      "title": "Every iOS app must complete Apple's new age-rating declarations",
+      "source": { "url": "https://developer.apple.com/news/?id=yxkh08us", "publisher": "Apple Developer" }
+    },
+    {
+      "deadline": "2027-01-27",
+      "title": "Google Play enforces contacts, location and subscription-disclosure policies",
+      "source": { "url": "https://developer.android.com/distribute/play-policies", "publisher": "Android Developers" }
+    }
+  ],
+  "ongoing": [
+    {
+      "status": "active",
+      "title": "Android developer verification goes global January 2027 across seven stores",
+      "lastMoved": "2026-11-19",
+      "source": {
+        "url": "https://developer.android.com/blog/posts/android-developer-verification-2027",
+        "publisher": "Android Developers Blog"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Registered App Stores live outside US; US awaits court approval",
+      "lastMoved": "2026-12-01",
+      "source": {
+        "url": "https://developer.android.com/registered-app-stores/overview",
+        "publisher": "Android Developers"
+      }
+    },
+    {
+      "status": "launching",
+      "title": "Play's December policy update announced; memory limits enforce February 15",
+      "lastMoved": "2026-12-09",
+      "source": {
+        "url": "https://support.google.com/googleplay/android-developer/answer/19029379",
+        "publisher": "Play Console Help"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "CMA NFC and steering conduct requirements: consulted on, none imposed",
+      "lastMoved": "2026-12-02",
+      "source": { "url": "https://www.gov.uk/cma-cases/apples-mobile-platform", "publisher": "GOV.UK" }
+    },
+    {
+      "status": "pending",
+      "title": "TikTok appeals Texas teen-rating injunction; order stayed pending appeal",
+      "lastMoved": "2026-12-10",
+      "source": {
+        "url": "https://www.texasattorneygeneral.gov/sites/default/files/images/press/864718%201.pdf",
+        "publisher": "Texas Attorney General"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "Korea orders Apple to revise payment rules; no appeal reported",
+      "lastMoved": "2026-10-28",
+      "source": {
+        "url": "https://9to5mac.com/2026/10/28/apple-fined-15-5-million-as-south-korea-orders-changes-to-app-store-rules/",
+        "publisher": "9to5Mac"
+      }
+    }
+  ],
+  "watch": []
+}
