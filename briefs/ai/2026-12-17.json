@@ -1,0 +1,269 @@
+{
+  "date": "2026-12-17",
+  "generatedAt": "2026-12-17T05:10:00Z",
+  "summary": [
+    {
+      "target": "f01",
+      "status": "live",
+      "title": "Claude for PowerPoint builds slides in parallel",
+      "gloss": "Faster deck drafts that follow your template."
+    },
+    {
+      "target": "f02",
+      "status": "live",
+      "title": "GPT-6.3 Astra tops Code Arena WebDev",
+      "gloss": "Independent web-dev ranking puts Astra above Opus 5.5."
+    },
+    {
+      "target": "n01",
+      "status": "new",
+      "title": "Copilot app shows interactive MCP Apps",
+      "gloss": "Charts and forms from MCP servers in chat.",
+      "when": "New"
+    },
+    {
+      "target": "n02",
+      "status": "new",
+      "title": "Claude Enterprise MCP tunnels go GA",
+      "gloss": "Reach private-network MCP servers without opening firewall ports.",
+      "when": "New"
+    },
+    {
+      "target": "n03",
+      "status": "new",
+      "title": "Gemini Live 1 real-time model is GA",
+      "gloss": "Production voice and video model in the Gemini API.",
+      "when": "New"
+    }
+  ],
+  "focus": [
+    {
+      "id": "f01",
+      "status": "live",
+      "deadline": null,
+      "title": "Claude for PowerPoint now builds several slides at once",
+      "callout": "Slide decks: drafts arrive faster and follow your template; GA on paid plans, worth trying this week.",
+      "what": "Claude builds several slides in parallel, follows the deck or template you add to, and picks chart types.",
+      "where": "Anthropic · Claude for PowerPoint",
+      "now": "Generally available on web, Windows and Mac, drawing on existing Claude usage limits.",
+      "next": "No further milestone announced by Anthropic.",
+      "source": {
+        "url": "https://claude.com/changelog/claude-for-powerpoint-parallel-slides",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "id": "f02",
+      "status": "live",
+      "deadline": null,
+      "title": "GPT-6.3 Astra tops Arena's Code Arena WebDev leaderboard",
+      "callout": "Frontend coding: an independent web-dev ranking puts Astra ahead of Opus 5.5; worth a side-by-side test.",
+      "what": "Arena ranks GPT-6.3 Astra (Max) first of 170 models at 1,951, ahead of Opus 5.5 at 1,818.",
+      "where": "Arena · Code Arena WebDev",
+      "now": "Arena page updated Dec 13; Claude Fable 5.2 sits third at 1,817.",
+      "next": "No independent SWE-bench Pro score for Astra yet.",
+      "source": {
+        "url": "https://arena.ai/leaderboard/code/webdev/models/gpt-6.3-astra-max-4tlc",
+        "publisher": "Arena"
+      }
+    }
+  ],
+  "news": [
+    {
+      "id": "n01",
+      "date": "2026-12-16",
+      "chips": ["mcp", "coding-agent"],
+      "title": "GitHub Copilot app renders interactive MCP Apps in chat",
+      "gloss": "Charts, dashboards and forms from MCP servers inside Copilot conversations.",
+      "what": "Tools that return an MCP App open as interactive charts or forms in chat or the side panel.",
+      "whyYou": "Explore a Datadog latency chart while debugging a slow Express endpoint; public preview.",
+      "source": {
+        "url": "https://blog.github.com/changelog/2026-12-16-mcp-apps-in-ghcp-app-public-preview/",
+        "publisher": "GitHub Changelog"
+      }
+    },
+    {
+      "id": "n02",
+      "date": "2026-12-16",
+      "chips": ["mcp"],
+      "title": "Claude Enterprise MCP tunnels reach general availability",
+      "gloss": "Private-network MCP servers reachable from Claude without inbound firewall ports.",
+      "what": "Teams run tunnel software inside their network, and members use those MCP servers as custom connectors.",
+      "whyYou": "Could let Claude query an internal Postgres or Grafana MCP server; Enterprise only, via account team.",
+      "source": {
+        "url": "https://claude.com/changelog/mcp-tunnels-is-generally-available",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "id": "n03",
+      "date": "2026-12-16",
+      "chips": ["model"],
+      "title": "Google makes Gemini Live 1 real-time audio model generally available",
+      "gloss": "Gemini API model for live voice and video conversations.",
+      "what": "Gemini Live 1 is GA on Free and Paid tiers through the new WebRTC and WebSocket Live Interactions API.",
+      "whyYou": "A voice-help prototype in a Next.js portal can now use a production model; free tier available.",
+      "source": {
+        "url": "https://aistudio.google.com/docs/changelog",
+        "publisher": "Gemini API changelog"
+      }
+    }
+  ],
+  "hot": [
+    {
+      "id": "h01",
+      "status": "live",
+      "deadline": null,
+      "when": "Since Dec 10",
+      "title": "Google's Gemini Transcribe 1 speech-to-text models are live",
+      "gloss": "Gemini API models that turn recorded or live audio into text.",
+      "what": "Transcribe 1 and Transcribe Live 1 launched Dec 10 with diarization, word timestamps and custom vocabulary.",
+      "where": "Google · Gemini API",
+      "impact": "No change since Dec 16; paid tier costs $1.25 per million audio input tokens.",
+      "next": "No further milestone announced by Google.",
+      "source": {
+        "url": "https://aistudio.google.com/docs/changelog",
+        "publisher": "Gemini API changelog"
+      }
+    },
+    {
+      "id": "h02",
+      "status": "live",
+      "deadline": null,
+      "when": "Dec 16",
+      "title": "Claude Code 2.1.349 adds a built-in Claude API docs plugin",
+      "gloss": "The latest Claude Code CLI release.",
+      "what": "Dec 16 release adds the Claude Platform plugin, MCP event subscriptions beta and sign-in prompts for MCP servers.",
+      "where": "Anthropic · Claude Code CLI",
+      "impact": "`CLAUDE_CODE_WEB_SEARCH_MODEL` now picks which model runs web searches; 2.1.351 followed with fixes.",
+      "next": "No further milestone announced by Anthropic.",
+      "source": {
+        "url": "https://code.claude.com/docs/en/changelog",
+        "publisher": "Claude Code changelog"
+      }
+    }
+  ],
+  "upcoming": [
+    {
+      "deadline": "2026-12-17",
+      "title": "Claude Duet switches on for Team plans outside the EEA",
+      "source": {
+        "url": "https://claude.com/changelog/claude-duet-out-of-research-preview",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "deadline": "2026-12-18",
+      "title": "GitHub Copilot removes the Kimi K3 model",
+      "source": {
+        "url": "https://blog.github.com/changelog/2026-12-15-github-copilot-models-deprecated-on-december-14-2026/",
+        "publisher": "GitHub Changelog"
+      }
+    },
+    {
+      "deadline": "2026-12-31",
+      "title": "Copilot code review's 30% holiday discount ends",
+      "source": {
+        "url": "https://blog.github.com/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/",
+        "publisher": "GitHub Changelog"
+      }
+    },
+    {
+      "deadline": "2027-01-06",
+      "title": "OpenAI shuts down its older text-to-speech API models",
+      "source": {
+        "url": "https://developers.openai.com/api/docs/deprecations",
+        "publisher": "OpenAI API deprecations"
+      }
+    },
+    {
+      "deadline": "2027-01-11",
+      "title": "OpenAI ends fast and priority tiers for older EU-resident models",
+      "source": {
+        "url": "https://developers.openai.com/api/docs/deprecations",
+        "publisher": "OpenAI API deprecations"
+      }
+    },
+    {
+      "deadline": "2027-01-12",
+      "title": "Gemini 4 cache writes start billing at 1.25x input",
+      "source": {
+        "url": "https://aistudio.google.com/docs/changelog",
+        "publisher": "Gemini API changelog"
+      }
+    },
+    {
+      "deadline": "2027-01-14",
+      "title": "OpenAI shuts down GPT-4o and GPT-4.1 API models",
+      "source": {
+        "url": "https://developers.openai.com/api/docs/deprecations",
+        "publisher": "OpenAI API deprecations"
+      }
+    },
+    {
+      "deadline": "2027-01-14",
+      "title": "Adaptive becomes Copilot code review's default effort level",
+      "source": {
+        "url": "https://blog.github.com/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/",
+        "publisher": "GitHub Changelog"
+      }
+    }
+  ],
+  "ongoing": [
+    {
+      "status": "active",
+      "title": "ChatGPT and Codex shared allowance rolling out; size unannounced",
+      "lastMoved": "2026-12-14",
+      "source": {
+        "url": "https://learn.chatgpt.com/docs/changelog",
+        "publisher": "ChatGPT and Codex changelog"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Claude Opus 4.5 deprecated, retires from Claude API Jan 22",
+      "lastMoved": "2026-11-23",
+      "source": {
+        "url": "https://platform.claude.com/docs/en/release-notes/overview",
+        "publisher": "Claude Platform release notes"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Claude Microsoft 365 write tools turning on gradually, Always ask",
+      "lastMoved": "2026-12-09",
+      "source": {
+        "url": "https://claude.com/changelog/microsoft-365-write-tools-turning-on",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Cowork Dispatch retired; data export open at least 30 days",
+      "lastMoved": "2026-12-11",
+      "source": {
+        "url": "https://claude.com/changelog/dispatch-is-now-retired",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Claude computer use beta rolling out to Team, Enterprise",
+      "lastMoved": "2026-11-20",
+      "source": {
+        "url": "https://claude.com/changelog",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Claude Science moving into Claude app, standalone access closing",
+      "lastMoved": "2026-12-02",
+      "source": {
+        "url": "https://claude.com/changelog",
+        "publisher": "Claude apps release notes"
+      }
+    }
+  ],
+  "watch": []
+}

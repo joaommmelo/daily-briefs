@@ -1,0 +1,94 @@
+{
+  "date": "2026-12-17",
+  "generatedAt": "2026-12-17T06:00:00Z",
+  "summary": [
+    {
+      "target": "n01",
+      "status": "new",
+      "title": "Safari 27.3 ships the Temporal date API",
+      "gloss": "Built-in replacement for Date and moment-style date handling.",
+      "when": "Dec 14"
+    }
+  ],
+  "focus": [],
+  "news": [
+    {
+      "id": "n01",
+      "date": "2026-12-14",
+      "chips": ["language"],
+      "title": "Safari 27.3 ships Temporal, the built-in date and time API",
+      "gloss": "TC39's replacement for Date, a standard path away from moment.",
+      "what": "Apple's WebKit team added Temporal to Safari 27.3 in its December 14 feature release.",
+      "whyYou": "The consoles and Node 26 backends can now use Temporal instead of moment, with no polyfill on Safari.",
+      "source": {
+        "url": "https://webkit.org/blog/18661/webkit-features-for-safari-27-3/",
+        "publisher": "WebKit"
+      }
+    }
+  ],
+  "hot": [],
+  "upcoming": [
+    {
+      "deadline": "2026-12-18",
+      "title": "Express pauses security triage and releases until January 4",
+      "source": {
+        "url": "https://expressjs.com/en/blog/2026-11-20-joining-the-openjs-cna-end-of-year-break",
+        "publisher": "Express"
+      }
+    },
+    {
+      "deadline": "2027-01-31",
+      "title": "Next.js 15 gets its last security releases through January 31",
+      "source": {
+        "url": "https://nextjs.org/support-policy",
+        "publisher": "Next.js"
+      }
+    },
+    {
+      "deadline": "2027-02-28",
+      "title": "npm expires bypass-2FA tokens with direct-publish access",
+      "source": {
+        "url": "https://blog.github.com/changelog/2026-12-14-npm-ending-bypass-2fa-direct-publishing-feb-28-2027-whats-next-ga/",
+        "publisher": "GitHub Changelog"
+      }
+    },
+    {
+      "deadline": "2027-04-22",
+      "title": "Node.js 27 becomes the Current release line",
+      "source": {
+        "url": "https://github.com/nodejs/Release",
+        "publisher": "Node.js Release Working Group"
+      }
+    }
+  ],
+  "ongoing": [
+    {
+      "status": "active",
+      "title": "Express 4 gets security fixes until December 31, 2027 end-of-life",
+      "lastMoved": "2026-12-11",
+      "source": {
+        "url": "https://expressjs.com/en/blog/express-4-end-of-life",
+        "publisher": "Express"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "Unconfirmed: Node 24.24 proxied HTTPS regression, no fix yet",
+      "lastMoved": "2026-12-10",
+      "source": {
+        "url": "https://github.com/nodejs/node/issues/68144",
+        "publisher": "Node.js on GitHub"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "TypeScript 7.1 RC out; stable release not yet shipped",
+      "lastMoved": "2026-12-04",
+      "source": {
+        "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-rc/",
+        "publisher": "TypeScript blog"
+      }
+    }
+  ],
+  "watch": []
+}

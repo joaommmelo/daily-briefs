@@ -1,0 +1,172 @@
+{
+  "date": "2026-12-17",
+  "generatedAt": "2026-12-17T06:20:00Z",
+  "summary": [
+    {
+      "target": "h02",
+      "status": "launching",
+      "title": "Play memory and DEX limits enforce Feb 15",
+      "gloss": "Play performance rules from the December policy update",
+      "when": "Feb 15"
+    },
+    {
+      "target": "h01",
+      "status": "pending",
+      "title": "Apple's Australian stay ruling reserved until January",
+      "gloss": "Apple's bid to pause orders opening iOS in Australia",
+      "when": "January"
+    }
+  ],
+  "focus": [],
+  "news": [],
+  "hot": [
+    {
+      "id": "h02",
+      "status": "launching",
+      "deadline": "2027-02-15",
+      "when": "Feb 15 · 60d",
+      "title": "Google Play memory and DEX limits enforce from February 15",
+      "gloss": "Play performance requirements from the December 2026 policy update",
+      "what": "Apps must stay under 90th-percentile memory thresholds; large apps must hit 25% R8 shrinking and obfuscation targets.",
+      "where": "Google Play · Play Console submissions",
+      "now": "Applies to apps above 10 MB of DEX code and games above 50 MB.",
+      "next": "Enforcement starts on February 15, 2027.",
+      "source": {
+        "url": "https://developer.android.com/distribute/play-policies",
+        "publisher": "Android Developers"
+      }
+    },
+    {
+      "id": "h01",
+      "status": "pending",
+      "deadline": "2027-03-01",
+      "when": "Mar 1 · 74d",
+      "title": "Apple's Australian stay bid heard; ruling reserved until January",
+      "gloss": "Apple's bid to pause court orders opening iOS in Australia",
+      "what": "At the Dec 16 hearing, Apple warned that opening iOS could bring new charges for free and ad-funded apps.",
+      "where": "Apple · Australian App Store",
+      "now": "A narrower stay lapsed, so Epic can offer alternative payments in Australia.",
+      "next": "Justice Beach rules on the stay in January.",
+      "source": {
+        "url": "https://www.mlex.com/mlex/antitrust/articles/2567694",
+        "publisher": "MLex"
+      }
+    }
+  ],
+  "upcoming": [
+    {
+      "deadline": "2026-12-22",
+      "title": "Apple responds to Epic's objections on its document production",
+      "source": {
+        "url": "https://9to5mac.com/2026/11/26/judge-orders-apple-to-produce-3200-documents-in-epic-games-dispute/",
+        "publisher": "9to5Mac"
+      }
+    },
+    {
+      "deadline": "2026-12-31",
+      "title": "Google allows external payment links, revises Play fees in Korea",
+      "source": {
+        "url": "https://www.digitaltoday.co.kr/en/view/91887/google-cuts-google-play-fees-in-south-korea-to-as-low-as-10-percent-expands-in-app-and-external-payments",
+        "publisher": "Digital Today"
+      }
+    },
+    {
+      "deadline": "2026-12-31",
+      "title": "EU member states should each offer the age-verification app",
+      "source": {
+        "url": "https://digital-strategy.ec.europa.eu/en/news/commission-urges-member-states-rollout-eu-age-verification-app",
+        "publisher": "European Commission"
+      }
+    },
+    {
+      "deadline": "2027-01-01",
+      "title": "Alabama's app-store age-verification law takes effect, pending AG rules",
+      "source": {
+        "url": "https://www.fox10tv.com/2026/11/19/alabama-ag-asks-input-app-store-age-verification-rules-amid-lawsuit/",
+        "publisher": "Fox10 News"
+      }
+    },
+    {
+      "deadline": "2027-01-01",
+      "title": "California's age-signal law starts; apps must request age brackets",
+      "source": {
+        "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1043",
+        "publisher": "California Legislative Information"
+      }
+    },
+    {
+      "deadline": "2027-01-01",
+      "title": "Apple applies California sales tax to dating and SaaS apps",
+      "source": { "url": "https://developer.apple.com/news/?id=4o5ie73a", "publisher": "Apple Developer" }
+    },
+    {
+      "deadline": "2027-01-11",
+      "title": "Supreme Court hears Apple's Epic contempt appeal; US also argues",
+      "source": {
+        "url": "https://www.supremecourt.gov/docket/docketfiles/html/public/25-1311.html",
+        "publisher": "Supreme Court of the United States"
+      }
+    },
+    {
+      "deadline": "2027-01-12",
+      "title": "Every iOS app must complete Apple's new age-rating declarations",
+      "source": { "url": "https://developer.apple.com/news/?id=yxkh08us", "publisher": "Apple Developer" }
+    },
+    {
+      "deadline": "2027-01-27",
+      "title": "Google Play enforces contacts, location and subscription-disclosure policies",
+      "source": { "url": "https://developer.android.com/distribute/play-policies", "publisher": "Android Developers" }
+    }
+  ],
+  "ongoing": [
+    {
+      "status": "active",
+      "title": "Android developer verification goes global January 2027 across seven stores",
+      "lastMoved": "2026-11-19",
+      "source": {
+        "url": "https://developer.android.com/blog/posts/android-developer-verification-2027",
+        "publisher": "Android Developers Blog"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Registered App Stores live outside US; US follows court remedy",
+      "lastMoved": "2026-12-01",
+      "source": {
+        "url": "https://developer.android.com/registered-app-stores/overview",
+        "publisher": "Android Developers"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "Apple's €1.84 billion EU fine appeal heard, ruling pending",
+      "lastMoved": "2026-12-09",
+      "source": { "url": "https://www.mlex.com/mlex/antitrust/articles/2564701", "publisher": "MLex" }
+    },
+    {
+      "status": "pending",
+      "title": "CMA NFC and steering conduct requirements: consulted on, none imposed",
+      "lastMoved": "2026-12-02",
+      "source": { "url": "https://www.gov.uk/cma-cases/apples-mobile-platform", "publisher": "GOV.UK" }
+    },
+    {
+      "status": "pending",
+      "title": "India Supreme Court reserves verdict on developers suing Google",
+      "lastMoved": "2026-12-04",
+      "source": {
+        "url": "https://www.medianama.com/2026/12/223-supreme-court-google-play-billing-policy/",
+        "publisher": "MediaNama"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "Korea orders Apple to revise payment rules; no appeal reported",
+      "lastMoved": "2026-10-28",
+      "source": {
+        "url": "https://9to5mac.com/2026/10/28/apple-fined-15-5-million-as-south-korea-orders-changes-to-app-store-rules/",
+        "publisher": "9to5Mac"
+      }
+    }
+  ],
+  "watch": []
+}

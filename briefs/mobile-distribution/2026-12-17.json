@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-17",
+  "generatedAt": "2026-12-17T06:10:00Z",
+  "summary": [
+    {
+      "target": "n01",
+      "status": "new",
+      "title": "AppLovin bids $1.5bn for Criteo",
+      "gloss": "Binding cash offer; close expected mid-2027"
+    },
+    {
+      "target": "n02",
+      "status": "new",
+      "title": "Roblox starts pre-roll video ads on mobile",
+      "gloss": "Skippable brand ads while games load; creators get 70%"
+    }
+  ],
+  "focus": [],
+  "news": [
+    {
+      "id": "n01",
+      "date": "2026-12-16",
+      "chips": ["ad-network", "m-and-a"],
+      "title": "AppLovin makes binding $1.5bn cash offer for Criteo",
+      "gloss": "AppLovin's bid to buy the French ad-tech firm",
+      "what": "AppLovin offered $27.50 per share in cash; Criteo can accept after French works council consultation and its US redomiciliation.",
+      "whyYou": "AppLovin, which Connect studio customers monetize through, would use Criteo to take its consumer ads into the EU.",
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/0001751008/000119312526498548/d175026dex991.htm",
+        "publisher": "AppLovin"
+      }
+    },
+    {
+      "id": "n02",
+      "date": "2026-12-15",
+      "chips": ["ad-network"],
+      "title": "Roblox starts skippable pre-roll video ads on mobile",
+      "gloss": "Brand video ads that play while Roblox games load",
+      "what": "Roblox began showing pre-roll ads, skippable after five seconds, to a small share of mobile players in free-to-play games.",
+      "whyYou": "Creators keep 70% of pre-roll revenue in Robux, an ad-funded alternative to the D2C pitch Connect makes.",
+      "source": {
+        "url": "https://www.pocketgamer.biz/roblox-begins-rolling-out-pre-roll-video-ads-on-mobile/",
+        "publisher": "PocketGamer.biz"
+      }
+    }
+  ],
+  "hot": [],
+  "upcoming": [],
+  "ongoing": [
+    {
+      "status": "active",
+      "title": "Google's Registered App Stores program live; no store activated yet",
+      "lastMoved": "2026-12-01",
+      "source": {
+        "url": "https://developer.android.com/registered-app-stores/overview",
+        "publisher": "Android Developers"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "Reported, not confirmed: EA's buyers in Unity talks, nothing signed",
+      "lastMoved": "2026-11-05",
+      "source": {
+        "url": "https://pocketgamer.biz/silver-lake-and-pif-explore-25bn-deal-to-acquire-unity",
+        "publisher": "PocketGamer.biz"
+      }
+    }
+  ],
+  "watch": []
+}

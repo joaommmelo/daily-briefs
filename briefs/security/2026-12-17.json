@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-17",
+  "generatedAt": "2026-12-17T06:30:00Z",
+  "summary": [
+    { "target": "f01", "status": "imminent", "title": "CISA flags exploited Next.js middleware bypass", "gloss": "Auth checks in middleware skipped via crafted header.", "when": "2 days" },
+    { "target": "f02", "status": "imminent", "title": "CISA flags exploited Grafana redirect XSS", "gloss": "Crafted link runs JavaScript in Grafana users' browsers.", "when": "Dec 30" },
+    { "target": "f03", "status": "new", "title": "Redis CI secrets dumped via hijacked accounts", "gloss": "Nine repositories hit; no tampered releases found yet." }
+  ],
+  "focus": [
+    {
+      "id": "f01",
+      "status": "imminent",
+      "deadline": "2026-12-19",
+      "title": "CISA lists Next.js middleware authorization bypass as actively exploited",
+      "callout": "Self-hosted Next.js apps that enforce authorization in middleware are exposed below 15.2.3; 15.2.3 and 14.2.25 fix it.",
+      "what": "A crafted x-middleware-subrequest header skips Next.js middleware, so authorization checks there never run.",
+      "where": "Vercel · Next.js self-hosted",
+      "now": "CISA added CVE-2025-29927 on Dec 16, a 2025 flaw, and flags forensic triage.",
+      "next": "US federal agencies must patch by Dec 19.",
+      "source": { "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-29927", "publisher": "CISA" }
+    },
+    {
+      "id": "f02",
+      "status": "imminent",
+      "deadline": "2026-12-30",
+      "title": "CISA lists Grafana open-redirect XSS CVE-2025-4123 as exploited",
+      "callout": "Grafana is exposed when a user follows a crafted link; the May 2025 security releases fix it.",
+      "what": "A client-side path traversal and open redirect load a malicious plugin, running JavaScript in the user's browser.",
+      "where": "Grafana Labs · Grafana",
+      "now": "CISA added it Dec 16; with Image Renderer installed, it also allows SSRF.",
+      "next": "US federal agencies must patch by Dec 30.",
+      "source": { "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-4123", "publisher": "CISA" }
+    },
+    {
+      "id": "f03",
+      "status": "new",
+      "deadline": null,
+      "title": "Hijacked Redis engineer accounts dump CI secrets from nine repositories",
+      "callout": "Redis images and APT packages pulled unpinned are exposed if leaked keys are misused; digest pinning closes it.",
+      "what": "On Dec 14, two engineers' GitHub accounts pushed 26 workflows dumping AWS, Docker Hub and PyPI secrets.",
+      "where": "Redis · GitHub Actions CI",
+      "now": "Disclosed Dec 16; no tampered image or package found, and Redis has no statement.",
+      "next": "A Redis statement on rotating the packages.redis.io signing key.",
+      "source": { "url": "https://www.stepsecurity.io/blog/redis-ci-account-compromise-timeline", "publisher": "StepSecurity" }
+    }
+  ],
+  "news": [],
+  "hot": [],
+  "upcoming": [
+    {
+      "deadline": "2026-12-28",
+      "title": "HCP Terraform's extended audit-log retention ends; normal 14 days resume",
+      "source": { "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844", "publisher": "HashiCorp" }
+    }
+  ],
+  "ongoing": [
+    {
+      "status": "active",
+      "title": "Fivetran Terraform provider secret theft: signing-key exposure still unconfirmed",
+      "lastMoved": "2026-12-09",
+      "source": { "url": "https://www.stepsecurity.io/blog/fivetran-ci-secret-theft-timeline", "publisher": "StepSecurity" }
+    },
+    {
+      "status": "launching",
+      "title": "npm ends bypass-2FA token publishing on Feb 28, 2027",
+      "lastMoved": "2026-12-14",
+      "source": { "url": "https://blog.github.com/changelog/2026-12-14-npm-ending-bypass-2fa-direct-publishing-feb-28-2027-whats-next-ga/", "publisher": "GitHub Changelog" }
+    },
+    {
+      "status": "launching",
+      "title": "Chrome distrusts public P-256 CA chains from March 15, 2027",
+      "lastMoved": "2026-12-11",
+      "source": { "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/", "publisher": "Google" }
+    },
+    {
+      "status": "launching",
+      "title": "PostgreSQL minor releases go bimonthly from Feb 11, 2027",
+      "lastMoved": "2026-12-11",
+      "source": { "url": "https://www.postgresql.org/about/news/changes-to-the-postgresql-minor-release-schedule-3482/", "publisher": "PostgreSQL" }
+    },
+    {
+      "status": "pending",
+      "title": "Anthropic and OpenAI cryptography findings: algorithm still undisclosed",
+      "lastMoved": "2026-12-05",
+      "source": { "url": "https://www.anthropic.com/news/joint-statement-cryptography", "publisher": "Anthropic" }
+    }
+  ],
+  "watch": []
+}
