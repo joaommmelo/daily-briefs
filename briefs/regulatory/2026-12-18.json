@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-18",
+  "generatedAt": "2026-12-18T06:15:00Z",
+  "summary": [
+    {
+      "target": "h01",
+      "status": "imminent",
+      "title": "Epic says Apple withheld App Store documents",
+      "gloss": "Discovery feeding the US link-out commission fight",
+      "when": "Dec 22"
+    }
+  ],
+  "focus": [],
+  "news": [],
+  "hot": [
+    {
+      "id": "h01",
+      "status": "imminent",
+      "deadline": "2026-12-22",
+      "when": "Dec 22 · 4d",
+      "title": "Epic says Apple withheld 390 sampled App Store documents",
+      "gloss": "Discovery fight over Apple's proposed US link-out commission",
+      "what": "Epic found 390 relevant documents among 3,808 sampled, including an App Store P&L, and wants full production.",
+      "where": "Apple · US App Store link-out fees",
+      "now": "Apple has until December 22 to answer; Magistrate Judge Hixson then rules.",
+      "next": "The court then sets Apple's commission on US linked purchases.",
+      "source": {
+        "url": "https://www.macrumors.com/2026/12/17/epic-says-apple-withheld-documents/",
+        "publisher": "MacRumors"
+      }
+    }
+  ],
+  "upcoming": [
+    {
+      "deadline": "2026-12-31",
+      "title": "Google allows external payment links, revises Play fees in Korea",
+      "source": {
+        "url": "https://www.digitaltoday.co.kr/en/view/91887/google-cuts-google-play-fees-in-south-korea-to-as-low-as-10-percent-expands-in-app-and-external-payments",
+        "publisher": "Digital Today"
+      }
+    },
+    {
+      "deadline": "2026-12-31",
+      "title": "EU member states should each offer the age-verification app",
+      "source": {
+        "url": "https://digital-strategy.ec.europa.eu/en/news/commission-urges-member-states-rollout-eu-age-verification-app",
+        "publisher": "European Commission"
+      }
+    },
+    {
+      "deadline": "2027-01-01",
+      "title": "Alabama's app-store age-verification law takes effect, pending AG rules",
+      "source": {
+        "url": "https://www.fox10tv.com/2026/11/19/alabama-ag-asks-input-app-store-age-verification-rules-amid-lawsuit/",
+        "publisher": "Fox10 News"
+      }
+    },
+    {
+      "deadline": "2027-01-01",
+      "title": "California's age-signal law starts; apps must request age brackets",
+      "source": {
+        "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1043",
+        "publisher": "California Legislative Information"
+      }
+    },
+    {
+      "deadline": "2027-01-01",
+      "title": "Apple applies California sales tax to dating and SaaS apps",
+      "source": { "url": "https://developer.apple.com/news/?id=4o5ie73a", "publisher": "Apple Developer" }
+    },
+    {
+      "deadline": "2027-01-11",
+      "title": "Supreme Court hears Apple's Epic contempt appeal; US also argues",
+      "source": {
+        "url": "https://www.supremecourt.gov/docket/docketfiles/html/public/25-1311.html",
+        "publisher": "Supreme Court of the United States"
+      }
+    },
+    {
+      "deadline": "2027-01-12",
+      "title": "Every iOS app must complete Apple's new age-rating declarations",
+      "source": { "url": "https://developer.apple.com/news/?id=yxkh08us", "publisher": "Apple Developer" }
+    },
+    {
+      "deadline": "2027-01-27",
+      "title": "Google Play enforces contacts, location and subscription-disclosure policies",
+      "source": { "url": "https://developer.android.com/distribute/play-policies", "publisher": "Android Developers" }
+    },
+    {
+      "deadline": "2027-02-15",
+      "title": "Google Play enforces memory and DEX optimization limits on apps",
+      "source": { "url": "https://developer.android.com/distribute/play-policies", "publisher": "Android Developers" }
+    }
+  ],
+  "ongoing": [
+    {
+      "status": "active",
+      "title": "Android developer verification goes global January 2027 across seven stores",
+      "lastMoved": "2026-11-19",
+      "source": {
+        "url": "https://developer.android.com/blog/posts/android-developer-verification-2027",
+        "publisher": "Android Developers Blog"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "Apple's Australian stay bid heard; ruling reserved until January",
+      "lastMoved": "2026-12-16",
+      "source": { "url": "https://www.mlex.com/mlex/antitrust/articles/2567694", "publisher": "MLex" }
+    },
+    {
+      "status": "active",
+      "title": "Registered App Stores live outside US; US follows court remedy",
+      "lastMoved": "2026-12-01",
+      "source": {
+        "url": "https://developer.android.com/registered-app-stores/overview",
+        "publisher": "Android Developers"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "CMA NFC and steering conduct requirements: consulted on, none imposed",
+      "lastMoved": "2026-12-02",
+      "source": { "url": "https://www.gov.uk/cma-cases/apples-mobile-platform", "publisher": "GOV.UK" }
+    },
+    {
+      "status": "pending",
+      "title": "Korea orders Apple to revise payment rules; no appeal reported",
+      "lastMoved": "2026-10-28",
+      "source": {
+        "url": "https://9to5mac.com/2026/10/28/apple-fined-15-5-million-as-south-korea-orders-changes-to-app-store-rules/",
+        "publisher": "9to5Mac"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "India Supreme Court reserves verdict on developers suing Google",
+      "lastMoved": "2026-12-04",
+      "source": {
+        "url": "https://www.medianama.com/2026/12/223-supreme-court-google-play-billing-policy/",
+        "publisher": "MediaNama"
+      }
+    }
+  ],
+  "watch": []
+}

@@ -1,0 +1,117 @@
+{
+  "date": "2026-12-18",
+  "generatedAt": "2026-12-18T06:30:00Z",
+  "summary": [
+    { "target": "f01", "status": "new", "title": "Node.js 26.15.1 fixes Critical JSON.parse flaw", "gloss": "Malformed JSON can corrupt memory and run code." },
+    { "target": "f02", "status": "active", "title": "Redis confirms CI compromise and rotates keys", "gloss": "Release review continues; database backups were taken." },
+    { "target": "f03", "status": "imminent", "title": "Exploited Next.js middleware bypass hits federal deadline", "gloss": "Auth checks in middleware skipped via crafted header.", "when": "1 day" },
+    { "target": "n01", "status": "new", "title": "GitHub CLI defaults to expiring tokens", "gloss": "New `gh` sign-ins get short-lived, auto-refreshed tokens.", "when": "New" },
+    { "target": "n02", "status": "new", "title": "APEXX payment processor breach hits airline passengers", "gloss": "About 500,000 Ryanair passengers' booking data exposed.", "when": "New" }
+  ],
+  "focus": [
+    {
+      "id": "f01",
+      "status": "new",
+      "deadline": null,
+      "title": "Node.js 26.15.1 fixes Critical JSON.parse memory corruption",
+      "callout": "Node 26 services parsing untrusted JSON are exposed up to 26.15.0; 26.15.1 fixes it, and Node 24 is unaffected.",
+      "what": "Malformed, deeply nested JSON leaves V8's parser state corrupted after the SyntaxError, enabling crashes or code execution.",
+      "where": "Node.js · V8 JSON.parse",
+      "now": "Fixed Dec 17 in 26.15.1; a working exploit was reproduced, no in-the-wild use reported.",
+      "next": "Node.js lists no workaround; try/catch and reverse proxies are not mitigations.",
+      "source": { "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability", "publisher": "Node.js" }
+    },
+    {
+      "id": "f02",
+      "status": "active",
+      "deadline": null,
+      "title": "Redis confirms CI compromise, rotates keys; 26 databases' backups taken",
+      "callout": "Redis images and packages pulled unpinned stay exposed until Redis's release review clears them; digest pinning closes it.",
+      "what": "Redis revoked GitHub tokens, replaced three release App keys and rotated at-risk credentials.",
+      "where": "Redis · GitHub Actions CI",
+      "now": "Attackers took backups of 26 entry-level databases; package tampering is neither confirmed nor ruled out.",
+      "next": "Redis finishes its release review of packages and container images.",
+      "source": { "url": "https://www.aikido.dev/blog/redis-github-accounts-compromised", "publisher": "Aikido" }
+    },
+    {
+      "id": "f03",
+      "status": "imminent",
+      "deadline": "2026-12-19",
+      "title": "CISA-listed Next.js middleware bypass hits federal deadline tomorrow",
+      "callout": "Self-hosted Next.js apps that enforce authorization in middleware are exposed below 15.2.3; 15.2.3 and 14.2.25 fix it.",
+      "what": "A crafted x-middleware-subrequest header skips Next.js middleware, so authorization checks there never run.",
+      "where": "Vercel · Next.js self-hosted",
+      "now": "No change since Dec 17; CISA lists CVE-2025-29927 as exploited.",
+      "next": "US federal agencies must patch by Dec 19.",
+      "source": { "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-29927", "publisher": "CISA" }
+    }
+  ],
+  "news": [
+    {
+      "id": "n01",
+      "date": "2026-12-16",
+      "chips": ["ci-cd"],
+      "title": "GitHub CLI 2.108 issues expiring OAuth tokens by default",
+      "gloss": "Login credentials for `gh`, GitHub's command-line tool.",
+      "what": "From 2.108, `gh auth login` requests short-lived tokens that refresh automatically; existing tokens keep working.",
+      "whyYou": "Developer machines and scripts that cache a `gh` token see it expire; CI tokens supplied directly are unaffected.",
+      "source": { "url": "https://blog.github.com/changelog/2026-12-16-github-cli-expiring-tokens-by-default-for-new-logins-ga/", "publisher": "GitHub Changelog" }
+    },
+    {
+      "id": "n02",
+      "date": "2026-12-12",
+      "chips": ["breach"],
+      "title": "Payment processor APEXX breach exposes 500,000 Ryanair passengers' data",
+      "gloss": "A UK payments processor serving European airlines.",
+      "what": "Names, contact details and booking references leaked; Ryanair says no payment data was involved.",
+      "whyYou": "The platform's payout data also sits with a payments vendor; this breach shows exposure arriving through one.",
+      "source": { "url": "https://aljazeera.com/news/2026/12/12/ryanair-confirms-data-breach-affecting-500000-customers", "publisher": "Al Jazeera" }
+    }
+  ],
+  "hot": [],
+  "upcoming": [
+    {
+      "deadline": "2026-12-28",
+      "title": "HCP Terraform's extended audit-log retention ends; normal 14 days resume",
+      "source": { "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844", "publisher": "HashiCorp" }
+    },
+    {
+      "deadline": "2026-12-30",
+      "title": "US federal agencies must patch exploited Grafana XSS CVE-2025-4123",
+      "source": { "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-4123", "publisher": "CISA" }
+    }
+  ],
+  "ongoing": [
+    {
+      "status": "active",
+      "title": "Fivetran Terraform provider secret theft: signing-key exposure still unconfirmed",
+      "lastMoved": "2026-12-09",
+      "source": { "url": "https://www.stepsecurity.io/blog/fivetran-ci-secret-theft-timeline", "publisher": "StepSecurity" }
+    },
+    {
+      "status": "launching",
+      "title": "npm ends bypass-2FA token publishing on Feb 28, 2027",
+      "lastMoved": "2026-12-14",
+      "source": { "url": "https://blog.github.com/changelog/2026-12-14-npm-ending-bypass-2fa-direct-publishing-feb-28-2027-whats-next-ga/", "publisher": "GitHub Changelog" }
+    },
+    {
+      "status": "launching",
+      "title": "Chrome distrusts public P-256 CA chains from March 15, 2027",
+      "lastMoved": "2026-12-11",
+      "source": { "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/", "publisher": "Google" }
+    },
+    {
+      "status": "launching",
+      "title": "PostgreSQL minor releases go bimonthly from Feb 11, 2027",
+      "lastMoved": "2026-12-11",
+      "source": { "url": "https://www.postgresql.org/about/news/changes-to-the-postgresql-minor-release-schedule-3482/", "publisher": "PostgreSQL" }
+    },
+    {
+      "status": "pending",
+      "title": "Anthropic and OpenAI cryptography findings: algorithm still undisclosed",
+      "lastMoved": "2026-12-05",
+      "source": { "url": "https://www.anthropic.com/news/joint-statement-cryptography", "publisher": "Anthropic" }
+    }
+  ],
+  "watch": []
+}

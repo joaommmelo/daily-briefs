@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-18",
+  "generatedAt": "2026-12-18T06:05:00Z",
+  "summary": [],
+  "focus": [],
+  "news": [],
+  "hot": [],
+  "upcoming": [],
+  "ongoing": [
+    {
+      "status": "pending",
+      "title": "AppLovin's $1.5bn Criteo offer awaits works council and acceptance",
+      "lastMoved": "2026-12-16",
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/0001751008/000119312526498548/d175026dex991.htm",
+        "publisher": "AppLovin"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Roblox mobile pre-roll ads rolling out; VideoAmp now measures reach",
+      "lastMoved": "2026-12-17",
+      "source": {
+        "url": "https://www.pocketgamer.biz/roblox-partners-with-videoamp-to-measure-reach-of-video-ads/",
+        "publisher": "PocketGamer.biz"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Google's Registered App Stores program live; no store activated yet",
+      "lastMoved": "2026-12-01",
+      "source": {
+        "url": "https://developer.android.com/registered-app-stores/overview",
+        "publisher": "Android Developers"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "Reported, not confirmed: EA's buyers in Unity talks, nothing signed",
+      "lastMoved": "2026-11-05",
+      "source": {
+        "url": "https://www.pocketgamer.biz/silver-lake-and-pif-explore-25bn-deal-to-acquire-unity/",
+        "publisher": "PocketGamer.biz"
+      }
+    }
+  ],
+  "watch": []
+}

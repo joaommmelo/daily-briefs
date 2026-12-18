@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-18",
+  "generatedAt": "2026-12-18T06:00:00Z",
+  "summary": [
+    {
+      "target": "f01",
+      "status": "live",
+      "title": "Node 26.15.1 fixes critical JSON.parse flaw",
+      "gloss": "Security release for the Node 26 LTS line.",
+      "when": "Dec 17"
+    },
+    {
+      "target": "f02",
+      "status": "launching",
+      "title": "Next.js 17 drops webpack; 16 LTS extended",
+      "gloss": "Turbopack-only Next.js 17 early 2027; 16 supported to 2028.",
+      "when": "Early 2027"
+    },
+    {
+      "target": "h01",
+      "status": "live",
+      "title": "TypeScript 7.1 ships as stable 7.1.2",
+      "gloss": "Second release of the native Go compiler, out of RC.",
+      "when": "Dec 17"
+    }
+  ],
+  "focus": [
+    {
+      "id": "f01",
+      "status": "live",
+      "deadline": null,
+      "title": "Node.js 26.15.1 fixes a critical JSON.parse vulnerability",
+      "callout": "Node 26 backends below 26.15.1 run the vulnerable JSON.parse; Node 24 images and CI are unaffected.",
+      "what": "On Dec 17 Node.js released 26.15.1, a regular release that fixes a critical vulnerability in JSON.parse.",
+      "where": "Node.js · 26.x LTS",
+      "now": "Node 24 and 22 ship an older V8 without the affected code.",
+      "next": "No further Node security release is scheduled yet.",
+      "source": {
+        "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
+        "publisher": "Node.js"
+      }
+    },
+    {
+      "id": "f02",
+      "status": "launching",
+      "deadline": null,
+      "title": "Next.js 17 drops webpack; Next.js 16 LTS extended to 2028",
+      "callout": "Next.js 16 consoles get fixes until late 2028; Next.js 17 builds only with Turbopack.",
+      "what": "On Dec 16 Vercel said Next.js 17 removes webpack in early 2027, leaving Turbopack the only bundler.",
+      "where": "Vercel · Next.js",
+      "now": "Next.js 16 LTS gets fixes for at least 18 months after Next.js 17.",
+      "next": "Next.js 17 ships in early 2027, with no firm date yet.",
+      "source": {
+        "url": "https://nextjs.org/blog/deprecating-webpack-support-as-nextjs-moves-to-turbopack",
+        "publisher": "Next.js"
+      }
+    }
+  ],
+  "news": [],
+  "hot": [
+    {
+      "id": "h01",
+      "status": "live",
+      "deadline": null,
+      "when": "Dec 17",
+      "title": "TypeScript 7.1 reaches stable with the 7.1.2 release",
+      "gloss": "The second release of the native Go-based TypeScript compiler.",
+      "what": "On Dec 17 Microsoft tagged TypeScript 7.1.2 as the latest stable release, after the Dec 4 RC.",
+      "where": "Microsoft · TypeScript",
+      "impact": "Previously RC only; no announcement post or release notes are out yet.",
+      "next": "Microsoft's 7.1 announcement post on the TypeScript blog is pending.",
+      "source": {
+        "url": "https://github.com/microsoft/TypeScript/releases/tag/v7.1.2",
+        "publisher": "TypeScript on GitHub"
+      }
+    }
+  ],
+  "upcoming": [
+    {
+      "deadline": "2027-01-04",
+      "title": "Express resumes security triage and releases after its year-end break",
+      "source": {
+        "url": "https://expressjs.com/en/blog/2026-11-20-joining-the-openjs-cna-end-of-year-break",
+        "publisher": "Express"
+      }
+    },
+    {
+      "deadline": "2027-01-31",
+      "title": "Next.js 15 gets its last security releases through January 31",
+      "source": {
+        "url": "https://nextjs.org/support-policy",
+        "publisher": "Next.js"
+      }
+    },
+    {
+      "deadline": "2027-02-28",
+      "title": "npm expires bypass-2FA tokens with direct-publish access",
+      "source": {
+        "url": "https://blog.github.com/changelog/2026-12-14-npm-ending-bypass-2fa-direct-publishing-feb-28-2027-whats-next-ga/",
+        "publisher": "GitHub Changelog"
+      }
+    },
+    {
+      "deadline": "2027-04-22",
+      "title": "Node.js 27 becomes the Current release line",
+      "source": {
+        "url": "https://github.com/nodejs/Release",
+        "publisher": "Node.js Release Working Group"
+      }
+    }
+  ],
+  "ongoing": [
+    {
+      "status": "active",
+      "title": "Express 4 gets security fixes until December 31, 2027 end-of-life",
+      "lastMoved": "2026-12-11",
+      "source": {
+        "url": "https://expressjs.com/en/blog/express-4-end-of-life",
+        "publisher": "Express"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "Unconfirmed: Node 24.24 proxied HTTPS regression, no fix yet",
+      "lastMoved": "2026-12-10",
+      "source": {
+        "url": "https://github.com/nodejs/node/issues/68144",
+        "publisher": "Node.js on GitHub"
+      }
+    }
+  ],
+  "watch": []
+}
