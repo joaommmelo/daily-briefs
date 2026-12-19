@@ -1,33 +1,25 @@
 {
-  "date": "2026-12-08",
-  "generatedAt": "2026-12-08T06:00:00Z",
+  "date": "2026-12-19",
+  "generatedAt": "2026-12-19T06:20:00Z",
   "summary": [],
   "focus": [],
   "news": [],
   "hot": [],
   "upcoming": [
     {
-      "deadline": "2026-12-08",
-      "title": "Apple must produce withheld link-out-fee documents to Epic",
+      "deadline": "2026-12-22",
+      "title": "Apple answers Epic's claim it withheld App Store documents",
       "source": {
-        "url": "https://9to5mac.com/2026/11/26/judge-orders-apple-to-produce-3200-documents-in-epic-games-dispute/",
-        "publisher": "9to5Mac"
-      }
-    },
-    {
-      "deadline": "2026-12-16",
-      "title": "Federal Court hears Apple's bid to pause Australia's iOS-opening orders",
-      "source": {
-        "url": "https://www.mlex.com/mlex/articles/2541610",
-        "publisher": "MLex"
+        "url": "https://www.macrumors.com/2026/12/17/epic-says-apple-withheld-documents/",
+        "publisher": "MacRumors"
       }
     },
     {
       "deadline": "2026-12-31",
       "title": "Google allows external payment links, revises Play fees in Korea",
       "source": {
-        "url": "https://mlex.com/mlex/antitrust/articles/2562263",
-        "publisher": "MLex"
+        "url": "https://www.digitaltoday.co.kr/en/view/91887/google-cuts-google-play-fees-in-south-korea-to-as-low-as-10-percent-expands-in-app-and-external-payments",
+        "publisher": "Digital Today"
       }
     },
     {
@@ -64,10 +56,10 @@
     },
     {
       "deadline": "2027-01-11",
-      "title": "Supreme Court hears oral arguments in Apple's Epic contempt appeal",
+      "title": "Supreme Court hears Apple's Epic contempt appeal; US also argues",
       "source": {
-        "url": "https://news.bloomberglaw.com/us-law-week/supreme-court-to-hear-apple-appeal-over-epic-app-store-fees",
-        "publisher": "Bloomberg Law"
+        "url": "https://www.supremecourt.gov/docket/docketfiles/html/public/25-1311.html",
+        "publisher": "Supreme Court of the United States"
       }
     },
     {
@@ -77,18 +69,25 @@
         "url": "https://developer.apple.com/news/?id=yxkh08us",
         "publisher": "Apple Developer"
       }
-    }
-  ],
-  "ongoing": [
+    },
     {
-      "status": "active",
-      "title": "Registered App Stores live outside US; US awaits court approval",
-      "lastMoved": "2026-12-01",
+      "deadline": "2027-01-27",
+      "title": "Google Play enforces contacts, location and subscription-disclosure policies",
       "source": {
-        "url": "https://developer.android.com/registered-app-stores/overview",
+        "url": "https://developer.android.com/distribute/play-policies",
         "publisher": "Android Developers"
       }
     },
+    {
+      "deadline": "2027-02-15",
+      "title": "Google Play enforces memory and DEX optimization limits on apps",
+      "source": {
+        "url": "https://developer.android.com/distribute/play-policies",
+        "publisher": "Android Developers"
+      }
+    }
+  ],
+  "ongoing": [
     {
       "status": "active",
       "title": "Android developer verification goes global January 2027 across seven stores",
@@ -100,38 +99,47 @@
     },
     {
       "status": "pending",
-      "title": "Google's bid to dismiss foreign developers' Play-fee claims awaits ruling",
-      "lastMoved": "2026-11-05",
+      "title": "Apple's Australian stay bid heard; ruling reserved until January",
+      "lastMoved": "2026-12-16",
       "source": {
-        "url": "https://www.mlex.com/mlex/articles/2546862",
+        "url": "https://www.mlex.com/mlex/antitrust/articles/2567694",
         "publisher": "MLex"
       }
     },
     {
-      "status": "pending",
-      "title": "Chile's FNE seeks $80M Apple fine, sideloading and payment remedies",
-      "lastMoved": "2026-11-27",
+      "status": "active",
+      "title": "Registered App Stores live outside US; US follows court remedy",
+      "lastMoved": "2026-12-01",
       "source": {
-        "url": "https://9to5mac.com/2026/11/27/apple-faces-potential-80-million-fine-and-app-store-overhaul-in-chile/",
+        "url": "https://developer.android.com/registered-app-stores/overview",
+        "publisher": "Android Developers"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "CMA NFC and steering conduct requirements: consulted on, none imposed",
+      "lastMoved": "2026-12-02",
+      "source": {
+        "url": "https://www.gov.uk/cma-cases/apples-mobile-platform",
+        "publisher": "GOV.UK"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "Korea orders Apple to revise payment rules; no appeal reported",
+      "lastMoved": "2026-10-28",
+      "source": {
+        "url": "https://9to5mac.com/2026/10/28/apple-fined-15-5-million-as-south-korea-orders-changes-to-app-store-rules/",
         "publisher": "9to5Mac"
       }
     },
     {
       "status": "pending",
-      "title": "India's Supreme Court weighs developers' Play-billing opt-out, no ruling",
-      "lastMoved": "2026-11-03",
+      "title": "India Supreme Court reserves verdict on developers suing Google",
+      "lastMoved": "2026-12-04",
       "source": {
-        "url": "https://www.business-standard.com/s/2gAhxOM",
-        "publisher": "Business Standard"
-      }
-    },
-    {
-      "status": "pending",
-      "title": "CMA steering and NFC conduct requirements: proposed, none imposed",
-      "lastMoved": "2026-10-20",
-      "source": {
-        "url": "https://www.gov.uk/guidance/the-cmas-programme-of-work-across-mobile-platforms",
-        "publisher": "GOV.UK"
+        "url": "https://www.medianama.com/2026/12/223-supreme-court-google-play-billing-policy/",
+        "publisher": "MediaNama"
       }
     }
   ],

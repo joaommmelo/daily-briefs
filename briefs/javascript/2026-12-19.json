@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-19",
+  "generatedAt": "2026-12-19T06:00:00Z",
+  "summary": [],
+  "focus": [],
+  "news": [],
+  "hot": [],
+  "upcoming": [
+    {
+      "deadline": "2027-01-04",
+      "title": "Express resumes security triage and releases after its year-end break",
+      "source": {
+        "url": "https://expressjs.com/en/blog/2026-11-20-joining-the-openjs-cna-end-of-year-break",
+        "publisher": "Express"
+      }
+    },
+    {
+      "deadline": "2027-01-31",
+      "title": "Next.js 15 gets its last security releases through January 31",
+      "source": {
+        "url": "https://nextjs.org/support-policy",
+        "publisher": "Next.js"
+      }
+    },
+    {
+      "deadline": "2027-02-28",
+      "title": "npm expires bypass-2FA tokens with direct-publish access",
+      "source": {
+        "url": "https://blog.github.com/changelog/2026-12-14-npm-ending-bypass-2fa-direct-publishing-feb-28-2027-whats-next-ga/",
+        "publisher": "GitHub Changelog"
+      }
+    },
+    {
+      "deadline": "2027-04-22",
+      "title": "Node.js 27 becomes the Current release line",
+      "source": {
+        "url": "https://github.com/nodejs/Release",
+        "publisher": "Node.js Release Working Group"
+      }
+    }
+  ],
+  "ongoing": [
+    {
+      "status": "launching",
+      "title": "Next.js 17 to drop webpack in early 2027; no date",
+      "lastMoved": "2026-12-16",
+      "source": {
+        "url": "https://nextjs.org/blog/deprecating-webpack-support-as-nextjs-moves-to-turbopack",
+        "publisher": "Next.js"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Express 4 gets security fixes until December 31, 2027 end-of-life",
+      "lastMoved": "2026-12-11",
+      "source": {
+        "url": "https://expressjs.com/en/blog/express-4-end-of-life",
+        "publisher": "Express"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "Unconfirmed: Node 24.24 proxied HTTPS regression, no fix yet",
+      "lastMoved": "2026-12-10",
+      "source": {
+        "url": "https://github.com/nodejs/node/issues/68144",
+        "publisher": "Node.js on GitHub"
+      }
+    }
+  ],
+  "watch": []
+}

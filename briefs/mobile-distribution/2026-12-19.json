@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-19",
+  "generatedAt": "2026-12-19T06:10:00Z",
+  "summary": [
+    {
+      "target": "n01",
+      "status": "new",
+      "title": "Netflix tests no-install mini-games on Android",
+      "gloss": "Casual games playable inside Netflix, US test only"
+    }
+  ],
+  "focus": [],
+  "news": [
+    {
+      "id": "n01",
+      "date": "2026-12-18",
+      "chips": [
+        "android-store"
+      ],
+      "title": "Netflix tests instant, no-install mini-games in its Android app",
+      "gloss": "Casual games playable inside the Netflix app without a store download",
+      "what": "Select US Android members can play six bite-sized casual games, five also on Poki, inside Netflix without installing.",
+      "whyYou": "Another store-free channel competes for casual studios' catalogs that Connect courts through the Developer Console.",
+      "source": {
+        "url": "https://www.pocketgamer.biz/netflix-tests-instantly-playable-mini-games-on-android/",
+        "publisher": "PocketGamer.biz"
+      }
+    }
+  ],
+  "hot": [],
+  "upcoming": [],
+  "ongoing": [
+    {
+      "status": "pending",
+      "title": "AppLovin's $1.5bn Criteo offer awaits works council and acceptance",
+      "lastMoved": "2026-12-16",
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/0001751008/000119312526498548/d175026dex991.htm",
+        "publisher": "AppLovin"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Roblox mobile pre-roll ads rolling out; VideoAmp now measures reach",
+      "lastMoved": "2026-12-17",
+      "source": {
+        "url": "https://www.pocketgamer.biz/roblox-partners-with-videoamp-to-measure-reach-of-video-ads/",
+        "publisher": "PocketGamer.biz"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Google's Registered App Stores program live; no store activated yet",
+      "lastMoved": "2026-12-01",
+      "source": {
+        "url": "https://developer.android.com/registered-app-stores/overview",
+        "publisher": "Android Developers"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "Reported, not confirmed: EA's buyers in Unity talks, nothing signed",
+      "lastMoved": "2026-11-05",
+      "source": {
+        "url": "https://www.pocketgamer.biz/silver-lake-and-pif-explore-25bn-deal-to-acquire-unity/",
+        "publisher": "PocketGamer.biz"
+      }
+    }
+  ],
+  "watch": []
+}

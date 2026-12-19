@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-19",
+  "generatedAt": "2026-12-19T06:30:00Z",
+  "summary": [
+    { "target": "f01", "status": "active", "title": "Redis CI breach review finds no tampering", "gloss": "Only packages.redis.io users need the new signing key." },
+    { "target": "h01", "status": "imminent", "title": "HCP Terraform probe finds no customer data accessed", "gloss": "Extended audit-log retention ends Dec 28.", "when": "9 days" },
+    { "target": "n01", "status": "new", "title": "GitHub Apps go keyless for Actions workflows", "gloss": "Workflows trade OIDC tokens for short-lived App tokens.", "when": "New" }
+  ],
+  "focus": [
+    {
+      "id": "f01",
+      "status": "active",
+      "deadline": null,
+      "title": "Redis finishes release review: no software modified in CI breach",
+      "callout": "Redis images and packages are clean; hosts installing from packages.redis.io need the new APT or RPM signing key.",
+      "what": "Redis verified that the attacker modified, replaced or published no Redis software, images, modules or client libraries.",
+      "where": "Redis · releases and packages.redis.io",
+      "now": "Review completed Dec 17; Redis says no rollback or pinning is needed.",
+      "next": "New Redis releases resume as each build pipeline is restored.",
+      "source": { "url": "https://redis.io/blog/security-incident-redis-development-systems-122026/", "publisher": "Redis" }
+    }
+  ],
+  "news": [
+    {
+      "id": "n01",
+      "date": "2026-12-18",
+      "chips": ["ci-cd"],
+      "title": "GitHub Apps accept Actions OIDC tokens instead of private keys",
+      "gloss": "Public preview of keyless GitHub App authentication from Actions workflows.",
+      "what": "A per-app federation policy lets named workflows swap their OIDC token for a short-lived installation token.",
+      "whyYou": "CI workflows holding a GitHub App private key in secrets can drop it, the key type Redis rotated.",
+      "source": { "url": "https://blog.github.com/changelog/2026-12-18-github-apps-now-trust-actions-workflows-as-credentials/", "publisher": "GitHub Changelog" }
+    }
+  ],
+  "hot": [
+    {
+      "id": "h01",
+      "status": "imminent",
+      "deadline": "2026-12-28",
+      "when": "Dec 28 · 9d",
+      "title": "HashiCorp closes HCP Terraform probe: no customer data accessed",
+      "gloss": "HashiCorp's hosted Terraform service, suspended after a CI breach.",
+      "what": "HashiCorp's Dec 17 update says flagged customer API tokens were used only within their existing permissions.",
+      "where": "HashiCorp · HCP Terraform",
+      "now": "Investigation complete since Dec 17; extended audit-log retention back to Nov 26 continues.",
+      "next": "Extended audit-log retention ends Dec 28; normal 14 days resume.",
+      "source": { "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844", "publisher": "HashiCorp" }
+    }
+  ],
+  "upcoming": [
+    {
+      "deadline": "2026-12-19",
+      "title": "US federal agencies' deadline to patch exploited Next.js middleware bypass",
+      "source": { "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-29927", "publisher": "CISA" }
+    },
+    {
+      "deadline": "2026-12-30",
+      "title": "US federal agencies must patch exploited Grafana XSS CVE-2025-4123",
+      "source": { "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-4123", "publisher": "CISA" }
+    }
+  ],
+  "ongoing": [
+    {
+      "status": "active",
+      "title": "Fivetran Terraform provider secret theft: signing-key exposure still unconfirmed",
+      "lastMoved": "2026-12-09",
+      "source": { "url": "https://www.stepsecurity.io/blog/fivetran-ci-secret-theft-timeline", "publisher": "StepSecurity" }
+    },
+    {
+      "status": "active",
+      "title": "APEXX breach: Ryanair halts APEXX payments until full resolution",
+      "lastMoved": "2026-12-12",
+      "source": { "url": "https://aljazeera.com/news/2026/12/12/ryanair-confirms-data-breach-affecting-500000-customers", "publisher": "Al Jazeera" }
+    },
+    {
+      "status": "launching",
+      "title": "npm ends bypass-2FA token publishing on Feb 28, 2027",
+      "lastMoved": "2026-12-14",
+      "source": { "url": "https://blog.github.com/changelog/2026-12-14-npm-ending-bypass-2fa-direct-publishing-feb-28-2027-whats-next-ga/", "publisher": "GitHub Changelog" }
+    },
+    {
+      "status": "launching",
+      "title": "Chrome distrusts public P-256 CA chains from March 15, 2027",
+      "lastMoved": "2026-12-11",
+      "source": { "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/", "publisher": "Google" }
+    },
+    {
+      "status": "launching",
+      "title": "PostgreSQL minor releases go bimonthly from Feb 11, 2027",
+      "lastMoved": "2026-12-11",
+      "source": { "url": "https://www.postgresql.org/about/news/changes-to-the-postgresql-minor-release-schedule-3482/", "publisher": "PostgreSQL" }
+    },
+    {
+      "status": "pending",
+      "title": "Anthropic and OpenAI cryptography findings: algorithm still undisclosed",
+      "lastMoved": "2026-12-05",
+      "source": { "url": "https://www.anthropic.com/news/joint-statement-cryptography", "publisher": "Anthropic" }
+    }
+  ],
+  "watch": []
+}
