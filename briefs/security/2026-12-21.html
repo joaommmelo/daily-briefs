@@ -78,6 +78,22 @@
           <span class="sum-links"><a class="jump" href="#n01">↓ Full item</a><a class="src" href="https://www.stepsecurity.io/blog/massimotest2028-pull-request-ci-attack" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">StepSecurity</span><span class="src-arrow" aria-hidden="true">↗</span></a></span>
         </div>
       </li>
+      <li class="tl-line">
+        <div class="tl-meta"><span class="status tone s-live">Live</span><span class="tl-when">Dec 17</span></div>
+        <div class="tl-main">
+          <a class="tl-title" href="#h01">Node 26 JSON.parse flaw fixed in 26.15.1</a>
+          <p class="tl-gloss">Critical V8 bug; Node 24 and 22 unaffected.</p>
+          <span class="sum-links"><a class="jump" href="#h01">↓ Full item</a><a class="src" href="https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Node.js</span><span class="src-arrow" aria-hidden="true">↗</span></a></span>
+        </div>
+      </li>
+      <li class="tl-line">
+        <div class="tl-meta"><span class="status tone s-live">Live</span><span class="tl-when">Dec 9</span></div>
+        <div class="tl-main">
+          <a class="tl-title" href="#h02">Node 24.24.0, 26.15.0 fix four Highs</a>
+          <p class="tl-gloss">HTTP/2 crash and mTLS bypass fixes.</p>
+          <span class="sum-links"><a class="jump" href="#h02">↓ Full item</a><a class="src" href="https://nodejs.org/en/blog/vulnerability/december-2026-security-releases" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Node.js</span><span class="src-arrow" aria-hidden="true">↗</span></a></span>
+        </div>
+      </li>
       </ol><div class="tl-rows">
         <h3 class="tl-rows-h">Coming up<span class="tl-rows-tail">No change since Sun 20 Dec</span></h3>
         <ul>
@@ -129,6 +145,24 @@
       <h3 class="item-title">One account's pull requests ran code in eleven projects' CI</h3>
       <div class="action"><span class="action-l">Why you</span><p class="action-b">A workflow_run job checking out fork code hands it repository secrets; so do preview builds with production variables.</p></div>
       <div class="item-foot"><p class="item-src"><a class="src" href="https://www.stepsecurity.io/blog/massimotest2028-pull-request-ci-attack" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">StepSecurity</span><span class="src-arrow" aria-hidden="true">↗</span></a></p><details class="more"><summary><span class="more-label">Details</span><span class="more-hint">What</span></summary><div class="more-body"><p class="item-gloss">A fork pull-request campaign against workflow_run jobs and preview builds.</p><dl class="facts facts--single"><div class="fact"><dt>What</dt><dd>Forks ran payloads via workflow_run in gemini-cli and genesis-world, and likely via altered build commands in Vercel and Netlify previews.</dd></div></dl></div></details></div>
+    </article>
+      </div>
+    </section>
+
+    <section class="sec" id="hot" aria-labelledby="hot-h">
+      <header class="sec-head"><h2 id="hot-h"><span class="sec-main">Hot topics</span><span class="sec-tail">still in play</span></h2></header>
+      <div class="sheet sheet--hot">
+    <article class="item item--hot tone s-live" id="h01">
+      <div class="item-meta"><span class="due due--text tone s-live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="due-u">Fixed Dec 17</span></span><span class="status tone s-live">Live</span></div>
+      <h3 class="item-title">Node.js 26.15.1 fixes Critical JSON.parse memory corruption</h3>
+      <div class="action"><span class="action-l">Impact</span><p class="action-b">No change since Dec 18: Node 26 up to 26.15.0 exposed; no in-the-wild use reported.</p></div>
+      <div class="item-foot"><p class="item-src"><a class="src" href="https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Node.js</span><span class="src-arrow" aria-hidden="true">↗</span></a></p><details class="more"><summary><span class="more-label">Details</span><span class="more-hint">What · Where · Next</span></summary><div class="more-body"><p class="item-gloss">V8 parser flaw: malformed JSON can crash Node or run code.</p><dl class="facts"><div class="fact"><dt>What</dt><dd>Malformed, deeply nested JSON corrupts V8's parser state after the SyntaxError, enabling crashes or code execution.</dd></div><div class="fact"><dt>Where</dt><dd>Node.js · V8 JSON.parse</dd></div><div class="fact"><dt>Next</dt><dd>Node.js lists no workaround; try/catch and reverse proxies are not mitigations.</dd></div></dl></div></details></div>
+    </article>
+    <article class="item item--hot tone s-live" id="h02">
+      <div class="item-meta"><span class="due due--text tone s-live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="due-u">Fixed Dec 9</span></span><span class="status tone s-live">Live</span></div>
+      <h3 class="item-title">Node.js 24.24.0 and 26.15.0 fix four High CVEs</h3>
+      <div class="action"><span class="action-l">Impact</span><p class="action-b">No change since Dec 9: no exploitation reported; 26.15.1 also carries these fixes.</p></div>
+      <div class="item-foot"><p class="item-src"><a class="src" href="https://nodejs.org/en/blog/vulnerability/december-2026-security-releases" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Node.js</span><span class="src-arrow" aria-hidden="true">↗</span></a></p><details class="more"><summary><span class="more-label">Details</span><span class="more-hint">What · Where · Next</span></summary><div class="more-body"><p class="item-gloss">December 9 security releases for every supported Node line.</p><dl class="facts"><div class="fact"><dt>What</dt><dd>The worst is an unauthenticated HTTP/2 use-after-free that crashes servers with default settings.</dd></div><div class="fact"><dt>Where</dt><dd>Node.js · 22, 24, 26 lines</dd></div><div class="fact"><dt>Next</dt><dd>End-of-life lines such as Node 20 stay affected.</dd></div></dl></div></details></div>
     </article>
       </div>
     </section>

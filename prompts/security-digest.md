@@ -141,6 +141,24 @@ When candidates compete for a slot, rank them in this order:
 
 Ties go to the item where the team is more clearly exposed.
 
+**The patch floor.** On this beat a fix is where the team's work starts, not where the thread ends: the team can run
+the vulnerable version for days after the fix ships. So a fixed vulnerability is not "resolved" in the sense of shared
+rules §2, and an item that hit a Focus trigger (§4) never vanishes the day after it appears:
+
+- On the first brief that has it, it is Focus, or New when Focus is full.
+- For the 14 days after its fix or advisory date, it keeps a Hot card even when nothing moved. This is the floor in
+  shared rules §2: it ranks after deadlines and before moved threads.
+- Re-check its exploitation every day, at the CISA catalog, the vendor's advisory and trade press with its own
+  reporting. Its `impact` (or `now`) opens with what changed (exploitation reported, a public proof of concept, a
+  bypass, a new fixed version), or with "No change since" and the date of the last brief that carried it. Then it gives
+  the state today: the fixed version and the exploitation status.
+- After those 14 days it stays only under the ordinary Hot rule. Exploitation reported later is a development, so the
+  thread gets its card back that day.
+
+The floor covers every Focus trigger: an exploited or Critical vulnerability, a compromised dependency, a provider
+incident that calls for rotating credentials, and a Node security release on a line the team runs. A floor item that
+doesn't fit in Hot keeps an Ongoing row (`status` `active`, `lastMoved` its last development) until its 14 days end.
+
 ## 4. Focus triggers and the callout
 
 An item that passes the Focus gate (shared rules §2) is **promoted to Focus** if it hits any of these triggers:

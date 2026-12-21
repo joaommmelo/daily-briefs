@@ -8,6 +8,20 @@
       "title": "Fork pull requests hit eleven projects' CI",
       "gloss": "workflow_run jobs and preview builds exposed secrets to forks.",
       "when": "New"
+    },
+    {
+      "target": "h01",
+      "status": "live",
+      "title": "Node 26 JSON.parse flaw fixed in 26.15.1",
+      "gloss": "Critical V8 bug; Node 24 and 22 unaffected.",
+      "when": "Dec 17"
+    },
+    {
+      "target": "h02",
+      "status": "live",
+      "title": "Node 24.24.0, 26.15.0 fix four Highs",
+      "gloss": "HTTP/2 crash and mTLS bypass fixes.",
+      "when": "Dec 9"
     }
   ],
   "focus": [],
@@ -28,7 +42,40 @@
       }
     }
   ],
-  "hot": [],
+  "hot": [
+    {
+      "id": "h01",
+      "status": "live",
+      "deadline": null,
+      "when": "Fixed Dec 17",
+      "title": "Node.js 26.15.1 fixes Critical JSON.parse memory corruption",
+      "gloss": "V8 parser flaw: malformed JSON can crash Node or run code.",
+      "what": "Malformed, deeply nested JSON corrupts V8's parser state after the SyntaxError, enabling crashes or code execution.",
+      "where": "Node.js · V8 JSON.parse",
+      "impact": "No change since Dec 18: Node 26 up to 26.15.0 exposed; no in-the-wild use reported.",
+      "next": "Node.js lists no workaround; try/catch and reverse proxies are not mitigations.",
+      "source": {
+        "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
+        "publisher": "Node.js"
+      }
+    },
+    {
+      "id": "h02",
+      "status": "live",
+      "deadline": null,
+      "when": "Fixed Dec 9",
+      "title": "Node.js 24.24.0 and 26.15.0 fix four High CVEs",
+      "gloss": "December 9 security releases for every supported Node line.",
+      "what": "The worst is an unauthenticated HTTP/2 use-after-free that crashes servers with default settings.",
+      "where": "Node.js · 22, 24, 26 lines",
+      "impact": "No change since Dec 9: no exploitation reported; 26.15.1 also carries these fixes.",
+      "next": "End-of-life lines such as Node 20 stay affected.",
+      "source": {
+        "url": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
+        "publisher": "Node.js"
+      }
+    }
+  ],
   "upcoming": [
     {
       "deadline": "2026-12-28",

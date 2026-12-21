@@ -356,12 +356,12 @@ Apply these in order. A rule higher on the list wins over every rule below it.
    a Focus trigger.
 3. **The daily gates (§1–2).** These are the window for New, and moved-or-deadline for Hot and Focus. Priority rankings,
    mandatory Focus triggers, beat safety nets ("always worth a row") and continuity choose among items that passed a
-   gate. They never let an item through one. The AI brief's Tier-1 floor is itself a gate rule, defined in its beat
-   prompt.
+   gate. They never let an item through one. A beat floor (the AI brief's Tier-1 floor, the security brief's patch floor)
+   is itself a gate rule, defined in its beat prompt.
 4. **Section sizes.** These are Focus 3, Hot 5, Ongoing 6 and Watch 3; Coming up has none. When more items qualify, the
    order in §2 decides. An item that doesn't fit in Hot keeps its Coming up or Ongoing row (§2); any other item that
-   doesn't fit stays off the page. In Hot, a deadline inside the horizon outranks the AI Tier-1 floor, and
-   the floor outranks a moved thread.
+   doesn't fit stays off the page. In Hot, a deadline inside the horizon outranks a beat floor, and a beat floor
+   outranks a moved thread.
 5. **Mandatory content inside a field**, such as reversal context or the unconfirmed label. It displaces another fact
    in the field. It never stretches the cap.
 6. **Beat boundaries.** When an item fits two briefs, the brief whose beat prompt claims it keeps it, and the other
