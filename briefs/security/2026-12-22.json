@@ -1,0 +1,216 @@
+{
+  "date": "2026-12-22",
+  "generatedAt": "2026-12-22T05:03:42Z",
+  "summary": [
+    {
+      "target": "n01",
+      "status": "new",
+      "title": "Angular SSR flaw allows XSS; 22.3.4, 21.2.28 fix",
+      "gloss": "High; needs untrusted text inside noscript or iframe.",
+      "when": "New"
+    },
+    {
+      "target": "n02",
+      "status": "new",
+      "title": "1Password breach traced to unreviewed release tag",
+      "gloss": "Stolen GitHub token pushed code straight to production.",
+      "when": "New"
+    },
+    {
+      "target": "h01",
+      "status": "live",
+      "title": "Node 26 JSON.parse flaw fixed in 26.15.1",
+      "gloss": "Critical V8 bug; Node 24 and 22 unaffected.",
+      "when": "Dec 17"
+    },
+    {
+      "target": "h02",
+      "status": "live",
+      "title": "Node 24.24.0, 26.15.0 fix four Highs",
+      "gloss": "HTTP/2 crash and mTLS bypass fixes.",
+      "when": "Dec 9"
+    },
+    {
+      "target": "h03",
+      "status": "active",
+      "title": "Redis software clean; package signing keys replaced",
+      "gloss": "Outcome of the December 14 CI breach.",
+      "when": "Dec 17"
+    }
+  ],
+  "focus": [],
+  "news": [
+    {
+      "id": "n01",
+      "date": "2026-12-18",
+      "chips": [
+        "framework"
+      ],
+      "title": "Angular 22.3.4 and 21.2.28 fix High server-side rendering XSS",
+      "gloss": "Cross-site scripting in `@angular/platform-server`, Angular's SSR package.",
+      "what": "Untrusted text interpolated inside noscript, iframe, noembed or noframes can escape during server rendering and run scripts.",
+      "whyYou": "Only Angular consoles that render on the server are exposed; Angular 20 stays unpatched, past end of support.",
+      "source": {
+        "url": "https://github.com/angular/angular/security/advisories/GHSA-c5gg-3qwv-2g5v",
+        "publisher": "Angular on GitHub"
+      }
+    },
+    {
+      "id": "n02",
+      "date": "2026-12-17",
+      "chips": [
+        "breach",
+        "ci-cd"
+      ],
+      "title": "1Password traces November breach to unreviewed release tag",
+      "gloss": "Root-cause report on the password manager's customer-data breach.",
+      "what": "A fake job interview led to a stolen GitHub token; a release tag then deployed malicious code without review.",
+      "whyYou": "GitHub Actions deploys triggered by tags skip pull-request review unless tag creation itself is restricted.",
+      "source": {
+        "url": "https://1password.com/blog/security-incident-root-cause-remediation-nov-2026",
+        "publisher": "1Password"
+      }
+    }
+  ],
+  "hot": [
+    {
+      "id": "h01",
+      "status": "live",
+      "deadline": null,
+      "when": "Fixed Dec 17",
+      "title": "Node.js 26.15.1 fixes Critical JSON.parse memory corruption",
+      "gloss": "V8 parser flaw: malformed JSON can crash Node or run code.",
+      "what": "Malformed, deeply nested JSON corrupts V8's parser state after the SyntaxError, enabling crashes or code execution.",
+      "where": "Node.js · V8 JSON.parse",
+      "impact": "No change since Dec 21: Node 26 up to 26.15.0 exposed; no in-the-wild use reported.",
+      "next": "Node.js lists no workaround; try/catch and reverse proxies are not mitigations.",
+      "source": {
+        "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
+        "publisher": "Node.js"
+      }
+    },
+    {
+      "id": "h02",
+      "status": "live",
+      "deadline": null,
+      "when": "Fixed Dec 9",
+      "title": "Node.js 24.24.0 and 26.15.0 fix four High CVEs",
+      "gloss": "December 9 security releases for every supported Node line.",
+      "what": "The worst is an unauthenticated HTTP/2 use-after-free that crashes servers with default settings.",
+      "where": "Node.js · 22, 24, 26 lines",
+      "impact": "No change since Dec 21: no exploitation reported; fixes also ship in 26.15.1.",
+      "next": "End-of-life lines such as Node 20 stay affected.",
+      "source": {
+        "url": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
+        "publisher": "Node.js"
+      }
+    },
+    {
+      "id": "h03",
+      "status": "active",
+      "deadline": null,
+      "when": "Cleared Dec 17",
+      "title": "Redis finds no software modified in CI breach",
+      "gloss": "Hijacked GitHub tokens exposed Redis's CI credentials on December 14.",
+      "what": "Redis cleared its images, packages and client libraries, then replaced the APT and RPM signing keys.",
+      "where": "Redis · releases and packages.redis.io",
+      "impact": "No change since Dec 21: releases paused; packages.redis.io installs need the new signing key.",
+      "next": "Releases resume as each build pipeline is restored.",
+      "source": {
+        "url": "https://redis.io/blog/security-incident-redis-development-systems-122026/",
+        "publisher": "Redis"
+      }
+    },
+    {
+      "id": "h04",
+      "status": "live",
+      "deadline": null,
+      "when": "Updated Dec 14",
+      "title": "Fivetran revokes Terraform signing key possibly exposed in CI theft",
+      "gloss": "Secret theft from Fivetran's Terraform provider CI on December 8.",
+      "what": "Fivetran says its provider signing key may have been available to the malicious workflows.",
+      "where": "Fivetran · Terraform provider",
+      "impact": "Key revoked and credentials rotated; Fivetran found no evidence of modified releases.",
+      "next": "Future provider releases will carry a new signing key.",
+      "source": {
+        "url": "https://trust.fivetran.com/",
+        "publisher": "Fivetran Trust Center"
+      }
+    }
+  ],
+  "upcoming": [
+    {
+      "deadline": "2026-12-28",
+      "title": "HCP Terraform's extended audit-log retention ends; normal 14 days resume",
+      "source": {
+        "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844",
+        "publisher": "HashiCorp"
+      }
+    },
+    {
+      "deadline": "2026-12-30",
+      "title": "US federal agencies must patch exploited Grafana XSS CVE-2025-4123",
+      "source": {
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-4123",
+        "publisher": "CISA"
+      }
+    }
+  ],
+  "ongoing": [
+    {
+      "status": "active",
+      "title": "Fork pull-request attack: gemini-cli and genesis-world workflows still exploitable",
+      "lastMoved": "2026-12-20",
+      "source": {
+        "url": "https://www.stepsecurity.io/blog/massimotest2028-pull-request-ci-attack",
+        "publisher": "StepSecurity"
+      }
+    },
+    {
+      "status": "launching",
+      "title": "npm ends bypass-2FA token publishing on Feb 28, 2027",
+      "lastMoved": "2026-12-14",
+      "source": {
+        "url": "https://blog.github.com/changelog/2026-12-14-npm-ending-bypass-2fa-direct-publishing-feb-28-2027-whats-next-ga/",
+        "publisher": "GitHub Changelog"
+      }
+    },
+    {
+      "status": "active",
+      "title": "APEXX breach: Ryanair halts APEXX payments until full resolution",
+      "lastMoved": "2026-12-12",
+      "source": {
+        "url": "https://aljazeera.com/news/2026/12/12/ryanair-confirms-data-breach-affecting-500000-customers",
+        "publisher": "Al Jazeera"
+      }
+    },
+    {
+      "status": "launching",
+      "title": "Chrome distrusts public P-256 CA chains from March 15, 2027",
+      "lastMoved": "2026-12-11",
+      "source": {
+        "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
+        "publisher": "Google"
+      }
+    },
+    {
+      "status": "launching",
+      "title": "PostgreSQL minor releases go bimonthly from Feb 11, 2027",
+      "lastMoved": "2026-12-11",
+      "source": {
+        "url": "https://www.postgresql.org/developer/roadmap/",
+        "publisher": "PostgreSQL"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "Anthropic and OpenAI cryptography findings: algorithm still undisclosed",
+      "lastMoved": "2026-12-05",
+      "source": {
+        "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+        "publisher": "Anthropic"
+      }
+    }
+  ],
+  "watch": []
+}
