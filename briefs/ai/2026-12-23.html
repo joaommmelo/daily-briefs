@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Daily Briefs — AI tools · 2026-12-23</title>
+  <meta name="theme-color" media="(prefers-color-scheme: light)" data-scheme="light" data-light="#ffffff" data-dark="#14163a" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" data-scheme="dark" data-light="#ffffff" data-dark="#14163a" content="#14163a">
+  <script>/* Inlined into the <head> of every shell and brief page, before any stylesheet,
+   so the stored theme is on <html> before first paint. "system" is the absence
+   of a stored choice: CSS then follows prefers-color-scheme on its own. */
+(function () {
+  var KEY = "brief:theme";
+  var root = document.documentElement;
+
+  function read() {
+    try {
+      var stored = localStorage.getItem(KEY);
+      return stored === "light" || stored === "dark" ? stored : "system";
+    } catch (err) {
+      return "system";
+    }
+  }
+
+  function apply(mode) {
+    var forced = mode === "light" || mode === "dark";
+    if (forced) root.setAttribute("data-theme", mode);
+    else root.removeAttribute("data-theme");
+    var metas = document.querySelectorAll('meta[name="theme-color"]');
+    for (var i = 0; i < metas.length; i++) {
+      var meta = metas[i];
+      meta.setAttribute("content", meta.getAttribute("data-" + (forced ? mode : meta.getAttribute("data-scheme"))));
+    }
+  }
+
+  function save(mode) {
+    try {
+      if (mode === "system") localStorage.removeItem(KEY);
+      else localStorage.setItem(KEY, mode);
+    } catch (err) { /* storage blocked: the choice lasts for this page only */ }
+    apply(mode);
+  }
+
+  apply(read());
+  window.briefTheme = { read: read, apply: apply, save: save };
+  // another tab or the shell changed it: follow along
+  window.addEventListener("storage", function (event) {
+    if (event.key === KEY || event.key === null) apply(read());
+  });
+})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/brief.css">
+</head>
+<body class="brief">
+  <header class="masthead">
+    <div class="mast-inner">
+      <div class="mast-text">
+        <p class="mast-kicker"><span class="pulse" aria-hidden="true"></span>Daily Briefs · AI tools</p>
+        <h1 class="mast-title">Tools worth trying <em class="accent">today</em>.</h1>
+      </div>
+      <p class="mast-date"><time datetime="2026-12-23"><span class="md-day">23</span><span class="md-rest"><span>Dec 2026</span><span>Wednesday</span></span></time></p>
+    </div>
+  </header>
+
+  <main class="column">
+    <section class="tldr" id="summary" aria-labelledby="summary-h">
+      <h2 class="tldr-h" id="summary-h"><span class="pulse" aria-hidden="true"></span>Today in 30 seconds</h2>
+      <ol class="tl-list">
+      <li class="tl-line">
+        <div class="tl-meta"><span class="status tone s-live">Live</span><span class="tl-when">Dec 22</span></div>
+        <div class="tl-main">
+          <a class="tl-title" href="#f01">Independent test ranks Claude Opus 5.6 second</a>
+          <p class="tl-gloss">Anthropic's new coding model, behind OpenAI's GPT-6.3 Astra.</p>
+          <span class="sum-links"><a class="jump" href="#f01">↓ Full item</a><a class="src" href="https://www.vals.ai/benchmarks/terminal-bench-4-1" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Vals AI</span><span class="src-arrow" aria-hidden="true">↗</span></a></span>
+        </div>
+      </li>
+      <li class="tl-line">
+        <div class="tl-meta"><span class="status tone s-imminent">Imminent</span><span class="tl-when">1 day</span></div>
+        <div class="tl-main">
+          <a class="tl-title" href="#f02">Claude's free usage reset expires tomorrow</a>
+          <p class="tl-gloss">One-time limit reset; doubled usage continues until January 3.</p>
+          <span class="sum-links"><a class="jump" href="#f02">↓ Full item</a><a class="src" href="https://support.claude.com/en/articles/19096155" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Claude Help Center</span><span class="src-arrow" aria-hidden="true">↗</span></a></span>
+        </div>
+      </li>
+      <li class="tl-line">
+        <div class="tl-meta"><span class="status tone s-active">Active</span><span class="tl-when">30 days</span></div>
+        <div class="tl-main">
+          <a class="tl-title" href="#h01">Claude Opus 4.5 retires January 22</a>
+          <p class="tl-gloss">Older Claude API model; requests fail after that date.</p>
+          <span class="sum-links"><a class="jump" href="#h01">↓ Full item</a><a class="src" href="https://platform.claude.com/docs/en/about-claude/model-deprecations" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Claude Platform docs</span><span class="src-arrow" aria-hidden="true">↗</span></a></span>
+        </div>
+      </li>
+      <li class="tl-line">
+        <div class="tl-meta"><span class="status tone s-new">New</span></div>
+        <div class="tl-main">
+          <a class="tl-title" href="#n01">Codex CLI 0.180.0 defaults to automatic approval review</a>
+          <p class="tl-gloss">OpenAI's terminal coding agent, with new <code>codex exec</code> controls.</p>
+          <span class="sum-links"><a class="jump" href="#n01">↓ Full item</a><a class="src" href="https://learn.chatgpt.com/docs/changelog" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">ChatGPT and Codex changelog</span><span class="src-arrow" aria-hidden="true">↗</span></a></span>
+        </div>
+      </li>
+      <li class="tl-line">
+        <div class="tl-meta"><span class="status tone s-new">New</span></div>
+        <div class="tl-main">
+          <a class="tl-title" href="#n02">Claude Code's advisor turns off January 5</a>
+          <p class="tl-gloss">Second model that Claude consults during a coding task.</p>
+          <span class="sum-links"><a class="jump" href="#n02">↓ Full item</a><a class="src" href="https://claude.com/changelog/claude-code-advisor-turns-off-by-default" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Claude apps release notes</span><span class="src-arrow" aria-hidden="true">↗</span></a></span>
+        </div>
+      </li>
+      </ol><div class="tl-rows">
+        <h3 class="tl-rows-h">Coming up<span class="tl-rows-tail">No change since Tue 22 Dec</span></h3>
+        <ul>
+        <li class="tl-row">
+          <div class="tl-row-meta"><span class="due tone s-imminent"><b class="due-n">8</b><span class="due-u">days left</span><span class="due-date">Thu 31 Dec</span></span></div>
+          <div class="tl-row-main"><p class="tl-row-title">Google shuts down the read-only Jules coding agent</p><a class="src" href="https://jules.google/docs/changelog/" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Jules changelog</span><span class="src-arrow" aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="tl-row">
+          <div class="tl-row-meta"><span class="due tone s-imminent"><b class="due-n">8</b><span class="due-u">days left</span><span class="due-date">Thu 31 Dec</span></span></div>
+          <div class="tl-row-main"><p class="tl-row-title">Copilot code review's 30% holiday discount ends</p><a class="src" href="https://blog.github.com/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">GitHub Changelog</span><span class="src-arrow" aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="tl-row">
+          <div class="tl-row-meta"><span class="due tone s-imminent"><b class="due-n">14</b><span class="due-u">days left</span><span class="due-date">Wed 6 Jan</span></span></div>
+          <div class="tl-row-main"><p class="tl-row-title">OpenAI shuts down its older text-to-speech API models</p><a class="src" href="https://developers.openai.com/api/docs/deprecations" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">OpenAI API deprecations</span><span class="src-arrow" aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="tl-row">
+          <div class="tl-row-meta"><span class="due tone s-imminent"><b class="due-n">14</b><span class="due-u">days left</span><span class="due-date">Wed 6 Jan</span></span></div>
+          <div class="tl-row-main"><p class="tl-row-title">Claude Sheets turns on by default for eligible Enterprise organizations</p><a class="src" href="https://claude.com/changelog/claude-sheets-is-generally-available" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Claude apps release notes</span><span class="src-arrow" aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="tl-row">
+          <div class="tl-row-meta"><span class="due tone s-active"><b class="due-n">16</b><span class="due-u">days left</span><span class="due-date">Fri 8 Jan</span></span></div>
+          <div class="tl-row-main"><p class="tl-row-title">Claude Science's standalone app closes for Enterprise plans</p><a class="src" href="https://claude.com/changelog/claude-science-moving-into-claude" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Claude apps release notes</span><span class="src-arrow" aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="tl-row">
+          <div class="tl-row-meta"><span class="due tone s-active"><b class="due-n">19</b><span class="due-u">days left</span><span class="due-date">Mon 11 Jan</span></span></div>
+          <div class="tl-row-main"><p class="tl-row-title">OpenAI ends fast and priority tiers for older EU-resident models</p><a class="src" href="https://developers.openai.com/api/docs/deprecations" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">OpenAI API deprecations</span><span class="src-arrow" aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="tl-row">
+          <div class="tl-row-meta"><span class="due tone s-active"><b class="due-n">20</b><span class="due-u">days left</span><span class="due-date">Tue 12 Jan</span></span></div>
+          <div class="tl-row-main"><p class="tl-row-title">Gemini 4 cache writes start billing at 1.25x input</p><a class="src" href="https://aistudio.google.com/docs/changelog" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Gemini API changelog</span><span class="src-arrow" aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="tl-row">
+          <div class="tl-row-meta"><span class="due tone s-active"><b class="due-n">22</b><span class="due-u">days left</span><span class="due-date">Thu 14 Jan</span></span></div>
+          <div class="tl-row-main"><p class="tl-row-title">OpenAI shuts down GPT-4o and GPT-4.1 API models</p><a class="src" href="https://developers.openai.com/api/docs/deprecations" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">OpenAI API deprecations</span><span class="src-arrow" aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="tl-row">
+          <div class="tl-row-meta"><span class="due tone s-active"><b class="due-n">22</b><span class="due-u">days left</span><span class="due-date">Thu 14 Jan</span></span></div>
+          <div class="tl-row-main"><p class="tl-row-title">Adaptive becomes Copilot code review's default effort level</p><a class="src" href="https://blog.github.com/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">GitHub Changelog</span><span class="src-arrow" aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="tl-row">
+          <div class="tl-row-meta"><span class="due tone s-active"><b class="due-n">23</b><span class="due-u">days left</span><span class="due-date">Fri 15 Jan</span></span></div>
+          <div class="tl-row-main"><p class="tl-row-title">OpenAI ends ChatGPT and Codex support on Intel Macs</p><a class="src" href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">ChatGPT release notes</span><span class="src-arrow" aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="tl-row">
+          <div class="tl-row-meta"><span class="due tone s-active"><b class="due-n">27</b><span class="due-u">days left</span><span class="due-date">Tue 19 Jan</span></span></div>
+          <div class="tl-row-main"><p class="tl-row-title">Claude's verification-code filling turns on by default for Enterprise</p><a class="src" href="https://claude.com/changelog/claude-finds-verification-codes" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Claude apps release notes</span><span class="src-arrow" aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="tl-row">
+          <div class="tl-row-meta"><span class="due tone s-active"><b class="due-n">28</b><span class="due-u">days left</span><span class="due-date">Wed 20 Jan</span></span></div>
+          <div class="tl-row-main"><p class="tl-row-title">OpenAI shuts down <code>gpt-realtime</code> and older audio models</p><a class="src" href="https://developers.openai.com/api/docs/deprecations" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">OpenAI API deprecations</span><span class="src-arrow" aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="tl-row">
+          <div class="tl-row-meta"><span class="due tone s-active"><b class="due-n">29</b><span class="due-u">days left</span><span class="due-date">Thu 21 Jan</span></span></div>
+          <div class="tl-row-main"><p class="tl-row-title">MCP server skills turn on by default for Team, Enterprise</p><a class="src" href="https://claude.com/changelog/skills-from-mcp-servers-are-generally-available" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Claude apps release notes</span><span class="src-arrow" aria-hidden="true">↗</span></a></div>
+        </li>
+        </ul>
+      </div><div class="tl-rows">
+        <h3 class="tl-rows-h">Ongoing<span class="tl-rows-tail">Still open</span></h3>
+        <ul>
+        <li class="tl-row">
+          <div class="tl-row-meta"><span class="status tone s-launching">Launching</span><span class="tl-when">Last moved Fri 18 Dec</span></div>
+          <div class="tl-row-main"><p class="tl-row-title">Claude Code auto mode needs server-side checks from Feb 16</p><a class="src" href="https://claude.com/changelog/auto-mode-changes-february-16" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Claude apps release notes</span><span class="src-arrow" aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="tl-row">
+          <div class="tl-row-meta"><span class="status tone s-active">Active</span><span class="tl-when">Last moved Mon 14 Dec</span></div>
+          <div class="tl-row-main"><p class="tl-row-title">ChatGPT and Codex shared allowance rolling out; size unannounced</p><a class="src" href="https://learn.chatgpt.com/docs/changelog" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">ChatGPT and Codex changelog</span><span class="src-arrow" aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="tl-row">
+          <div class="tl-row-meta"><span class="status tone s-active">Active</span><span class="tl-when">Last moved Wed 9 Dec</span></div>
+          <div class="tl-row-main"><p class="tl-row-title">Claude Microsoft 365 write tools turning on gradually, Always ask</p><a class="src" href="https://claude.com/changelog/microsoft-365-write-tools-turning-on" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Claude apps release notes</span><span class="src-arrow" aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="tl-row">
+          <div class="tl-row-meta"><span class="status tone s-active">Active</span><span class="tl-when">Last moved Fri 11 Dec</span></div>
+          <div class="tl-row-main"><p class="tl-row-title">Cowork Dispatch retired; data export open at least 30 days</p><a class="src" href="https://claude.com/changelog/dispatch-is-now-retired" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Claude apps release notes</span><span class="src-arrow" aria-hidden="true">↗</span></a></div>
+        </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec sec--focus" id="focus" aria-labelledby="focus-h">
+      <header class="sec-head"><h2 id="focus-h"><span class="sec-main">Focus today</span><span class="sec-tail">do not scroll past</span></h2></header>
+      <div class="focus-list">
+    <article class="item item--focus tone s-imminent" id="f02">
+      <div class="item-meta"><span class="due tone s-imminent"><b class="due-n">1</b><span class="due-u">day left</span><span class="due-date">Thu 24 Dec</span></span><span class="status tone s-imminent">Imminent</span></div>
+      <h3 class="item-title">Claude's free usage reset expires December 24; doubled limits continue</h3>
+      <div class="action"><span class="action-l">Daily-use angle</span><p class="action-b">A long refactor or review session can run past the weekly limit once more on paid plans, through tomorrow.</p></div>
+      <div class="item-foot"><p class="item-src"><a class="src" href="https://support.claude.com/en/articles/19096155" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Claude Help Center</span><span class="src-arrow" aria-hidden="true">↗</span></a></p><details class="more"><summary><span class="more-label">Details</span><span class="more-hint">What · Where · Now · Next</span></summary><div class="more-body"><dl class="facts"><div class="fact"><dt>What</dt><dd>The one-time reset clears five-hour and weekly usage, and lapses December 24 at 11:59pm PT.</dd></div><div class="fact"><dt>Where</dt><dd>Anthropic · Claude apps, Claude Code</dd></div><div class="fact"><dt>Now</dt><dd>The reset sits in Settings &gt; Usage; plans started after December 21 don't get it.</dd></div><div class="fact"><dt>Next</dt><dd>Doubled usage ends January 3 at 4pm PT.</dd></div></dl></div></details></div>
+    </article>
+    <article class="item item--focus tone s-live" id="f01">
+      <div class="item-meta"><span class="status tone s-live">Live</span></div>
+      <h3 class="item-title">Claude Opus 5.6 ranks second in first independent coding test</h3>
+      <div class="action"><span class="action-l">Daily-use angle</span><p class="action-b">For terminal coding, GPT-6.3 Astra keeps the independent lead; Opus 5.6 is worth trying this week on paid plans.</p></div>
+      <div class="item-foot"><p class="item-src"><a class="src" href="https://www.vals.ai/benchmarks/terminal-bench-4-1" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Vals AI</span><span class="src-arrow" aria-hidden="true">↗</span></a></p><details class="more"><summary><span class="more-label">Details</span><span class="more-hint">What · Where · Now · Next</span></summary><div class="more-body"><dl class="facts"><div class="fact"><dt>What</dt><dd>Vals AI's Terminal-Bench 4.1 gives Opus 5.6 67.2% against GPT-6.3 Astra's 71.7%, reversing the order Anthropic reported.</dd></div><div class="fact"><dt>Where</dt><dd>Anthropic · apps, Claude Code, API</dd></div><div class="fact"><dt>Now</dt><dd>New since Dec 22: Sonnet 5.6 scores 62.6%, just below Sonnet 5.5's 63.6%.</dd></div><div class="fact"><dt>Next</dt><dd>On Jan 5, Enterprise access and defaults update unless owners opt out.</dd></div></dl></div></details></div>
+    </article>
+      </div>
+    </section>
+
+    <section class="sec" id="new" aria-labelledby="new-h">
+      <header class="sec-head"><h2 id="new-h"><span class="sec-main">New this week</span></h2></header>
+      <div class="sheet">
+    <article class="item item--news tone s-new" id="n01">
+      <div class="item-meta"><span class="happened">Wed 23 Dec</span><span class="chip tone cat-2">Coding agent</span></div>
+      <h3 class="item-title">Codex CLI 0.180.0 makes automatic approval review the default</h3>
+      <div class="action"><span class="action-l">Why you</span><p class="action-b">CI jobs that review Node/Express pull requests can set reasoning effort per command.</p></div>
+      <div class="item-foot"><p class="item-src"><a class="src" href="https://learn.chatgpt.com/docs/changelog" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">ChatGPT and Codex changelog</span><span class="src-arrow" aria-hidden="true">↗</span></a></p><details class="more"><summary><span class="more-label">Details</span><span class="more-hint">What</span></summary><div class="more-body"><p class="item-gloss">OpenAI's terminal coding agent; the change covers eligible <code>workspace-write</code> sessions.</p><dl class="facts facts--single"><div class="fact"><dt>What</dt><dd><code>codex exec</code> and <code>codex review</code> also gain an <code>--effort</code> flag; explicit reviewer choices and managed policies still win.</dd></div></dl></div></details></div>
+    </article>
+    <article class="item item--news tone s-new" id="n02">
+      <div class="item-meta"><span class="happened">Mon 21 Dec</span><span class="chip tone cat-2">Coding agent</span></div>
+      <h3 class="item-title">Claude Code's advisor turns off by default January 5</h3>
+      <div class="action"><span class="action-l">Why you</span><p class="action-b">Next.js refactors run on Sonnet with an Opus advisor lose that second opinion without the variable.</p></div>
+      <div class="item-foot"><p class="item-src"><a class="src" href="https://claude.com/changelog/claude-code-advisor-turns-off-by-default" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Claude apps release notes</span><span class="src-arrow" aria-hidden="true">↗</span></a></p><details class="more"><summary><span class="more-label">Details</span><span class="more-hint">What</span></summary><div class="more-body"><p class="item-gloss">Experimental second model that Claude consults mid-task.</p><dl class="facts facts--single"><div class="fact"><dt>What</dt><dd>Setting <code>CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR=1</code> keeps it; Anthropic suggests one strong model or a subagent instead.</dd></div></dl></div></details></div>
+    </article>
+    <article class="item item--news tone s-new" id="n03">
+      <div class="item-meta"><span class="happened">Tue 22 Dec</span><span class="chip tone cat-4">PM tool</span></div>
+      <h3 class="item-title">ChatGPT's dot can transcribe meetings and track action items</h3>
+      <div class="action"><span class="action-l">Why you</span><p class="action-b">Team syncs and 1:1s get a bot-free alternative to Fathom, with notes saved in ChatGPT Space.</p></div>
+      <div class="item-foot"><p class="item-src"><a class="src" href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">ChatGPT release notes</span><span class="src-arrow" aria-hidden="true">↗</span></a></p><details class="more"><summary><span class="more-label">Details</span><span class="more-hint">What</span></summary><div class="more-body"><p class="item-gloss">OpenAI's proactive ChatGPT assistant, on the macOS desktop app.</p><dl class="facts facts--single"><div class="fact"><dt>What</dt><dd>It uses the computer's audio without joining the call, for eligible Business and Enterprise users; Enterprise admins must enable it.</dd></div></dl></div></details></div>
+    </article>
+    <article class="item item--news tone s-new" id="n04">
+      <div class="item-meta"><span class="happened">Tue 22 Dec</span><span class="chip tone cat-1">Model</span></div>
+      <h3 class="item-title">Claude API can resume long responses where they stopped</h3>
+      <div class="action"><span class="action-l">Why you</span><p class="action-b">Node services generating long documents can enable SDK auto-resume instead of stitching truncated text together.</p></div>
+      <div class="item-foot"><p class="item-src"><a class="src" href="https://platform.claude.com/docs/en/build-with-claude/resumption" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Claude Platform docs</span><span class="src-arrow" aria-hidden="true">↗</span></a></p><details class="more"><summary><span class="more-label">Details</span><span class="more-hint">What</span></summary><div class="more-body"><p class="item-gloss">Resumable Messages, a beta feature of the Messages API.</p><dl class="facts facts--single"><div class="fact"><dt>What</dt><dd>A response cut off by a token limit or timeout returns a token to continue; each resumed request is billed.</dd></div></dl></div></details></div>
+    </article>
+    <article class="item item--news tone s-new" id="n05">
+      <div class="item-meta"><span class="happened">Tue 22 Dec</span><span class="chip tone cat-4">PM tool</span></div>
+      <h3 class="item-title">Claude projects can now message each other</h3>
+      <div class="action"><span class="action-l">Why you</span><p class="action-b">A PRD project can query a competitor-research project without copying its files across.</p></div>
+      <div class="item-foot"><p class="item-src"><a class="src" href="https://claude.com/changelog/projects-can-message-each-other" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Claude apps release notes</span><span class="src-arrow" aria-hidden="true">↗</span></a></p><details class="more"><summary><span class="more-label">Details</span><span class="more-hint">What</span></summary><div class="more-body"><p class="item-gloss">Beta in the Claude apps on Pro, Max and Ultra.</p><dl class="facts facts--single"><div class="fact"><dt>What</dt><dd>One project can question another and use its answer; Claude asks permission the first time.</dd></div></dl></div></details></div>
+    </article>
+      </div>
+    </section>
+
+    <section class="sec" id="hot" aria-labelledby="hot-h">
+      <header class="sec-head"><h2 id="hot-h"><span class="sec-main">Hot topics</span><span class="sec-tail">still in play</span></h2></header>
+      <div class="sheet sheet--hot">
+    <article class="item item--hot tone s-active" id="h01">
+      <div class="item-meta"><span class="due due--text tone s-active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="due-u">Jan 22 · 30d</span></span><span class="status tone s-active">Active</span></div>
+      <h3 class="item-title">Claude Opus 4.5 retires from the Claude API January 22</h3>
+      <div class="action"><span class="action-l">Now</span><p class="action-b">Anthropic now recommends Opus 5.6, or Opus 5.5 where its data-retention rule is a problem.</p></div>
+      <div class="item-foot"><p class="item-src"><a class="src" href="https://platform.claude.com/docs/en/about-claude/model-deprecations" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Claude Platform docs</span><span class="src-arrow" aria-hidden="true">↗</span></a></p><details class="more"><summary><span class="more-label">Details</span><span class="more-hint">What · Where · Next</span></summary><div class="more-body"><p class="item-gloss">Anthropic's November 2025 Opus model, deprecated since November 23.</p><dl class="facts"><div class="fact"><dt>What</dt><dd>From January 22, requests to <code>claude-opus-4-5</code> and its dated ID fail with a 404 error.</dd></div><div class="fact"><dt>Where</dt><dd>Anthropic · Claude API</dd></div><div class="fact"><dt>Next</dt><dd>Amazon Bedrock and Google-managed Claude set their own retirement dates.</dd></div></dl></div></details></div>
+    </article>
+    <article class="item item--hot tone s-active" id="h02">
+      <div class="item-meta"><span class="due due--text tone s-active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="due-u">Since Dec 21</span></span><span class="status tone s-active">Active</span></div>
+      <h3 class="item-title">OpenAI previews GPT-Ada through invite-only Voyager program</h3>
+      <div class="action"><span class="action-l">Now</span><p class="action-b">No change since Dec 22; access is by application, and no price is published.</p></div>
+      <div class="item-foot"><p class="item-src"><a class="src" href="https://openai.com/index/voyager/" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">OpenAI</span><span class="src-arrow" aria-hidden="true">↗</span></a></p><details class="more"><summary><span class="more-label">Details</span><span class="more-hint">What · Where · Next</span></summary><div class="more-body"><p class="item-gloss">OpenAI's early-access program and the first model in it.</p><dl class="facts"><div class="fact"><dt>What</dt><dd>Selected organizations get GPT-Ada in Codex, the API and partner platforms.</dd></div><div class="fact"><dt>Where</dt><dd>OpenAI · Codex, API, Copilot</dd></div><div class="fact"><dt>Next</dt><dd>OpenAI gives no date for wider release.</dd></div></dl></div></details></div>
+    </article>
+    <article class="item item--hot tone s-live" id="h03">
+      <div class="item-meta"><span class="due due--text tone s-live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="due-u">Since Dec 18</span></span><span class="status tone s-live">Live</span></div>
+      <h3 class="item-title">Google ships Gemini Helium, successor to Gemini 4 Hydrogen</h3>
+      <div class="action"><span class="action-l">Impact</span><p class="action-b">No change since Dec 22; on free and paid API tiers and in Copilot's picker.</p></div>
+      <div class="item-foot"><p class="item-src"><a class="src" href="https://aistudio.google.com/docs/changelog" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Gemini API changelog</span><span class="src-arrow" aria-hidden="true">↗</span></a></p><details class="more"><summary><span class="more-label">Details</span><span class="more-hint">What · Where · Next</span></summary><div class="more-body"><p class="item-gloss">Google's midrange Gemini model for high-volume and agentic work.</p><dl class="facts"><div class="fact"><dt>What</dt><dd>Gemini Helium went GA Dec 18 with 1M context and five thinking levels.</dd></div><div class="fact"><dt>Where</dt><dd>Google · Gemini API, app, Copilot</dd></div><div class="fact"><dt>Next</dt><dd>No further milestone announced by Google.</dd></div></dl></div></details></div>
+    </article>
+    <article class="item item--hot tone s-live" id="h04">
+      <div class="item-meta"><span class="due due--text tone s-live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="due-u">Since Dec 18</span></span><span class="status tone s-live">Live</span></div>
+      <h3 class="item-title">ChatGPT Voice runs on GPT-Live-1.2 with live video</h3>
+      <div class="action"><span class="action-l">Impact</span><p class="action-b">No change since Dec 22; default voice on paid plans, audio-only on Free and Go.</p></div>
+      <div class="item-foot"><p class="item-src"><a class="src" href="https://openai.com/index/introducing-gpt-live-1-2/" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">OpenAI</span><span class="src-arrow" aria-hidden="true">↗</span></a></p><details class="more"><summary><span class="more-label">Details</span><span class="more-hint">What · Where · Next</span></summary><div class="more-body"><p class="item-gloss">OpenAI's voice model for ChatGPT, Codex and the API.</p><dl class="facts"><div class="fact"><dt>What</dt><dd>GPT-Live-1.2 launched Dec 18 with camera and screen sharing on iOS and Android.</dd></div><div class="fact"><dt>Where</dt><dd>OpenAI · ChatGPT apps, API</dd></div><div class="fact"><dt>Next</dt><dd>No further milestone announced by OpenAI.</dd></div></dl></div></details></div>
+    </article>
+    <article class="item item--hot tone s-live" id="h05">
+      <div class="item-meta"><span class="due due--text tone s-live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="due-u">Since Dec 16</span></span><span class="status tone s-live">Live</span></div>
+      <h3 class="item-title">Google's Gemini Live 1 real-time model is generally available</h3>
+      <div class="action"><span class="action-l">Impact</span><p class="action-b">No change since Dec 22; available for real-time audio and video apps.</p></div>
+      <div class="item-foot"><p class="item-src"><a class="src" href="https://aistudio.google.com/docs/changelog" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Gemini API changelog</span><span class="src-arrow" aria-hidden="true">↗</span></a></p><details class="more"><summary><span class="more-label">Details</span><span class="more-hint">What · Where · Next</span></summary><div class="more-body"><p class="item-gloss">Gemini API model for live voice and video conversations.</p><dl class="facts"><div class="fact"><dt>What</dt><dd>Gemini Live 1 went GA Dec 16 through the Live Interactions API.</dd></div><div class="fact"><dt>Where</dt><dd>Google · Gemini API</dd></div><div class="fact"><dt>Next</dt><dd>No further milestone announced by Google.</dd></div></dl></div></details></div>
+    </article>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p>Generated 2026-12-23T05:30:00Z · Daily Briefs · AI tools</p>
+      <div class="legend"><span class="chip tone cat-1">Model</span><span class="chip tone cat-2">Coding agent</span><span class="chip tone cat-3">MCP</span><span class="chip tone cat-4">PM tool</span><span class="chip tone cat-5">Writing</span><span class="chip tone cat-6">Research</span><span class="chip tone cat-7">Pricing</span><span class="chip tone cat-8">Security</span><span class="chip tone cat-9">Browser agent</span><span class="chip tone cat-10">Benchmark</span></div>
+    </footer>
+  </main>
+  <script>(function () {
+  var closed = [];
+  addEventListener("beforeprint", function () {
+    closed = Array.prototype.filter.call(document.querySelectorAll("details.more"), function (d) { return !d.open; });
+    closed.forEach(function (d) { d.open = true; });
+  });
+  addEventListener("afterprint", function () { closed.forEach(function (d) { d.open = false; }); });
+})();</script>
+</body>
+</html>

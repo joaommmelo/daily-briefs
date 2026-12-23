@@ -1,0 +1,220 @@
+{
+  "date": "2026-12-23",
+  "generatedAt": "2026-12-23T05:06:00Z",
+  "summary": [
+    {
+      "target": "f01",
+      "status": "active",
+      "title": "Exploit code public for Node 26 JSON.parse flaw",
+      "gloss": "Critical V8 bug; 26.15.1 fixes it.",
+      "when": "Dec 22"
+    },
+    {
+      "target": "f02",
+      "status": "active",
+      "title": "Stolen Redis credentials still being tried",
+      "gloss": "Fallout from the December 14 CI breach.",
+      "when": "Dec 22"
+    },
+    {
+      "target": "f03",
+      "status": "imminent",
+      "title": "Exploited Grafana XSS reaches federal patch deadline",
+      "gloss": "A 2025 flaw CISA lists as exploited.",
+      "when": "7 days"
+    },
+    {
+      "target": "n01",
+      "status": "new",
+      "title": "Kibana 8.19.27 and 9.5.8 fix High flaw",
+      "gloss": "Privilege escalation through Fleet package policies.",
+      "when": "New"
+    },
+    {
+      "target": "n02",
+      "status": "new",
+      "title": "axios discloses High proxy hijack flaw",
+      "gloss": "Needs prototype pollution elsewhere; fixed in 1.22.0.",
+      "when": "New"
+    }
+  ],
+  "focus": [
+    {
+      "id": "f01",
+      "status": "active",
+      "deadline": null,
+      "title": "Node.js 26 JSON.parse flaw now has public exploit code",
+      "callout": "Node 26 services are exposed when they parse untrusted JSON; 26.15.1 fixes it, and Node 24 is unaffected.",
+      "what": "Malformed, deeply nested JSON corrupts V8's parser memory, which can crash the process or run code.",
+      "where": "Node.js · V8 JSON.parse",
+      "now": "Public code crashes Node; some claims code execution. No in-the-wild use reported.",
+      "next": "Node.js lists upgrading as the only fix; proxies do not prevent crashes.",
+      "source": {
+        "url": "https://www.sophos.com/en-us/security-advisories/sophos-sa-20261221-nodejs-json-parse",
+        "publisher": "Sophos"
+      }
+    },
+    {
+      "id": "f02",
+      "status": "active",
+      "deadline": null,
+      "title": "Redis says attackers keep trying credentials stolen in CI breach",
+      "callout": "Redis Cloud accounts are exposed when passwords are reused without MFA; self-hosted Redis software remains verified clean.",
+      "what": "Redis restricted access gained with some stolen credentials, and blocked password guessing against Redis Cloud on December 21.",
+      "where": "Redis · Redis Cloud, CI systems",
+      "now": "No customer account access found; packages.redis.io installs still need the new signing key.",
+      "next": "Redis is verifying that stolen credentials and sessions no longer work.",
+      "source": {
+        "url": "https://redis.io/blog/security-incident-redis-development-systems-122026/",
+        "publisher": "Redis"
+      }
+    },
+    {
+      "id": "f03",
+      "status": "imminent",
+      "deadline": "2026-12-30",
+      "title": "CISA-listed Grafana XSS CVE-2025-4123 nears federal patch deadline",
+      "callout": "Grafana is exposed when it predates the May 2025 security releases and a user follows a crafted link.",
+      "what": "An open redirect loads a malicious plugin that runs JavaScript in the user's browser.",
+      "where": "Grafana Labs · Grafana",
+      "now": "No change since Dec 22: fixes run from 10.4.18+security-01 to 12.0.0+security-01.",
+      "next": "US federal agencies must patch by December 30.",
+      "source": {
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-4123",
+        "publisher": "CISA"
+      }
+    }
+  ],
+  "news": [
+    {
+      "id": "n01",
+      "date": "2026-12-22",
+      "chips": [
+        "observability"
+      ],
+      "title": "Kibana 8.19.27 and 9.5.8 fix High Fleet privilege escalation",
+      "gloss": "Fleet is Kibana's manager for Elastic Agents.",
+      "what": "A user with Fleet management rights can escalate privileges and read internal product indices through a crafted package policy.",
+      "whyYou": "The ELK observability stack is exposed on Kibana 8.18.0–8.19.26 and 9.0.0–9.5.7, with no workaround.",
+      "source": {
+        "url": "https://discuss.elastic.co/t/kibana-8-19-27-9-5-8-security-update-esa-2026-p37j-h7hc/392689",
+        "publisher": "Elastic"
+      }
+    },
+    {
+      "id": "n02",
+      "date": "2026-12-21",
+      "chips": [
+        "node"
+      ],
+      "title": "axios discloses High flaw that reroutes requests through attacker proxies",
+      "gloss": "CVE-2026-144328 in the Node.js HTTP adapter.",
+      "what": "If another bug pollutes `Object.prototype`, axios picks up an attacker's proxy; 1.22.0 and 0.36.0 fix it.",
+      "whyYou": "Express backends calling internal services over plain HTTP with axios could leak Authorization headers and request bodies.",
+      "source": {
+        "url": "https://github.com/axios/axios/security/advisories/GHSA-vwp8-gcp6-rrjw",
+        "publisher": "axios on GitHub"
+      }
+    },
+    {
+      "id": "n03",
+      "date": "2026-12-17",
+      "chips": [
+        "breach"
+      ],
+      "title": "Booking.com warns ID-verification vendor breach may expose customer documents",
+      "gloss": "Third-party identity checks, not Booking.com's own systems.",
+      "what": "An intruder may have accessed identity document data held by the vendor; Booking.com has not named it.",
+      "whyYou": "Developer onboarding relies on the same kind of KYC vendor, which holds identity documents outside the platform's control.",
+      "source": {
+        "url": "https://bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data",
+        "publisher": "BleepingComputer"
+      }
+    }
+  ],
+  "hot": [
+    {
+      "id": "h01",
+      "status": "live",
+      "deadline": null,
+      "when": "Fixed Dec 9",
+      "title": "Node.js 24.24.0 and 26.15.0 fix four High CVEs",
+      "gloss": "December 9 security releases for every supported Node line.",
+      "what": "The worst is an unauthenticated HTTP/2 use-after-free that crashes servers with default settings.",
+      "where": "Node.js · 22, 24, 26 lines",
+      "impact": "No change since Dec 22: no exploitation reported; fixes also ship in 26.15.1.",
+      "next": "End-of-life lines such as Node 20 stay affected.",
+      "source": {
+        "url": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
+        "publisher": "Node.js"
+      }
+    }
+  ],
+  "upcoming": [
+    {
+      "deadline": "2026-12-28",
+      "title": "HCP Terraform's extended audit-log retention ends; normal 14 days resume",
+      "source": {
+        "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844",
+        "publisher": "HashiCorp"
+      }
+    }
+  ],
+  "ongoing": [
+    {
+      "status": "active",
+      "title": "Fork pull-request attack: gemini-cli and genesis-world workflows still exploitable",
+      "lastMoved": "2026-12-20",
+      "source": {
+        "url": "https://www.stepsecurity.io/blog/massimotest2028-pull-request-ci-attack",
+        "publisher": "StepSecurity"
+      }
+    },
+    {
+      "status": "launching",
+      "title": "npm ends bypass-2FA token publishing on Feb 28, 2027",
+      "lastMoved": "2026-12-14",
+      "source": {
+        "url": "https://blog.github.com/changelog/2026-12-14-npm-ending-bypass-2fa-direct-publishing-feb-28-2027-whats-next-ga/",
+        "publisher": "GitHub Changelog"
+      }
+    },
+    {
+      "status": "active",
+      "title": "APEXX breach: Ryanair halts APEXX payments until full resolution",
+      "lastMoved": "2026-12-12",
+      "source": {
+        "url": "https://aljazeera.com/news/2026/12/12/ryanair-confirms-data-breach-affecting-500000-customers",
+        "publisher": "Al Jazeera"
+      }
+    },
+    {
+      "status": "launching",
+      "title": "Chrome distrusts public P-256 CA chains from March 15, 2027",
+      "lastMoved": "2026-12-11",
+      "source": {
+        "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
+        "publisher": "Google"
+      }
+    },
+    {
+      "status": "launching",
+      "title": "PostgreSQL minor releases go bimonthly from Feb 11, 2027",
+      "lastMoved": "2026-12-11",
+      "source": {
+        "url": "https://www.postgresql.org/developer/roadmap/",
+        "publisher": "PostgreSQL"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "Anthropic and OpenAI cryptography findings: algorithm still undisclosed",
+      "lastMoved": "2026-12-05",
+      "source": {
+        "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+        "publisher": "Anthropic"
+      }
+    }
+  ],
+  "watch": []
+}

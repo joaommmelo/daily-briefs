@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-23",
+  "generatedAt": "2026-12-23T05:02:35Z",
+  "summary": [
+    {"target": "f01", "status": "imminent", "title": "Criteo vote decides if AppLovin's bid proceeds", "gloss": "Shareholders vote on the US move the offer needs", "when": "6 days"},
+    {"target": "n01", "status": "new", "title": "Roblox publishes five standalone mobile games", "gloss": "Roblox games released as their own store apps"}
+  ],
+  "focus": [
+    {"id": "f01", "status": "imminent", "deadline": "2026-12-29",
+      "title": "Criteo holders vote Dec 29 on move AppLovin's bid needs",
+      "callout": "A yes on Dec 29 brings AppLovin, whose MAX mediation Connect's studio customers monetize through, closer to owning Criteo.",
+      "what": "Criteo shareholders vote on moving the company to the US, a condition of accepting AppLovin's $1.5bn cash offer.",
+      "where": "Criteo · Luxembourg shareholder meeting",
+      "now": "No change since Dec 22: approval needs half the capital present and two-thirds of votes.",
+      "next": "Approval completes the move Jan 1; rejection costs Criteo $30M.",
+      "source": {"url": "https://www.sec.gov/Archives/edgar/data/0001576427/000162828026070665/criteosa-defm14a.htm", "publisher": "Criteo"}}
+  ],
+  "news": [
+    {"id": "n01", "date": "2026-12-22", "chips": ["android-store"],
+      "title": "Roblox quietly publishes five standalone games on Google Play",
+      "gloss": "Games built on Roblox, released as separate store apps",
+      "what": "All five carry Roblox's own publisher label; only Nemesis is also on Apple's App Store, selling items in Robux.",
+      "whyYou": "Roblox-built games now exist as separate apps, the format the Developer Console takes, but only Roblox publishes them.",
+      "source": {"url": "https://mobilegamer.biz/roblox-has-quietly-published-five-standalone-mobile-games/", "publisher": "Mobilegamer.biz"}}
+  ],
+  "hot": [],
+  "upcoming": [
+    {"deadline": "2027-02-15", "title": "Apple's last day to seek delaying Australia's March iOS opening",
+      "source": {"url": "https://9to5mac.com/2026/10/21/apple-must-open-iphone-to-alternative-app-stores-in-australia-after-epic-games-ruling/", "publisher": "9to5Mac"}}
+  ],
+  "ongoing": [
+    {"status": "active", "title": "Google's Registered App Stores program live; no store activation announced", "lastMoved": "2026-12-01",
+      "source": {"url": "https://developer.android.com/registered-app-stores/overview", "publisher": "Android Developers"}},
+    {"status": "pending", "title": "NC's $126M purchase of 70% of Scrambly closes in January", "lastMoved": "2026-12-17",
+      "source": {"url": "https://www.pocketgamer.biz/nc-to-acquire-scrambly-for-126m-to-expand-mobile-casual-business/", "publisher": "PocketGamer.biz"}},
+    {"status": "pending", "title": "Reported, not confirmed: EA's buyers in Unity talks, nothing signed", "lastMoved": "2026-11-05",
+      "source": {"url": "https://www.pocketgamer.biz/silver-lake-and-pif-explore-25bn-deal-to-acquire-unity/", "publisher": "PocketGamer.biz"}},
+    {"status": "active", "title": "Netflix's no-install Android mini-games test runs for US members", "lastMoved": "2026-12-18",
+      "source": {"url": "https://www.pocketgamer.biz/netflix-tests-instantly-playable-mini-games-on-android/", "publisher": "PocketGamer.biz"}},
+    {"status": "active", "title": "Roblox mobile pre-roll ads rolling out; VideoAmp to measure reach", "lastMoved": "2026-12-17",
+      "source": {"url": "https://www.pocketgamer.biz/roblox-partners-with-videoamp-to-measure-reach-of-video-ads/", "publisher": "PocketGamer.biz"}}
+  ],
+  "watch": []
+}
