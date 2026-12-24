@@ -1,0 +1,238 @@
+{
+  "date": "2026-12-24",
+  "generatedAt": "2026-12-24T05:03:28Z",
+  "summary": [
+    {
+      "target": "f01",
+      "status": "imminent",
+      "title": "Apple sets California age checks for January 1",
+      "gloss": "Parents confirm ages on new under-18 Apple Accounts",
+      "when": "8 days"
+    },
+    {
+      "target": "f02",
+      "status": "imminent",
+      "title": "Google opens external payments in Korea",
+      "gloss": "Outside payment links on Play, under a regulator's order",
+      "when": "7 days"
+    },
+    {
+      "target": "h01",
+      "status": "imminent",
+      "title": "Apple pauses its Alabama age-check rollout",
+      "gloss": "State app-store age-verification law, still missing its rules",
+      "when": "8 days"
+    },
+    {
+      "target": "h02",
+      "status": "pending",
+      "title": "Lula must decide Brazil's digital markets bill",
+      "gloss": "New Cade powers over dominant digital platforms",
+      "when": "Jan 11"
+    },
+    {
+      "target": "h03",
+      "status": "pending",
+      "title": "Apple rejects Epic's withheld-documents claim",
+      "gloss": "Evidence fight behind Apple's US external-link commission"
+    }
+  ],
+  "focus": [
+    {
+      "id": "f01",
+      "status": "imminent",
+      "deadline": "2027-01-01",
+      "title": "Apple sets California age checks for new accounts January 1",
+      "callout": "From January 1, iOS apps in the Developer Console that request age categories receive them automatically for new California accounts.",
+      "what": "Apple will require a parent or guardian to confirm the age of every new under-18 Apple Account in California.",
+      "where": "Apple · Declared Age Range API",
+      "now": "Apple published the California requirements on December 23; the API needs iOS 27.3 or later.",
+      "next": "California's age-signal law takes effect January 1.",
+      "source": {
+        "url": "https://developer.apple.com/support/age-assurance/",
+        "publisher": "Apple Developer"
+      }
+    },
+    {
+      "id": "f02",
+      "status": "imminent",
+      "deadline": "2026-12-31",
+      "title": "Google allows external payment links on Korean Play December 31",
+      "callout": "From December 31, Connect customers' billing path on Korean Google Play can send buyers to external payment links.",
+      "what": "Google will open Play to external payments in Korea, with a new fee structure and simpler third-party checkout.",
+      "where": "Google Play · Korean app billing",
+      "now": "Compliance plans were due December 23; no report yet confirms that Apple filed one.",
+      "next": "Apple and Google must finish corrective measures by February 23, 2027.",
+      "source": {
+        "url": "https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=01577686645680488",
+        "publisher": "Edaily"
+      }
+    }
+  ],
+  "news": [],
+  "hot": [
+    {
+      "id": "h01",
+      "status": "imminent",
+      "deadline": "2027-01-01",
+      "when": "Jan 1 · 8d",
+      "title": "Apple pauses Alabama age-verification rollout as state rules stay pending",
+      "gloss": "Alabama's law making app stores verify users' ages",
+      "what": "Apple paused its Alabama compliance tools because the state's unfinished rules may change what the law requires.",
+      "where": "Apple · Alabama App Store",
+      "now": "The law still takes effect January 1; Google Play is also waiting for the rules.",
+      "next": "Google expects Alabama's attorney general to adopt rules in mid-2027.",
+      "source": {
+        "url": "https://developer.apple.com/support/age-assurance/",
+        "publisher": "Apple Developer"
+      }
+    },
+    {
+      "id": "h02",
+      "status": "pending",
+      "deadline": "2027-01-11",
+      "when": "Jan 11 · 18d",
+      "title": "Brazil's digital markets bill awaits Lula's decision by January 11",
+      "gloss": "Gives antitrust authority Cade power to regulate dominant digital platforms",
+      "what": "The Senate sent the approved bill to the president on December 18, starting the constitutional deadline.",
+      "where": "Brazil · Cade, dominant platforms",
+      "now": "The Senate's page now shows the deadline; no signature or veto is recorded.",
+      "next": "Lula signs or vetoes the bill by January 11.",
+      "source": {
+        "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/176925",
+        "publisher": "Senado Federal"
+      }
+    },
+    {
+      "id": "h03",
+      "status": "pending",
+      "deadline": null,
+      "when": "Filed Dec 22",
+      "title": "Apple rejects Epic's claim it withheld App Store documents",
+      "gloss": "Evidence dispute in the US case over external-link commissions",
+      "what": "Apple told the court that Epic's sample review proves no improper withholding and asked for a neutral document referee.",
+      "where": "Epic v. Apple · US court",
+      "now": "Apple says producing everything Epic wants would delay the ruling on external-link commissions.",
+      "next": "The judge rules on Epic's motion for the remaining documents.",
+      "source": {
+        "url": "https://9to5mac.com/2026/12/23/apple-says-epics-document-review-fails-to-prove-it-withheld-key-records/",
+        "publisher": "9to5Mac"
+      }
+    }
+  ],
+  "upcoming": [
+    {
+      "deadline": "2026-12-31",
+      "title": "EU member states should each offer the age-verification app",
+      "source": {
+        "url": "https://digital-strategy.ec.europa.eu/en/news/commission-urges-member-states-rollout-eu-age-verification-app",
+        "publisher": "European Commission"
+      }
+    },
+    {
+      "deadline": "2027-01-01",
+      "title": "Apple applies California sales tax to dating and SaaS apps",
+      "source": {
+        "url": "https://developer.apple.com/news/?id=4o5ie73a",
+        "publisher": "Apple Developer"
+      }
+    },
+    {
+      "deadline": "2027-01-08",
+      "title": "Alabama closes comments on app-store age-verification rules",
+      "source": {
+        "url": "https://www.fox10tv.com/2026/11/19/alabama-ag-asks-input-app-store-age-verification-rules-amid-lawsuit/",
+        "publisher": "Fox10 News"
+      }
+    },
+    {
+      "deadline": "2027-01-11",
+      "title": "Supreme Court hears Apple's Epic contempt appeal; US also argues",
+      "source": {
+        "url": "https://www.supremecourt.gov/docket/docketfiles/html/public/25-1311.html",
+        "publisher": "Supreme Court of the United States"
+      }
+    },
+    {
+      "deadline": "2027-01-12",
+      "title": "Every iOS app must complete Apple's new age-rating declarations",
+      "source": {
+        "url": "https://developer.apple.com/news/?id=yxkh08us",
+        "publisher": "Apple Developer"
+      }
+    },
+    {
+      "deadline": "2027-01-27",
+      "title": "Google Play enforces contacts, location and subscription-disclosure policies",
+      "source": {
+        "url": "https://developer.android.com/distribute/play-policies",
+        "publisher": "Android Developers"
+      }
+    },
+    {
+      "deadline": "2027-02-15",
+      "title": "Google Play enforces memory and DEX optimization limits on apps",
+      "source": {
+        "url": "https://developer.android.com/distribute/play-policies",
+        "publisher": "Android Developers"
+      }
+    }
+  ],
+  "ongoing": [
+    {
+      "status": "launching",
+      "title": "Android developer verification goes global January 2027 across seven stores",
+      "lastMoved": "2026-11-19",
+      "source": {
+        "url": "https://developer.android.com/blog/posts/android-developer-verification-2027",
+        "publisher": "Android Developers Blog"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Registered App Stores live outside US; US follows court remedy",
+      "lastMoved": "2026-12-01",
+      "source": {
+        "url": "https://developer.android.com/registered-app-stores/overview",
+        "publisher": "Android Developers"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "Apple's Australian stay bid heard; ruling reserved until January",
+      "lastMoved": "2026-12-16",
+      "source": {
+        "url": "https://www.mlex.com/mlex/antitrust/articles/2567694",
+        "publisher": "MLex"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "JFTC presses Apple, Google after first-year report; no findings",
+      "lastMoved": "2026-12-18",
+      "source": {
+        "url": "https://www.mlex.com/mlex/antitrust/articles/2568996",
+        "publisher": "MLex"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "CMA's Apple NFC and steering requirements: consulted on, none imposed",
+      "lastMoved": "2026-12-02",
+      "source": {
+        "url": "https://www.gov.uk/cma-cases/apples-mobile-platform",
+        "publisher": "GOV.UK"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "India Supreme Court reserves verdict on developers suing Google",
+      "lastMoved": "2026-12-04",
+      "source": {
+        "url": "https://www.medianama.com/2026/12/223-supreme-court-google-play-billing-policy/",
+        "publisher": "MediaNama"
+      }
+    }
+  ],
+  "watch": []
+}
