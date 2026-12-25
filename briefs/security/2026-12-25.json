@@ -1,0 +1,213 @@
+{
+  "date": "2026-12-25",
+  "generatedAt": "2026-12-25T05:12:00Z",
+  "summary": [
+    {
+      "target": "n01",
+      "status": "new",
+      "title": "Adoptium bot accounts leak Java build secrets",
+      "gloss": "Adoptium builds the Temurin Java distribution.",
+      "when": "New"
+    },
+    {
+      "target": "n02",
+      "status": "new",
+      "title": "axios 1.21.0 fixes High crash flaw",
+      "gloss": "Only fetch-adapter requests with abort signals are exposed.",
+      "when": "New"
+    },
+    {
+      "target": "h01",
+      "status": "active",
+      "title": "Grafana Critical SQL Expressions flaw: no reported attacks",
+      "gloss": "Viewer access can be enough to run code."
+    },
+    {
+      "target": "h02",
+      "status": "active",
+      "title": "Node 26 JSON.parse flaw: still no reported attacks",
+      "gloss": "Critical V8 bug; 26.15.1 fixes it."
+    },
+    {
+      "target": "h04",
+      "status": "live",
+      "title": "genesis-world closes its fork pull-request bypass",
+      "gloss": "Second of two workflows open after the CI attack."
+    }
+  ],
+  "focus": [],
+  "news": [
+    {
+      "id": "n01",
+      "date": "2026-12-24",
+      "chips": [
+        "ci-cd",
+        "supply-chain"
+      ],
+      "title": "Hijacked Adoptium bot accounts expose Temurin release secrets in CI",
+      "gloss": "Adoptium builds Eclipse Temurin, a widely used free Java distribution.",
+      "what": "Workflows pushed to new branches printed Docker Hub credentials in public logs; no Temurin binary is confirmed modified.",
+      "whyYou": "GitHub Actions secrets readable from any branch leak the same way: one hijacked account, no review needed.",
+      "source": {
+        "url": "https://www.stepsecurity.io/blog/adoptium-ci-compromise-bot-accounts-release-secrets-azure-temurin",
+        "publisher": "StepSecurity"
+      }
+    },
+    {
+      "id": "n02",
+      "date": "2026-12-22",
+      "chips": [
+        "node"
+      ],
+      "title": "axios 1.21.0 fixes High flaw that can crash Node",
+      "gloss": "A prototype-pollution weakness in axios's abort-signal cleanup.",
+      "what": "If another bug pollutes `Object.prototype.unsubscribe`, fetch-adapter requests with an abort signal can throw an uncaught error.",
+      "whyYou": "Express backends calling axios through its default HTTP adapter are not affected; those using `fetch` are.",
+      "source": {
+        "url": "https://github.com/advisories/GHSA-6746-99mh-37fc",
+        "publisher": "GitHub Advisory Database"
+      }
+    }
+  ],
+  "hot": [
+    {
+      "id": "h01",
+      "status": "active",
+      "deadline": null,
+      "when": "Fixed Dec 22",
+      "title": "Grafana fixes Critical code execution flaw in SQL Expressions",
+      "gloss": "Memory corruption reachable with Viewer access.",
+      "what": "A crafted recursive SQL query can crash Grafana or possibly run code (CVE-2026-142621, CVSS 9.2).",
+      "where": "Grafana Labs · Grafana server",
+      "impact": "No change since Dec 24: 13.1.13 and 13.4.1 fix it; no exploitation reported.",
+      "next": "No date set; disabling `sqlExpressions` blocks the flaw on unpatched servers.",
+      "source": {
+        "url": "https://grafana.com/security/security-advisories/cve-2026-142621/",
+        "publisher": "Grafana Labs"
+      }
+    },
+    {
+      "id": "h02",
+      "status": "active",
+      "deadline": null,
+      "when": "Fixed Dec 17",
+      "title": "Node.js 26 JSON.parse flaw has public exploit code",
+      "gloss": "Critical memory corruption in V8's JSON parser.",
+      "what": "Malformed JSON can crash Node 26 or run code; Node 24 is unaffected.",
+      "where": "Node.js · V8 JSON.parse",
+      "impact": "No change since Dec 24: 26.15.1 fixes it; no in-the-wild use reported.",
+      "next": "Upgrading remains the only fix Node.js lists.",
+      "source": {
+        "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
+        "publisher": "Node.js"
+      }
+    },
+    {
+      "id": "h03",
+      "status": "active",
+      "deadline": null,
+      "when": "Updated Dec 22",
+      "title": "Redis says attackers keep trying credentials stolen in CI breach",
+      "gloss": "Fallout from the December 14 breach of Redis's build systems.",
+      "what": "Attackers stole CI credentials and backups of 26 entry-level databases; no Redis software was modified.",
+      "where": "Redis · Redis Cloud, CI systems",
+      "impact": "No change since Dec 24: no customer account access found; `packages.redis.io` needs the new key.",
+      "next": "Redis resumes releases as each rebuilt pipeline returns.",
+      "source": {
+        "url": "https://redis.io/blog/security-incident-redis-development-systems-122026/",
+        "publisher": "Redis"
+      }
+    },
+    {
+      "id": "h04",
+      "status": "live",
+      "deadline": null,
+      "when": "Merged Dec 21",
+      "title": "genesis-world closes fork pull-request bypass, following gemini-cli",
+      "gloss": "One account's pull requests ran code in eleven projects.",
+      "what": "A fork pull request had broken the approval workflow, which let privileged tests start without a maintainer.",
+      "where": "Genesis · genesis-world GitHub Actions",
+      "impact": "Privileged tests now start only after a secret-free job confirms the approval check ran.",
+      "next": "Genesis has not said whether the exposed access token was rotated.",
+      "source": {
+        "url": "https://github.com/Genesis-Embodied-AI/genesis-world/pull/4183",
+        "publisher": "genesis-world on GitHub"
+      }
+    }
+  ],
+  "upcoming": [
+    {
+      "deadline": "2026-12-28",
+      "title": "HCP Terraform's extended audit-log retention ends; normal 14 days resume",
+      "source": {
+        "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844",
+        "publisher": "HashiCorp"
+      }
+    },
+    {
+      "deadline": "2026-12-30",
+      "title": "US federal agencies must patch exploited Grafana XSS CVE-2025-4123",
+      "source": {
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-4123",
+        "publisher": "CISA"
+      }
+    }
+  ],
+  "ongoing": [
+    {
+      "status": "launching",
+      "title": "npm ends bypass-2FA token publishing on Feb 28, 2027",
+      "lastMoved": "2026-12-14",
+      "source": {
+        "url": "https://blog.github.com/changelog/2026-12-14-npm-ending-bypass-2fa-direct-publishing-feb-28-2027-whats-next-ga/",
+        "publisher": "GitHub Changelog"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "AU10TIX KYC breach: victim total undisclosed, proposed class action filed",
+      "lastMoved": "2026-12-18",
+      "source": {
+        "url": "https://www.biometricupdate.com/202612/au10tix-breach-exposes-the-risks-of-concentrated-identity-data",
+        "publisher": "Biometric Update"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "Booking.com ID-check breach: vendor still unnamed, no customer count given",
+      "lastMoved": "2026-12-17",
+      "source": {
+        "url": "https://bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data",
+        "publisher": "BleepingComputer"
+      }
+    },
+    {
+      "status": "active",
+      "title": "APEXX breach: Ryanair halts APEXX payments until full resolution",
+      "lastMoved": "2026-12-12",
+      "source": {
+        "url": "https://aljazeera.com/news/2026/12/12/ryanair-confirms-data-breach-affecting-500000-customers",
+        "publisher": "Al Jazeera"
+      }
+    },
+    {
+      "status": "launching",
+      "title": "Chrome distrusts public P-256 CA chains from March 15, 2027",
+      "lastMoved": "2026-12-11",
+      "source": {
+        "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
+        "publisher": "Google"
+      }
+    },
+    {
+      "status": "launching",
+      "title": "PostgreSQL minor releases go bimonthly from Feb 11, 2027",
+      "lastMoved": "2026-12-11",
+      "source": {
+        "url": "https://www.postgresql.org/developer/roadmap/",
+        "publisher": "PostgreSQL"
+      }
+    }
+  ],
+  "watch": []
+}
