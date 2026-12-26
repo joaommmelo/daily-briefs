@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-26",
+  "generatedAt": "2026-12-26T05:02:01Z",
+  "summary": [
+    {
+      "target": "f01",
+      "status": "imminent",
+      "title": "Criteo vote decides if AppLovin's bid proceeds",
+      "gloss": "Shareholders vote on the US move the offer needs",
+      "when": "3 days"
+    }
+  ],
+  "focus": [
+    {
+      "id": "f01",
+      "status": "imminent",
+      "deadline": "2026-12-29",
+      "title": "Criteo holders vote Dec 29 on move AppLovin's bid needs",
+      "callout": "A yes on Dec 29 brings AppLovin, whose MAX mediation Connect's studio customers monetize through, closer to owning Criteo.",
+      "what": "Criteo shareholders vote on moving the company from Luxembourg to Delaware, a condition of accepting AppLovin's $1.5bn cash offer.",
+      "where": "Criteo · Luxembourg shareholder meeting",
+      "now": "No change since Dec 25: the offer also awaits Criteo's French works council.",
+      "next": "Approval takes effect Jan 1; rejection could cost Criteo $30M.",
+      "source": {
+        "url": "https://en.paperjam.lu/article/applovin-has-set-its-sights-on-criteo-which-must-first-leave-luxembourg",
+        "publisher": "Paperjam"
+      }
+    }
+  ],
+  "news": [],
+  "hot": [],
+  "upcoming": [
+    {
+      "deadline": "2027-02-15",
+      "title": "Apple's last day to seek delaying Australia's March iOS opening",
+      "source": {
+        "url": "https://9to5mac.com/2026/10/21/apple-must-open-iphone-to-alternative-app-stores-in-australia-after-epic-games-ruling/",
+        "publisher": "9to5Mac"
+      }
+    }
+  ],
+  "ongoing": [
+    {
+      "status": "active",
+      "title": "Google's Registered App Stores program live; no store activation announced",
+      "lastMoved": "2026-12-01",
+      "source": {
+        "url": "https://developer.android.com/registered-app-stores/overview",
+        "publisher": "Android Developers"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "NC's $126M purchase of 70% of Scrambly closes in January",
+      "lastMoved": "2026-12-17",
+      "source": {
+        "url": "https://www.pocketgamer.biz/nc-to-acquire-scrambly-for-126m-to-expand-mobile-casual-business/",
+        "publisher": "PocketGamer.biz"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "Reported, not confirmed: EA's buyers in Unity talks, nothing signed",
+      "lastMoved": "2026-11-05",
+      "source": {
+        "url": "https://www.pocketgamer.biz/silver-lake-and-pif-explore-25bn-deal-to-acquire-unity/",
+        "publisher": "PocketGamer.biz"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Five standalone Roblox games on Google Play; no formal announcement",
+      "lastMoved": "2026-12-22",
+      "source": {
+        "url": "https://mobilegamer.biz/roblox-has-quietly-published-five-standalone-mobile-games/",
+        "publisher": "Mobilegamer.biz"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Netflix's no-install Android mini-games test runs for US members",
+      "lastMoved": "2026-12-18",
+      "source": {
+        "url": "https://www.pocketgamer.biz/netflix-tests-instantly-playable-mini-games-on-android/",
+        "publisher": "PocketGamer.biz"
+      }
+    },
+    {
+      "status": "active",
+      "title": "VideoAmp to measure Roblox video-ad reach; no start date given",
+      "lastMoved": "2026-12-17",
+      "source": {
+        "url": "https://www.pocketgamer.biz/roblox-partners-with-videoamp-to-measure-reach-of-video-ads/",
+        "publisher": "PocketGamer.biz"
+      }
+    }
+  ],
+  "watch": []
+}
