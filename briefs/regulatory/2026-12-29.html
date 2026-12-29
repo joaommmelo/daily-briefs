@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Daily Briefs — Regulatory · 2026-12-29</title>
+  <meta name="theme-color" media="(prefers-color-scheme: light)" data-scheme="light" data-light="#ffffff" data-dark="#14163a" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" data-scheme="dark" data-light="#ffffff" data-dark="#14163a" content="#14163a">
+  <script>/* Inlined into the <head> of every shell and brief page, before any stylesheet,
+   so the stored theme is on <html> before first paint. "system" is the absence
+   of a stored choice: CSS then follows prefers-color-scheme on its own. */
+(function () {
+  var KEY = "brief:theme";
+  var root = document.documentElement;
+
+  function read() {
+    try {
+      var stored = localStorage.getItem(KEY);
+      return stored === "light" || stored === "dark" ? stored : "system";
+    } catch (err) {
+      return "system";
+    }
+  }
+
+  function apply(mode) {
+    var forced = mode === "light" || mode === "dark";
+    if (forced) root.setAttribute("data-theme", mode);
+    else root.removeAttribute("data-theme");
+    var metas = document.querySelectorAll('meta[name="theme-color"]');
+    for (var i = 0; i < metas.length; i++) {
+      var meta = metas[i];
+      meta.setAttribute("content", meta.getAttribute("data-" + (forced ? mode : meta.getAttribute("data-scheme"))));
+    }
+  }
+
+  function save(mode) {
+    try {
+      if (mode === "system") localStorage.removeItem(KEY);
+      else localStorage.setItem(KEY, mode);
+    } catch (err) { /* storage blocked: the choice lasts for this page only */ }
+    apply(mode);
+  }
+
+  apply(read());
+  window.briefTheme = { read: read, apply: apply, save: save };
+  // another tab or the shell changed it: follow along
+  window.addEventListener("storage", function (event) {
+    if (event.key === KEY || event.key === null) apply(read());
+  });
+})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/brief.css">
+</head>
+<body class="brief">
+  <header class="masthead">
+    <div class="mast-inner">
+      <div class="mast-text">
+        <p class="mast-kicker"><span class="pulse" aria-hidden="true"></span>Daily Briefs · Regulatory</p>
+        <h1 class="mast-title">What you need to know <em class="accent">today</em>.</h1>
+      </div>
+      <p class="mast-date"><time datetime="2026-12-29"><span class="md-day">29</span><span class="md-rest"><span>Dec 2026</span><span>Tuesday</span></span></time></p>
+    </div>
+  </header>
+
+  <main class="column">
+    <section class="tldr" id="summary" aria-labelledby="summary-h">
+      <h2 class="tldr-h" id="summary-h"><span class="pulse" aria-hidden="true"></span>Today in 30 seconds</h2>
+      <ol class="tl-list">
+      <li class="tl-line">
+        <div class="tl-meta"><span class="status tone s-imminent">Imminent</span><span class="tl-when">2 days</span></div>
+        <div class="tl-main">
+          <a class="tl-title" href="#f01">Google opens external payments in three more countries</a>
+          <p class="tl-gloss">Korea, Turkey and South Africa; standard fee is 20%</p>
+          <span class="sum-links"><a class="jump" href="#f01">↓ Full item</a><a class="src" href="https://support.google.com/googleplay/android-developer/answer/16954621?hl=en" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Google Play Console Help</span><span class="src-arrow" aria-hidden="true">↗</span></a></span>
+        </div>
+      </li>
+      <li class="tl-line">
+        <div class="tl-meta"><span class="status tone s-imminent">Imminent</span><span class="tl-when">3 days</span></div>
+        <div class="tl-main">
+          <a class="tl-title" href="#f02">Apple starts California age checks January 1</a>
+          <p class="tl-gloss">Parents confirm ages on new under-18 Apple Accounts</p>
+          <span class="sum-links"><a class="jump" href="#f02">↓ Full item</a><a class="src" href="https://developer.apple.com/support/age-assurance/" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Apple Developer</span><span class="src-arrow" aria-hidden="true">↗</span></a></span>
+        </div>
+      </li>
+      <li class="tl-line">
+        <div class="tl-meta"><span class="status tone s-active">Active</span><span class="tl-when">Feb 23</span></div>
+        <div class="tl-main">
+          <a class="tl-title" href="#f03">Apple, Google file Korea payment plans</a>
+          <p class="tl-gloss">Regulator's order against forced in-app payments</p>
+          <span class="sum-links"><a class="jump" href="#f03">↓ Full item</a><a class="src" href="https://news.mtn.co.kr/article/2026122809335458676" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">MTN</span><span class="src-arrow" aria-hidden="true">↗</span></a></span>
+        </div>
+      </li>
+      <li class="tl-line">
+        <div class="tl-meta"><span class="status tone s-pending">Pending</span><span class="tl-when">Feb 15</span></div>
+        <div class="tl-main">
+          <a class="tl-title" href="#h01">Apple's window to delay Australia's app-store opening</a>
+          <p class="tl-gloss">Court order allowing rival iPhone stores from March 1</p>
+          <span class="sum-links"><a class="jump" href="#h01">↓ Full item</a><a class="src" href="https://9to5mac.com/2026/10/21/apple-must-open-iphone-to-alternative-app-stores-in-australia-after-epic-games-ruling/" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">9to5Mac</span><span class="src-arrow" aria-hidden="true">↗</span></a></span>
+        </div>
+      </li>
+      </ol><div class="tl-rows">
+        <h3 class="tl-rows-h">Coming up<span class="tl-rows-tail">No change since Mon 28 Dec</span></h3>
+        <ul>
+        <li class="tl-row">
+          <div class="tl-row-meta"><span class="due tone s-imminent"><b class="due-n">2</b><span class="due-u">days left</span><span class="due-date">Thu 31 Dec</span></span></div>
+          <div class="tl-row-main"><p class="tl-row-title">EU member states should each offer the age-verification app</p><a class="src" href="https://digital-strategy.ec.europa.eu/en/news/commission-urges-member-states-rollout-eu-age-verification-app" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">European Commission</span><span class="src-arrow" aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="tl-row">
+          <div class="tl-row-meta"><span class="due tone s-imminent"><b class="due-n">3</b><span class="due-u">days left</span><span class="due-date">Fri 1 Jan</span></span></div>
+          <div class="tl-row-main"><p class="tl-row-title">California's Digital Age Assurance Act takes effect</p><a class="src" href="https://9to5mac.com/2026/12/23/apple-details-age-assurance-requirements-for-california-alabama-rollout-paused/" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">9to5Mac</span><span class="src-arrow" aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="tl-row">
+          <div class="tl-row-meta"><span class="due tone s-imminent"><b class="due-n">3</b><span class="due-u">days left</span><span class="due-date">Fri 1 Jan</span></span></div>
+          <div class="tl-row-main"><p class="tl-row-title">Alabama's app-store age law takes effect; Apple's rollout is paused</p><a class="src" href="https://developer.apple.com/support/age-assurance/" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Apple Developer</span><span class="src-arrow" aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="tl-row">
+          <div class="tl-row-meta"><span class="due tone s-imminent"><b class="due-n">3</b><span class="due-u">days left</span><span class="due-date">Fri 1 Jan</span></span></div>
+          <div class="tl-row-main"><p class="tl-row-title">Apple applies California sales tax to dating and SaaS apps</p><a class="src" href="https://developer.apple.com/news/?id=4o5ie73a" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Apple Developer</span><span class="src-arrow" aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="tl-row">
+          <div class="tl-row-meta"><span class="due tone s-imminent"><b class="due-n">10</b><span class="due-u">days left</span><span class="due-date">Fri 8 Jan</span></span></div>
+          <div class="tl-row-main"><p class="tl-row-title">Alabama closes comments on app-store age-verification rules</p><a class="src" href="https://www.fox10tv.com/2026/11/19/alabama-ag-asks-input-app-store-age-verification-rules-amid-lawsuit/" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Fox10 News</span><span class="src-arrow" aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="tl-row">
+          <div class="tl-row-meta"><span class="due tone s-imminent"><b class="due-n">13</b><span class="due-u">days left</span><span class="due-date">Mon 11 Jan</span></span></div>
+          <div class="tl-row-main"><p class="tl-row-title">Supreme Court hears Apple's Epic contempt appeal; US also argues</p><a class="src" href="https://www.supremecourt.gov/docket/docketfiles/html/public/25-1311.html" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Supreme Court of the United States</span><span class="src-arrow" aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="tl-row">
+          <div class="tl-row-meta"><span class="due tone s-imminent"><b class="due-n">13</b><span class="due-u">days left</span><span class="due-date">Mon 11 Jan</span></span></div>
+          <div class="tl-row-main"><p class="tl-row-title">Lula must sign or veto Brazil's digital markets bill</p><a class="src" href="https://www25.senado.leg.br/web/atividade/materias/-/materia/176925" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Senado Federal</span><span class="src-arrow" aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="tl-row">
+          <div class="tl-row-meta"><span class="due tone s-imminent"><b class="due-n">14</b><span class="due-u">days left</span><span class="due-date">Tue 12 Jan</span></span></div>
+          <div class="tl-row-main"><p class="tl-row-title">Every iOS app must complete Apple's new age-rating declarations</p><a class="src" href="https://developer.apple.com/news/?id=yxkh08us" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Apple Developer</span><span class="src-arrow" aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="tl-row">
+          <div class="tl-row-meta"><span class="due tone s-active"><b class="due-n">29</b><span class="due-u">days left</span><span class="due-date">Wed 27 Jan</span></span></div>
+          <div class="tl-row-main"><p class="tl-row-title">Google Play enforces contacts, location and subscription-disclosure policies</p><a class="src" href="https://developer.android.com/distribute/play-policies" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Android Developers</span><span class="src-arrow" aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="tl-row">
+          <div class="tl-row-meta"><span class="due tone s-active"><b class="due-n">34</b><span class="due-u">days left</span><span class="due-date">Mon 1 Feb</span></span></div>
+          <div class="tl-row-main"><p class="tl-row-title">US download-link reports and fees fall due to Google Play</p><a class="src" href="https://support.google.com/googleplay/android-developer/answer/16470497?hl=en" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Google Play Console Help</span><span class="src-arrow" aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="tl-row">
+          <div class="tl-row-meta"><span class="due tone s-active"><b class="due-n">48</b><span class="due-u">days left</span><span class="due-date">Mon 15 Feb</span></span></div>
+          <div class="tl-row-main"><p class="tl-row-title">Google Play enforces memory and DEX optimization limits on apps</p><a class="src" href="https://developer.android.com/distribute/play-policies" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Android Developers</span><span class="src-arrow" aria-hidden="true">↗</span></a></div>
+        </li>
+        </ul>
+      </div><div class="tl-rows">
+        <h3 class="tl-rows-h">Ongoing<span class="tl-rows-tail">Still open</span></h3>
+        <ul>
+        <li class="tl-row">
+          <div class="tl-row-meta"><span class="status tone s-launching">Launching</span><span class="tl-when">Last moved Thu 19 Nov</span></div>
+          <div class="tl-row-main"><p class="tl-row-title">Android developer verification goes global January 2027 across seven stores</p><a class="src" href="https://developer.android.com/blog/posts/android-developer-verification-2027" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Android Developers Blog</span><span class="src-arrow" aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="tl-row">
+          <div class="tl-row-meta"><span class="status tone s-launching">Launching</span><span class="tl-when">Last moved Wed 23 Dec</span></div>
+          <div class="tl-row-main"><p class="tl-row-title">Apple plans Indonesia and UAE account age checks, no dates</p><a class="src" href="https://developer.apple.com/support/age-assurance/" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Apple Developer</span><span class="src-arrow" aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="tl-row">
+          <div class="tl-row-meta"><span class="status tone s-active">Active</span><span class="tl-when">Last moved Tue 1 Dec</span></div>
+          <div class="tl-row-main"><p class="tl-row-title">Registered App Stores live outside US; US follows court remedy</p><a class="src" href="https://developer.android.com/registered-app-stores/overview" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Android Developers</span><span class="src-arrow" aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="tl-row">
+          <div class="tl-row-meta"><span class="status tone s-pending">Pending</span><span class="tl-when">Last moved Tue 22 Dec</span></div>
+          <div class="tl-row-main"><p class="tl-row-title">Epic's bid for withheld Apple App Store documents awaits ruling</p><a class="src" href="https://9to5mac.com/2026/12/23/apple-says-epics-document-review-fails-to-prove-it-withheld-key-records/" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">9to5Mac</span><span class="src-arrow" aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="tl-row">
+          <div class="tl-row-meta"><span class="status tone s-pending">Pending</span><span class="tl-when">Last moved Wed 2 Dec</span></div>
+          <div class="tl-row-main"><p class="tl-row-title">CMA's Apple NFC and steering requirements: consulted on, none imposed</p><a class="src" href="https://www.gov.uk/cma-cases/apples-mobile-platform" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">GOV.UK</span><span class="src-arrow" aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="tl-row">
+          <div class="tl-row-meta"><span class="status tone s-pending">Pending</span><span class="tl-when">Last moved Fri 4 Dec</span></div>
+          <div class="tl-row-main"><p class="tl-row-title">India Supreme Court reserves verdict on developers suing Google</p><a class="src" href="https://www.livelawbiz.com/competition-law/supreme-court/can-app-developers-challenge-googles-play-store-billing-policies-before-civil-courts-supreme-court-reserves-verdict-561087" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">LiveLawBiz</span><span class="src-arrow" aria-hidden="true">↗</span></a></div>
+        </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec sec--focus" id="focus" aria-labelledby="focus-h">
+      <header class="sec-head"><h2 id="focus-h"><span class="sec-main">Focus today</span><span class="sec-tail">do not scroll past</span></h2></header>
+      <div class="focus-list">
+    <article class="item item--focus tone s-imminent" id="f01">
+      <div class="item-meta"><span class="due tone s-imminent"><b class="due-n">2</b><span class="due-u">days left</span><span class="due-date">Thu 31 Dec</span></span><span class="status tone s-imminent">Imminent</span></div>
+      <h3 class="item-title">Google allows external payment links in Korea, Turkey, South Africa</h3>
+      <div class="action"><span class="action-l">Impact on Connect</span><p class="action-b">From December 31, Connect customers' billing path on Google Play in Korea, Turkey and South Africa gains external web links.</p></div>
+      <div class="item-foot"><p class="item-src"><a class="src" href="https://support.google.com/googleplay/android-developer/answer/16954621?hl=en" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Google Play Console Help</span><span class="src-arrow" aria-hidden="true">↗</span></a></p><details class="more"><summary><span class="more-label">Details</span><span class="more-hint">What · Where · Now · Next</span></summary><div class="more-body"><dl class="facts"><div class="fact"><dt>What</dt><dd>Google's standard fee on external-link purchases is 20%, or 10% on a developer's first $1M a year.</dd></div><div class="fact"><dt>Where</dt><dd>Google Play · app billing</dd></div><div class="fact"><dt>Now</dt><dd>Two days out, Google's published terms and start date are unchanged for all three countries.</dd></div><div class="fact"><dt>Next</dt><dd>Google extends these terms to remaining markets on September 30, 2027.</dd></div></dl></div></details></div>
+    </article>
+    <article class="item item--focus tone s-imminent" id="f02">
+      <div class="item-meta"><span class="due tone s-imminent"><b class="due-n">3</b><span class="due-u">days left</span><span class="due-date">Fri 1 Jan</span></span><span class="status tone s-imminent">Imminent</span></div>
+      <h3 class="item-title">Apple starts California age checks for new accounts January 1</h3>
+      <div class="action"><span class="action-l">Impact on Connect</span><p class="action-b">From January 1, iOS apps in the Developer Console that request age categories receive them automatically for new California accounts.</p></div>
+      <div class="item-foot"><p class="item-src"><a class="src" href="https://developer.apple.com/support/age-assurance/" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">Apple Developer</span><span class="src-arrow" aria-hidden="true">↗</span></a></p><details class="more"><summary><span class="more-label">Details</span><span class="more-hint">What · Where · Now · Next</span></summary><div class="more-body"><dl class="facts"><div class="fact"><dt>What</dt><dd>Apple will require a parent or guardian to confirm the age of every new under-18 Apple Account in California.</dd></div><div class="fact"><dt>Where</dt><dd>Apple · Declared Age Range API</dd></div><div class="fact"><dt>Now</dt><dd>Three days out, Apple's terms are unchanged; the API needs iOS 27.3 or later.</dd></div><div class="fact"><dt>Next</dt><dd>Automatic age sharing starts with accounts created on January 1.</dd></div></dl></div></details></div>
+    </article>
+    <article class="item item--focus tone s-active" id="f03">
+      <div class="item-meta"><span class="due tone s-active"><b class="due-n">56</b><span class="due-u">days left</span><span class="due-date">Tue 23 Feb</span></span><span class="status tone s-active">Active</span></div>
+      <h3 class="item-title">Apple and Google file Korea payment plans and pay fines</h3>
+      <div class="action"><span class="action-l">Impact on Connect</span><p class="action-b">By February 23, Apple must allow external payment links in Korea, opening Connect customers' iOS billing path to web checkout.</p></div>
+      <div class="item-foot"><p class="item-src"><a class="src" href="https://news.mtn.co.kr/article/2026122809335458676" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">MTN</span><span class="src-arrow" aria-hidden="true">↗</span></a></p><details class="more"><summary><span class="more-label">Details</span><span class="more-hint">What · Where · Now · Next</span></summary><div class="more-body"><dl class="facts"><div class="fact"><dt>What</dt><dd>Both companies filed compliance plans by December 23 and paid fines totalling 63.7 billion won.</dd></div><div class="fact"><dt>Where</dt><dd>Korea's media regulator · app billing</dd></div><div class="fact"><dt>Now</dt><dd>The plans are unpublished, and Apple's Korean site still lists a 26% third-party payment fee.</dd></div><div class="fact"><dt>Next</dt><dd>Either company can sue to overturn its fine until February 22.</dd></div></dl></div></details></div>
+    </article>
+      </div>
+    </section>
+
+    <section class="sec" id="hot" aria-labelledby="hot-h">
+      <header class="sec-head"><h2 id="hot-h"><span class="sec-main">Hot topics</span><span class="sec-tail">still in play</span></h2></header>
+      <div class="sheet sheet--hot">
+    <article class="item item--hot tone s-pending" id="h01">
+      <div class="item-meta"><span class="due due--text tone s-pending"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="due-u">Feb 15 · 48d</span></span><span class="status tone s-pending">Pending</span></div>
+      <h3 class="item-title">Apple has until February 15 to seek Australian delay</h3>
+      <div class="action"><span class="action-l">Now</span><p class="action-b">Apple's separate bid to pause the order was heard December 16; no ruling yet.</p></div>
+      <div class="item-foot"><p class="item-src"><a class="src" href="https://9to5mac.com/2026/10/21/apple-must-open-iphone-to-alternative-app-stores-in-australia-after-epic-games-ruling/" target="_blank" rel="noopener"><span class="src-k">Source</span><span class="src-sep">·</span><span class="src-pub">9to5Mac</span><span class="src-arrow" aria-hidden="true">↗</span></a></p><details class="more"><summary><span class="more-label">Details</span><span class="more-hint">What · Where · Next</span></summary><div class="more-body"><p class="item-gloss">Court order opening Australian iPhones to rival app stores</p><dl class="facts"><div class="fact"><dt>What</dt><dd>An Australian court ordered Apple to allow outside app stores and web downloads from March 1.</dd></div><div class="fact"><dt>Where</dt><dd>Apple · Australian iOS distribution</dd></div><div class="fact"><dt>Next</dt><dd>A granted extension would move the start to May 3.</dd></div></dl></div></details></div>
+    </article>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p>Generated 2026-12-29T05:03:15Z · Daily Briefs · Regulatory</p>
+      <div class="legend"><span class="chip tone cat-1">Android</span><span class="chip tone cat-2">iOS</span><span class="chip tone cat-3">EU law</span><span class="chip tone cat-4">UK law</span><span class="chip tone cat-5">BR law</span><span class="chip tone cat-6">US law</span><span class="chip tone cat-7">Asia law</span><span class="chip tone cat-8">DSA</span><span class="chip tone cat-9">DMA</span><span class="chip tone cat-10">Age</span><span class="chip tone cat-11">Billing</span><span class="chip tone cat-12">Competitor</span></div>
+    </footer>
+  </main>
+  <script>(function () {
+  var closed = [];
+  addEventListener("beforeprint", function () {
+    closed = Array.prototype.filter.call(document.querySelectorAll("details.more"), function (d) { return !d.open; });
+    closed.forEach(function (d) { d.open = true; });
+  });
+  addEventListener("afterprint", function () { closed.forEach(function (d) { d.open = false; }); });
+})();</script>
+</body>
+</html>

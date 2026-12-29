@@ -1,0 +1,197 @@
+{
+  "date": "2026-12-29",
+  "generatedAt": "2026-12-29T05:03:47Z",
+  "summary": [
+    {
+      "target": "f01",
+      "status": "imminent",
+      "title": "Exploited Grafana XSS hits federal patch deadline",
+      "gloss": "Script injection through a malicious plugin; on CISA's exploited list.",
+      "when": "1 day"
+    },
+    {
+      "target": "n01",
+      "status": "new",
+      "title": "Ansible Galaxy offline after a security incident",
+      "gloss": "The public registry for Ansible collections; tokens were targeted.",
+      "when": "New"
+    },
+    {
+      "target": "n02",
+      "status": "new",
+      "title": "node-forge 1.5.0 fixes High denial-of-service flaw",
+      "gloss": "Hostile certificates can freeze Node services that verify them.",
+      "when": "New"
+    },
+    {
+      "target": "h01",
+      "status": "active",
+      "title": "Grafana Critical SQL Expressions flaw: no reported attacks",
+      "gloss": "Viewer access can be enough to run code."
+    },
+    {
+      "target": "h02",
+      "status": "active",
+      "title": "Node 26 JSON.parse flaw: no reported attacks",
+      "gloss": "Critical V8 bug; 26.15.1 fixes it."
+    }
+  ],
+  "focus": [
+    {
+      "id": "f01",
+      "status": "imminent",
+      "deadline": "2026-12-30",
+      "title": "CISA-listed Grafana XSS CVE-2025-4123 reaches federal patch deadline",
+      "callout": "Grafana is exposed when it runs a build older than its branch's May 2025 security release, such as `12.0.0+security-01`.",
+      "what": "An open redirect loads a malicious plugin that runs JavaScript in the user's browser.",
+      "where": "Grafana Labs · Grafana server",
+      "now": "No change since Dec 28: CISA lists it as exploited; fixes start at `10.4.18+security-01`.",
+      "next": "US federal agencies must patch by December 30.",
+      "source": {
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-4123",
+        "publisher": "CISA"
+      }
+    }
+  ],
+  "news": [
+    {
+      "id": "n01",
+      "date": "2026-12-28",
+      "chips": [
+        "supply-chain",
+        "ci-cd"
+      ],
+      "title": "Ansible confirms security incident as Galaxy registry stays offline",
+      "gloss": "Galaxy is the public registry for Ansible automation collections.",
+      "what": "Uploaded collections ran code on Galaxy's servers and targeted users' GitHub tokens; StepSecurity found no tampered collections.",
+      "whyYou": "CI jobs or OKD automation that install collections from Galaxy fail while it is down.",
+      "source": {
+        "url": "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure",
+        "publisher": "StepSecurity"
+      }
+    },
+    {
+      "id": "n02",
+      "date": "2026-12-27",
+      "chips": [
+        "node"
+      ],
+      "title": "node-forge 1.5.0 fixes High flaw that can freeze Node",
+      "gloss": "A JavaScript TLS and certificate library with 55 million weekly downloads.",
+      "what": "Verifying a crafted certificate chain can block the event loop for 10 seconds or more (CVE-2026-159083, CVSS 7.5).",
+      "whyYou": "Node backends are exposed only where they, or a dependency, verify untrusted certificates with node-forge.",
+      "source": {
+        "url": "https://github.com/digitalbazaar/forge/security/advisories/GHSA-6jp5-wpxx-g65c",
+        "publisher": "node-forge security advisories"
+      }
+    }
+  ],
+  "hot": [
+    {
+      "id": "h01",
+      "status": "active",
+      "deadline": null,
+      "when": "Fixed Dec 22",
+      "title": "Grafana fixes Critical code execution flaw in SQL Expressions",
+      "gloss": "Memory corruption reachable with Viewer access.",
+      "what": "A crafted recursive SQL query can crash Grafana or possibly run code (CVE-2026-142621, CVSS 9.2).",
+      "where": "Grafana Labs · Grafana server",
+      "impact": "No change since Dec 28: 13.1.13 and 13.4.1 fix it; no exploitation reported.",
+      "next": "No date set; disabling `sqlExpressions` blocks the flaw on unpatched servers.",
+      "source": {
+        "url": "https://grafana.com/security/security-advisories/cve-2026-142621/",
+        "publisher": "Grafana Labs"
+      }
+    },
+    {
+      "id": "h02",
+      "status": "active",
+      "deadline": null,
+      "when": "Fixed Dec 17",
+      "title": "Node.js 26 JSON.parse flaw has a ready-made attack script",
+      "gloss": "Critical memory corruption in V8's JSON parser.",
+      "what": "Malformed JSON can crash Node 26 or run code; Node 24 is unaffected.",
+      "where": "Node.js · V8 JSON.parse",
+      "impact": "No change since Dec 28: 26.15.1 fixes it; no in-the-wild attacks reported.",
+      "next": "Upgrading remains the only fix Node.js lists.",
+      "source": {
+        "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
+        "publisher": "Node.js"
+      }
+    },
+    {
+      "id": "h03",
+      "status": "active",
+      "deadline": null,
+      "when": "Updated Dec 22",
+      "title": "Redis says attackers keep trying credentials stolen in CI breach",
+      "gloss": "Fallout from the December 14 breach of Redis's build systems.",
+      "what": "Attackers stole CI credentials and backups of 26 entry-level databases; no Redis software was modified.",
+      "where": "Redis · Redis Cloud, CI systems",
+      "impact": "No change since Dec 28: some stolen credentials were used; no customer account access found.",
+      "next": "Redis resumes releases as each rebuilt pipeline returns.",
+      "source": {
+        "url": "https://redis.io/blog/security-incident-redis-development-systems-122026/",
+        "publisher": "Redis"
+      }
+    }
+  ],
+  "upcoming": [],
+  "ongoing": [
+    {
+      "status": "active",
+      "title": "Open Mercato CI attack: secret rotation still unconfirmed",
+      "lastMoved": "2026-12-28",
+      "source": {
+        "url": "https://www.stepsecurity.io/blog/open-mercato-ci-incident-maintainer-account-ci-secrets-npm",
+        "publisher": "StepSecurity"
+      }
+    },
+    {
+      "status": "launching",
+      "title": "npm ends bypass-2FA token publishing on Feb 28, 2027",
+      "lastMoved": "2026-12-14",
+      "source": {
+        "url": "https://blog.github.com/changelog/2026-12-14-npm-ending-bypass-2fa-direct-publishing-feb-28-2027-whats-next-ga/",
+        "publisher": "GitHub Changelog"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "AU10TIX KYC breach: victim total undisclosed, proposed class action filed",
+      "lastMoved": "2026-12-18",
+      "source": {
+        "url": "https://www.biometricupdate.com/202612/au10tix-breach-exposes-the-risks-of-concentrated-identity-data",
+        "publisher": "Biometric Update"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "Booking.com ID-check breach: vendor still unnamed, no customer count given",
+      "lastMoved": "2026-12-17",
+      "source": {
+        "url": "https://bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data",
+        "publisher": "BleepingComputer"
+      }
+    },
+    {
+      "status": "active",
+      "title": "APEXX breach: Ryanair halts APEXX payments until full resolution",
+      "lastMoved": "2026-12-12",
+      "source": {
+        "url": "https://aljazeera.com/news/2026/12/12/ryanair-confirms-data-breach-affecting-500000-customers",
+        "publisher": "Al Jazeera"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Adoptium bot hijack: API restored, cause still unexplained",
+      "lastMoved": "2026-12-25",
+      "source": {
+        "url": "https://github.com/adoptium/infrastructure/issues/4634",
+        "publisher": "Adoptium"
+      }
+    }
+  ],
+  "watch": []
+}
