@@ -1,14 +1,38 @@
 {
-  "date": "2026-12-19",
-  "generatedAt": "2026-12-19T06:00:00Z",
-  "summary": [],
-  "focus": [],
+  "date": "2026-12-30",
+  "generatedAt": "2026-12-30T05:02:26Z",
+  "summary": [
+    {
+      "target": "f01",
+      "status": "live",
+      "title": "BullMQ 6.9.7 rejects job IDs matching key names",
+      "gloss": "Redis-backed job queue library for Node.js",
+      "when": "Dec 29"
+    }
+  ],
+  "focus": [
+    {
+      "id": "f01",
+      "status": "live",
+      "deadline": null,
+      "title": "BullMQ 6.9.7 rejects custom job IDs matching queue key names",
+      "callout": "BullMQ producers that set custom job IDs such as `wait` or `repeat` get errors from 6.9.7.",
+      "what": "BullMQ now throws when a custom job ID exactly matches an internal queue key name, before writing anything to Redis.",
+      "where": "BullMQ · Node.js library",
+      "now": "Released December 29 as a patch, so `^6` ranges can pick it up.",
+      "next": "Ports to BullMQ's other language libraries follow separately; no date.",
+      "source": {
+        "url": "https://github.com/taskforcesh/bullmq/pull/5474",
+        "publisher": "BullMQ on GitHub"
+      }
+    }
+  ],
   "news": [],
   "hot": [],
   "upcoming": [
     {
-      "deadline": "2027-01-04",
-      "title": "Express resumes security triage and releases after its year-end break",
+      "deadline": "2027-01-05",
+      "title": "Express security team resumes triage and releases after year-end break",
       "source": {
         "url": "https://expressjs.com/en/blog/2026-11-20-joining-the-openjs-cna-end-of-year-break",
         "publisher": "Express"
@@ -24,7 +48,7 @@
     },
     {
       "deadline": "2027-02-28",
-      "title": "npm expires bypass-2FA tokens with direct-publish access",
+      "title": "npm's target date to expire bypass-2FA tokens with direct-publish access",
       "source": {
         "url": "https://blog.github.com/changelog/2026-12-14-npm-ending-bypass-2fa-direct-publishing-feb-28-2027-whats-next-ga/",
         "publisher": "GitHub Changelog"
@@ -60,8 +84,8 @@
     },
     {
       "status": "pending",
-      "title": "Unconfirmed: Node 24.24 proxied HTTPS regression, no fix yet",
-      "lastMoved": "2026-12-10",
+      "title": "Unconfirmed: Node 24.24, 26.15 proxied HTTPS regression; fix closed unmerged",
+      "lastMoved": "2026-12-22",
       "source": {
         "url": "https://github.com/nodejs/node/issues/68144",
         "publisher": "Node.js on GitHub"
