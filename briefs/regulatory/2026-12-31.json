@@ -1,0 +1,294 @@
+{
+  "date": "2026-12-31",
+  "generatedAt": "2026-12-31T05:20:00Z",
+  "summary": [
+    {
+      "target": "f01",
+      "status": "imminent",
+      "title": "Google opens external payments in three more countries",
+      "gloss": "Korea, Turkey and South Africa; standard fee is 20%",
+      "when": "Today"
+    },
+    {
+      "target": "f02",
+      "status": "imminent",
+      "title": "Apple starts California age checks January 1",
+      "gloss": "Parents confirm ages on new under-18 Apple Accounts",
+      "when": "1 day"
+    },
+    {
+      "target": "h01",
+      "status": "launching",
+      "title": "Android verification reaches all stores by March",
+      "gloss": "Blocks apps from unverified developers on certified devices",
+      "when": "60 days"
+    },
+    {
+      "target": "h02",
+      "status": "pending",
+      "title": "Apple must open Australian iPhones March 1",
+      "gloss": "Court order for rival stores; pause request undecided",
+      "when": "60 days"
+    },
+    {
+      "target": "h03",
+      "status": "pending",
+      "title": "Judge reviews 50 disputed Apple documents",
+      "gloss": "Epic's US evidence dispute over external-link commissions"
+    }
+  ],
+  "focus": [
+    {
+      "id": "f01",
+      "status": "imminent",
+      "deadline": "2026-12-31",
+      "title": "Google allows external payment links in Korea, Turkey, South Africa",
+      "callout": "From December 31, Connect customers' billing path on Google Play in Korea, Turkey and South Africa gains external web links.",
+      "what": "Google's standard fee on external-link purchases is 20%, or 10% on a developer's first $1M a year.",
+      "where": "Google Play · app billing",
+      "now": "The change takes effect today; Google's published fees and country list are unchanged.",
+      "next": "Google extends these terms to remaining markets on September 30, 2027.",
+      "source": {
+        "url": "https://support.google.com/googleplay/android-developer/answer/16954621?hl=en",
+        "publisher": "Google Play Console Help"
+      }
+    },
+    {
+      "id": "f02",
+      "status": "imminent",
+      "deadline": "2027-01-01",
+      "title": "Apple starts California age checks for new accounts January 1",
+      "callout": "From January 1, iOS apps in the Developer Console that request age categories receive them automatically for new California accounts.",
+      "what": "Apple will require a parent or guardian to confirm the age of every new under-18 Apple Account in California.",
+      "where": "Apple · Declared Age Range API",
+      "now": "It starts tomorrow on unchanged terms; the API needs iOS 27.3 or later.",
+      "next": "Apple's paused Alabama version waits for that state's final rules.",
+      "source": {
+        "url": "https://developer.apple.com/support/age-assurance/",
+        "publisher": "Apple Developer"
+      }
+    }
+  ],
+  "news": [],
+  "hot": [
+    {
+      "id": "h01",
+      "status": "launching",
+      "deadline": "2027-03-01",
+      "when": "Mar 1 · 60d",
+      "title": "Android developer verification reaches all other stores by March 2027",
+      "gloss": "Blocks apps from unverified developers on certified Android devices",
+      "what": "Google's guide for app stores sets March 1 as the target for developers to verify and register their apps.",
+      "where": "Android · third-party stores",
+      "now": "The guide has stores flagging unregistered signing keys at upload from January.",
+      "next": "Seven stores, including Google Play and Xiaomi, start global checks in January.",
+      "source": {
+        "url": "https://developer.android.com/developer-verification/guides/distributor-resources",
+        "publisher": "Android Developers"
+      }
+    },
+    {
+      "id": "h02",
+      "status": "pending",
+      "deadline": "2027-03-01",
+      "when": "Mar 1 · 60d",
+      "title": "Apple must open Australian iPhones to rival stores March 1",
+      "gloss": "Court order from Epic's Australian case against Apple",
+      "what": "The court ordered Apple to allow outside app stores, web downloads and other payment systems for Australian accounts.",
+      "where": "Apple · Australian iOS distribution",
+      "now": "Apple's request to pause the order is undecided; a granted extension means May 3.",
+      "next": "The judge is due to rule on the pause in January.",
+      "source": {
+        "url": "https://9to5mac.com/2026/10/21/apple-must-open-iphone-to-alternative-app-stores-in-australia-after-epic-games-ruling/",
+        "publisher": "9to5Mac"
+      }
+    },
+    {
+      "id": "h03",
+      "status": "pending",
+      "deadline": null,
+      "when": "Due Dec 30",
+      "title": "Judge will privately review 50 disputed Apple documents for Epic",
+      "gloss": "Evidence dispute in the US case over external-link commissions",
+      "what": "A December 23 order told Apple and Epic to submit the 50 documents by December 30.",
+      "where": "Epic v. Apple · US court",
+      "now": "The order does not decide whether Apple wrongly withheld records on its proposed commissions.",
+      "next": "The judge rules on Epic's request for all matching documents.",
+      "source": {
+        "url": "https://9to5mac.com/2026/12/28/judge-orders-closer-look-at-50-disputed-apple-documents-in-epic-games-case/",
+        "publisher": "9to5Mac"
+      }
+    }
+  ],
+  "upcoming": [
+    {
+      "deadline": "2026-12-31",
+      "title": "EU member states should each offer the age-verification app",
+      "source": {
+        "url": "https://digital-strategy.ec.europa.eu/en/news/commission-urges-member-states-rollout-eu-age-verification-app",
+        "publisher": "European Commission"
+      }
+    },
+    {
+      "deadline": "2027-01-01",
+      "title": "California's Digital Age Assurance Act takes effect",
+      "source": {
+        "url": "https://www.kelleydrye.com/viewpoints/blogs/ad-law-access/faq-digital-age-assurance-act-california-youth-safety-on-the-internet",
+        "publisher": "Kelley Drye"
+      }
+    },
+    {
+      "deadline": "2027-01-01",
+      "title": "Alabama's app-store age law takes effect; Apple's rollout is paused",
+      "source": {
+        "url": "https://developer.apple.com/support/age-assurance/",
+        "publisher": "Apple Developer"
+      }
+    },
+    {
+      "deadline": "2027-01-01",
+      "title": "Apple applies California sales tax to dating and SaaS apps",
+      "source": {
+        "url": "https://developer.apple.com/news/?id=4o5ie73a",
+        "publisher": "Apple Developer"
+      }
+    },
+    {
+      "deadline": "2027-01-08",
+      "title": "Alabama closes comments on app-store age-verification rules",
+      "source": {
+        "url": "https://www.fox10tv.com/2026/11/19/alabama-ag-asks-input-app-store-age-verification-rules-amid-lawsuit/",
+        "publisher": "Fox10 News"
+      }
+    },
+    {
+      "deadline": "2027-01-11",
+      "title": "Supreme Court hears Apple's Epic contempt appeal; US also argues",
+      "source": {
+        "url": "https://www.supremecourt.gov/docket/docketfiles/html/public/25-1311.html",
+        "publisher": "Supreme Court of the United States"
+      }
+    },
+    {
+      "deadline": "2027-01-11",
+      "title": "Lula must sign or veto Brazil's digital markets bill",
+      "source": {
+        "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/176925",
+        "publisher": "Senado Federal"
+      }
+    },
+    {
+      "deadline": "2027-01-12",
+      "title": "Every iOS app must complete Apple's new age-rating declarations",
+      "source": {
+        "url": "https://developer.apple.com/news/?id=yxkh08us",
+        "publisher": "Apple Developer"
+      }
+    },
+    {
+      "deadline": "2027-01-27",
+      "title": "Google Play enforces contacts, location and subscription-disclosure policies",
+      "source": {
+        "url": "https://developer.android.com/distribute/play-policies",
+        "publisher": "Android Developers"
+      }
+    },
+    {
+      "deadline": "2027-02-01",
+      "title": "US download-link reports and fees fall due to Google Play",
+      "source": {
+        "url": "https://support.google.com/googleplay/android-developer/answer/16470497?hl=en",
+        "publisher": "Google Play Console Help"
+      }
+    },
+    {
+      "deadline": "2027-02-15",
+      "title": "Google Play enforces memory and DEX optimization limits on apps",
+      "source": {
+        "url": "https://developer.android.com/distribute/play-policies",
+        "publisher": "Android Developers"
+      }
+    },
+    {
+      "deadline": "2027-02-15",
+      "title": "Apple's last day to seek delay to Australia's app-store opening",
+      "source": {
+        "url": "https://9to5mac.com/2026/10/21/apple-must-open-iphone-to-alternative-app-stores-in-australia-after-epic-games-ruling/",
+        "publisher": "9to5Mac"
+      }
+    },
+    {
+      "deadline": "2027-02-22",
+      "title": "Apple and Google's last day to challenge Korea fines",
+      "source": {
+        "url": "https://news.mtn.co.kr/article/2026122809335458676",
+        "publisher": "MTN"
+      }
+    },
+    {
+      "deadline": "2027-02-23",
+      "title": "Apple and Google must finish Korea's ordered payment changes",
+      "source": {
+        "url": "https://m.news.nate.com/view/20261214n14325",
+        "publisher": "Xports News"
+      }
+    }
+  ],
+  "ongoing": [
+    {
+      "status": "launching",
+      "title": "Apple plans Indonesia and UAE account age checks, no dates",
+      "lastMoved": "2026-12-23",
+      "source": {
+        "url": "https://developer.apple.com/support/age-assurance/",
+        "publisher": "Apple Developer"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Registered App Stores live outside US; US follows court remedy",
+      "lastMoved": "2026-12-01",
+      "source": {
+        "url": "https://developer.android.com/registered-app-stores/overview",
+        "publisher": "Android Developers"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "CMA's Apple NFC and steering requirements: consulted on, none imposed",
+      "lastMoved": "2026-12-02",
+      "source": {
+        "url": "https://www.gov.uk/cma-cases/apples-mobile-platform",
+        "publisher": "GOV.UK"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "India Supreme Court reserves verdict on developers suing Google",
+      "lastMoved": "2026-12-03",
+      "source": {
+        "url": "https://www.livelawbiz.com/competition-law/supreme-court/can-app-developers-challenge-googles-play-store-billing-policies-before-civil-courts-supreme-court-reserves-verdict-561087",
+        "publisher": "LiveLawBiz"
+      }
+    },
+    {
+      "status": "active",
+      "title": "JFTC presses Apple, Google after first-year report; no findings",
+      "lastMoved": "2026-12-18",
+      "source": {
+        "url": "https://www.jftc.go.jp/en/pressreleases/yearly-2026/December/261218.html",
+        "publisher": "Japan Fair Trade Commission"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "Chile's FNE case seeking Apple sideloading remedies awaits tribunal",
+      "lastMoved": "2026-11-26",
+      "source": {
+        "url": "https://9to5mac.com/2026/11/27/apple-faces-potential-80-million-fine-and-app-store-overhaul-in-chile/",
+        "publisher": "9to5Mac"
+      }
+    }
+  ],
+  "watch": []
+}

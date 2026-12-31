@@ -1,0 +1,245 @@
+{
+  "date": "2026-12-31",
+  "generatedAt": "2026-12-31T05:04:00Z",
+  "summary": [
+    {
+      "target": "f01",
+      "status": "new",
+      "title": "Linux flaw lets remote attackers crash servers",
+      "gloss": "ConfusedTCP: forged network packets corrupt kernel memory.",
+      "when": "New"
+    },
+    {
+      "target": "n01",
+      "status": "new",
+      "title": "Four High flaws can take down ws servers",
+      "gloss": "The common Node WebSocket library; 8.23.4 fixes all four.",
+      "when": "New"
+    },
+    {
+      "target": "n02",
+      "status": "new",
+      "title": "js-yaml flaw lets 1 MB file crash Node",
+      "gloss": "High severity; 4.3.3 and 3.15.3 fix it.",
+      "when": "New"
+    },
+    {
+      "target": "n03",
+      "status": "new",
+      "title": "Linux IPv6 flaw bypasses host firewalls",
+      "gloss": "BunkerBuster: crafted fragments reach ports the firewall blocks.",
+      "when": "New"
+    },
+    {
+      "target": "h01",
+      "status": "active",
+      "title": "Grafana Critical SQL Expressions flaw: no reported attacks",
+      "gloss": "Viewer access can be enough to run code."
+    }
+  ],
+  "focus": [
+    {
+      "id": "f01",
+      "status": "new",
+      "deadline": null,
+      "title": "ConfusedTCP flaw lets remote attackers crash Linux servers",
+      "callout": "OKD nodes running IPv4 and IPv6 with a reachable TCP port are exposed; kernels 7.3.11 and 6.18.71 fix it.",
+      "what": "Forged ICMP packets corrupt kernel memory without a login (CVE-2026-157840); a default nginx server crashed in 48 minutes.",
+      "where": "Linux kernel · TCP/IP stack",
+      "now": "Disclosed Dec 29; code execution shown only in a lab with KASLR disabled.",
+      "next": "Kernel branches 6.12, 6.6 and 6.1 still awaited fixes on Dec 29.",
+      "source": {
+        "url": "https://agus.red/ConfusedTCP",
+        "publisher": "Juan Agustin Niccolini"
+      }
+    }
+  ],
+  "news": [
+    {
+      "id": "n01",
+      "date": "2026-12-31",
+      "chips": [
+        "node"
+      ],
+      "title": "GitHub flags four High denial-of-service flaws in ws",
+      "gloss": "The npm WebSocket library underneath many Node real-time servers.",
+      "what": "The worst cases block the event loop for seconds (CVE-2026-162251, CVSS 7.5), exhaust memory or crash the process.",
+      "whyYou": "Node services that accept WebSocket connections through `ws` are exposed before 8.23.4, which fixes all four.",
+      "source": {
+        "url": "https://github.com/advisories/GHSA-25qv-j4h4-x525",
+        "publisher": "GitHub Advisory Database"
+      }
+    },
+    {
+      "id": "n02",
+      "date": "2026-12-30",
+      "chips": [
+        "node"
+      ],
+      "title": "GitHub flags High js-yaml flaw that can crash Node",
+      "gloss": "The npm library that parses YAML files.",
+      "what": "A YAML document of about 1 MB can exhaust memory and kill the process, uncatchably (CVE-2026-162278, CVSS 7.5).",
+      "whyYou": "Node services that parse user-supplied YAML with js-yaml 3.x or 4.x are exposed; 3.15.3 and 4.3.3 fix it.",
+      "source": {
+        "url": "https://github.com/advisories/GHSA-2xrw-5p2q-h55j",
+        "publisher": "GitHub Advisory Database"
+      }
+    },
+    {
+      "id": "n03",
+      "date": "2026-12-28",
+      "chips": [
+        "cloud-infra"
+      ],
+      "title": "BunkerBuster flaw lets IPv6 traffic bypass Linux host firewalls",
+      "gloss": "A Linux kernel bug in reassembling IPv6 fragments.",
+      "what": "Researchers reached an SSH port that iptables blocked on Ubuntu 24.04 (CVE-2026-157642); the service's own login still applies.",
+      "whyYou": "OKD nodes reachable over IPv6 can expose ports their host firewall blocks; kernels 6.12.123 and 6.18.69 fix it.",
+      "source": {
+        "url": "https://ikotaslabs.com/en/news/2026-12-28",
+        "publisher": "Ikotas Labs"
+      }
+    }
+  ],
+  "hot": [
+    {
+      "id": "h01",
+      "status": "active",
+      "deadline": null,
+      "when": "Fixed Dec 22",
+      "title": "Grafana fixes Critical code execution flaw in SQL Expressions",
+      "gloss": "Memory corruption reachable with Viewer access.",
+      "what": "A crafted recursive SQL query can crash Grafana or possibly run code (CVE-2026-142621, CVSS 9.2).",
+      "where": "Grafana Labs · Grafana server",
+      "impact": "No change since Dec 30: 13.1.13 and 13.4.1 fix it; no exploitation reported.",
+      "next": "No date set; disabling `sqlExpressions` blocks the flaw on unpatched servers.",
+      "source": {
+        "url": "https://grafana.com/security/security-advisories/cve-2026-142621/",
+        "publisher": "Grafana Labs"
+      }
+    },
+    {
+      "id": "h02",
+      "status": "active",
+      "deadline": null,
+      "when": "Fixed Dec 17",
+      "title": "Node.js 26 JSON.parse flaw has a ready-made attack script",
+      "gloss": "Critical memory corruption in V8's JSON parser.",
+      "what": "Malformed JSON can crash Node 26 or run code; Node 24 is unaffected.",
+      "where": "Node.js · V8 JSON.parse",
+      "impact": "No change since Dec 30: 26.15.1 fixes it; no in-the-wild attacks reported.",
+      "next": "Upgrading remains the only fix Node.js lists.",
+      "source": {
+        "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
+        "publisher": "Node.js"
+      }
+    },
+    {
+      "id": "h03",
+      "status": "active",
+      "deadline": null,
+      "when": "Updated Dec 30",
+      "title": "Ansible Galaxy restores downloads after breach; uploads stay disabled",
+      "gloss": "The public registry for Ansible automation collections.",
+      "what": "Galaxy's integrity review compared its collections and roles against stored checksums and found no evidence of tampering.",
+      "where": "Ansible · Galaxy registry",
+      "impact": "Downloads work again; all `GALAXY_TOKENS` and GitHub App sessions were invalidated.",
+      "next": "Ansible continues its review; no date is given for uploads.",
+      "source": {
+        "url": "https://forum.ansible.com/t/galaxy-ansible-com-currently-down/47041",
+        "publisher": "Ansible Community Forum"
+      }
+    },
+    {
+      "id": "h04",
+      "status": "active",
+      "deadline": null,
+      "when": "Released Dec 30",
+      "title": "node-forge 1.7.0 follows 1.6.0 with five more security fixes",
+      "gloss": "A JavaScript TLS and certificate library.",
+      "what": "All five are Moderate, including two TLS denial-of-service flaws and a PKCS#7 decryption leak.",
+      "where": "Digital Bazaar · node-forge",
+      "impact": "1.7.0 is now the fully patched version; 1.5.0 still fixes the High flaws.",
+      "next": "No further release date is given.",
+      "source": {
+        "url": "https://github.com/digitalbazaar/forge/blob/main/CHANGELOG.md",
+        "publisher": "node-forge changelog"
+      }
+    }
+  ],
+  "upcoming": [
+    {
+      "deadline": "2027-01-04",
+      "title": "Google publishes the January Android Security Bulletin",
+      "source": {
+        "url": "https://source.android.com/docs/security/bulletin/asb-overview",
+        "publisher": "Android Open Source Project"
+      }
+    },
+    {
+      "deadline": "2027-01-26",
+      "title": "OpenSSL ships fixes for four Low-severity flaws",
+      "source": {
+        "url": "https://openssl-library.org/news/secadv/20261229.txt",
+        "publisher": "OpenSSL"
+      }
+    }
+  ],
+  "ongoing": [
+    {
+      "status": "active",
+      "title": "Redis CI breach: attackers still trying stolen credentials, releases paused",
+      "lastMoved": "2026-12-22",
+      "source": {
+        "url": "https://redis.io/blog/security-incident-redis-development-systems-122026/",
+        "publisher": "Redis"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Open Mercato CI attack: secret rotation still unconfirmed",
+      "lastMoved": "2026-12-28",
+      "source": {
+        "url": "https://www.stepsecurity.io/blog/open-mercato-ci-incident-maintainer-account-ci-secrets-npm",
+        "publisher": "StepSecurity"
+      }
+    },
+    {
+      "status": "launching",
+      "title": "npm ends bypass-2FA token publishing on Feb 28, 2027",
+      "lastMoved": "2026-12-14",
+      "source": {
+        "url": "https://blog.github.com/changelog/2026-12-14-npm-ending-bypass-2fa-direct-publishing-feb-28-2027-whats-next-ga/",
+        "publisher": "GitHub Changelog"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "AU10TIX KYC breach: victim total undisclosed, proposed class action filed",
+      "lastMoved": "2026-12-18",
+      "source": {
+        "url": "https://www.biometricupdate.com/202612/au10tix-breach-exposes-the-risks-of-concentrated-identity-data",
+        "publisher": "Biometric Update"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "Booking.com ID-check breach: vendor still unnamed, no customer count given",
+      "lastMoved": "2026-12-17",
+      "source": {
+        "url": "https://bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data",
+        "publisher": "BleepingComputer"
+      }
+    },
+    {
+      "status": "active",
+      "title": "APEXX breach: Ryanair halts APEXX payments until full resolution",
+      "lastMoved": "2026-12-12",
+      "source": {
+        "url": "https://aljazeera.com/news/2026/12/12/ryanair-confirms-data-breach-affecting-500000-customers",
+        "publisher": "Al Jazeera"
+      }
+    }
+  ],
+  "watch": []
+}

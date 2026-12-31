@@ -1,14 +1,38 @@
 {
-  "date": "2026-12-20",
-  "generatedAt": "2026-12-20T06:00:00Z",
-  "summary": [],
-  "focus": [],
+  "date": "2026-12-31",
+  "generatedAt": "2026-12-31T05:02:17Z",
+  "summary": [
+    {
+      "target": "f01",
+      "status": "live",
+      "title": "BullMQ 6.9.10 rejects default deduplication on parent jobs",
+      "gloss": "Redis-backed job queue library for Node.js",
+      "when": "Dec 30"
+    }
+  ],
+  "focus": [
+    {
+      "id": "f01",
+      "status": "live",
+      "deadline": null,
+      "title": "BullMQ 6.9.10 rejects default deduplication on flow parent jobs",
+      "callout": "BullMQ flows whose parent job inherits deduplication from `defaultJobOptions` throw an error from 6.9.10.",
+      "what": "`FlowProducer.add()` now throws when a job with children picks up deduplication from its queue's defaults in `queuesOptions`.",
+      "where": "BullMQ · Node.js library",
+      "now": "Released December 30, a day after 6.9.7 began rejecting some custom job IDs.",
+      "next": "No follow-up is dated; parents can opt out with `deduplication: undefined`.",
+      "source": {
+        "url": "https://github.com/taskforcesh/bullmq/pull/5481",
+        "publisher": "BullMQ on GitHub"
+      }
+    }
+  ],
   "news": [],
   "hot": [],
   "upcoming": [
     {
-      "deadline": "2027-01-04",
-      "title": "Express resumes security triage and releases after its year-end break",
+      "deadline": "2027-01-05",
+      "title": "Express security team resumes triage and releases after year-end break",
       "source": {
         "url": "https://expressjs.com/en/blog/2026-11-20-joining-the-openjs-cna-end-of-year-break",
         "publisher": "Express"
@@ -24,7 +48,7 @@
     },
     {
       "deadline": "2027-02-28",
-      "title": "npm expires bypass-2FA tokens with direct-publish access",
+      "title": "npm's target date to expire bypass-2FA tokens with direct-publish access",
       "source": {
         "url": "https://blog.github.com/changelog/2026-12-14-npm-ending-bypass-2fa-direct-publishing-feb-28-2027-whats-next-ga/",
         "publisher": "GitHub Changelog"
@@ -60,8 +84,8 @@
     },
     {
       "status": "pending",
-      "title": "Unconfirmed: Node 24.24 proxied HTTPS regression, no fix yet",
-      "lastMoved": "2026-12-10",
+      "title": "Unconfirmed: Node 24.24, 26.15 proxied HTTPS regression; fix closed unmerged",
+      "lastMoved": "2026-12-22",
       "source": {
         "url": "https://github.com/nodejs/node/issues/68144",
         "publisher": "Node.js on GitHub"
