@@ -1,14 +1,39 @@
 {
-  "date": "2026-12-21",
-  "generatedAt": "2026-12-21T06:00:00Z",
-  "summary": [],
+  "date": "2027-01-01",
+  "generatedAt": "2027-01-01T05:02:14Z",
+  "summary": [
+    {
+      "target": "h01",
+      "status": "active",
+      "title": "Angular 21 long-term support ends in June 2027",
+      "gloss": "Frontend framework line with critical and security fixes only",
+      "when": "June 2027"
+    }
+  ],
   "focus": [],
   "news": [],
-  "hot": [],
+  "hot": [
+    {
+      "id": "h01",
+      "status": "active",
+      "deadline": "2027-06-30",
+      "when": "June 2027",
+      "title": "Angular 21 long-term support ends in June 2027",
+      "gloss": "The older of the two Angular lines still supported",
+      "what": "Angular's support table ends version 21's long-term support in June 2027, without giving a day.",
+      "where": "Angular · framework support table",
+      "now": "Version 21 gets only critical fixes and security patches; version 22 has active support.",
+      "next": "Angular 23 is planned for about June 2027.",
+      "source": {
+        "url": "https://angular.dev/reference/releases",
+        "publisher": "Angular"
+      }
+    }
+  ],
   "upcoming": [
     {
-      "deadline": "2027-01-04",
-      "title": "Express resumes security triage and releases after its year-end break",
+      "deadline": "2027-01-05",
+      "title": "Express security team resumes triage and releases after year-end break",
       "source": {
         "url": "https://expressjs.com/en/blog/2026-11-20-joining-the-openjs-cna-end-of-year-break",
         "publisher": "Express"
@@ -24,7 +49,7 @@
     },
     {
       "deadline": "2027-02-28",
-      "title": "npm expires bypass-2FA tokens with direct-publish access",
+      "title": "npm's target date to expire bypass-2FA tokens with direct-publish access",
       "source": {
         "url": "https://blog.github.com/changelog/2026-12-14-npm-ending-bypass-2fa-direct-publishing-feb-28-2027-whats-next-ga/",
         "publisher": "GitHub Changelog"
@@ -60,8 +85,8 @@
     },
     {
       "status": "pending",
-      "title": "Unconfirmed: Node 24.24 proxied HTTPS regression, no fix yet",
-      "lastMoved": "2026-12-10",
+      "title": "Unconfirmed: Node 24.24, 26.15 proxied HTTPS regression; fix closed unmerged",
+      "lastMoved": "2026-12-22",
       "source": {
         "url": "https://github.com/nodejs/node/issues/68144",
         "publisher": "Node.js on GitHub"

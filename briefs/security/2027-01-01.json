@@ -1,0 +1,153 @@
+{
+  "date": "2027-01-01",
+  "generatedAt": "2027-01-01T05:04:35Z",
+  "summary": [
+    {
+      "target": "f01",
+      "status": "active",
+      "title": "Linux remote crash flaw gets remaining kernel fixes",
+      "gloss": "ConfusedTCP: forged network packets corrupt kernel memory.",
+      "when": "Fixed Dec 30"
+    },
+    {
+      "target": "n01",
+      "status": "new",
+      "title": "US agencies name cryptography weakened by AI",
+      "gloss": "DSA goes first; P-256 and Ed25519 come next.",
+      "when": "New"
+    },
+    {
+      "target": "h01",
+      "status": "active",
+      "title": "Grafana Critical SQL Expressions flaw: no reported attacks",
+      "gloss": "Viewer access can be enough to run code."
+    }
+  ],
+  "focus": [
+    {
+      "id": "f01",
+      "status": "active",
+      "deadline": null,
+      "title": "ConfusedTCP fix reaches Linux 6.12, 6.6 and 6.1 kernels",
+      "callout": "OKD nodes running IPv4 and IPv6 with a reachable TCP port are exposed until their distribution's kernel includes the fix.",
+      "what": "Forged ICMP packets can corrupt kernel memory without a login (CVE-2026-157840); the kernel team scores it 9.8, Critical.",
+      "where": "Linux kernel · TCP/IP stack",
+      "now": "Kernels 6.12.124, 6.6.167 and 6.1.197 fixed it Dec 30; no exploitation reported.",
+      "next": "Ubuntu has fixes in progress for 26.04 and 26.10.",
+      "source": {
+        "url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.12.124",
+        "publisher": "Linux kernel changelog"
+      }
+    }
+  ],
+  "news": [
+    {
+      "id": "n01",
+      "date": "2026-12-30",
+      "chips": [
+        "cloud-infra"
+      ],
+      "title": "US agencies name the cryptography put at risk by AI",
+      "gloss": "A follow-up to their Dec 2 warning, which named no algorithms.",
+      "what": "DSA, old Diffie-Hellman groups and pairing-based cryptography need immediate mitigation; P-256 and Ed25519 need a quick transition.",
+      "whyYou": "TLS certificates, SSH keys and signed login tokens that use P-256 or Ed25519 fall in the second group.",
+      "source": {
+        "url": "https://www.cisa.gov/news-events/news/usg-follow-joint-statement-post-quantum-cryptography",
+        "publisher": "CISA"
+      }
+    }
+  ],
+  "hot": [
+    {
+      "id": "h01",
+      "status": "active",
+      "deadline": null,
+      "when": "Fixed Dec 22",
+      "title": "Grafana fixes Critical code execution flaw in SQL Expressions",
+      "gloss": "Memory corruption reachable with Viewer access.",
+      "what": "A crafted recursive SQL query can crash Grafana or possibly run code (CVE-2026-142621, CVSS 9.2).",
+      "where": "Grafana Labs · Grafana server",
+      "impact": "No change since Dec 31: 13.1.13 and 13.4.1 fix it; no exploitation reported.",
+      "next": "No date set; disabling `sqlExpressions` blocks the flaw on unpatched servers.",
+      "source": {
+        "url": "https://grafana.com/security/security-advisories/cve-2026-142621/",
+        "publisher": "Grafana Labs"
+      }
+    }
+  ],
+  "upcoming": [
+    {
+      "deadline": "2027-01-04",
+      "title": "Google publishes the January Android Security Bulletin",
+      "source": {
+        "url": "https://source.android.com/docs/security/bulletin/asb-overview",
+        "publisher": "Android Open Source Project"
+      }
+    },
+    {
+      "deadline": "2027-01-26",
+      "title": "OpenSSL ships fixes for four Low-severity flaws",
+      "source": {
+        "url": "https://openssl-library.org/news/secadv/20261229.txt",
+        "publisher": "OpenSSL"
+      }
+    }
+  ],
+  "ongoing": [
+    {
+      "status": "active",
+      "title": "Redis CI breach: attackers still trying stolen credentials, releases paused",
+      "lastMoved": "2026-12-22",
+      "source": {
+        "url": "https://redis.io/blog/security-incident-redis-development-systems-122026/",
+        "publisher": "Redis"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "AU10TIX KYC breach: victim total undisclosed, proposed class action filed",
+      "lastMoved": "2026-12-18",
+      "source": {
+        "url": "https://www.biometricupdate.com/202612/au10tix-breach-exposes-the-risks-of-concentrated-identity-data",
+        "publisher": "Biometric Update"
+      }
+    },
+    {
+      "status": "active",
+      "title": "APEXX breach: Ryanair halts APEXX payments until full resolution",
+      "lastMoved": "2026-12-12",
+      "source": {
+        "url": "https://aljazeera.com/news/2026/12/12/ryanair-confirms-data-breach-affecting-500000-customers",
+        "publisher": "Al Jazeera"
+      }
+    },
+    {
+      "status": "launching",
+      "title": "npm ends bypass-2FA token publishing on Feb 28, 2027",
+      "lastMoved": "2026-12-14",
+      "source": {
+        "url": "https://blog.github.com/changelog/2026-12-14-npm-ending-bypass-2fa-direct-publishing-feb-28-2027-whats-next-ga/",
+        "publisher": "GitHub Changelog"
+      }
+    },
+    {
+      "status": "launching",
+      "title": "Chrome distrusts public P-256 CA chains from March 15, 2027",
+      "lastMoved": "2026-12-11",
+      "source": {
+        "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
+        "publisher": "Google"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Ansible Galaxy breach: downloads restored, uploads still disabled",
+      "lastMoved": "2026-12-30",
+      "source": {
+        "url": "https://forum.ansible.com/t/galaxy-ansible-com-currently-down/47041",
+        "publisher": "Ansible Community Forum"
+      }
+    }
+  ],
+  "watch": []
+}

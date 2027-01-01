@@ -1,0 +1,265 @@
+{
+  "date": "2027-01-01",
+  "generatedAt": "2027-01-01T05:03:38Z",
+  "summary": [
+    {
+      "target": "f01",
+      "status": "live",
+      "title": "Gemini 3.8 and 3.6 Flash prices double",
+      "gloss": "Google's Flash models, billed per token through the API.",
+      "when": "Today"
+    },
+    {
+      "target": "h01",
+      "status": "active",
+      "title": "Gemini Code Assist annual renewals end January 31",
+      "gloss": "Google's paid coding assistant for business teams.",
+      "when": "30 days"
+    },
+    {
+      "target": "h02",
+      "status": "live",
+      "title": "Codex Fast mode's Business discount has ended",
+      "gloss": "Quicker responses that use up the allowance faster."
+    }
+  ],
+  "focus": [
+    {
+      "id": "f01",
+      "status": "live",
+      "deadline": null,
+      "title": "Gemini 3.8 Flash and 3.6 Flash API prices double",
+      "callout": "Coding agents and scripts on paid Gemini Flash now cost twice as much, a reason to reconsider the default model.",
+      "what": "Google's introductory rates ended December 31; input now costs $1.50 per MTok and output $7.50, up from $0.75 and $3.75.",
+      "where": "Google · Gemini API",
+      "now": "The free tier stays free; cached input on paid Flash also doubles, to $0.15.",
+      "next": "Gemini 4 cache writes start costing extra on January 12.",
+      "source": {
+        "url": "https://aistudio.google.com/docs/pricing",
+        "publisher": "Gemini API pricing"
+      }
+    }
+  ],
+  "news": [],
+  "hot": [
+    {
+      "id": "h01",
+      "status": "active",
+      "deadline": "2027-01-31",
+      "when": "Jan 31 · 30d",
+      "title": "Gemini Code Assist annual plans stop renewing after January 31",
+      "gloss": "Google's paid coding assistant for business teams.",
+      "what": "After that date, annual subscriptions can't renew and existing subscriptions can't add licenses.",
+      "where": "Google Cloud · Gemini Code Assist",
+      "now": "New purchases ended October 9; existing subscriptions stay supported until their contracts end.",
+      "next": "Monthly subscriptions stop renewing after December 31, 2027.",
+      "source": {
+        "url": "https://docs.cloud.google.com/gemini/docs/codeassist/sunset",
+        "publisher": "Google Cloud Documentation"
+      }
+    },
+    {
+      "id": "h02",
+      "status": "live",
+      "deadline": null,
+      "when": "Ended Dec 31",
+      "title": "Codex Fast mode's Standard-rate offer ends for ChatGPT Business",
+      "gloss": "Fast mode gives quicker responses for a higher usage rate.",
+      "what": "OpenAI's offer let Business workspaces use Fast at the Standard rate through December 31.",
+      "where": "OpenAI · ChatGPT Business, Codex",
+      "impact": "Fast's listed rates are 2x to 2.5x Standard for included usage, depending on model.",
+      "next": "OpenAI has listed no extension.",
+      "source": {
+        "url": "https://learn.chatgpt.com/docs/pricing",
+        "publisher": "ChatGPT and Codex pricing"
+      }
+    }
+  ],
+  "upcoming": [
+    {
+      "deadline": "2027-01-03",
+      "title": "Claude's doubled usage limits end on paid plans",
+      "source": {
+        "url": "https://support.claude.com/en/articles/19096155",
+        "publisher": "Claude Help Center"
+      }
+    },
+    {
+      "deadline": "2027-01-05",
+      "title": "Claude Opus 5.6 and Sonnet 5.6 defaults update on Enterprise",
+      "source": {
+        "url": "https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "deadline": "2027-01-05",
+      "title": "Claude Code's experimental advisor turns off by default",
+      "source": {
+        "url": "https://claude.com/changelog/claude-code-advisor-turns-off-by-default",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "deadline": "2027-01-06",
+      "title": "OpenAI shuts down its older text-to-speech API models",
+      "source": {
+        "url": "https://developers.openai.com/api/docs/deprecations",
+        "publisher": "OpenAI API deprecations"
+      }
+    },
+    {
+      "deadline": "2027-01-06",
+      "title": "Claude Sheets turns on by default for eligible Enterprise organizations",
+      "source": {
+        "url": "https://claude.com/changelog/claude-sheets-is-generally-available",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "deadline": "2027-01-08",
+      "title": "Claude Science's standalone app closes for Enterprise plans",
+      "source": {
+        "url": "https://claude.com/changelog/claude-science-moving-into-claude",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "deadline": "2027-01-11",
+      "title": "OpenAI ends fast and priority tiers for older EU-resident models",
+      "source": {
+        "url": "https://developers.openai.com/api/docs/deprecations",
+        "publisher": "OpenAI API deprecations"
+      }
+    },
+    {
+      "deadline": "2027-01-12",
+      "title": "Gemini 4 cache writes start billing at 1.25x input",
+      "source": {
+        "url": "https://aistudio.google.com/docs/changelog",
+        "publisher": "Gemini API changelog"
+      }
+    },
+    {
+      "deadline": "2027-01-14",
+      "title": "OpenAI shuts down GPT-4o and GPT-4.1 API models",
+      "source": {
+        "url": "https://developers.openai.com/api/docs/deprecations",
+        "publisher": "OpenAI API deprecations"
+      }
+    },
+    {
+      "deadline": "2027-01-14",
+      "title": "Adaptive becomes Copilot code review's default effort level",
+      "source": {
+        "url": "https://blog.github.com/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/",
+        "publisher": "GitHub Changelog"
+      }
+    },
+    {
+      "deadline": "2027-01-15",
+      "title": "OpenAI ends ChatGPT and Codex support on Intel Macs",
+      "source": {
+        "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+        "publisher": "ChatGPT release notes"
+      }
+    },
+    {
+      "deadline": "2027-01-15",
+      "title": "Google removes `base_environment` from Gemini API managed agents",
+      "source": {
+        "url": "https://aistudio.google.com/docs/changelog",
+        "publisher": "Gemini API changelog"
+      }
+    },
+    {
+      "deadline": "2027-01-19",
+      "title": "Claude's verification-code filling turns on by default for Enterprise",
+      "source": {
+        "url": "https://claude.com/changelog/claude-finds-verification-codes",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "deadline": "2027-01-20",
+      "title": "OpenAI shuts down `gpt-realtime` and older audio models",
+      "source": {
+        "url": "https://developers.openai.com/api/docs/deprecations",
+        "publisher": "OpenAI API deprecations"
+      }
+    },
+    {
+      "deadline": "2027-01-21",
+      "title": "MCP server skills turn on by default for Team, Enterprise",
+      "source": {
+        "url": "https://claude.com/changelog/skills-from-mcp-servers-are-generally-available",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "deadline": "2027-01-22",
+      "title": "Claude Opus 4.5 retires from the Claude API",
+      "source": {
+        "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+        "publisher": "Claude Platform docs"
+      }
+    }
+  ],
+  "ongoing": [
+    {
+      "status": "active",
+      "title": "GPT-Ada stays invite-only through Voyager; no wider release date",
+      "lastMoved": "2026-12-21",
+      "source": {
+        "url": "https://openai.com/index/voyager/",
+        "publisher": "OpenAI"
+      }
+    },
+    {
+      "status": "pending",
+      "title": "Google's Gemini 4 code theft: attacker unidentified, investigation open",
+      "lastMoved": "2026-12-29",
+      "source": {
+        "url": "https://cyberscoop.com/google-sec-disclosure-gemini-4-carbon-hydrogen-code-theft-breach/",
+        "publisher": "CyberScoop"
+      }
+    },
+    {
+      "status": "launching",
+      "title": "Claude Code auto mode needs server-side checks from Feb 16",
+      "lastMoved": "2026-12-18",
+      "source": {
+        "url": "https://claude.com/changelog/auto-mode-changes-february-16",
+        "publisher": "Claude apps release notes"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Claude mobile updates removing the disabled device check still due",
+      "lastMoved": "2026-12-29",
+      "source": {
+        "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+        "publisher": "Claude Help Center"
+      }
+    },
+    {
+      "status": "active",
+      "title": "ChatGPT and Codex shared allowance rolling out to paid plans",
+      "lastMoved": "2026-12-14",
+      "source": {
+        "url": "https://learn.chatgpt.com/docs/changelog",
+        "publisher": "ChatGPT and Codex changelog"
+      }
+    },
+    {
+      "status": "active",
+      "title": "Claude Microsoft 365 write tools turning on gradually, Always ask",
+      "lastMoved": "2026-12-09",
+      "source": {
+        "url": "https://claude.com/changelog/microsoft-365-write-tools-turning-on",
+        "publisher": "Claude apps release notes"
+      }
+    }
+  ],
+  "watch": []
+}
